@@ -372,18 +372,18 @@
      ]
     }
    },
-   "seconds": 1088
+   "seconds": 1197
   },
   "balance": {
-   "sha256": "14194abcb75b370032076cbae9883e92edd7d0daf7065ab5ba6157d289e69e64",
+   "sha256": "95983fc41e329ea1e13dfc10fa87954485331b5633b77102d64d4fab1c85dc64",
    "detail": {
     "gamesPerPair": 1000,
     "seed": 20261118,
     "totalGames": 3000
    },
-   "seconds": 1
+   "seconds": 0
   }
  },
- "combinedSha256": "8bbd19048a8338f4c93bf2081a68e5111a4f3b2307d32f15a59a90aa0ed68498",
- "elapsedSeconds": 1089
+ "combinedSha256": "a659fc5e4f3812ef72d98c14654776e20e63a2871d901bead4edd94ef323b400",
+ "elapsedSeconds": 1198
 }

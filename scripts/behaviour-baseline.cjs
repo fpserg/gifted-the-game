@@ -11,7 +11,8 @@
 //            DOM stub: every element's HTML, classes and visibility after every step; deterministic clock.
 //  ai        6 pairs (N/N, T/N, S/N, T/T, S/T, S/S) x 2 modes x 18 configurations x `games`: the complete game
 //            record of the attestation harness without decision times, plus the match RNG state after each game.
-//  balance   balance simulator (Novice vs Novice, 3 faction pairs), fixed seed, without time and source SHA.
+//  balance   balance simulator (Novice vs Novice, 3 faction pairs), fixed seed: only the game results
+//            (whitelist BALANCE_FIELDS), never path, time or source metadata.
 // Fixed parameters (seeds, games) are part of the baseline file and checked.
 //
 // Scope of the conclusion: equal hashes prove identical behaviour in the played scenarios only (the listed
@@ -164,10 +165,15 @@ C.ai=async(P,stopAt)=>{
  }
  return {sha256:sha(Object.entries(series).map(([k,v])=>k+':'+v.sha256).join('\n')),detail:series};
 };
+// Only game results are hashed (explicit whitelist): no path, time or source metadata of the simulator
+// (sourcePath, sourceSha256, elapsedSeconds and anything added later stay out).
+const BALANCE_FIELDS=['seed','rng','ai','gamesPerPair','totalGames','completed','factions','rows'];
 C.balance=async(P)=>{
  const {simulate}=require('./simulate-balance.cjs');
- const bal=await simulate(path.join(ROOT,'game.js'),P.balance,20261118);const {elapsedSeconds,sourceSha256,...rest}=bal;
- return {sha256:sha(JSON.stringify(rest)),detail:{gamesPerPair:P.balance,seed:20261118,totalGames:bal.totalGames}};
+ const bal=await simulate(path.join(ROOT,'game.js'),P.balance,20261118);
+ const missing=BALANCE_FIELDS.filter(k=>!(k in bal));if(missing.length)throw Error('balance simulator result lacks '+missing.join(', '));
+ const games=Object.fromEntries(BALANCE_FIELDS.map(k=>[k,bal[k]]));
+ return {sha256:sha(JSON.stringify(games)),detail:{gamesPerPair:P.balance,seed:20261118,totalGames:bal.totalGames}};
 };
 
 async function compute(P,{only=ORDER,ref=null,failFast=false}={}){
@@ -186,7 +192,7 @@ const params=()=>({games:+arg('games','10'),balance:+arg('balance','1000'),aiSee
 // computed. These values are never written by this tool (neither --check nor --write); a new baseline is accepted
 // only by changing them in a reviewed commit, and in B1–B4 only after a separate Architect decision and an
 // independent inspection (docs/refactor-baseline/README.md, "Обновление эталона").
-const APPROVED={fileSha256:'8c942de73baba0a7a03d73070ccfc63ffb9871cee7a34864e299ba08170f30da',baseCommit:'ebf36575d7a609b7d6856326949df6fd5ba79ba1',combinedSha256:'8bbd19048a8338f4c93bf2081a68e5111a4f3b2307d32f15a59a90aa0ed68498',
+const APPROVED={fileSha256:'722737611f9368114340e15c83d485e7fc52bd0475868752292da669cd0720d8',baseCommit:'ebf36575d7a609b7d6856326949df6fd5ba79ba1',combinedSha256:'a659fc5e4f3812ef72d98c14654776e20e63a2871d901bead4edd94ef323b400',
  params:{games:10,balance:1000,aiSeedFormula:'(48004+pair*1000003+config*7919+game*104729)>>>0',balanceSeed:20261118}};
 const HEX=/^[0-9a-f]{64}$/;
 const git=a=>require('child_process').execFileSync('git',a,{cwd:REPO,encoding:'utf8',stdio:['ignore','pipe','ignore'],maxBuffer:1<<26});
@@ -266,4 +272,4 @@ if(require.main===module)(async()=>{
  if(missing.length){console.log(`DIAGNOSTIC ONLY (partial: ${computed.join(', ')} identical; not computed: ${missing.join(', ')}) — this is NOT a pass of the behaviour gate (${where})`);process.exit(3);}
  console.log(`GATE PASS: all ${ORDER.length} components (${ORDER.join(', ')}) identical to the approved baseline ${ref.combinedSha256.slice(0,16)}… (${where}; in the played scenarios only)`);
 })().catch(e=>{console.error('ERROR: '+(e&&e.stack||e));process.exit(2);});
-module.exports={compute,ORDER,validateBaseline,APPROVED,combined};
+module.exports={compute,ORDER,validateBaseline,APPROVED,combined,BALANCE_FIELDS};
