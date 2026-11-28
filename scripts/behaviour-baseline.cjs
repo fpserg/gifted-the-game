@@ -21,7 +21,7 @@
 // Usage:
 //   node scripts/behaviour-baseline.cjs --write=<file> [--base-commit=<commit>] [--games=10] [--balance=1000]
 //   node scripts/behaviour-baseline.cjs --check=<file> [--fail-fast] [--only=novice,rules,...] [--root=<dir>]
-// --check first validates the baseline file (schema, six components, internal hashes, parameters, approved base
+// --check first checks the SHA-256 of the whole baseline file against the pinned approved value, then validates it (schema, six components, internal hashes, parameters, approved base
 // commit and approved combined hash; exit 2 on any failure). Exit codes: 0 GATE PASS (all six components computed
 // and identical), 1 DIFFERENT, 2 integrity or usage error, 3 DIAGNOSTIC ONLY (a partial run: --only, or
 // --fail-fast stopped early, was identical) — a partial run is never a pass of the gate.
@@ -181,9 +181,12 @@ async function compute(P,{only=ORDER,ref=null,failFast=false}={}){
  return out;
 }
 const params=()=>({games:+arg('games','10'),balance:+arg('balance','1000'),aiSeedFormula:'(48004+pair*1000003+config*7919+game*104729)>>>0',balanceSeed:20261118});
-// The approved baseline (B0, main ebf3657). A new baseline is accepted only by changing these values in a reviewed
-// commit (see docs/refactor-baseline/README.md, "Обновление эталона").
-const APPROVED={baseCommit:'ebf36575d7a609b7d6856326949df6fd5ba79ba1',combinedSha256:'8bbd19048a8338f4c93bf2081a68e5111a4f3b2307d32f15a59a90aa0ed68498',
+// The approved baseline (B0, main ebf3657). fileSha256 pins the WHOLE approved file (every byte, every nested
+// field: all 216 configuration hashes, every detail); it is checked first, before parsing and before anything is
+// computed. These values are never written by this tool (neither --check nor --write); a new baseline is accepted
+// only by changing them in a reviewed commit, and in B1–B4 only after a separate Architect decision and an
+// independent inspection (docs/refactor-baseline/README.md, "Обновление эталона").
+const APPROVED={fileSha256:'8c942de73baba0a7a03d73070ccfc63ffb9871cee7a34864e299ba08170f30da',baseCommit:'ebf36575d7a609b7d6856326949df6fd5ba79ba1',combinedSha256:'8bbd19048a8338f4c93bf2081a68e5111a4f3b2307d32f15a59a90aa0ed68498',
  params:{games:10,balance:1000,aiSeedFormula:'(48004+pair*1000003+config*7919+game*104729)>>>0',balanceSeed:20261118}};
 const HEX=/^[0-9a-f]{64}$/;
 const git=a=>require('child_process').execFileSync('git',a,{cwd:REPO,encoding:'utf8',stdio:['ignore','pipe','ignore'],maxBuffer:1<<26});
@@ -223,6 +226,10 @@ if(require.main===module)(async()=>{
  if(!!write===!!check){console.error('use --write=<file> or --check=<file>');process.exit(2);}
  if(write){
   if(ROOT!==REPO)throw Error('--write measures this checkout only');
+  // Never overwrite the approved baseline (or any file with its content): a rebuild writes a new candidate file.
+  const target=path.resolve(write),approvedPath=path.join(REPO,'docs','refactor-baseline','behaviour-baseline.json');
+  if(target===approvedPath||(fs.existsSync(target)&&sha(fs.readFileSync(target))===APPROVED.fileSha256)){
+   console.error('ERROR: --write would overwrite the approved baseline; write a new candidate file (replacing the approved baseline requires a separate Architect decision and an independent inspection)');process.exit(2);}
   // The base commit (default HEAD) must contain exactly the measured game.js and tutorial.js.
   const head=git(['rev-parse',arg('base-commit','HEAD')]).trim();
   for(const f of ['game.js','tutorial.js'])if(sha(git(['show',`${head}:${f}`]))!==sha(read(f)))throw Error(`${f} differs from ${head}; a baseline is written only for committed code`);
@@ -235,7 +242,12 @@ if(require.main===module)(async()=>{
   fs.writeFileSync(write,JSON.stringify(base,null,1)+'\n');
   console.log(`wrote ${write}: base ${head}, combined ${base.combinedSha256}; it becomes the gate only after APPROVED in scripts/behaviour-baseline.cjs is updated in a reviewed commit`);return;
  }
- let ref;try{ref=JSON.parse(fs.readFileSync(check,'utf8'));}catch(e){console.error('INTEGRITY FAIL: baseline is not readable JSON: '+e.message);process.exit(2);}
+ // 1. the whole file must be the approved one (byte-exact), before parsing or computing anything
+ let bytes;try{bytes=fs.readFileSync(check);}catch(e){console.error('INTEGRITY FAIL: baseline file is not readable: '+e.message);process.exit(2);}
+ const fileSha=sha(bytes);
+ if(fileSha!==APPROVED.fileSha256){console.error(`INTEGRITY FAIL: baseline file SHA-256 ${fileSha.slice(0,16)}… is not the approved file ${APPROVED.fileSha256.slice(0,16)}… (any change of its content is refused)`);process.exit(2);}
+ // 2. schema, parameters, internal consistency and binding (kept as a second, independent layer)
+ let ref;try{ref=JSON.parse(bytes.toString('utf8'));}catch(e){console.error('INTEGRITY FAIL: baseline is not readable JSON: '+e.message);process.exit(2);}
  const bad=validateBaseline(ref);
  if(bad.length){console.error('INTEGRITY FAIL: '+bad.join('; '));process.exit(2);}
  for(const k of ['games','balance'])if(arg(k,null)!==null&&+arg(k)!==ref.params[k]){console.error(`ERROR: --${k} differs from the baseline parameters (${ref.params[k]}); the parameters are fixed by the baseline`);process.exit(2);}

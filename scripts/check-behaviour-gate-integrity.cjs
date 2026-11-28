@@ -66,10 +66,43 @@ try{
   ['rules case count changed',b=>{b.components.rules.detail.cases=300;}],
   ['kind changed',b=>{b.kind='other';}],
   ['extra top-level field',b=>{b.note='x';}],
+  // nested fields that the schema and internal hashes do not cover — caught by the whole-file pin
+  ['one AI configuration hash replaced (inspection case)',b=>{b.components.ai.detail['novice-novice-pve'].configs[0]='0'.repeat(64);}],
+  ['AI configuration hash replaced in a Strategist series',b=>{b.components.ai.detail['strategist-strategist-symmetric'].configs[17]='6'.repeat(64);}],
+  ['two AI configuration hashes swapped',b=>{const c=b.components.ai.detail['tactician-novice-pve'].configs;[c[0],c[1]]=[c[1],c[0]];}],
+  ['AI configuration, series, ai and combined hashes all changed consistently',b=>{const x=b.components.ai.detail['tactician-tactician-pve'];x.configs[3]='7'.repeat(64);x.sha256='8'.repeat(64);
+   b.components.ai.sha256=sha(Object.entries(b.components.ai.detail).map(([k,v])=>k+':'+v.sha256).join('\n'));recombine(b);}],
+  ['rules.detail.first changed (inspection case)',b=>{b.components.rules.detail.first='e1|forge|'+'9'.repeat(64);}],
+  ['novice detail changed with novice and combined hashes recomputed',b=>{b.components.novice.detail.planBodySha256='a'.repeat(64);b.components.novice.sha256=sha(JSON.stringify(b.components.novice.detail));recombine(b);}],
+  ['component timing (seconds) changed',b=>{b.components.balance.seconds+=1;}],
+  ['elapsedSeconds changed',b=>{b.elapsedSeconds+=1;}],
+  ['scope text changed',b=>{b.scope+=' ';}],
+  ['balance detail field added',b=>{b.components.balance.detail.note='x';}],
  ];
  for(const [name,f] of B){const b=cp();f(b);const file=path.join(tmp,'b'+(k++)+'.json');fs.writeFileSync(file,JSON.stringify(b));
   const t=Date.now(),g=node('behaviour-baseline.cjs',[`--check=${file}`,'--only=novice']);
   ok(g.status===2&&/INTEGRITY FAIL/.test(g.stderr)&&Date.now()-t<60000,`${name} → exit ${g.status}: ${last(g)}`);}
+ // byte-level changes that keep the same JSON value
+ for(const [name,f] of [['reformatted (same JSON value, other whitespace)',t=>JSON.stringify(JSON.parse(t))+'\n'],['trailing newline removed',t=>t.replace(/\n$/,'')],['extra trailing space',t=>t+' ']]){
+  const file=path.join(tmp,'b'+(k++)+'.json');fs.writeFileSync(file,f(fs.readFileSync(BASELINE,'utf8')));
+  const g=node('behaviour-baseline.cjs',[`--check=${file}`,'--only=novice']);ok(g.status===2&&/INTEGRITY FAIL: baseline file SHA-256/.test(g.stderr),`${name} → exit ${g.status}: ${last(g)}`);}
+ // the second layer (schema, parameters, internal hashes, approved base and combined hash) stays effective on its own
+ {const BB=require('./behaviour-baseline.cjs');const layer2=B.slice(0,16);let n=0;
+  for(const [name,f] of layer2){const x=cp();f(x);const e=BB.validateBaseline(x);if(e.length)n++;else console.log('    layer 2 accepted: '+name);}
+  ok(n===layer2.length,`(layers) schema/consistency layer alone refuses ${n}/${layer2.length} of the structural and hash corruptions`);
+  ok(BB.validateBaseline(cp()).length===0,'(layers) schema/consistency layer accepts the approved baseline');}
+ // the whole-file pin is the layer that catches nested substitutions: the second layer alone would accept them
+ {const BB=require('./behaviour-baseline.cjs');const b=cp();b.components.ai.detail['novice-novice-pve'].configs[0]='0'.repeat(64);b.components.rules.detail.first='x';
+  ok(BB.validateBaseline(b).length===0,'(layers) schema/consistency layer alone accepts the nested substitution, so the whole-file pin is required and checked first');}
+ {const g=node('behaviour-baseline.cjs',[`--check=${BASELINE}`,'--only=novice']);ok(g.status===3,'approved file byte-exact → accepted (diagnostic run, exit '+g.status+')');}
+ // rebuilding never overwrites the approved baseline
+ {const before=sha(fs.readFileSync(BASELINE));const g=node('behaviour-baseline.cjs',[`--write=${BASELINE}`]);
+  ok(g.status===2&&/would overwrite the approved baseline/.test(g.stderr)&&sha(fs.readFileSync(BASELINE))===before,`--write onto the approved baseline → refused, file unchanged (exit ${g.status})`);
+  const copyFile=path.join(tmp,'copy-of-approved.json');fs.copyFileSync(BASELINE,copyFile);const g2=node('behaviour-baseline.cjs',[`--write=${copyFile}`]);
+  ok(g2.status===2&&/would overwrite the approved baseline/.test(g2.stderr),`--write onto a copy of the approved baseline → refused (exit ${g2.status})`);}
+ {const BB=require('./behaviour-baseline.cjs'),src=fs.readFileSync(path.join(__dirname,'behaviour-baseline.cjs'),'utf8');
+  ok(BB.APPROVED.fileSha256===sha(fs.readFileSync(BASELINE))&&(src.match(/fileSha256:'[0-9a-f]{64}'/g)||[]).length===1&&!/writeFileSync\([^)]*behaviour-baseline\.cjs/.test(src),
+   'pinned file SHA-256 equals the committed approved file; it is a literal in the source and the tool never writes its own source');}
  {const file=path.join(tmp,'notjson.json');fs.writeFileSync(file,'{"kind":');const g=node('behaviour-baseline.cjs',[`--check=${file}`]);ok(g.status===2&&/INTEGRITY FAIL/.test(g.stderr),'not JSON → exit '+g.status);}
 
  console.log('C. Partial runs are diagnostics, never a gate pass');
