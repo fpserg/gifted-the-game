@@ -88,6 +88,16 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 let gameMode='normal';
 const NO_MATCH_HOOKS=Object.freeze({});
 let matchHooks=NO_MATCH_HOOKS;
+// UI port (GIFTED-004E B2, #48). The engine never renders, opens dialogs or waits for clicks itself: it reports
+// through matchView, which the UI installs in the browser (HAS_DOM). Without it (Node, AI sandboxes, simulations,
+// tournaments) nothing is shown and the human seat's choices fall back to aiChoose, exactly as before.
+//  changed()                                   the match state changed (the UI redraws)
+//  result(outcome,session,version)             a normal match is over (the UI shows the result later)
+//  chooseCard(kind,title,cards,optional)→Promise  chooseLane(title,lanes,optional)→Promise   the human seat chooses
+const NO_MATCH_VIEW=Object.freeze({changed(){}});
+let matchView=NO_MATCH_VIEW;
+// Leave the current match (menu, result screen, end of the lesson): no match, normal mode, no scenario hooks.
+function leaveMatch(){G=null;gameMode='normal';matchHooks=NO_MATCH_HOOKS;}
 function newGame(pf,scenario=null){
  resultViewVersion++;
  gameMode=scenario?'tutorial':'normal';
@@ -156,7 +166,7 @@ function startTurn(){
  G.phase='plan';
  if(matchHooks.opponentTurn)matchHooks.opponentTurn();else aiPlan('e');
  G.sel=null;
- render();
+ matchView.changed();
 }
 
 /* ================= ИИ ================= */
@@ -670,28 +680,12 @@ function strategistPlan(ctx){
 registerAiStrategy({id:STRATEGIST.id,version:STRATEGIST.version,name:'Стратег',plan:strategistPlan,choose:(ctx,req)=>tacticianPick(ctx.side,req,false)});
 
 /* ================= ПРОКРУТКА КОЛОДЫ АСТРОМАНТКИ ================= */
-let astroChoice=null;
-function finishAstroChoice(value){
- if(!astroChoice)return;
- const resolve=astroChoice.resolve;astroChoice=null;G.info=null;render();resolve(value);
-}
-function astroChoiceHtml(){
- if(!astroChoice)return '';
- const c=astroChoice,title=escapeHtml(c.title);
- let options='';
- if(c.kind==='list-card')options=`<div class="astro-inline-options">${c.cards.map((card,i)=>`<button class="astro-inline-option" data-i="${i}" type="button"><b>${card.def.icon||'✦'} ${escapeHtml(card.def.name)}</b><span>⚡ ${card.def.cost} · ⚔ ${card.def.power}</span><small>${escapeHtml(card.def.text||'Без эффекта.')}</small></button>`).join('')}</div>`;
- const prompt=c.kind==='board-card'?'Нажми на подсвеченную карту на столе.':c.kind==='lane'?'Нажми на одну из подсвеченных локаций.':'Выбери карту из списка.';
- return `<section class="astro-inline"><header><b>${title}</b><span>${prompt}</span></header>${options}${c.optional?'<button class="astro-skip" type="button">Оставить как есть</button>':''}</section>`;
-}
 function chooseAstroCard(title,cards,owner,scoreFn,optional=false,effect=null){
  if(!cards.length)return Promise.resolve(null);
  const score=scoreFn||((c)=>c.def.power+c.def.cost*.75);
- if(owner!=='p'||!HAS_DOM)return Promise.resolve(aiChoose(owner,'card',title,cards,score,optional,effect));
+ if(owner!=='p'||!matchView.chooseCard)return Promise.resolve(aiChoose(owner,'card',title,cards,score,optional,effect));
  const boardCards=cards.every(c=>c.revealed&&c.lane>=0);
- return new Promise(resolve=>{
-  astroChoice={kind:boardCards?'board-card':'list-card',title,cards,resolve,optional};
-  G.info=null;render();
- });
+ return matchView.chooseCard(boardCards?'board-card':'list-card',title,cards,optional);
 }
 function takeTopOptions(owner,count,chosen,restToBottom=true){
  const deck=G.deck[owner],opts=deck.splice(Math.max(0,deck.length-count));
@@ -705,13 +699,9 @@ function takeTopOptions(owner,count,chosen,restToBottom=true){
 function chooseAstroLane(title,lanes,owner,scoreFn,optional=false,effect=null){
  if(!lanes.length)return Promise.resolve(null);
  const score=scoreFn||(()=>0);
- if(owner!=='p'||!HAS_DOM)return Promise.resolve(aiChoose(owner,'lane',title,lanes,score,optional,effect));
- return new Promise(resolve=>{
-  astroChoice={kind:'lane',title,lanes,resolve,optional};
-  G.info=null;render();
- });
+ if(owner!=='p'||!matchView.chooseLane)return Promise.resolve(aiChoose(owner,'lane',title,lanes,score,optional,effect));
+ return matchView.chooseLane(title,lanes,optional);
 }
-function escapeHtml(value){return String(value).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
 function astroLaneScore(l,owner,mode){
  const foe=other(owner),diff=laneTotal(l,owner)-laneTotal(l,foe),L=loc(l);
  if(mode==='block')return cardsIn(l,foe).length*2+(Math.abs(diff)<=6?4:0)+laneTotal(l,foe)*.05;
@@ -818,19 +808,19 @@ function sandboxReveal(first,choose){
 const sleep=ms=>FAST?Promise.resolve():new Promise(r=>setTimeout(r,ms));
 async function endTurn(){
  if(G.phase!=='plan')return;
- if(matchHooks.endBlocked&&matchHooks.endBlocked()){render();return;}
+ if(matchHooks.endBlocked&&matchHooks.endBlocked()){matchView.changed();return;}
  const session=G;
- G.phase='reveal';G.sel=null;render();
+ G.phase='reveal';G.sel=null;matchView.changed();
  const first=initiative();
  say(first==='p'?'Твои карты раскрываются первыми':'Карты врага раскрываются первыми');
  for(const c of revealOrder(first)){
   if(c.lane<0)continue;
   revealCard(c);
   if(hasAstroChoice(c))await resolveAstroCard(c);
-  render();await sleep(650);if(G!==session)return;
+  matchView.changed();await sleep(650);if(G!==session)return;
  }
  const any=endOfTurnEffects();
- if(any){render();await sleep(500);if(G!==session)return;}
+ if(any){matchView.changed();await sleep(500);if(G!==session)return;}
  if(matchHooks.afterReveal){matchHooks.afterReveal();return;}
  if(G.turn>=6)finish();else startTurn();
 }
@@ -847,21 +837,11 @@ function matchOutcome(){
 function finish(){
  const finishedSession=G;
  const resultVersion=resultViewVersion;
- G.phase='over';render();
+ G.phase='over';matchView.changed();
  const {w,lanes,res}=matchOutcome();
  G.result=res;
  if(matchHooks.finish){matchHooks.finish(w,lanes);return;}
- if(!HAS_DOM)return;
- setTimeout(()=>{
-  if(G!==finishedSession||resultViewVersion!==resultVersion||G.phase!=='over'||gameMode!=='normal')return;
-  const t=res==='p'?'Победа! 🏆':res==='e'?'Поражение':'Ничья';
-  openOv(`<h2>${t}</h2><p>Локации: ты ${w.p} — враг ${w.e}${w.p===w.e?' (решила общая сила)':''}</p>
-  <div class="res">${lanes.map(x=>`<div>${x.L.icon} ${x.L.name}<b style="color:${x.w==='p'?'var(--good)':x.w==='e'?'var(--bad)':'var(--mut)'}">${x.p} : ${x.e}</b></div>`).join('')}</div>
-  <div class="row"><button class="btn" id="again">Ещё партию</button><button class="btn sec" id="pick">Сменить героя</button><button class="btn sec" id="resultHome">Главное меню</button></div>`);
-  document.getElementById('again').onclick=()=>{closeOv();newGame(G.fac.p);};
-  document.getElementById('pick').onclick=()=>heroPick();
-  document.getElementById('resultHome').onclick=()=>{G=null;tutorialActive=false;splashScreen();};
- },700);
+ if(matchView.result)matchView.result({w,lanes,res},finishedSession,resultVersion);
 }
 
 /* ================= ОТРИСОВКА ================= */
@@ -887,6 +867,47 @@ function tableDeck(owner){
 function tableReserves(){
  return '<div class="opponent-fan" role="img" aria-label="Рука соперника: '+G.hand.e.length+' карт">'+G.hand.e.map((_,i)=>'<i class="card-back" style="--i:'+i+';--n:'+G.hand.e.length+'"></i>').join('')+'</div>'+tableDeck('e');
 }
+/* ================= ПОРТ ОТОБРАЖЕНИЯ (UI) ================= */
+// The browser implementation of matchView (GIFTED-004E B2): redraw, result dialog, the human seat's choices.
+let astroChoice=null;
+function finishAstroChoice(value){
+ if(!astroChoice)return;
+ const resolve=astroChoice.resolve;astroChoice=null;G.info=null;render();resolve(value);
+}
+function astroChoiceHtml(){
+ if(!astroChoice)return '';
+ const c=astroChoice,title=escapeHtml(c.title);
+ let options='';
+ if(c.kind==='list-card')options=`<div class="astro-inline-options">${c.cards.map((card,i)=>`<button class="astro-inline-option" data-i="${i}" type="button"><b>${card.def.icon||'✦'} ${escapeHtml(card.def.name)}</b><span>⚡ ${card.def.cost} · ⚔ ${card.def.power}</span><small>${escapeHtml(card.def.text||'Без эффекта.')}</small></button>`).join('')}</div>`;
+ const prompt=c.kind==='board-card'?'Нажми на подсвеченную карту на столе.':c.kind==='lane'?'Нажми на одну из подсвеченных локаций.':'Выбери карту из списка.';
+ return `<section class="astro-inline"><header><b>${title}</b><span>${prompt}</span></header>${options}${c.optional?'<button class="astro-skip" type="button">Оставить как есть</button>':''}</section>`;
+}
+function escapeHtml(value){return String(value).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+function showMatchResult({w,lanes,res},finishedSession,resultVersion){
+ setTimeout(()=>{
+  if(G!==finishedSession||resultViewVersion!==resultVersion||G.phase!=='over'||gameMode!=='normal')return;
+  const t=res==='p'?'Победа! 🏆':res==='e'?'Поражение':'Ничья';
+  openOv(`<h2>${t}</h2><p>Локации: ты ${w.p} — враг ${w.e}${w.p===w.e?' (решила общая сила)':''}</p>
+  <div class="res">${lanes.map(x=>`<div>${x.L.icon} ${x.L.name}<b style="color:${x.w==='p'?'var(--good)':x.w==='e'?'var(--bad)':'var(--mut)'}">${x.p} : ${x.e}</b></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="again">Ещё партию</button><button class="btn sec" id="pick">Сменить героя</button><button class="btn sec" id="resultHome">Главное меню</button></div>`);
+  document.getElementById('again').onclick=()=>{closeOv();newGame(G.fac.p);};
+  document.getElementById('pick').onclick=()=>heroPick();
+  document.getElementById('resultHome').onclick=()=>{leaveMatch();tutorialActive=false;splashScreen();};
+ },700);
+}
+const UI_VIEW=Object.freeze({
+ changed:()=>render(),
+ result:showMatchResult,
+ chooseCard:(kind,title,cards,optional)=>new Promise(resolve=>{
+  astroChoice={kind,title,cards,resolve,optional};
+  G.info=null;render();
+ }),
+ chooseLane:(title,lanes,optional)=>new Promise(resolve=>{
+  astroChoice={kind:'lane',title,lanes,resolve,optional};
+  G.info=null;render();
+ }),
+});
+if(HAS_DOM)matchView=UI_VIEW;
 function render(){
  if(!HAS_DOM||!G)return;
  $('menuBtn').hidden=gameMode!=='normal';
@@ -944,7 +965,7 @@ if(HAS_DOM){
  });
  $('info').addEventListener('click',e=>{if(!astroChoice)return;const skip=e.target.closest('.astro-skip');if(skip&&astroChoice.optional){finishAstroChoice(null);return;}const option=e.target.closest('.astro-inline-option');if(option&&astroChoice.kind==='list-card'){const card=astroChoice.cards[+option.dataset.i];if(card)finishAstroChoice(card);}});
  $('end').onclick=()=>{tutorialEvent('end');G.info=null;endTurn();};
- $('menuBtn').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;openOv('<h2>Выйти в главное меню?</h2><p>Текущая партия будет прервана.</p><div class="row"><button class="btn" id="confirmGameHome">Выйти в меню</button><button class="btn sec" id="cancelGameHome">Продолжить игру</button></div>');$('confirmGameHome').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;G=null;tutorialActive=false;tutorialStep=0;logLines=[];splashScreen();};$('cancelGameHome').onclick=closeOv;};
+ $('menuBtn').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;openOv('<h2>Выйти в главное меню?</h2><p>Текущая партия будет прервана.</p><div class="row"><button class="btn" id="confirmGameHome">Выйти в меню</button><button class="btn sec" id="cancelGameHome">Продолжить игру</button></div>');$('confirmGameHome').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;leaveMatch();tutorialActive=false;tutorialStep=0;logLines=[];splashScreen();};$('cancelGameHome').onclick=closeOv;};
  $('helpBtn').onclick=()=>{tutorialActive=true;tutorialStep=G&&G.board.some(l=>l.some(c=>c.owner==='p'&&c.pending))?2:0;render();};
  $('hand').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.hc')){e.preventDefault();e.target.closest('.hc').click();}});
  $('libBtn').onclick=()=>library(G?G.fac.p:'eng','game');

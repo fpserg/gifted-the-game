@@ -53,7 +53,8 @@ const never=()=>{throw Error('unexpected random call');};
    put(t.run,'e1',y,1,{revealed:false,buff:-2});put(t.run,'e1',y,2,{revealed:false,buff:-2});put(t.run,'e1',x,2,{revealed:false});
    const sums=()=>JSON.parse(t.run(`JSON.stringify([0,1,2].reduce((a,l)=>[a[0]+laneTotal(l,'${x}'),a[1]+laneTotal(l,'${y}')],[0,0]))`));
    assert.deepEqual(sums(),[5,6],'before the reveal y leads');
-   t.run(`var __after=[];const __render=render;render=function(){if(G.phase==='reveal')__after.push([0,1,2].reduce((a,l)=>[a[0]+laneTotal(l,'${x}'),a[1]+laneTotal(l,'${y}')],[0,0]));return __render();}`);
+   // Observes every state the engine reports to the view during the reveal (UI port, GIFTED-004E B2).
+   t.run(`var __after=[];matchView={changed(){if(G.phase==='reveal')__after.push([0,1,2].reduce((a,l)=>[a[0]+laneTotal(l,'${x}'),a[1]+laneTotal(l,'${y}')],[0,0]));}};`);
    const r=await reveal(t);
    const after=JSON.parse(t.run('JSON.stringify(__after)'));
    assert.deepEqual(after[0],[5,6],'reveal starts with y ahead');assert.deepEqual(after[1],[5,4],'after y\'s first card x must lead by total power (real lead change)');
