@@ -1,5 +1,4 @@
 /* Scenario only. Card effects, power and victory belong to game.js. */
-let gameMode = 'normal';
 const tutorialScenario = {
  id:'first-battle-v1', playerFaction:'eng', opponentFaction:'kee', locations:['forge','library','tower'],
  // Draw order (the engine draws from the end of the reversed arrays).
@@ -24,13 +23,24 @@ const tutorialScenario = {
  ]
 };
 let tutorialState = null;
+// The lesson's hooks into the match engine (see game.js, matchHooks); passed as scenario.hooks to newGame.
+const TUTORIAL_HOOKS=Object.freeze({
+ beforePlace:(o,c,l)=>Tutorial.beforePlace(o,c,l),
+ placed:()=>Tutorial.placed(),
+ canUnplace:c=>c.pending&&G.phase==='plan',
+ undone:()=>Tutorial.undone(),
+ opponentTurn:()=>{Tutorial.turn();Tutorial.opponent();},
+ endBlocked:()=>{if(Tutorial.canEnd())return false;tutorialState.error='Сначала выполни подсвеченное действие.';return true;},
+ afterReveal:()=>Tutorial.afterReveal(),
+ finish:(w,lanes)=>Tutorial.finish(w,lanes),
+});
 const Tutorial = {
  completed(){try{return localStorage.getItem('tutorialCompleted')==='true';}catch{return false;}},
  intro(){
   openOv(`<div class="lesson-intro"><img src="assets/cards/e10.webp" alt="Инженер"><h2>Первая битва</h2><p>Привет! Добро пожаловать в Game of Gifts! Я покажу тебе, как управлять картами, использовать волшебные артефакты и побеждать соперников. Готов?</p><button class="btn" id="lessonStart">Начать обучение</button><button class="btn sec" id="lessonMenu">Выйти в меню</button></div>`);
   $('lessonStart').onclick=()=>this.start();$('lessonMenu').onclick=()=>this.menu();
  },
- start(){gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',tutorialScenario);},
+ start(){gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',{...tutorialScenario,hooks:TUTORIAL_HOOKS});},
  round(){return tutorialScenario.rounds[G.turn-1];},
  beforePlace(o,c,l){
   if(o!=='p')return true;
