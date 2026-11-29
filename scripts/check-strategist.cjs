@@ -63,8 +63,8 @@ async function replayTo(seed,faction,seat,turn){
     const o=ctx.side,f=o==='p'?'e':'p';
     const snap=()=>JSON.stringify([G.board.map(l=>l.filter(c=>!(c.owner===o&&c.pending)).map(c=>[c.uid,c.def.id,c.buff,c.lane,c.revealed])),
      G.hand[f].map(c=>c.uid),G.deck.p.map(c=>c.uid),G.deck.e.map(c=>c.uid),UID,logLines,G.discount[f],G.surcharge[f],G.spent[f],G.blockedUntil,G.trap,G.locRev,G.locs.map(l=>l.id),G.locDisabledUntil,G.turn,G.phase,G.discard]);
-    const before=snap(),n0=__rngCalls(),r0=Math.random;let refused=0;const play=ctx.play;ctx.play=(u,l)=>{const r=play(u,l);if(!r)refused++;return r;};
-    __s.plan(ctx);__calls.push({turn:G.turn,phase:ctx.observation.phase,refused,same:snap()===before&&Math.random===r0,rng:__rngCalls()-n0});}});
+    const before=snap(),n0=__rngCalls(),r0=Math.random,q0=rng;let refused=0;const play=ctx.play;ctx.play=(u,l)=>{const r=play(u,l);if(!r)refused++;return r;};
+    __s.plan(ctx);__calls.push({turn:G.turn,phase:ctx.observation.phase,refused,same:snap()===before&&Math.random===r0&&rng===q0,rng:__rngCalls()-n0});}});
    setAiStrategy('${seat}','strategist');setAiStrategy('${other}','${opp}');FAST=true;newGame('${f}')`);
   for(let i=0;i<6;i++)await t.run("(async()=>{aiPlan('p');await endTurn()})()");
   assert.equal(t.run('G.phase'),'over');const log=J(t,'__calls'),tag=`${opp} ${seat} ${f}#${seed}`;

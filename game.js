@@ -12,7 +12,18 @@ const LOCIMG={forge:"loc_forge",waste:"loc_waste",library:"loc_library",tower:"l
 function face(d){return ART[d.id]?`<div class="art" style="background-image:url(${IMG[ART[d.id]]})"></div>`:`<div class="art bg" style="background-image:url(${IMG[FBG[d.f]]})"></div><span class="ic">${d.icon}</span>`;}
 const avImg=f=>`<img class="av" style="--fc:${FACTIONS[f].color}" src="${IMG[AV[f]]}" alt="">`;
 const other=o=>o==='p'?'e':'p';
-const rndOf=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;
+/* ================= СЛУЧАЙНОСТЬ (RNG) ================= */
+// GIFTED-004E B3 (#48): explicit random streams. The real match draws from MATCH_RNG, the platform source
+// Math.random (seeded by the tests), so the order, number and meaning of the draws are exactly as before.
+// An AI sandbox installs its own seeded stream for a hypothetical world and restores the previous one
+// afterwards (nested worlds, exceptions and early returns included); Math.random itself is never replaced.
+// Rules, the initiative lot and the AI draw through rand(). A stream exposes only next(): nobody can read
+// its state or the future draws of the match.
+const MATCH_RNG=Object.freeze({next:()=>Math.random()});
+function seededRng(seed){let n=seed>>>0;return Object.freeze({next:()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)});}
+let rng=MATCH_RNG;
+const rand=()=>rng.next();
+const rndOf=a=>a.length?a[Math.floor(rand()*a.length)]:null;
 const maxBy=a=>a.reduce((m,c)=>!m||power(c)>power(m)?c:m,null);
 const minBy=a=>a.reduce((m,c)=>!m||power(c)<power(m)?c:m,null);
 const others=c=>cardsIn(c.lane,c.owner).filter(x=>x!==c);
@@ -78,7 +89,7 @@ let G=null,UID=1,FAST=false;
 // Invalidate delayed result views whenever the player navigates to another screen.
 let resultViewVersion=0;
 function inst(def,owner){return{uid:UID++,def,owner,lane:-1,buff:0,revealed:false,pending:false,paid:0,usedDisc:false,usedSurcharge:false,flash:null,revAt:0};}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // Match mode and scenario hooks (GIFTED-004E B1, #48). A scripted scenario (the tutorial) plugs into the match
 // only through these optional hooks (scenario.hooks, installed by newGame); the engine never calls the scenario
@@ -113,7 +124,7 @@ function draw(o){if(!G.deck[o].length||G.hand[o].length>=7)return;G.hand[o].push
 function cardsIn(l,o){return G.board[l].filter(c=>c.owner===o&&c.revealed);}
 function allRev(o){const r=[];G.board.forEach(l=>l.forEach(c=>{if(c.revealed&&(!o||c.owner===o))r.push(c);}));return r;}
 function hasLuckHero(o){return allRev(o).some(c=>c.def.id==='a10');}
-function luck(o){return hasLuckHero(o)||Math.random()<.5;}
+function luck(o){return hasLuckHero(o)||rand()<.5;}
 function loc(l){return G.locRev[l]?G.locs[l]:null;}
 function locationRuleDisabled(l,turn=G.turn){return G.locDisabledUntil[l]===turn;}
 function power(c){
@@ -228,7 +239,11 @@ function aiChoose(owner,kind,title,options,score,optional,effect=null){
  if(!Number.isInteger(i)||i<0||i>=options.length)throw Error('AI strategy returned an invalid choice: '+s.id);
  return options[i];
 }
-function noviceAiPlan(o){
+// The Novice body is frozen byte for byte at 2923eaf (check-novice-contract.cjs) and calls Math.random().
+// Here that name is bound to NOVICE_MATH, whose random() is rand(): the Novice draws from the match stream
+// in a real match and from the sandbox stream inside a hypothetical world, exactly as before B3.
+const NOVICE_MATH=Object.freeze(Object.create(Math,{random:{value:()=>rand()}}));
+const noviceAiPlan=(Math=>function noviceAiPlan(o){
  const foe=other(o);
  for(let guard=0;guard<10;guard++){
   const energy=G.turn-G.spent[o];const opts=[];
@@ -250,7 +265,7 @@ function noviceAiPlan(o){
   if(!opts.length)break;
   opts.sort((a,b)=>b.s-a.s);place(o,opts[0].c,opts[0].l);
  }
-}
+})(NOVICE_MATH);
 
 registerAiStrategy({...AI_BASELINE,name:'Новичок',legacy:true,plan:noviceAiPlan});
 
@@ -439,7 +454,7 @@ function strategistUnknown(obs,who,slots,deckSlots){
  const otherWho=who==='me'?'foe':'me',otherFac=obs[otherWho].faction;
  const mayOwn=copies>certain&&(otherFac===fac||strategistSeen(obs,otherWho).some(id=>F.some(d=>d.id===id)));
  const amb=mayOwn?A.length:0,jMax=Math.min(amb,Math.max(0,copies-certain)),jMin=Math.min(jMax,Math.max(0,deckSlots-(F.length-A.length)));
- const j=who==='me'?Math.min(jMax,Math.max(jMin,copies-certain)):jMin+Math.floor(Math.random()*(jMax-jMin+1));
+ const j=who==='me'?Math.min(jMax,Math.max(jMin,copies-certain)):jMin+Math.floor(rand()*(jMax-jMin+1));
  const asCopy=new Set(sShuffle([...A]).slice(0,j).map(d=>d.id));
  return {originals:sShuffle(F.filter(d=>!cnt[d.id]||asCopy.has(d.id))),copies:Math.max(0,copies-certain-j)};
 }
@@ -529,7 +544,7 @@ function strategistHiddenSets(pool,k,budget,maxOriginals=Infinity){
   for(let j=i;j<pool.length;j++){const x=pool[j],o=orig+(x.copy?0:1);if(sum+(x.def||x).cost>budget||o>maxOriginals)continue;cur.push(x);rec(j+1,sum+(x.def||x).cost,o);cur.pop();}};
  if(k)rec(0,0,0);return out;
 }
-const sShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const sShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 // Our own unknown deck: the faction's originals not among our seen instances. Instances are classified by
 // the history; ambiguous groups and unknown instances are resolved at random so that exactly 12 - deck
 // originals were seen, each id at most once. Without a usable history: the count-only fallback.
@@ -548,7 +563,7 @@ function strategistOwnDeck(obs,hist){
    for(const g of hist.groups)for(const x of sShuffle([...g.inst]).slice(0,g.c))copy.add(x);
    const orig=[],ids=new Set();let ok=true;
    for(const x of sShuffle([...list])){
-    const isOrig=x.kind==='orig'||(typeof x.kind==='object'&&!copy.has(x))||(x.kind==='?'&&F.some(d=>d.id===x.id)&&!ids.has(x.id)&&Math.random()<.5);
+    const isOrig=x.kind==='orig'||(typeof x.kind==='object'&&!copy.has(x))||(x.kind==='?'&&F.some(d=>d.id===x.id)&&!ids.has(x.id)&&rand()<.5);
     if(!isOrig)continue;if(ids.has(x.id)||!F.some(d=>d.id===x.id)){ok=false;break;}ids.add(x.id);orig.push(x);
    }
    if(ok&&orig.length===need)return sShuffle(F.filter(d=>!ids.has(d.id)));
@@ -582,17 +597,17 @@ function strategistFoeSample(obs,info,hiddenCount){
   const origIds=new Set(),copyIds=[];
   for(const x of sShuffle([...seen])){
    const own=F.some(d=>d.id===x.id)&&!origIds.has(x.id),copyOk=events.some(e=>e.ids.includes(x.id)&&e.uid!==x.uid);
-   if(own&&(!copyOk||Math.random()<.5))origIds.add(x.id);else copyIds.push(x);
+   if(own&&(!copyOk||rand()<.5))origIds.add(x.id);else copyIds.push(x);
   }
   const K=C-copyIds.length,U=F.filter(d=>!origIds.has(d.id));
   if(K<0||U.length<D||U.length+K!==H+D+hiddenCount)continue;
   const own=strategistMatch(copyIds,events);if(!own)continue;
   const free=events.filter((e,k)=>own[k]<0&&e.ids.length);if(free.length<K)continue;
-  const copies=sShuffle([...free]).slice(0,K).map(e=>{const r=Math.random();return {def:CARDS.find(d=>d.id===e.ids[Math.floor(r*e.ids.length)]),copy:true};});
+  const copies=sShuffle([...free]).slice(0,K).map(e=>{const r=rand();return {def:CARDS.find(d=>d.id===e.ids[Math.floor(r*e.ids.length)]),copy:true};});
   const pool=[...U.map(def=>({def,copy:false})),...copies];
   const sets=strategistHiddenSets(pool,hiddenCount,info.budget.budget,U.length-D);
   if(hiddenCount&&!sets.length)continue;
-  const pick=hiddenCount?sets[Math.floor(Math.random()*sets.length)]:[];
+  const pick=hiddenCount?sets[Math.floor(rand()*sets.length)]:[];
   const rest=pool.filter(x=>!pick.includes(x)),origRest=sShuffle(rest.filter(x=>!x.copy));
   const deck=origRest.slice(0,D),hand=sShuffle([...origRest.slice(D),...rest.filter(x=>x.copy)]);
   if(hand.length!==H||deck.length!==D)continue;
@@ -768,7 +783,7 @@ async function resolveAstroCard(c){
 // lane scores) reveals all its cards first; an exact tie is decided once per turn, 50/50.
 function initiative(){
  let p=0,e=0;for(let l=0;l<3;l++){p+=laneTotal(l,'p');e+=laneTotal(l,'e');}
- return p!==e?(p>e?'p':'e'):(Math.random()<.5?'p':'e');
+ return p!==e?(p>e?'p':'e'):(rand()<.5?'p':'e');
 }
 // Reveal steps shared by the real match (endTurn) and the synchronous AI sandbox (GIFTED-004B).
 function revealOrder(first){
@@ -789,12 +804,12 @@ function endOfTurnEffects(){
  for(let l=0;l<3;l++){const L=loc(l);if(L&&!locationRuleDisabled(l)&&L.endTurn){L.endTurn(l);any=true;}}
  return any;
 }
-// Runs fn on a hypothetical state with its own random stream. The real G, uid counter, log and
-// Math.random are restored afterwards, so the sandbox cannot change the match or its RNG.
+// Runs fn on a hypothetical state with its own random stream seededRng(seed). The real G, uid counter, log
+// and the previous stream are restored afterwards, so the sandbox cannot change the match or its RNG.
 function runAiSandbox(state,seed,fn){
- const saved={G,UID,logLines,random:Math.random};let n=seed>>>0;
- G=state;logLines=[];Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
- try{return fn();}finally{G=saved.G;UID=saved.UID;logLines=saved.logLines;Math.random=saved.random;}
+ const saved={G,UID,logLines,rng};
+ G=state;logLines=[];rng=seededRng(seed);
+ try{return fn();}finally{G=saved.G;UID=saved.UID;logLines=saved.logLines;rng=saved.rng;}
 }
 // Synchronous reveal of the sandbox state in the given order, with the same rules as endTurn.
 function sandboxReveal(first,choose){

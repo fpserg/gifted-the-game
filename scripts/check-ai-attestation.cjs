@@ -158,13 +158,13 @@ function ctxWith(extra=''){const c=L.makeContext(src());c.run(TEST+extra);return
    const c=ctxWith(String.raw`
     var __iso=[];const __ap3=aiPlan;
     aiPlan=function(o){
-     if(o==='${side}'){const g=G,uid=UID,log=logLines,rnd=Math.random,f=o==='p'?'e':'p';
+     if(o==='${side}'){const g=G,uid=UID,log=logLines,rnd=Math.random,stream=rng,f=o==='p'?'e':'p';
       const before=JSON.stringify({fh:G.hand[f].map(c=>[c.uid,c.def.id]),fd:G.deck[f].map(c=>c.uid),od:G.deck[o].map(c=>c.uid),
        fb:G.board.map(l=>l.filter(c=>c.owner===f).map(c=>[c.uid,c.def.id,c.pending,c.revealed,c.buff])),fs:[G.spent[f],G.discount[f],G.surcharge[f]],disc:G.discard,locs:G.locs.map(x=>x.id),rev:G.locRev});
       const r=__ap3(o);
       const after=JSON.stringify({fh:G.hand[f].map(c=>[c.uid,c.def.id]),fd:G.deck[f].map(c=>c.uid),od:G.deck[o].map(c=>c.uid),
        fb:G.board.map(l=>l.filter(c=>c.owner===f).map(c=>[c.uid,c.def.id,c.pending,c.revealed,c.buff])),fs:[G.spent[f],G.discount[f],G.surcharge[f]],disc:G.discard,locs:G.locs.map(x=>x.id),rev:G.locRev});
-      if(G!==g)__iso.push('G replaced');if(UID!==uid)__iso.push('UID changed');if(logLines!==log)__iso.push('log replaced');if(Math.random!==rnd)__iso.push('Math.random replaced');
+      if(G!==g)__iso.push('G replaced');if(UID!==uid)__iso.push('UID changed');if(logLines!==log)__iso.push('log replaced');if(Math.random!==rnd)__iso.push('Math.random replaced');if(rng!==stream)__iso.push('random stream not restored');
       if(before!==after)__iso.push('opponent state or a deck changed');return r;}
      return __ap3(o);};`);
    for(const mode of ['pve','symmetric'])await L.playGame(c,{seed:55,p:strat.p,e:strat.e,pf:'ast',ef:'kee',mode});
