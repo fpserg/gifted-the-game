@@ -61,7 +61,7 @@ const mutants=[
   /opponent hand size|exactly one copy/,'7'],
  ['copy identities read from the real opponent hand',[
   [" try{\n  const info=strategistRemember(obs);"," try{\n  globalThis.__realCopies=G.hand[other(obs.side)].filter(c=>c.def.f!==obs.foe.faction).map(c=>c.def.id);\n  const info=strategistRemember(obs);"],
-  ["map(e=>{const r=Math.random();return {def:CARDS.find(d=>d.id===e.ids[Math.floor(r*e.ids.length)]),copy:true};});","map((e,i)=>{const r=Math.random(),id=(globalThis.__realCopies||[])[i]||e.ids[Math.floor(r*e.ids.length)];return {def:CARDS.find(d=>d.id===id),copy:true};});"]],
+  ["map(e=>{const r=rand();return {def:CARDS.find(d=>d.id===e.ids[Math.floor(r*e.ids.length)]),copy:true};});","map((e,i)=>{const r=rand(),id=(globalThis.__realCopies||[])[i]||e.ids[Math.floor(r*e.ids.length)];return {def:CARDS.find(d=>d.id===id),copy:true};});"]],
   /7e: worlds changed with the hidden copy identity/,'7'],
  // PR #47 inspection at 117370a: the unknown-card lifecycle (section 8).
  ['face-down candidates exclude copies (inspection finding)',[

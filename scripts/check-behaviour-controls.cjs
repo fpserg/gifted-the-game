@@ -19,8 +19,8 @@ const CONTROLS=[
  ['tactician-uncertainty','Тактик (модель линии)','game.js',"const u=left?1.5+2.4*left+2.5*hidden","const u=left?1.5+2.5*left+2.5*hidden",['ai']],
  ['strategist-seed','Стратег','game.js',"obs.turn*977","obs.turn*978",['ai']],
  ['sandbox-rng','RNG песочницы ИИ','game.js',"Math.imul(n,1664525)+1013904223","Math.imul(n,1664525)+1013904225",['ai']],
- ['match-rng-draw','RNG матча (лишний вызов)','game.js',"const rndOf=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;","const rndOf=a=>a.length?a[Math.floor((Math.random(),Math.random())*a.length)]:null;",['rules','ui','ai','balance']],
- ['initiative-tie','Правило инициативы','game.js',"(Math.random()<.5?'p':'e')","(Math.random()<.5?'e':'p')",['rules','tutorial','ui','ai','balance']],
+ ['match-rng-draw','RNG матча (лишний вызов)','game.js',"const rndOf=a=>a.length?a[Math.floor(rand()*a.length)]:null;","const rndOf=a=>a.length?a[Math.floor((rand(),rand())*a.length)]:null;",['rules','ui','ai','balance']],
+ ['initiative-tie','Правило инициативы','game.js',"(rand()<.5?'p':'e')","(rand()<.5?'e':'p')",['rules','tutorial','ui','ai','balance']],
  ['card-cost','Правило карты (стоимость k1)','game.js',"{id:'k1',f:'kee',name:'Карманник',cost:1,","{id:'k1',f:'kee',name:'Карманник',cost:2,",['rules','ui','ai','balance']],
  ['location-effect','Правило локации (Кузня)','game.js',"onPlay:c=>buff(c,1)","onPlay:c=>buff(c,2)",['rules','ui','ai','balance']],
  // (replaces laneTotal(l,foe)*.05 -> .06: a monotonic rescaling of a tie-breaker, equivalent in every played
