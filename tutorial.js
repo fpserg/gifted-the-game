@@ -57,7 +57,7 @@ const Tutorial = {
  turn(){tutorialState.step='card';tutorialState.error='';},
  afterReveal(){tutorialState.history.push([0,1,2].map(l=>[laneTotal(l,'p'),laneTotal(l,'e')]));tutorialState.step='review';G.phase='lesson';render();},
  next(){if(tutorialState.step!=='review')return; if(G.turn===6)finish();else startTurn();},
- menu(){G=null;gameMode='normal';tutorialState=null;tutorialActive=false;if(HAS_DOM){document.body.classList.remove('first-battle');$('coach').classList.add('hide');splashScreen();}},
+ menu(){leaveMatch();tutorialState=null;tutorialActive=false;if(HAS_DOM){document.body.classList.remove('first-battle');$('coach').classList.add('hide');splashScreen();}},
  exit(){openOv('<h2>Выйти из обучения?</h2><p>При следующем запуске начнём с первого хода.</p><button class="btn" id="lessonLeave">Выйти в меню</button><button class="btn sec" id="lessonStay">Продолжить обучение</button>');$('lessonLeave').onclick=()=>this.menu();$('lessonStay').onclick=closeOv;},
  finish(w,lanes){
   const won=G.result==='p';if(won)try{localStorage.setItem('tutorialCompleted','true');}catch{}
