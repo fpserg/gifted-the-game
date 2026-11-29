@@ -80,9 +80,18 @@ let resultViewVersion=0;
 function inst(def,owner){return{uid:UID++,def,owner,lane:-1,buff:0,revealed:false,pending:false,paid:0,usedDisc:false,usedSurcharge:false,flash:null,revAt:0};}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
+// Match mode and scenario hooks (GIFTED-004E B1, #48). A scripted scenario (the tutorial) plugs into the match
+// only through these optional hooks (scenario.hooks, installed by newGame); the engine never calls the scenario
+// directly. A normal match has none.
+//  beforePlace(o,c,l)→bool  placed()  canUnplace(c)→bool  undone()  opponentTurn()  endBlocked()→bool
+//  afterReveal()  finish(winner,lanes)
+let gameMode='normal';
+const NO_MATCH_HOOKS=Object.freeze({});
+let matchHooks=NO_MATCH_HOOKS;
 function newGame(pf,scenario=null){
  resultViewVersion++;
  gameMode=scenario?'tutorial':'normal';
+ matchHooks=scenario&&scenario.hooks||NO_MATCH_HOOKS;
  const ef=scenario?scenario.opponentFaction:rndOf(Object.keys(FACTIONS).filter(f=>f!==pf));
  const locs=scenario?scenario.locations.map(id=>LOCS.find(l=>l.id===id)):shuffle([...LOCS]).slice(0,3);
  G={turn:0,fac:{p:pf,e:ef},deck:{p:[],e:[]},discard:{p:[],e:[]},hand:{p:[],e:[]},board:[[],[],[]],locs,locRev:[false,false,false],
@@ -124,14 +133,14 @@ function canPlay(o,l,turn=G.turn){if(G.blockedUntil[o][l]===turn)return false;co
  return G.board[l].filter(c=>c.owner===o).length<capOf(l,turn);}
 function moveCard(c,l){if(!c||c.lane<0||c.lane===l||!canPlay(c.owner,l))return false;const from=G.board[c.lane],i=from.indexOf(c);if(i<0)return false;from.splice(i,1);G.board[l].push(c);c.lane=l;say(`↔️ «${c.def.name}» перемещена в ${loc(l).name}`);return true;}
 function place(o,c,l){
- if(gameMode==='tutorial'&&!Tutorial.beforePlace(o,c,l))return false;
+ if(matchHooks.beforePlace&&!matchHooks.beforePlace(o,c,l))return false;
  const cost=effCost(o,c);c.paid=cost;c.usedDisc=!!G.discount[o]&&c.def.cost>0;c.usedSurcharge=surchargeOf(o)>0;if(c.usedDisc)G.discount[o]=0;if(c.usedSurcharge)G.surcharge[o]=0;
  G.spent[o]+=cost;G.hand[o].splice(G.hand[o].indexOf(c),1);c.lane=l;c.pending=true;G.board[l].push(c);
- if(gameMode==='tutorial'&&o==='p')Tutorial.placed();
+ if(o==='p'&&matchHooks.placed)matchHooks.placed();
  return true;
 }
-function unplace(c){if(gameMode==='tutorial'&&(!c.pending||G.phase!=='plan'))return false;const o=c.owner;G.board[c.lane].splice(G.board[c.lane].indexOf(c),1);c.lane=-1;c.pending=false;
- G.spent[o]-=c.paid;if(c.usedDisc){G.discount[o]=1;c.usedDisc=false;}if(c.usedSurcharge){G.surcharge[o]=1;c.usedSurcharge=false;}G.hand[o].push(c);if(gameMode==='tutorial'&&o==='p')Tutorial.undone();}
+function unplace(c){if(matchHooks.canUnplace&&!matchHooks.canUnplace(c))return false;const o=c.owner;G.board[c.lane].splice(G.board[c.lane].indexOf(c),1);c.lane=-1;c.pending=false;
+ G.spent[o]-=c.paid;if(c.usedDisc){G.discount[o]=1;c.usedDisc=false;}if(c.usedSurcharge){G.surcharge[o]=1;c.usedSurcharge=false;}G.hand[o].push(c);if(o==='p'&&matchHooks.undone)matchHooks.undone();}
 
 // Turn-start state changes shared by the match and the AI sandbox (GIFTED-004C).
 function beginTurnState(){
@@ -145,7 +154,7 @@ function startTurn(){
  // The planning phase starts before the opponent plans, so strategies observe phase 'plan'
  // and can act through aiContext().play() on every turn (GIFTED-004A). Novice ignores the phase.
  G.phase='plan';
- if(gameMode==='tutorial'){Tutorial.turn();Tutorial.opponent();}else aiPlan('e');
+ if(matchHooks.opponentTurn)matchHooks.opponentTurn();else aiPlan('e');
  G.sel=null;
  render();
 }
@@ -809,7 +818,7 @@ function sandboxReveal(first,choose){
 const sleep=ms=>FAST?Promise.resolve():new Promise(r=>setTimeout(r,ms));
 async function endTurn(){
  if(G.phase!=='plan')return;
- if(gameMode==='tutorial'&&!Tutorial.canEnd()){tutorialState.error='Сначала выполни подсвеченное действие.';render();return;}
+ if(matchHooks.endBlocked&&matchHooks.endBlocked()){render();return;}
  const session=G;
  G.phase='reveal';G.sel=null;render();
  const first=initiative();
@@ -822,7 +831,7 @@ async function endTurn(){
  }
  const any=endOfTurnEffects();
  if(any){render();await sleep(500);if(G!==session)return;}
- if(gameMode==='tutorial'){Tutorial.afterReveal();return;}
+ if(matchHooks.afterReveal){matchHooks.afterReveal();return;}
  if(G.turn>=6)finish();else startTurn();
 }
 
@@ -841,7 +850,7 @@ function finish(){
  G.phase='over';render();
  const {w,lanes,res}=matchOutcome();
  G.result=res;
- if(gameMode==='tutorial'){Tutorial.finish(w,lanes);return;}
+ if(matchHooks.finish){matchHooks.finish(w,lanes);return;}
  if(!HAS_DOM)return;
  setTimeout(()=>{
   if(G!==finishedSession||resultViewVersion!==resultVersion||G.phase!=='over'||gameMode!=='normal')return;

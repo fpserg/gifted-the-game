@@ -9,8 +9,8 @@ assert(gitDir,'run inside the git repository');
 const game=fs.readFileSync('game.js','utf8');
 const mutants=[
  ['original 004A bug: phase set after opponent planning',
-  " G.phase='plan';\n if(gameMode==='tutorial'){Tutorial.turn();Tutorial.opponent();}else aiPlan('e');\n G.sel=null;",
-  " if(gameMode==='tutorial'){Tutorial.turn();Tutorial.opponent();}else aiPlan('e');\n G.phase='plan';G.sel=null;",
+  " G.phase='plan';\n if(matchHooks.opponentTurn)matchHooks.opponentTurn();else aiPlan('e');\n G.sel=null;",
+  " if(matchHooks.opponentTurn)matchHooks.opponentTurn();else aiPlan('e');\n G.phase='plan';G.sel=null;",
   /side e turn 2 observed phase reveal/],
  ['observe() leaks the opponent hand',
   "foe:{handCount:G.hand[foe].length,","foe:{hand:G.hand[foe].map(c=>c.def.id),handCount:G.hand[foe].length,",
