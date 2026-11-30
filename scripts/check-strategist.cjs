@@ -117,7 +117,7 @@ async function replayTo(seed,faction,seat,turn){
  // 4d. Target choice is the Tactician policy through the shared interface.
  {const t=boot(8);t.run("FAST=true;newGame('ast');setAiStrategy('e','strategist')");
   assert.equal(t.run("AI_STRATEGIES.strategist.choose(aiContext('e'),{kind:'lane',effect:'a5',title:'t',optional:false,options:[{lane:0},{lane:1},{lane:2}]})"),
-   t.run("tacticianPick('e',{kind:'lane',effect:'a5',title:'t',optional:false,options:[{lane:0},{lane:1},{lane:2}]},false)"));done.push('target choice');}
+   t.run("tacticianChoose(aiContext('e'),{kind:'lane',effect:'a5',title:'t',optional:false,options:[{lane:0},{lane:1},{lane:2}]})"));done.push('target choice');}
  // 4e. Memory: reset for a new match; same position -> same plan.
  {const t=boot(9);t.run("FAST=true;newGame('eng');strategistMemory.e.byTurn[5]={turn:5,foeDiscount:1,foe:new Set([1]),me:new Set()};strategistMemory.e.turn=6;newGame('eng');AI_STRATEGIES.strategist.plan(aiContext('e'))");
   assert.equal(t.run("5 in strategistMemory.e.byTurn"),false,'memory must reset for a new match');
@@ -365,7 +365,7 @@ async function replayTo(seed,faction,seat,turn){
    t.run(`var __held=new Set(),__checks=[],__spy=[];const __sp=CARDS.find(d=>d.id==='k3'),__or=__sp.onReveal;__sp.onReveal=c=>{if(G===__realG)__spy.push(G.turn);__or(c);};var __realG=null,__bud={};const __bt=beginTurnState;beginTurnState=function(){__bt();if(G===__realG)for(const o of ['p','e'])__bud[o]=G.turn+(G.discount[o]?1:0)-surchargeOf(o);};
     registerAiStrategy({id:'watch',version:'test-1',name:'watch',plan(ctx){for(const c of G.hand['${obsSide}'])__held.add(c.def.id);__checks.push(__worlds('${obsSide}',40));
      const r=__checks[__checks.length-1];if(r.real.hidden.some(x=>x.copy)||r.real.hand.some(x=>x.copy)||r.real.hidden.length===1)r.extra=__worlds('${obsSide}',500,1000);
-     r.bud=G.turn===1?1:__bud['${obsSide==='p'?'e':'p'}'];r.held=[...__held];for(const c of G.hand['${obsSide}'])if(!__orig.has(c.uid))r.ownCopy=true;tacticianPlan(ctx);},choose:(ctx,req)=>tacticianPick(ctx.side,req,false)});
+     r.bud=G.turn===1?1:__bud['${obsSide==='p'?'e':'p'}'];r.held=[...__held];for(const c of G.hand['${obsSide}'])if(!__orig.has(c.uid))r.ownCopy=true;tacticianPlan(ctx);},choose:(ctx,req)=>tacticianChoose(ctx,req)});
     FAST=true;newGame('${pf}');G.fac.e='${ef}';G.board.forEach(l=>{for(let i=l.length-1;i>=0;i--)if(l[i].owner==='e')l.splice(i,1);});
     G.deck.e=shuffle(CARDS.filter(c=>c.f==='${ef}').map(d=>inst(d,'e')));G.hand.e=[];for(let i=0;i<4;i++)draw('e');G.spent.e=0;G.discount.e=0;
     __orig=new Set([...G.deck.p,...G.deck.e,...G.hand.p,...G.hand.e].map(c=>c.uid));

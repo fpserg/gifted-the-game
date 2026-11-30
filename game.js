@@ -280,8 +280,6 @@ const TACTICIAN={id:'tactician',version:'tactician-1',maxPlans:2000,samples:2};
 const AI_UNKNOWN_CARD=Object.freeze({id:'?',f:'?',name:'?',cost:99,power:0,icon:'?',text:''});
 const AI_UNKNOWN_LOC=Object.freeze({id:'?',name:'?',icon:'?',text:''});
 const tacticianStats={plans:0,truncated:0,calls:0};
-// Set only by the Strategist while it models an opponent answer (fewer sandbox samples); 0 = normal Tactician.
-let tacticianFastSamples=0;
 function tacticianState(obs){
  const o=obs.side,f=other(o),T=obs.turn;let fake=-1;
  const card=(id,owner,x={})=>({uid:x.uid??fake--,def:id==='?'?AI_UNKNOWN_CARD:CARDS.find(d=>d.id===id),owner,lane:x.lane??-1,buff:x.buff||0,
@@ -318,7 +316,9 @@ function tacticianFoeToAct(obs,l){
  return Math.min(obs.foe.handCount,Math.ceil(obs.turn/2))/open;
 }
 // Lane outcome model: margin over an uncertainty that shrinks as the match approaches its end.
+// World-only (aiWorldOnly): the lane model reads the state of the AI world it runs in.
 function tacticianLane(obs,l,o){
+ aiWorldOnly();
  const f=other(o),me=laneTotal(l,o),fo=laneTotal(l,f),low=loc(l)&&!locationRuleDisabled(l)&&loc(l).low;
  const m=low?fo-me:me-fo,left=6-obs.turn,hidden=obs.lanes[l].foePendingCount+tacticianFoeToAct(obs,l);
  const u=left?1.5+2.4*left+2.5*hidden+(G.locRev[l]?0:1):0.5+2.5*hidden;
@@ -327,6 +327,7 @@ function tacticianLane(obs,l,o){
 }
 // Probability-like value of the match result after this turn: two locations first, total power on a lane draw.
 function tacticianValue(obs,o,first){
+ aiWorldOnly();
  const lanes=[0,1,2].map(l=>tacticianLane(obs,l,o)),left=6-obs.turn;
  const raw=lanes.reduce((s,x)=>s+x.raw,0),spread=lanes.reduce((s,x)=>s+(x.u||0.5),0);
  const totalWin=left||lanes.some(x=>x.u)?tSig(1.7*raw/spread):(raw>0?1:raw<0?0:.5);
@@ -347,9 +348,10 @@ function tacticianValue(obs,o,first){
  const hidden=obs.lanes.reduce((s,l)=>s+l.foePendingCount+tacticianFoeToAct(obs,l.lane),0),init=hidden?(first===o?-.004:.004)*hidden:0;
  return value+dev+growth+cards-foeCards+slots+init;
 }
-function tacticianEvaluate(obs,base,plan){
+// `samples` sandbox samples per plan: TACTICIAN.samples, or 1 when the Strategist models an opponent answer.
+function tacticianEvaluate(obs,base,plan,samples=TACTICIAN.samples){
  const o=obs.side,f=other(o);let total=0,n=0;
- for(let s=1;s<=(tacticianFastSamples||TACTICIAN.samples);s++){
+ for(let s=1;s<=samples;s++){
   const st=tacticianClone(base);
   total+=runAiSandbox(st,0x9e3779b1*s+plan.length,()=>{
    for(const [uid,l] of plan){const c=G.hand[o].find(x=>x.uid===uid);place(o,c,l);}
@@ -357,7 +359,7 @@ function tacticianEvaluate(obs,base,plan){
    let tp=0,te=0;for(let l=0;l<3;l++){tp+=laneTotal(l,'p');te+=laneTotal(l,'e');}
    const orders=tp!==te?[tp>te?'p':'e']:['p','e'];let v=0;
    for(const first of orders){const branch=orders.length>1?tacticianClone(G):G;const keep=G;G=branch;
-    sandboxReveal(first,q=>tacticianPick(q.owner,q,true));v+=tacticianValue(obs,o,first);G=keep;}
+    sandboxReveal(first,q=>tacticianWorldPick(q.owner,q));v+=tacticianValue(obs,o,first);G=keep;}
    return v/orders.length;
   });n++;
  }
@@ -385,20 +387,23 @@ function tacticianPlans(obs,base){
  tacticianStats.plans+=plans.length;if(truncated)tacticianStats.truncated++;
  return plans;
 }
-function tacticianPlan(ctx){
+// The registered plan of the Tactician (real match): its normal number of samples.
+function tacticianPlan(ctx){return tacticianPlanWith(ctx,TACTICIAN.samples);}
+function tacticianPlanWith(ctx,samples){
  tacticianStats.calls++;
  const obs=ctx.observation;if(obs.phase!=='plan')return;
  const base=tacticianState(obs);let best=null,bestV=-Infinity;
- for(const plan of tacticianPlans(obs,base)){const v=tacticianEvaluate(obs,base,plan);if(v>bestV+1e-9){bestV=v;best=plan;}}
+ for(const plan of tacticianPlans(obs,base)){const v=tacticianEvaluate(obs,base,plan,samples);if(v>bestV+1e-9){bestV=v;best=plan;}}
  for(const [uid,l] of best||[])if(!ctx.play(uid,l))break;
 }
-// Target choice for the real match (descriptors) and for the sandbox (engine objects): same policy.
-let tacticianMove=null;
-function tacticianPick(owner,req,sandbox){
- const obs=observe(owner),opts=req.options,lanes=obs.lanes,margin=l=>lanes[l].total.me-lanes[l].total.foe;
- const P=x=>sandbox?(req.kind==='lane'?{lane:x}:{uid:x.uid,id:x.def.id,cost:x.def.cost,power:x.revealed?power(x):x.def.power+x.buff,lane:x.lane}):x;
- const d=opts.map(P),argmax=f=>{let b=0,bv=-Infinity;d.forEach((x,i)=>{const v=f(x);if(v>bv){bv=v;b=i;}});return b;};
- const pick=i=>i===null?null:(sandbox?opts[i]:i);
+// Target-choice policy (GIFTED-004E B4): the chooser's observation and public option descriptors in, an option
+// index (or null) out; it never sees engine objects. The only state kept between two calls is the move chosen
+// for Supernova (a12: a card, then its new lane), held in this closure and shared by the real match and the AI
+// worlds exactly as the former global tacticianMove was.
+const tacticianPolicy=(()=>{let tacticianMove=null;return function tacticianPolicy(obs,req,d){
+ const lanes=obs.lanes,margin=l=>lanes[l].total.me-lanes[l].total.foe;
+ const argmax=f=>{let b=0,bv=-Infinity;d.forEach((x,i)=>{const v=f(x);if(v>bv){bv=v;b=i;}});return b;};
+ const pick=i=>i;
  switch(req.effect){
   case 'a5':return pick(argmax(x=>-Math.abs(margin(x.lane))));
   case 'a7':return pick(argmax(x=>{const L=lanes[x.lane],id=L.location,mine=L.revealed.filter(c=>c.owner==='me').length,theirs=L.revealed.length-mine;
@@ -415,8 +420,22 @@ function tacticianPick(owner,req,sandbox){
   }
  }
  return req.optional?null:pick(0);
+};})();
+// Real match: descriptors from aiChoose; the policy answers from the context's observation only.
+function tacticianChoose(ctx,req){return tacticianPolicy(ctx.observation,req,req.options);}
+// World-only: engine options of the hypothetical state become the same descriptors; the answer is the option.
+function tacticianWorldPick(owner,q){
+ aiWorldOnly();
+ const d=q.options.map(x=>q.kind==='lane'?{lane:x}:{uid:x.uid,id:x.def.id,cost:x.def.cost,power:x.revealed?power(x):x.def.power+x.buff,lane:x.lane});
+ const i=tacticianPolicy(observe(owner),q,d);return i===null?null:q.options[i];
 }
-registerAiStrategy({id:TACTICIAN.id,version:TACTICIAN.version,name:'Тактик',plan:tacticianPlan,choose:(ctx,req)=>tacticianPick(ctx.side,req,false)});
+// The Tactician as the Strategist sees it (GIFTED-004E B4): the Strategist uses only these entries. Each resolves
+// the Tactician function at call time, so tests and the attestation can still wrap them by name.
+const TACTICIAN_API=Object.freeze({
+ state:obs=>tacticianState(obs),clone:st=>tacticianClone(st),plans:(obs,base)=>tacticianPlans(obs,base),
+ evaluate:(obs,base,plan)=>tacticianEvaluate(obs,base,plan),value:(obs,o,first)=>tacticianValue(obs,o,first),
+ answer:ctx=>tacticianPlanWith(ctx,1),choose:(ctx,req)=>tacticianChoose(ctx,req)});
+registerAiStrategy({id:TACTICIAN.id,version:TACTICIAN.version,name:'Тактик',plan:tacticianPlan,choose:(ctx,req)=>tacticianChoose(ctx,req)});
 
 /* ================= ИИ: Стратег (GIFTED-004C) ================= */
 // strategist-1 = Tactician candidates + Monte Carlo over sampled worlds. A world fills the unknown
@@ -615,10 +634,11 @@ function strategistFoeSample(obs,info,hiddenCount){
  }
  return null;
 }
-// Samples one world into the sandbox state st (built by tacticianState); runs inside runAiSandbox.
+// Samples one world into the sandbox state st (built by TACTICIAN_API.state); world-only: runs inside runAiSandbox.
 // The opponent's unknown cards come from strategistFoeSample; if no legal sample exists, its face-down cards
 // are effect-free unknown cards and the hand and deck keep their public sizes. Our deck from strategistOwnDeck.
 function strategistWorld(obs,st,info){
+ aiWorldOnly();
  const o=obs.side,f=other(o);
  const card=(def,owner)=>({uid:-(++strategistStats.rollouts)-1e6,def,owner,lane:-1,buff:0,revealed:false,pending:false,paid:0,usedDisc:false,usedSurcharge:false,flash:null});
  const hidden=sShuffle(obs.lanes.flatMap(l=>Array(l.foePendingCount).fill(l.lane)));
@@ -638,23 +658,24 @@ function strategistWorld(obs,st,info){
  st.locs=st.locs.map((L,i)=>st.locRev[i]?L:locs.pop());
  return st;
 }
-// Engine-rule playout in the sandbox from the current reveal to the horizon; returns the value for o.
+// Engine-rule playout in the sandbox from the current reveal to the horizon; returns the value for o. World-only.
 function strategistPlayout(obs,o,horizon){
+ aiWorldOnly();
  const choose=q=>{const sc=q.score||((c)=>c.def.power+c.def.cost*.75);return q.options.reduce((b,x)=>b===null||sc(x)>sc(b)?x:b,null);};
  for(;;){
   G.phase='reveal';sandboxReveal(initiative(),choose);
   if(G.turn>=6){const r=matchOutcome().res;return r===o?1:r===null?.5:0;}
-  if(G.turn>=horizon)return tacticianValue({...observe(o),turn:G.turn},o,null);
+  if(G.turn>=horizon)return TACTICIAN_API.value({...observe(o),turn:G.turn},o,null);
   beginTurnState();G.phase='plan';noviceAiPlan('e');noviceAiPlan('p');
  }
 }
 function strategistPlan(ctx){
  strategistStats.calls++;
  const obs=ctx.observation;if(obs.phase!=='plan')return;
- const base=tacticianState(obs);let fallback=null;
+ const base=TACTICIAN_API.state(obs);let fallback=null;
  try{
   const info=strategistRemember(obs);
-  const plans=tacticianPlans(obs,base),scored=plans.map(p=>({p,v:tacticianEvaluate(obs,base,p)}));
+  const plans=TACTICIAN_API.plans(obs,base),scored=plans.map(p=>({p,v:TACTICIAN_API.evaluate(obs,base,p)}));
   const order=[...scored].sort((a,b)=>b.v-a.v);fallback=order[0].p;
   const cands=order.slice(0,STRATEGIST.candidates);if(!cands.some(c=>!c.p.length))cands.push(scored[0]);
   const o=obs.side,f=other(o),foeToAct=o==='e'&&!obs.lanes.some(l=>l.foePendingCount);
@@ -662,16 +683,16 @@ function strategistPlan(ctx){
   const total=cands.map(()=>0),runs=cands.map(()=>0);
   const evalWorld=(w,ids)=>{
    const seed=(0x51ed27*(w+1)+obs.turn*977+(o==='p'?13:29))>>>0;
-   const world=runAiSandbox(tacticianClone(base),seed,()=>strategistWorld(obs,tacticianClone(base),info));
+   const world=runAiSandbox(TACTICIAN_API.clone(base),seed,()=>strategistWorld(obs,TACTICIAN_API.clone(base),info));
    // The opponent sees only how many cards we placed per location, so its likely answer (the
    // Tactician's choice from its view of this sampled world) is shared by candidates with the same counts.
    const answers=new Map();
-   for(const i of ids){const c=cands[i];runs[i]++;total[i]+=runAiSandbox(tacticianClone(world),seed^0x9e37,()=>{
+   for(const i of ids){const c=cands[i];runs[i]++;total[i]+=runAiSandbox(TACTICIAN_API.clone(world),seed^0x9e37,()=>{
     for(const [uid,l] of c.p)place(o,G.hand[o].find(x=>x.uid===uid),l);
     if(foeToAct&&STRATEGIST.modelAnswer){
      const sig=[0,1,2].map(l=>c.p.filter(x=>x[1]===l).length).join();
-     if(!answers.has(sig)){answers.set(sig,runAiSandbox(tacticianClone(G),seed^0x5bd1,()=>{
-      tacticianFastSamples=1;try{tacticianPlan(aiContext(f));}finally{tacticianFastSamples=0;}
+     if(!answers.has(sig)){answers.set(sig,runAiSandbox(TACTICIAN_API.clone(G),seed^0x5bd1,()=>{
+      TACTICIAN_API.answer(aiContext(f));
       return G.board.flatMap(l=>l.filter(x=>x.owner===f&&x.pending).map(x=>[x.uid,x.lane]));}));}
      for(const [uid,l] of answers.get(sig)){const x=G.hand[f].find(y=>y.uid===uid);if(x&&canPlay(f,l))place(f,x,l);}
     }
@@ -692,7 +713,7 @@ function strategistPlan(ctx){
   if(!fallback)strategistStats.fallbacksWithoutPlan++;
  }
 }
-registerAiStrategy({id:STRATEGIST.id,version:STRATEGIST.version,name:'Стратег',plan:strategistPlan,choose:(ctx,req)=>tacticianPick(ctx.side,req,false)});
+registerAiStrategy({id:STRATEGIST.id,version:STRATEGIST.version,name:'Стратег',plan:strategistPlan,choose:(ctx,req)=>TACTICIAN_API.choose(ctx,req)});
 
 /* ================= ПРОКРУТКА КОЛОДЫ АСТРОМАНТКИ ================= */
 function chooseAstroCard(title,cards,owner,scoreFn,optional=false,effect=null){
@@ -773,7 +794,7 @@ function* astroSteps(c){
   }
  }
 }
-async function resolveAstroCard(c){
+async function resolveAstroCard(c){if(aiWorldRefusesAsync())return;
  const it=astroSteps(c);let r=it.next();
  while(!r.done){const q=r.value;
   r=it.next(await (q.kind==='lane'?chooseAstroLane(q.title,q.options,q.owner,q.score,q.optional,q.effect):chooseAstroCard(q.title,q.options,q.owner,q.score,q.optional,q.effect)));}
@@ -804,9 +825,44 @@ function endOfTurnEffects(){
  for(let l=0;l<3;l++){const L=loc(l);if(L&&!locationRuleDisabled(l)&&L.endTurn){L.endTurn(l);any=true;}}
  return any;
 }
-// Runs fn on a hypothetical state with its own random stream seededRng(seed). The real G, uid counter, log
-// and the previous stream are restored afterwards, so the sandbox cannot change the match or its RNG.
+// AI worlds (GIFTED-004E B4). runAiSandbox(state,seed,fn) runs fn on a hypothetical state with its own random
+// stream seededRng(seed); the real G, uid counter, log and the previous stream are restored afterwards, so a
+// world cannot change the match or its RNG. The supported contract is synchronous only:
+//  - fn must be a plain synchronous function: async functions, generators and async generators are refused
+//    before the world is installed;
+//  - while any world is active, explicitly scheduled work is refused: timers, microtasks and promise reactions
+//    (then/catch/finally) throw. This does NOT stop a native `await`: its continuation is not scheduled through
+//    any of these APIs;
+//  - a thenable result is refused (after the restore);
+//  - a world is a plain hypothetical match: no tutorial hooks (NO_MATCH_HOOKS) and no view (NO_MATCH_VIEW);
+//  - no async function of the game can run inside a world: every async function starts with
+//    `if(aiWorldRefusesAsync())return;`, so when it is called inside a world (in any way: directly, through an alias,
+//    a data property, a callback...) it returns before its body and before any await, and the world fails
+//    synchronously after the restore. No promise is rejected, nothing is left unhandled. The rule is checked by
+//    scripts/check-ai-boundary.cjs (scope: the trusted code of this repository, not isolation against foreign scripts).
+//    See docs/audit-004e/b4-ai-boundary.md.
+// aiWorldDepth counts the active worlds; functions that read the world state or draw from its stream start
+// with aiWorldOnly() and cannot run against the real match.
+let aiWorldDepth=0;
+const AI_WORLD_REFUSED=[async function(){},function*(){},async function*(){}].map(f=>Object.getPrototypeOf(f));
+function aiWorldOnly(){if(!aiWorldDepth)throw Error('AI world function called outside runAiSandbox');}
+// First statement of every async function of the game: outside a world it does nothing; inside one it counts the
+// refusal (the world then fails) and tells the async function to return at once, before any effect or await.
+let aiWorldAsyncRefused=0;
+function aiWorldRefusesAsync(){if(!aiWorldDepth)return false;aiWorldAsyncRefused++;return true;}
+function aiWorldDeferred(){throw Error('asynchronous work inside an AI world');}
 function runAiSandbox(state,seed,fn){
+ if(typeof fn!=='function'||AI_WORLD_REFUSED.includes(Object.getPrototypeOf(fn)))throw TypeError('runAiSandbox: the world callback must be a plain synchronous function');
+ const blocked=[];
+ if(!aiWorldDepth)for(const [o,k] of [[globalThis,'setTimeout'],[globalThis,'setInterval'],[globalThis,'setImmediate'],[globalThis,'queueMicrotask'],
+  [globalThis,'requestAnimationFrame'],[globalThis,'requestIdleCallback'],[Promise.prototype,'then']])if(typeof o[k]==='function'){blocked.push([o,k,o[k]]);o[k]=aiWorldDeferred;}
+ aiWorldDepth++;const view=matchView,hooks=matchHooks,refused=aiWorldAsyncRefused;matchView=NO_MATCH_VIEW;matchHooks=NO_MATCH_HOOKS;let r;
+ try{r=aiWorldEnter(state,seed,fn);}finally{aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}
+ if(aiWorldAsyncRefused!==refused)throw Error('runAiSandbox: an async function was started inside the world (refused before its body)');
+ if(r!==null&&(typeof r==='object'||typeof r==='function')&&typeof r.then==='function')throw TypeError('runAiSandbox: the world returned a thenable (asynchronous work)');
+ return r;
+}
+function aiWorldEnter(state,seed,fn){
  const saved={G,UID,logLines,rng};
  G=state;logLines=[];rng=seededRng(seed);
  try{return fn();}finally{G=saved.G;UID=saved.UID;logLines=saved.logLines;rng=saved.rng;}
@@ -821,7 +877,7 @@ function sandboxReveal(first,choose){
  endOfTurnEffects();
 }
 const sleep=ms=>FAST?Promise.resolve():new Promise(r=>setTimeout(r,ms));
-async function endTurn(){
+async function endTurn(){if(aiWorldRefusesAsync())return;
  if(G.phase!=='plan')return;
  if(matchHooks.endBlocked&&matchHooks.endBlocked()){matchView.changed();return;}
  const session=G;

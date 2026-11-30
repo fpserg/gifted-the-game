@@ -2,7 +2,8 @@
 // GIFTED-004E B3 (#48): isolation of the random streams of the real match and of the AI's hypothetical worlds.
 //  1. Structure (executable code, comments and strings blanked): Math.random is read in exactly two places — the
 //     match stream MATCH_RNG and the frozen Novice body (bound to NOVICE_MATH) — and never assigned; the current
-//     stream is assigned only in its declaration and in runAiSandbox, which restores it in finally.
+//     stream is assigned only in its declaration and in the world installer (runAiSandbox → aiWorldEnter since B4), which
+//     restores it in finally.
 //  2. Streams: rand() draws from the platform source in a real match (one draw per call, same value); a stream
 //     is frozen and exposes only next(); a sandbox stream is seededRng(seed): the LCG of its seed, independent of
 //     the position of the match stream, identical for the same seed, different for another seed.
@@ -50,7 +51,9 @@ async function checks(game,{structure=true}={}){
  assert(reads===2&&code.includes('+Math.random()*2.5;'),`structure: Math.random read outside MATCH_RNG and the frozen Novice body (${reads} reads)`);
  const assigns=(code.match(/(?<![.\w$])rng\s*=(?!=)/g)||[]).length;
  assert(assigns===3,`structure: the current stream is assigned ${assigns} times (expected 3: declaration, install and restore in runAiSandbox)`);
- assert(/finally\{[^}]*\brng=saved\.rng;?\}/.test(boot(game,11).run('runAiSandbox.toString()')),'structure: runAiSandbox does not restore the stream in finally');}
+ {const w=boot(game,11);// B4: the world is installed by aiWorldEnter (runAiSandbox adds the synchronous contract around it)
+  const src=w.run("typeof aiWorldEnter==='function'?aiWorldEnter.toString():runAiSandbox.toString()");
+  assert(/finally\{[^}]*\brng=saved\.rng;?\}/.test(src),'structure: runAiSandbox does not restore the stream in finally');}}
  const t=boot(game,11);
 
  // 2. Streams.

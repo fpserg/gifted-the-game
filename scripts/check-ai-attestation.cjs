@@ -88,7 +88,7 @@ function ctxWith(extra=''){const c=L.makeContext(src());c.run(TEST+extra);return
   let checks=0,answerModels=0;
   for(const [pS,eS] of [['strategist','tactician'],['tactician','strategist'],['novice','strategist'],['strategist','strategist']])for(const seed of [7,8]){
    const c=ctxWith(String.raw`
-    var __symChecks=[],__answers=0;const __tp=tacticianPlan;tacticianPlan=function(ctx){if(__ATTEST_SYM_P&&tacticianFastSamples===1)__answers++;return __tp(ctx);};
+    var __symChecks=[],__answers=0;const __tp=tacticianPlanWith;tacticianPlanWith=function(ctx,samples){if(__ATTEST_SYM_P&&samples===1)__answers++;return __tp(ctx,samples);};
     const __sym=__planP_symmetric;
     __planP_symmetric=function(){
      // Snapshot fidelity: the observation on the snapshot equals the one captured before e planned.
