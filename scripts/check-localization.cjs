@@ -12,8 +12,9 @@
 //  5. English screens: splash, settings, hero choice, library, matches of every hero to the result (the human
 //     seat played by the AI, Astromancer choices answered on screen), hints, menu dialog, the whole lesson:
 //     no Cyrillic outside the language names, no unfilled {parameter}; message coverage is reported.
-//  6. Russian unchanged: with the English resource loaded and a Russian device, every screen is identical to
-//     the build without the resource (the approved B0 baseline is checked separately).
+//  6. Resource independence: on a Russian device every screen of the SAME code is identical with and without the
+//     English resource. This does not prove that Russian is preserved against main: that is
+//     scripts/check-ru-preservation.cjs (fixed historical main 7934730) together with the B0 baseline.
 //  7. Invariance: Russian and English matches (Novice, Tactician, Strategist; every hero) and the lesson give
 //     the same actions, states, random draws, AI decisions and outcomes; only the log language differs.
 // Usage: node scripts/check-localization.cjs [root]   (exit 1 on failure)
@@ -256,7 +257,7 @@ async function screens(c,{collect,hero,lesson=true}){
   for(const s of JSON.parse(c.run('JSON.stringify(__s)')))ok(!CYR.test(s)&&!/\{\w+\}/.test(s),'English choice/hint: '+s.slice(0,160));
   collectHits(c);}
  const notHit=enKeys.filter(k=>!hit.has(k));
- // 6. Russian unchanged with the English resource loaded (Russian device) vs without it.
+ // 6. Resource independence (same code with and without the English resource; preservation vs main: check-ru-preservation).
  for(const [i,hero] of ['eng','ast','kee'].entries()){
   const snaps=[];
   for(const withEn of [true,false]){const c=context({seed:8100+i,navigator:{language:'ru-RU',languages:['ru-RU']},withEn});const out=[];
@@ -280,5 +281,5 @@ async function screens(c,{collect,hero,lesson=true}){
    for(let t=1;t<=6;t++){c.run("globalThis.__t=G.hand.p.find(c=>c.def.id===Tutorial.round()[0]);place('p',__t,Tutorial.round()[1])");if(t===1)c.run("unplace(__t);place('p',__t,Tutorial.round()[1])");await c.settle('endTurn()');st.push(c.run('JSON.stringify([G,tutorialState.history,tutorialState.step])'));c.run('Tutorial.next()');c.flush();}
    lessons.push(JSON.stringify([st,c.run('G.result'),c.draws(),c.storage.tutorialCompleted]));}
   ok(lessons[0]===lessons[1],'lesson identical in Russian and English');}
- console.log(`PASS: localization L1a (${checks} checks): ${usedKeys.size} message keys at ${sites.length} call sites = English keys, parameters match; ${ids.cards.length} cards, ${ids.locs.length} locations, ${ids.factions.length} heroes, ${ids.ai.length} AI names, ${Object.values(ids.tutorial).reduce((a,b)=>a+b)} lesson texts complete; card/location numbers RU = EN = rules; ${cases.length} language-choice cases, manual switch saved and restored; English screens of 3 heroes, matches, choices, hints and the lesson without Cyrillic (runtime coverage ${enKeys.length-notHit.length}/${enKeys.length} keys${notHit.length?'; driven only statically: '+notHit.join(', '):''}); Russian screens identical with and without the English resource; ${games} seeded matches and the lesson identical RU/EN (states, RNG draws, AI, outcomes)`);
+ console.log(`PASS: localization L1a (${checks} checks): ${usedKeys.size} message keys at ${sites.length} call sites = English keys, parameters match; ${ids.cards.length} cards, ${ids.locs.length} locations, ${ids.factions.length} heroes, ${ids.ai.length} AI names, ${Object.values(ids.tutorial).reduce((a,b)=>a+b)} lesson texts complete; card/location numbers RU = EN = rules; ${cases.length} language-choice cases, manual switch saved and restored; English screens of 3 heroes, matches, choices, hints and the lesson without Cyrillic (runtime coverage ${enKeys.length-notHit.length}/${enKeys.length} keys${notHit.length?'; driven only statically: '+notHit.join(', '):''}); Russian screens of this code identical with and without the English resource (preservation vs main: check-ru-preservation); ${games} seeded matches and the lesson identical RU/EN (states, RNG draws, AI, outcomes)`);
 })().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});
