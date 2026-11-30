@@ -794,7 +794,7 @@ function* astroSteps(c){
   }
  }
 }
-async function resolveAstroCard(c){
+async function resolveAstroCard(c){if(aiWorldRefusesAsync())return;
  const it=astroSteps(c);let r=it.next();
  while(!r.done){const q=r.value;
   r=it.next(await (q.kind==='lane'?chooseAstroLane(q.title,q.options,q.owner,q.score,q.optional,q.effect):chooseAstroCard(q.title,q.options,q.owner,q.score,q.optional,q.effect)));}
@@ -835,23 +835,30 @@ function endOfTurnEffects(){
 //    any of these APIs;
 //  - a thenable result is refused (after the restore);
 //  - a world is a plain hypothetical match: no tutorial hooks (NO_MATCH_HOOKS) and no view (NO_MATCH_VIEW);
-//  - no async function can start inside a world: scripts/check-ai-boundary.cjs enforces a fail-closed static
-//    contract over game.js, tutorial.js and index.html (reviewed async inventory, async functions never used as
-//    values, no lookup of functions by computed name or code from strings, this kernel pinned, only known
-//    synchronous call targets in code that can run in a world). See docs/audit-004e/b4-ai-boundary.md.
+//  - no async function of the game can run inside a world: every async function starts with
+//    `if(aiWorldRefusesAsync())return;`, so when it is called inside a world (in any way: directly, through an alias,
+//    a data property, a callback...) it returns before its body and before any await, and the world fails
+//    synchronously after the restore. No promise is rejected, nothing is left unhandled. The rule is checked by
+//    scripts/check-ai-boundary.cjs (scope: the trusted code of this repository, not isolation against foreign scripts).
+//    See docs/audit-004e/b4-ai-boundary.md.
 // aiWorldDepth counts the active worlds; functions that read the world state or draw from its stream start
 // with aiWorldOnly() and cannot run against the real match.
 let aiWorldDepth=0;
 const AI_WORLD_REFUSED=[async function(){},function*(){},async function*(){}].map(f=>Object.getPrototypeOf(f));
 function aiWorldOnly(){if(!aiWorldDepth)throw Error('AI world function called outside runAiSandbox');}
+// First statement of every async function of the game: outside a world it does nothing; inside one it counts the
+// refusal (the world then fails) and tells the async function to return at once, before any effect or await.
+let aiWorldAsyncRefused=0;
+function aiWorldRefusesAsync(){if(!aiWorldDepth)return false;aiWorldAsyncRefused++;return true;}
 function aiWorldDeferred(){throw Error('asynchronous work inside an AI world');}
 function runAiSandbox(state,seed,fn){
  if(typeof fn!=='function'||AI_WORLD_REFUSED.includes(Object.getPrototypeOf(fn)))throw TypeError('runAiSandbox: the world callback must be a plain synchronous function');
  const blocked=[];
  if(!aiWorldDepth)for(const [o,k] of [[globalThis,'setTimeout'],[globalThis,'setInterval'],[globalThis,'setImmediate'],[globalThis,'queueMicrotask'],
   [globalThis,'requestAnimationFrame'],[globalThis,'requestIdleCallback'],[Promise.prototype,'then']])if(typeof o[k]==='function'){blocked.push([o,k,o[k]]);o[k]=aiWorldDeferred;}
- aiWorldDepth++;const view=matchView,hooks=matchHooks;matchView=NO_MATCH_VIEW;matchHooks=NO_MATCH_HOOKS;let r;
+ aiWorldDepth++;const view=matchView,hooks=matchHooks,refused=aiWorldAsyncRefused;matchView=NO_MATCH_VIEW;matchHooks=NO_MATCH_HOOKS;let r;
  try{r=aiWorldEnter(state,seed,fn);}finally{aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}
+ if(aiWorldAsyncRefused!==refused)throw Error('runAiSandbox: an async function was started inside the world (refused before its body)');
  if(r!==null&&(typeof r==='object'||typeof r==='function')&&typeof r.then==='function')throw TypeError('runAiSandbox: the world returned a thenable (asynchronous work)');
  return r;
 }
@@ -870,7 +877,7 @@ function sandboxReveal(first,choose){
  endOfTurnEffects();
 }
 const sleep=ms=>FAST?Promise.resolve():new Promise(r=>setTimeout(r,ms));
-async function endTurn(){
+async function endTurn(){if(aiWorldRefusesAsync())return;
  if(G.phase!=='plan')return;
  if(matchHooks.endBlocked&&matchHooks.endBlocked()){matchView.changed();return;}
  const session=G;
