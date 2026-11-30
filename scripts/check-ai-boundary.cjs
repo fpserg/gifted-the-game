@@ -21,16 +21,18 @@
 //     boundary calls ctx.play() and ctx.observe(), nothing reads or writes the real state. A choice reads only the
 //     context's observation. The Strategist models opponent answers with one sample, its own candidates with the normal
 //     number.
-// Negative controls: each small change of game.js below must fail these checks with the expected message; the unchanged
-// code passes (positive control). The await continuation of an async helper called inside a world is not interceptable
-// at run time: it is shown as an explicit residual (section 2) and closed statically (section 1, control 12).
+// Negative controls: each small change below (game.js, tutorial.js or index.html) must fail these checks with the expected
+// message, including the inspector's bypass of PR #79 (shown live first); the unchanged code passes (positive control), and
+// legitimate synchronous patterns stay accepted. A native await continuation is not interceptable at run time (section 2
+// shows it); the fail-closed synchronous contract (syncContract, sections A-E) refuses every way to start async code in a world.
 // Usage: node scripts/check-ai-boundary.cjs [--root=<dir with game.js and tutorial.js>] [--no-controls]
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const {codeOnly}=require('./check-novice-contract.cjs');
 const A=Object.fromEntries(process.argv.slice(2).map(a=>{const [k,...v]=a.replace(/^--/,'').split('=');return [k,v.length?v.join('='):true];}));
 const ROOT=path.resolve(A.root||path.join(__dirname,'..'));
-const TUT=fs.readFileSync(path.join(ROOT,'tutorial.js'),'utf8'),GAME=fs.readFileSync(path.join(ROOT,'game.js'),'utf8');
+const GAME=fs.readFileSync(path.join(ROOT,'game.js'),'utf8'),TUT0=fs.readFileSync(path.join(ROOT,'tutorial.js'),'utf8'),HTML0=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+let TUT=TUT0,HTML=HTML0;// a control may change them for one run
 const lcg=seed=>{let n=seed>>>0;return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);};
 const WORLD_ONLY=['tacticianLane','tacticianValue','tacticianWorldPick','strategistWorld','strategistPlayout'];
 const SANDBOX_SITES=['tacticianEvaluate','tacticianPlans','strategistPlan','strategistPlan','strategistPlan'];
@@ -48,14 +50,13 @@ const blank=(t,a,b)=>t.slice(0,a)+t.slice(a,b).replace(/[^\n]/g,' ')+t.slice(b);
 function sandboxCalls(t){const out=[];const re=/(?<![\w$.])runAiSandbox\s*\(/g;let m;while((m=re.exec(t))){const open=t.indexOf('(',m.index);const a=args(t,open);out.push({at:m.index,open,...a});}return out;}
 // Top-level declarations of a script: name -> [start,end] (function declarations and const/let initialisers).
 function decls(t){const out=new Map();let d=0;for(let k=0;k<t.length;k++){const ch=t[k];
-  if(!d){const m=/^(?:async\s+)?function\s*\*?\s*([\w$]+)\s*\(|^(?:const|let)\s+([\w$]+)\s*=/.exec(t.slice(k,k+200));
+  if(!d){const m=/^(?:async\s+)?function\s*\*?\s*([\w$]+)\s*\(|^(?:const|let|var)\s+([\w$]+)\s*=/.exec(t.slice(k,k+200));
    if(m&&(k===0||/[\s;}]/.test(t[k-1]))){const name=m[1]||m[2];let e;
     if(m[1]){const p=t.indexOf('(',k);const b=t.indexOf('{',close(t,p));e=close(t,b)+1;}
     else{e=k+m[0].length;let dd=0;for(;e<t.length;e++){const c=t[e];if(OPEN[c])dd++;else if(c===')'||c===']'||c==='}')dd--;else if(c===';'&&!dd)break;else if(c==='\n'&&!dd&&/^\s*(const|let|function|async|\/\*|if|registerAiStrategy)\b/.test(t.slice(e+1,e+40)))break;}}
     out.set(name,[k,e]);k=e-1;continue;}}
   if(OPEN[ch])d++;else if(ch===')'||ch===']'||ch==='}')d--;}
  return out;}
-const ASYNC=/(?<![\w$])(async|await|Promise|setTimeout|setInterval|setImmediate|queueMicrotask|requestAnimationFrame|requestIdleCallback)(?![\w$])|\.then\s*\(/;
 
 function structure(game){
  RAW=game;const code=codeOnly(game),tut=codeOnly(TUT);
@@ -83,23 +84,158 @@ function structure(game){
  assert(!bad.length,'structure: Tactician/Strategist code reads engine state outside a world: '+bad.slice(0,3).join(' | '));
  assert(/registerAiStrategy\(\{id:TACTICIAN\.id,[^;]*choose:\(ctx,req\)=>tacticianChoose\(ctx,req\)\}\)/.test(code),'structure: the Tactician choose() is not the descriptor policy');
  assert(/registerAiStrategy\(\{id:STRATEGIST\.id,[^;]*choose:\(ctx,req\)=>TACTICIAN_API\.choose\(ctx,req\)\}\)/.test(code),'structure: the Strategist choose() is not the descriptor policy');
- // Asynchronous code reachable from worlds (conservative reference graph over both scripts).
- const nodes=new Map();for(const [src,t] of [['game',code],['tutorial',tut]])for(const [n,[a,b]] of decls(t))nodes.set(n,t.slice(a,b));
- // Inside every world runAiSandbox installs matchHooks=NO_MATCH_HOOKS and matchView=NO_MATCH_VIEW (checked at run time in
- // section 2), so in the world graph these two names refer to the no-op objects only.
- const extra={matchView:['NO_MATCH_VIEW'],matchHooks:['NO_MATCH_HOOKS']};
- const guard=new Set(['runAiSandbox','AI_WORLD_REFUSED','aiWorldDeferred']);// the contract itself names what it refuses
- // Identifiers only: not property names (x.endTurn) nor object-literal keys ({endTurn:...}); a ternary branch stays.
- const ids=t=>t.replace(/([{,]\s*)[\w$]+(\s*:)/g,'$1$2').match(/(?<![\w$.])[\w$]+/g)||[];
- const refs=n=>extra[n]||[...new Set(ids(nodes.get(n)).filter(x=>x!==n&&nodes.has(x)))];
- const roots=[...WORLD_ONLY,'CARDS','LOCS','FACTIONS'];const cbRefs=new Set();
- for(const c of calls)for(const x of ids(code.slice(...c.list[2])))if(nodes.has(x))cbRefs.add(x);
- const seen=new Set(),q=[...roots,...cbRefs],via=new Map(q.map(x=>[x,'world']));
- while(q.length){const n=q.shift();if(seen.has(n)||!nodes.has(n))continue;seen.add(n);for(const r of refs(n))if(!seen.has(r)){if(!via.has(r))via.set(r,n);q.push(r);}}
- const asyncReach=[...seen].filter(n=>!guard.has(n)&&ASYNC.test(nodes.get(n)));
- const chain=n=>{const c=[n];while(via.get(c[0])&&via.get(c[0])!=='world'&&c.length<12)c.unshift(via.get(c[0]));return c.join(' → ');};
- assert(!asyncReach.length,'structure: asynchronous code reachable from an AI world: '+asyncReach.map(chain).join(' | '));
- return {sites:calls.length,reachable:seen.size};
+ const sync=syncContract(game,code,tut,calls);
+ return {sites:calls.length,reachable:sync.reachable,calls:sync.calls};
+}
+
+// ---- Fail-closed synchronous contract of the AI worlds (GIFTED-004E B4, after the inspection of PR #79) ----
+// A native `await` continuation cannot be intercepted at run time, so the absence of asynchronous execution inside a
+// world is proved statically, and anything the proof cannot see is refused:
+//  A. Inventory (whole game.js, tutorial.js and the inline scripts of index.html): `async`/`await` occur only in the
+//     reviewed async functions ASYNC_DECLS and in the literals of the pinned kernel. Any new async code fails.
+//  B. The async functions never escape as values: every occurrence of their names is the declaration or a direct call,
+//     and no direct call lies in code that can run in a world.
+//  C. No channel can fetch a function by a computed name or evaluate code from a string anywhere in the code: the global
+//     object (globalThis, window, self, top, parent, frames, opener, defaultView; window only for addEventListener),
+//     eval, Function, constructor, Reflect, Proxy, __proto__, property descriptors, with, import(), workers, `this[...]`
+//     or this.<async name>, string timers, document.write, script elements, inline HTML event handlers, javascript: URLs.
+//     So no async function value exists anywhere except under its own name (A + B + C).
+//  D. Kernel pinned: the contract code (runAiSandbox, aiWorldEnter, aiWorldOnly, aiWorldDeferred, AI_WORLD_REFUSED) must
+//     match KERNEL_SHA256; any change of it must be reviewed together with this check.
+//  E. Code that can run in a world (world callbacks, world-only functions, card/location/faction data, every declaration
+//     they reference by name, every definition of every method they call by name; tutorial hooks and the view are
+//     excluded only because the kernel installs NO_MATCH_HOOKS/NO_MATCH_VIEW in every world) may call only known targets:
+//     a declaration of these scripts, a local binding, a method whose every definition in these scripts is a function
+//     literal or a declaration, a reviewed built-in method or constructor, or a parenthesised function literal (IIFE).
+//     Computed calls x[k](), calls of call results, .call/.apply/.bind and tagged templates are refused; so is every
+//     unknown target (it could be injected from outside these scripts).
+const ASYNC_DECLS=['resolveAstroCard','endTurn'];
+const ASYNC_DIRECT_CALLERS={resolveAstroCard:['endTurn'],endTurn:['<top-level UI handler>']};
+const KERNEL=['runAiSandbox','aiWorldEnter','aiWorldOnly','aiWorldDeferred','AI_WORLD_REFUSED'];
+const KERNEL_SHA256='5ecc703b42b1550e8d3810ffa56fbef54dc27742e294f942d8a1623359f8c10c';
+const BUILTIN_CALLS=new Set(['Array','Error','TypeError','Number','String','Boolean','Object','isNaN','isFinite','parseInt','parseFloat']);
+const BUILTIN_NEW=new Set(['Set','Map','WeakMap','Error','TypeError','Array']);
+const BUILTIN_METHODS=new Set(['map','reduce','some','every','filter','flatMap','flat','fill','slice','concat','splice','forEach','push','pop','shift','unshift','indexOf','lastIndexOf','includes','find','findIndex','sort','reverse','join','keys','values','entries','at',
+ 'floor','ceil','round','min','max','abs','exp','log','sqrt','pow','sign','trunc','imul','random','assign','freeze','isFrozen','create','getPrototypeOf','getOwnPropertyNames','fromEntries','parse','stringify','from','isArray','has','get','set','add','delete','clear','now','toFixed','padStart','repeat','replace','split','trim','startsWith','endsWith','toLowerCase','toUpperCase','charAt']);
+const KW=new Set('if for while switch catch return typeof function new await yield else do in of instanceof void delete throw case async'.split(' '));
+const sha256=t=>require('crypto').createHash('sha256').update(t).digest('hex');
+// Declared names of a fragment: variables, functions, parameters (also destructured and defaulted), catch and loop bindings.
+function localsOf(t){const out=new Set(),addList=l=>{for(const p of l.replace(/[{}\[\]()]/g,',').split(','))
+  {const n=p.split('=')[0].replace(/\.\.\./,'').trim().split(':').pop().trim();if(/^[\w$]+$/.test(n))out.add(n);}};
+ // Every declarator of a const/let/var statement (a,b=…,[c,d]=…), split at top-level commas.
+ for(const m of t.matchAll(/(?<![\w$.])(?:const|let|var)(?![\w$])/g)){let k=m.index+m[0].length,d=0,s0=k;const parts=[];
+  for(;k<t.length;k++){const c=t[k];if(OPEN[c])d++;else if(c===')'||c===']'||c==='}'){if(!d)break;d--;}else if(!d&&(c===';'||(c===','&&true))){parts.push(t.slice(s0,k));s0=k+1;if(c===';')break;}
+   else if(!d&&/\b(of|in)\s/.test(t.slice(k,k+3))&&/^\s*[\w$\[\]{},\s]*$/.test(t.slice(s0,k)))break;}
+  parts.push(t.slice(s0,k));
+  for(const p of parts){const lhs=p.split('=')[0].trim().replace(/\s+(of|in)\b[\s\S]*$/,'');if(/^[\w$]+$/.test(lhs))out.add(lhs);else if(/^[\[{]/.test(lhs))addList(lhs);}}
+ for(const m of t.matchAll(/function\s*\*?\s*([\w$]*)\s*\(/g)){if(m[1])out.add(m[1]);const o=t.indexOf('(',m.index);addList(t.slice(o+1,close(t,o)));}
+ for(const m of t.matchAll(/\)\s*=>/g)){let d=0,k=m.index;for(;k>=0;k--){if(t[k]===')')d++;else if(t[k]==='('&&!--d)break;}if(k>=0)addList(t.slice(k+1,m.index));}
+ for(const m of t.matchAll(/(?<![\w$.])([\w$]+)\s*=>/g))out.add(m[1]);
+ for(const m of t.matchAll(/catch\s*\(\s*([\w$]+)/g))out.add(m[1]);
+ return out;}
+// Property definitions by name across both scripts: object-literal keys, method shorthands and member assignments.
+function propertyDefs(t){const defs=new Map(),put=(n,kind,v,at)=>{if(!defs.has(n))defs.set(n,[]);defs.get(n).push({kind,v,at});};
+ const valueAt=k=>{let e=k,d=0;for(;e<t.length;e++){const c=t[e];if(OPEN[c])d++;else if(c===')'||c===']'||c==='}'){if(!d)break;d--;}else if((c===','||c===';')&&!d)break;}return t.slice(k,e).trim();};
+ for(const m of t.matchAll(/([{,]\s*)([\w$]+)\s*:(?!:)/g)){const k=m.index+m[0].length;put(m[2],'key',valueAt(k),m.index);}
+ for(const m of t.matchAll(/([{,]\s*)([\w$]+)\s*\(([^()]*)\)\s*\{/g)){if(KW.has(m[2]))continue;const b=t.indexOf('{',m.index+m[1].length+m[2].length);put(m[2],'method','function'+t.slice(t.indexOf('(',m.index+m[1].length),close(t,b)+1),m.index);}
+ for(const m of t.matchAll(/\.([\w$]+)\s*=(?![=>])/g))put(m[1],'assign',valueAt(m.index+m[0].length),m.index);
+ return defs;}
+const isFnLiteral=v=>/^(function\b|\(([^()]|\([^()]*\))*\)\s*=>|[\w$]+\s*=>)/.test(v);
+// A data property descriptor {value:f} (Object.create) defines the property as f.
+const descriptorValue=v=>{const m=/^\{\s*value\s*:([\s\S]*)\}$/.exec(v);return m&&!/[{,]\s*(get|set)\s*:/.test(v)?m[1].trim():null;};
+
+function syncContract(raw,code,tut,calls){
+ const html=HTML;
+ const inline=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>codeOnly(m[1])).join('\n');
+ const files=[['game.js',code],['tutorial.js',tut],['index.html inline script',inline]];
+ const nodes=new Map(),nodeFile=new Map();
+ for(const [f,t] of files)for(const [n,[a,b]] of decls(t)){nodes.set(n,t.slice(a,b));nodeFile.set(n,f);}
+ const line=(t,i)=>t.slice(0,i).split('\n').length;
+ const kernelText=KERNEL.map(n=>{assert(nodes.has(n),'sync contract D: kernel declaration missing: '+n);return nodes.get(n);});
+ const outsideKernel=t=>{let r=t;for(const k of kernelText){const i=r.indexOf(k);if(i>=0)r=r.slice(0,i)+k.replace(/[^\n]/g,' ')+r.slice(i+k.length);}return r;};
+ // D. Kernel pin.
+ const ks=sha256(kernelText.join('\n'));
+ assert.equal(ks,KERNEL_SHA256,`sync contract D: the kernel of the world contract changed (sha256 ${ks.slice(0,16)}…); review it and update KERNEL_SHA256`);
+ // A. Inventory of asynchronous code.
+ const asyncDecls=new Map();
+ for(const [f,t0] of files){const t=outsideKernel(t0);
+  for(const m of t.matchAll(/(?<![\w$])async(?![\w$])/g)){const d=/^async\s+function\s+([\w$]+)\s*\(/.exec(t.slice(m.index,m.index+80));
+   assert(d&&ASYNC_DECLS.includes(d[1])&&nodes.get(d[1])&&t.slice(m.index).startsWith(nodes.get(d[1])),`sync contract A: asynchronous code outside the reviewed inventory in ${f}:${line(t,m.index)} «${t.slice(m.index,m.index+60).trim()}»`);
+   asyncDecls.set(d[1],f);}
+  for(const m of t.matchAll(/(?<![\w$])await(?![\w$])/g)){const inside=ASYNC_DECLS.some(n=>{const b=nodes.get(n),i=b?t.indexOf(b):-1;return i>=0&&i<=m.index&&m.index<i+b.length;});
+   assert(inside,`sync contract A: await outside the reviewed async functions in ${f}:${line(t,m.index)}`);}}
+ assert.deepStrictEqual([...asyncDecls.keys()].sort(),[...ASYNC_DECLS].sort(),'sync contract A: the reviewed async functions are not all present');
+ // C. Channels to a function by computed name or to code in strings (raw text for strings, code text otherwise).
+ // As properties too: the channels from any object to a window, a constructor (Function) or a property descriptor.
+ const FORBIDDEN_PROPS=['constructor','__proto__','defaultView','contentWindow','parentWindow','view','defineProperty','defineProperties','getOwnPropertyDescriptor','getOwnPropertyDescriptors','opener'];
+ const FORBIDDEN_TOKENS=['contentWindow','parentWindow','view','globalThis','self','top','parent','frames','opener','defaultView','eval','Function','Reflect','Proxy','constructor','__proto__','defineProperty','defineProperties','getOwnPropertyDescriptor','getOwnPropertyDescriptors','Worker','SharedWorker','importScripts','with','arguments'];
+ for(const [f,t0] of files){const t=outsideKernel(t0).replace(/([{,]\s*)[\w$]+(\s*:)/g,(x,a,b)=>a+' '.repeat(x.length-a.length-b.length)+b);
+  for(const tok of FORBIDDEN_TOKENS){const m=new RegExp(`(?<![\\w$.])${tok}(?![\\w$])`+(FORBIDDEN_PROPS.includes(tok)?`|\\.\\s*${tok}(?![\\w$])`:'')).exec(t);
+   if(m&&!(tok==='with'&&!/^with\s*\(/.test(t.slice(m.index))))assert.fail(`sync contract C: ${tok} in ${f}:${line(t,m.index)} «${t.slice(Math.max(0,m.index-20),m.index+40).trim()}»`);}
+  for(const m of t.matchAll(/(?<![\w$.])window(?![\w$])/g))assert(/^window\s*\.\s*(addEventListener|removeEventListener)\s*\(/.test(t.slice(m.index)),`sync contract C: window used other than for event listeners in ${f}:${line(t,m.index)}`);
+  for(const m of t.matchAll(/(?<![\w$.])this(?![\w$])/g)){assert(f==='tutorial.js',`sync contract C: this in ${f}:${line(t,m.index)}`);
+   assert(!/^this\s*(\[|\.\s*(resolveAstroCard|endTurn)\b)/.test(t.slice(m.index)),`sync contract C: computed or async member of this in ${f}:${line(t,m.index)}`);}
+  assert(!/(?<![\w$])import\s*\(/.test(t),`sync contract C: dynamic import in ${f}`);
+  {const m=/(?<![\w$.])(get|set)\s+[\w$]+\s*\(|[{,]\s*(get|set)\s*:\s*(function|\(|[\w$]+\s*=>)/.exec(t);assert(!m,`sync contract C: accessor (implicit call on property access) in ${f}:${m?line(t,m.index):0}`);}
+  assert(!/\.\s*(write|writeln)\s*\(/.test(t),`sync contract C: document.write in ${f}`);}
+ for(const [f,r] of [['game.js',raw],['tutorial.js',TUT],['index.html',html]]){
+  for(const [re,what] of [[/(setTimeout|setInterval)\s*\(\s*['"`]/,'a string timer'],[/createElement\s*\(\s*['"`]script/i,'a script element'],[/<[a-z][^<>]*\son[a-z]+\s*=/i,'an inline HTML event handler'],
+   [/javascript\s*:/i,'a javascript: URL'],[/\bsrcdoc\b|<\s*(iframe|object|embed|frame)\b/i,'an embedded document (iframe/srcdoc)'],[/setAttribute\s*\(\s*['"`]on/i,'an event-handler attribute'],[/<script(?![^>]*\bsrc=)[^>]*>[^<]*\b(endTurn|resolveAstroCard)\b/,'an async function named in an inline script']]){
+   const m=re.exec(r);assert(!m,`sync contract C: ${what} in ${f}:${m?r.slice(0,m.index).split('\n').length:0}`);}}
+ // B. Async functions only under their own names and only in direct calls outside world code.
+ const asyncUse=new Map();
+ for(const [f,t] of files)for(const n of ASYNC_DECLS)for(const m of t.matchAll(new RegExp(`(?<![\\w$.])${n}(?![\\w$])`,'g'))){
+  if(/^\s*:/.test(t.slice(m.index+n.length))&&/[{,]\s*$/.test(t.slice(Math.max(0,m.index-40),m.index)))continue;// an object key of the same name
+  const decl=nodes.get(n);if(t.slice(m.index-15,m.index).includes('function')&&t.slice(m.index-15).includes(decl.slice(0,30)))continue;
+  assert(/^\s*\(/.test(t.slice(m.index+n.length)),`sync contract B: async function ${n} used as a value in ${f}:${line(t,m.index)} «${t.slice(Math.max(0,m.index-25),m.index+n.length+15).trim()}»`);
+  let owner='<top-level UI handler>';for(const [k,body] of nodes)if(nodeFile.get(k)===f){const i=t.indexOf(body);if(i>=0&&i<=m.index&&m.index<i+body.length){owner=k;break;}}
+  assert((ASYNC_DIRECT_CALLERS[n]||[]).includes(owner),`sync contract B: async function ${n} called from ${owner} (${f}:${line(t,m.index)}); reviewed callers: ${ASYNC_DIRECT_CALLERS[n].join(', ')}`);
+  asyncUse.set(n+'←'+owner,(asyncUse.get(n+'←'+owner)||0)+1);}
+ // E. World code: reachable fragments and the targets of every call in them.
+ const idsOf=t=>t.replace(/\$\{/g,' {').replace(/([{,]\s*)[\w$]+(\s*:)/g,'$1$2').match(/(?<![\w$.])[\w$]+/g)||[];
+ const both=[code,tut].join('\n'),defs=propertyDefs(both);
+ const spanOf=n=>{const i=both.indexOf(nodes.get(n));return i<0?null:[i,i+nodes.get(n).length];};
+ const KERNEL_FORCED={matchHooks:'NO_MATCH_HOOKS',matchView:'NO_MATCH_VIEW'};
+ const EXCLUDED=new Set(['TUTORIAL_HOOKS','UI_VIEW']);// never installed in a world (kernel, checked at run time)
+ const excludedSpans=[...EXCLUDED].map(spanOf).filter(Boolean);
+ const frags=[],seen=new Set(),queue=[];
+ const addNode=n=>{if(KERNEL_FORCED[n])n=KERNEL_FORCED[n];if(seen.has(n)||!nodes.has(n)||EXCLUDED.has(n))return;seen.add(n);frags.push([n,nodes.get(n)]);queue.push(nodes.get(n));};
+ const addFrag=(name,t)=>{const key='frag:'+name+':'+t;if(seen.has(key))return;seen.add(key);frags.push([name,t]);queue.push(t);};
+ for(const n of [...WORLD_ONLY,'CARDS','LOCS','FACTIONS'])addNode(n);
+ calls.forEach((c,i)=>addFrag('world callback '+(i+1),code.slice(...c.list[2])));
+ const methodsCalled=new Set();let n=0;
+ while(queue.length){const t=queue.shift();
+  for(const x of idsOf(t))if(nodes.has(x))addNode(x);
+  for(const m of t.matchAll(/(?<!\.\.)\.\s*([\w$]+)\s*(?:\?\.)?\(/g)){const name=m[1];
+   if(/(?<![\w$.])(matchView|matchHooks)\s*$/.test(t.slice(0,m.index)))continue;// resolved against the kernel-installed no-op objects
+   if(methodsCalled.has(name))continue;methodsCalled.add(name);
+   for(const d0 of (defs.get(name)||[]).filter(d=>!excludedSpans.some(([a,b])=>a<=d.at&&d.at<b))){const d={...d0,v:descriptorValue(d0.v)??d0.v};if(isFnLiteral(d.v)||d.kind==='method')addFrag('method '+name,d.v);else if(/^[\w$]+$/.test(d.v)&&nodes.has(d.v))addNode(d.v);}}
+  if(++n>5000)throw Error('sync contract E: fixpoint did not converge');}
+ let nCalls=0;
+ const checkedSpans=[...seen].filter(x=>nodes.has(x)&&!KERNEL.includes(x)).map(spanOf).filter(Boolean);
+ for(const [name,t] of frags){if(KERNEL.includes(name))continue;const locals=localsOf(t),where=x=>`${name}: «${t.slice(Math.max(0,x-30),x+20).replace(/\s+/g,' ').trim()}»`;
+  {const tg=t.search(/(?<![\w$])(?!(?:return|case|typeof|void|in|of|else|do|yield)\s*`)[\w$]+\s*`|[)\]]\s*`/);assert(tg<0,'sync contract E: tagged template in world code: '+where(tg));}
+  assert(!/\.\s*(call|apply|bind)\s*\(/.test(t),'sync contract E: .call/.apply/.bind in world code: '+where(t.search(/\.\s*(call|apply|bind)\s*\(/)));
+  for(const m of t.matchAll(/([\w$]+|\]|\))\s*(\?\.)?\(/g)){const tok=m[1],at=m.index,before=t.slice(0,at),open=at+m[0].length-1;
+   if(/^\s*\{/.test(t.slice(close(t,open)+1))&&tok!==')'&&tok!==']')continue;// method shorthand or a statement head: a definition, not a call
+   if(KW.has(tok)&&tok!=='async')continue;if(/function\s*\*?\s*$/.test(before))continue;nCalls++;
+   if(tok===']')assert.fail('sync contract E: computed call in world code: '+where(at));
+   if(tok===')'){let d=0,k=at;for(;k>=0;k--){if(t[k]===')')d++;else if(t[k]==='('&&!--d)break;}const inner=t.slice(k+1,at).trim();
+    assert(isFnLiteral(inner),'sync contract E: call of a computed value in world code: '+where(at));continue;}
+   {const rv=/(?<![\w$.])(matchView|matchHooks)\s*\.\s*$/.exec(before);// kernel-installed no-op objects inside every world
+    if(rv){const obj=nodes.get(KERNEL_FORCED[rv[1]]);const d=new RegExp(`[{,]\\s*${tok}\\s*(:|\\()`).exec(obj);
+     assert(!d||/^[{,]\s*[\w$]+\s*\(/.test(obj.slice(d.index))||isFnLiteral(obj.slice(d.index+d[0].length).trim()),`sync contract E: ${KERNEL_FORCED[rv[1]]}.${tok} is not a function literal`);continue;}}
+   if(/(?<!\.\.)\.\s*$/.test(before)&&!/\.\.\.\s*$/.test(before)){const ms=(defs.get(tok)||[]).filter(d=>!excludedSpans.some(([a,b])=>a<=d.at&&d.at<b));
+    if(ms.length){for(const d0 of ms){const d={...d0,v:descriptorValue(d0.v)??d0.v};
+     const fn=isFnLiteral(d.v)||d.kind==='method'||(/^[\w$]+$/.test(d.v)&&nodes.has(d.v)&&!/^async\b/.test(nodes.get(d.v)));
+     const checkedData=!/^[\w$]+$/.test(d.v)&&checkedSpans.some(([a,b])=>a<=d.at&&d.at<b);// data computed by code checked here
+     const primitive=/^(true|false|null|undefined|-?\d[\d.e+-]*|'\s*'|"\s*"|`\s*`|''|"")$/.test(d.v.replace(/'[^']*'/g,"''"));// not callable
+     assert(fn||checkedData||primitive,`sync contract E: method ${tok} has a definition that is not a known synchronous function: «${d.v.slice(0,50)}» at «${both.slice(Math.max(0,d.at-40),d.at+20).replace(/\s+/g,' ')}»`);}}
+    else assert(BUILTIN_METHODS.has(tok),`sync contract E: unknown method ${tok}() in world code: ${where(at)}`);continue;}
+   if(/\bnew\s+$/.test(before)){assert(BUILTIN_NEW.has(tok)||nodes.has(tok),'sync contract E: unknown constructor in world code: '+where(at));continue;}
+   if(nodes.has(tok)||locals.has(tok)||BUILTIN_CALLS.has(tok))continue;
+   assert.fail(`sync contract E: unknown call target ${tok}() in world code: ${where(at)}`);}}
+ return {reachable:frags.length,calls:nCalls,asyncUse:[...asyncUse.keys()]};
 }
 
 function boot(game,seed=7){
@@ -191,6 +327,16 @@ async function boundary(game){
  return {decisions,choices,answers,own};
 }
 
+// Liveness of the inspector's mutation: with an async helper injected from outside, its continuation runs after the world with
+// the real G (what the static contract must refuse, since no run-time guard can stop a native await).
+async function liveLeak(game){
+ const t=boot(game,41);
+ t.run(`var __leak=null;globalThis.__inspectAsync=async()=>{const inWorld=aiWorldDepth>0;await null;__leak={ran:true,startedInWorld:inWorld,depth:aiWorldDepth,real:G===__real,phase:G&&G.phase};};
+  setAiStrategy('e','strategist');FAST=true;newGame('kee');var __real=G;`);
+ await tick();const r=JSON.parse(t.run('JSON.stringify(__leak)'));
+ assert(r&&r.ran&&r.startedInWorld&&r.real&&r.depth===0,'control mutation is not live: '+JSON.stringify(r));
+ return `continuation started in a world ran after it with the real G (${JSON.stringify(r)})`;
+}
 async function checks(game,{withStructure=true}={}){const s=withStructure?structure(game):{sites:'-',reachable:'-'};const c=await contract(game);const b=await boundary(game);return {s,c,b};}
 
 // name, changes [[from,to],...], detection by the full check, detection by the run-time sections alone (structure off),
@@ -204,30 +350,85 @@ const CONTROLS=[
  ['world-only guards of the value model removed',[["function tacticianValue(obs,o,first){\n aiWorldOnly();","function tacticianValue(obs,o,first){\n"],["function tacticianLane(obs,l,o){\n aiWorldOnly();","function tacticianLane(obs,l,o){\n"]],/(tacticianLane|tacticianValue) does not start with aiWorldOnly/,/world-only tacticianValue ran outside a world/],
  ['world adapter registered as choose()',[["name:'Тактик',plan:tacticianPlan,choose:(ctx,req)=>tacticianChoose(ctx,req)});","name:'Тактик',plan:tacticianPlan,choose:(ctx,req)=>tacticianWorldPick(ctx.side,{...req,options:req.options.map((x,i)=>i)})});"]],/Tactician choose\(\) is not the descriptor policy/,/AI world function called outside runAiSandbox/],
  ['extra sandbox site with the real state',[["const base=tacticianState(obs);let best=null,bestV=-Infinity;","runAiSandbox(G,1,()=>G.turn);const base=tacticianState(obs);let best=null,bestV=-Infinity;"]],/runAiSandbox called outside the known AI sites|reads engine state outside a world/,/real match state outside ctx/],
- ['async callbacks accepted',[["if(typeof fn!=='function'||AI_WORLD_REFUSED.includes(Object.getPrototypeOf(fn)))throw","if(typeof fn!=='function')throw"]],/an async callback not refused/,/an async callback not refused/],
- ['deferred work not blocked',[["[Promise.prototype,'then']])if(typeof o[k]==='function'){blocked.push([o,k,o[k]]);o[k]=aiWorldDeferred;}","[Promise.prototype,'then']])if(false){}"]],/setTimeout not refused inside a world/,/setTimeout not refused inside a world/],
- ['blocked APIs not restored',[["matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}","matchView=view;matchHooks=hooks;}"]],/state not restored after/,/state not restored after/],
- ['world keeps the tutorial hooks and the view',[["matchView=NO_MATCH_VIEW;matchHooks=NO_MATCH_HOOKS;let r;","let r;"]],/asynchronous code reachable from an AI world|sees the tutorial hooks or the view/,/sees the tutorial hooks or the view/],
- ['depth left behind on exceptions',[["try{r=aiWorldEnter(state,seed,fn);}finally{aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}","r=aiWorldEnter(state,seed,fn);aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;"]],/state not restored after/,/state not restored after/],
- ['async helper reachable from a world',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","async function strategistNote(){await null;}\nfunction strategistPlayout(obs,o,horizon){\n aiWorldOnly();strategistNote();"]],/asynchronous code reachable from an AI world: .*strategistNote/,null],
- ['thenable result accepted',[["if(r!==null&&(typeof r==='object'||typeof r==='function')&&typeof r.then==='function')throw","if(false)throw"]],/a thenable result accepted|a promise result accepted/,/a thenable result accepted|a promise result accepted/],
+ ['async callbacks accepted',[["if(typeof fn!=='function'||AI_WORLD_REFUSED.includes(Object.getPrototypeOf(fn)))throw","if(typeof fn!=='function')throw"]],/kernel of the world contract changed/,/an async callback not refused|returned a thenable/],
+ ['deferred work not blocked',[["[Promise.prototype,'then']])if(typeof o[k]==='function'){blocked.push([o,k,o[k]]);o[k]=aiWorldDeferred;}","[Promise.prototype,'then']])if(false){}"]],/kernel of the world contract changed/,/setTimeout not refused inside a world/],
+ ['blocked APIs not restored',[["matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}","matchView=view;matchHooks=hooks;}"]],/kernel of the world contract changed/,/state not restored after/],
+ ['world keeps the tutorial hooks and the view',[["matchView=NO_MATCH_VIEW;matchHooks=NO_MATCH_HOOKS;let r;","let r;"]],/kernel of the world contract changed/,/sees the tutorial hooks or the view/],
+ ['depth left behind on exceptions',[["try{r=aiWorldEnter(state,seed,fn);}finally{aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;}","r=aiWorldEnter(state,seed,fn);aiWorldDepth--;matchView=view;matchHooks=hooks;for(const [o,k,f] of blocked)o[k]=f;"]],/kernel of the world contract changed/,/state not restored after/],
+ ['async helper reachable from a world',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","async function strategistNote(){await null;}\nfunction strategistPlayout(obs,o,horizon){\n aiWorldOnly();strategistNote();"]],/asynchronous code outside the reviewed inventory .*strategistNote/,null],
+ ['thenable result accepted',[["if(r!==null&&(typeof r==='object'||typeof r==='function')&&typeof r.then==='function')throw","if(false)throw"]],/kernel of the world contract changed/,/a thenable result accepted|a promise result accepted/],
  ['Strategist answers with the normal sample count',[["answer:ctx=>tacticianPlanWith(ctx,1)","answer:ctx=>tacticianPlanWith(ctx,TACTICIAN.samples)"]],/unexpected Tactician sample count|never modelled an opponent answer/,/unexpected Tactician sample count|never modelled an opponent answer/],
+ // ---- Fail-closed synchronous contract (inspection of PR #79). The first one is the inspector's reproduction: an indirect call
+ // through the global object to an async helper that awaits and then reads G; `live` proves at run time that the defect is real
+ // (the continuation runs after the world with the real G), the static layer must refuse it.
+ ['inspector: indirect globalThis call to an async helper',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); globalThis['__inspectAsync']&&globalThis['__inspectAsync']();"]],/sync contract C: globalThis|computed call/,null,'live'],
+ ['inspector variant: async helper declared in game.js',[["const rndOf=","async function __inspectAsync(){await null;return G;}\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); __inspectAsync();"]],/asynchronous code outside the reviewed inventory/,null],
+ ['unknown call target (could be injected)',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); __inspectAsync();"]],/unknown call target __inspectAsync/,null],
+ ['computed call on a known object',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); TACTICIAN_API['value'];TACTICIAN_API['state'](obs);"]],/computed call in world code/,null],
+ ['call of a computed value',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); rndOf([()=>0])();"]],/call of a computed value/,null],
+ ['async function as a value (alias)',[["const rndOf=","const aiLater=endTurn;\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); aiLater();"]],/async function endTurn used as a value/,null],
+ ['async function passed to a built-in',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); [].forEach(resolveAstroCard);"]],/async function resolveAstroCard used as a value/,null],
+ ['async function via .call',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); endTurn.call(null);"]],/async function endTurn used as a value|\.call/,null],
+ ['async function called directly from world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); resolveAstroCard(G.board[0][0]);"]],/async function resolveAstroCard called from strategistPlayout/,null],
+ ['async method in an object',[["const rndOf=","const AI_NOTES={go:async()=>{await null;return G;}};\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); AI_NOTES.go();"]],/asynchronous code outside the reviewed inventory/,null],
+ ['async card effect',[["onPlay:c=>buff(c,1)","onPlay:async c=>{await null;buff(c,1);}"]],/asynchronous code outside the reviewed inventory/,null],
+ ['async closure inside a world function',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); (async()=>{await null;return G;})();"]],/asynchronous code outside the reviewed inventory/,null],
+ ['window lookup by name',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); window['endTurn']&&0;"]],/window used other than for event listeners/,null],
+ ['self lookup by name',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); self.endTurn&&0;"]],/sync contract C: self/,null],
+ ['code from a string (Function)',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); Function('return 1');"]],/sync contract C: Function/,null],
+ ['constructor of a function',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); (()=>0).constructor('return 1');"]],/sync contract C: constructor/,null],
+ ['eval',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); eval('1');"]],/sync contract C: eval/,null],
+ ['string timer in the UI',[["function showMatchResult({w,lanes,res},finishedSession,resultVersion){","function showMatchResult({w,lanes,res},finishedSession,resultVersion){setTimeout('endTurn()',9);"]],/string timer/,null],
+ ['inline HTML event handler in the UI',[["<div class=\"art\" style=","<div class=\"art\" onmouseover=\"AI_X=endTurn\" style="]],/inline HTML event handler/,null],
+ ['this lookup by name in the tutorial',[["tutorial","const Tutorial = {","const Tutorial = {\n  later(){return this['end'+'Turn'];},"]],/computed or async member of this/,null],
+ ['inline script naming an async function',[["html","</body>","<script>window.addEventListener('load',()=>{globalThis.AI_X=endTurn;});</script></body>"]],/async function named in an inline script|globalThis/,null],
+ ['accessor (implicit call)',[["const rndOf=","const AI_A={get v(){return 1;}};\nconst rndOf="]],/accessor/,null],
+ ['.bind in world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); tSig.bind(null);"]],/\.call\/\.apply\/\.bind/,null],
+ ['unknown method in world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); G.__hook&&G.__hook();"]],/unknown method __hook/,null],
+ ['method defined only by the tutorial hooks',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); G.afterReveal&&G.afterReveal();"]],/unknown method/,null],// by name it also reaches Tutorial.afterReveal (UI code), refused
+ ['embedded document in the UI',[["<div class=\"art\" style=","<iframe srcdoc=\"\"></iframe><div class=\"art\" style="]],/embedded document/,null],
+ ['new Promise in world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); new Promise(r=>r(1));"]],/unknown constructor/,null],
+ ['promise reaction in world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); G.ready&&G.ready.then(()=>0);"]],/unknown method then|unknown method ready/,null],
+ ['async function in a shorthand property',[["const rndOf=","const AI_H={endTurn};\nconst rndOf="]],/async function endTurn used as a value/,null],
+ ['animation frame from world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); requestAnimationFrame(()=>0);"]],/unknown call target requestAnimationFrame/,null],
+ ['async call inside a template in world code',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); const msg=`${resolveAstroCard(G.board[0][0])}`;"]],/async function resolveAstroCard called from strategistPlayout/,null],
+ ['kernel of the contract changed',[["function aiWorldOnly(){if(!aiWorldDepth)throw","function aiWorldOnly(){if(aiWorldDepth<0)throw"]],/kernel of the world contract changed/,/world-only .* ran outside a world/],
+];
+// Legitimate synchronous code that the contract must keep accepting (structure only: nothing at run time changes).
+const POSITIVE=[
+ ['local arrow helper in a world function',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); const twice=x=>x*2;twice(1);"]]],
+ ['new synchronous helper declaration',[["const rndOf=","function aiNoop(x){return x;}\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); aiNoop(1);"]]],
+ ['synchronous object method dispatch',[["const rndOf=","const AI_NOTE={note(x){return x;},twice:x=>x*2};\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); AI_NOTE.note(1);AI_NOTE.twice(2);"]]],
+ ['named synchronous callback to a built-in',[["const rndOf=","function aiNoop(x){return x;}\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); [0,1].map(aiNoop).forEach(aiNoop);"]]],
+ ['synchronous IIFE',[["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); (()=>0)();"]]],
+ ['card effect with a local helper',[["onPlay:c=>buff(c,1)","onPlay:c=>{const k=n=>n;buff(c,k(1));}"]]],
+ ['generator used synchronously',[["const rndOf=","function* aiSeq(){yield 1;}\nconst rndOf="],["function strategistPlayout(obs,o,horizon){\n aiWorldOnly();","function strategistPlayout(obs,o,horizon){\n aiWorldOnly(); [...aiSeq()];"]]],
 ];
 
 (async()=>{
  let r;try{r=await checks(GAME);}catch(e){console.error('FAIL: '+e.message);process.exit(1);}
- console.log(`  structure: ${r.s.sites} sandbox sites, ${r.s.reachable} declarations reachable from worlds, none asynchronous`);
+ console.log(`  structure: ${r.s.sites} sandbox sites; sync contract: async inventory ${ASYNC_DECLS.join(', ')} (direct calls outside worlds only), kernel pinned, ${r.s.reachable} fragments of world code, ${r.s.calls} calls all with known synchronous targets`);
  console.log(`  boundary: ${r.b.decisions} real-match plans and ${r.b.choices} target choices of non-legacy strategies; Tactician evaluations: own ${r.b.own}, modelled answers ${r.b.answers} (1 sample)`);
- console.log(`  residual: await continuation of an async helper called inside a world ran after it with the real G = ${r.c.residualContinuationRanWithRealG} (not interceptable at run time; excluded statically)`);
- let n=0;
- if(!A['no-controls'])for(const [name,changes,full,run] of CONTROLS){
-  let src=GAME;for(const [from,to] of changes){assert.equal(src.split(from).length-1,1,`control "${name}": target text must occur exactly once`);src=src.replace(from,to);}
-  const got=[];
-  for(const [want,withStructure] of [[full,true],[run,false]]){if(!want)continue;
-   let msg=null;try{await checks(src,{withStructure});}catch(e){msg=String(e.message).split('\n')[0];}
-   if(msg===null||!want.test(msg)){console.error(`FAIL: control "${name}" not detected by the ${withStructure?'full check':'run-time sections'}${msg?` (got: ${msg})`:''}`);process.exit(1);}
-   got.push((withStructure?'full: ':'run-time: ')+msg.slice(0,130));}
-  console.log(`DETECTED ${name} — ${got.join('; ')}`);n++;
+ console.log(`  run-time limit: a native await continuation started in a world runs after it with the real G = ${r.c.residualContinuationRanWithRealG}; no run-time guard can stop it, so the fail-closed static contract refuses every way to start async code in a world`);
+ let n=0,np=0;
+ // Applies the changes of a control; a change is [from,to] in game.js or ['tutorial'|'html',from,to].
+ const apply=(name,changes)=>{const out={game:GAME,tutorial:TUT0,html:HTML0};
+  for(const ch of changes){const [file,from,to]=ch.length===3?ch:['game',...ch];
+   assert.equal(out[file].split(from).length-1,1,`control "${name}": target text must occur exactly once in ${file}`);out[file]=out[file].replace(from,to);}
+  return out;};
+ const runWith=async(v,opts)=>{TUT=v.tutorial;HTML=v.html;try{return await checks(v.game,opts);}finally{TUT=TUT0;HTML=HTML0;}};
+ if(!A['no-controls']){
+  for(const [name,changes,full,run,live] of CONTROLS){
+   const v=apply(name,changes),got=[];
+   if(live)got.push('live: '+await liveLeak(v.game));
+   for(const [want,withStructure] of [[full,true],[run,false]]){if(!want)continue;
+    let msg=null;try{await runWith(v,{withStructure});}catch(e){msg=String(e.message).split('\n')[0];}
+    if(msg===null||!want.test(msg)){console.error(`FAIL: control "${name}" not detected by the ${withStructure?'full check':'run-time sections'}${msg?` (got: ${msg})`:''}`);process.exit(1);}
+    got.push((withStructure?'full: ':'run-time: ')+msg.slice(0,120));}
+   console.log(`DETECTED ${name} — ${got.join('; ')}`);n++;}
+  for(const [name,changes] of POSITIVE){const v=apply(name,changes);TUT=v.tutorial;HTML=v.html;
+   try{structure(v.game);}catch(e){console.error(`FAIL: legitimate synchronous code refused — ${name}: ${String(e.message).split('\n')[0]}`);process.exit(1);}finally{TUT=TUT0;HTML=HTML0;}
+   console.log(`ACCEPTED ${name}`);np++;}
  }
- console.log(`PASS: AI boundary (no AI module state; Strategist only through TACTICIAN_API; no engine state outside worlds; world-only guards; ${r.s.sites} known sandbox sites with plain callbacks; no async code reachable from worlds; synchronous sandbox contract enforced and restored; real-match plans and choices read only ctx)${A['no-controls']?'':`; ${n}/${CONTROLS.length} negative controls detected`}`);
+ console.log(`PASS: AI boundary (no AI module state; Strategist only through TACTICIAN_API; no engine state outside worlds; world-only guards; ${r.s.sites} known sandbox sites with plain callbacks; fail-closed synchronous contract (async inventory, no async values, no name lookup channels, pinned kernel, only known synchronous call targets in world code); run-time sandbox contract enforced and restored; real-match plans and choices read only ctx)${A['no-controls']?'':`; ${n}/${CONTROLS.length} negative controls detected, ${np}/${POSITIVE.length} legitimate synchronous patterns accepted`}`);
 })();

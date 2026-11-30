@@ -830,13 +830,15 @@ function endOfTurnEffects(){
 // world cannot change the match or its RNG. The supported contract is synchronous only:
 //  - fn must be a plain synchronous function: async functions, generators and async generators are refused
 //    before the world is installed;
-//  - while any world is active, deferred work is refused: timers, microtasks and promise reactions throw, so
-//    nothing scheduled inside a world can run after it against the real state;
+//  - while any world is active, explicitly scheduled work is refused: timers, microtasks and promise reactions
+//    (then/catch/finally) throw. This does NOT stop a native `await`: its continuation is not scheduled through
+//    any of these APIs;
 //  - a thenable result is refused (after the restore);
 //  - a world is a plain hypothetical match: no tutorial hooks (NO_MATCH_HOOKS) and no view (NO_MATCH_VIEW);
-//  - the await continuation of an async function *called* inside fn cannot be intercepted at run time; no async
-//    code is reachable from the AI worlds of this code base (scripts/check-ai-boundary.cjs proves it statically;
-//    residual risk in docs/audit-004e/b4-ai-boundary.md).
+//  - no async function can start inside a world: scripts/check-ai-boundary.cjs enforces a fail-closed static
+//    contract over game.js, tutorial.js and index.html (reviewed async inventory, async functions never used as
+//    values, no lookup of functions by computed name or code from strings, this kernel pinned, only known
+//    synchronous call targets in code that can run in a world). See docs/audit-004e/b4-ai-boundary.md.
 // aiWorldDepth counts the active worlds; functions that read the world state or draw from its stream start
 // with aiWorldOnly() and cannot run against the real match.
 let aiWorldDepth=0;
