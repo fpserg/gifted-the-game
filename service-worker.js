@@ -1,11 +1,12 @@
-const CACHE_NAME = 'game-of-gifts-v10-nav-cache-guard';
+const CACHE_NAME = 'game-of-gifts-v11-l10n';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=tutorial-ring-fix1',
-  './game.js?v=approved-medallions-1',
+  './styles.css?v=l10n-1',
+  './game.js?v=l10n-1',
   './manifest.json',
-  './tutorial.js?v=approved-medallions-1',
+  './tutorial.js?v=l10n-1',
+  './locales/en.js?v=l10n-1',
   './assets/ui/splash-poster-v2.webp',
   './assets/ui/menu-game-v2.webp?v=approved-medallions-1',
   './assets/ui/menu-tutorial-v2.webp?v=approved-medallions-1',

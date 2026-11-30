@@ -1,4 +1,43 @@
 const HAS_DOM=typeof document!=='undefined';
+/* ================= ЯЗЫК (i18n, #77 L1a) ================= */
+// Russian is the source language: its strings stay in place next to stable ids and message keys, so the
+// Russian game is byte-identical. Every other language is a separate resource (locales/<code>.js registers
+// itself in GIFTED_LOCALES before this file); adding one needs no engine or screen change. Text never feeds
+// the rules, the RNG or the AI: they work on ids, and the Russian choice titles the AI reads stay as they are.
+// Language: the saved manual choice > the first supported device language > English; without any device
+// language (Node, test stubs) the source language. Detection never writes to storage.
+const LANG_KEY='gifted-lang';
+const LOCALES=typeof GIFTED_LOCALES==='object'&&GIFTED_LOCALES?GIFTED_LOCALES:{};
+const langSupported=code=>code==='ru'||(typeof code==='string'&&/^[a-z]{2,3}$/.test(code)&&!!LOCALES[code]&&typeof LOCALES[code].strings==='object');
+let LANG='ru',LOCALE=null;
+function detectLang(){
+ let saved=null;try{saved=typeof localStorage==='object'&&localStorage?localStorage.getItem(LANG_KEY):null;}catch{}
+ if(langSupported(saved))return saved;
+ const nav=typeof navigator==='object'&&navigator?navigator:null;
+ const device=nav?[...(Array.isArray(nav.languages)?nav.languages:[]),nav.language].filter(x=>typeof x==='string'&&x):[];
+ if(!device.length)return 'ru';
+ for(const tag of device){const code=tag.toLowerCase().split('-')[0];if(langSupported(code))return code;}
+ return langSupported('en')?'en':'ru';
+}
+function setLang(code,save){
+ if(!langSupported(code))return false;
+ LANG=code;LOCALE=code==='ru'?null:LOCALES[code];
+ if(save)try{localStorage.setItem(LANG_KEY,code);}catch{}
+ return true;
+}
+setLang(detectLang(),false);
+// tx(key, russian, params): the Russian text as written in place, or the current language's template with
+// {name} parameters filled in. A missing translation falls back to Russian (the completeness check forbids it).
+const fillText=(s,params)=>params?s.replace(/\{(\w+)\}/g,(m,k)=>params[k]===undefined?m:String(params[k])):s;
+function tx(key,ru,params){const s=LOCALE&&LOCALE.strings[key];return typeof s==='string'?fillText(s,params):ru;}
+// Names and texts of cards, locations and heroes by stable id.
+const textOf=(group,id,field,ru)=>{const g=LOCALE&&LOCALE[group],e=g&&g[id];return e&&typeof e[field]==='string'?e[field]:ru;};
+const cardName=d=>textOf('cards',d.id,'name',d.name);
+const cardText=d=>textOf('cards',d.id,'text',d.text);
+const locName=L=>textOf('locs',L.id,'name',L.name);
+const locText=L=>textOf('locs',L.id,'text',L.text);
+const facName=k=>textOf('factions',k,'name',FACTIONS[k].name);
+const facDesc=k=>textOf('factions',k,'desc',FACTIONS[k].desc);
 /* ================= ДАННЫЕ ================= */
 const FACTIONS={
  eng:{name:'Инженер',icon:'👩‍🔧',color:'#f59e0b',desc:'Артефакты и усиления: строй лавину бонусов в одной локации.'},
@@ -46,7 +85,7 @@ const CARDS=[
 // ---- Астромантка: адаптация, манипуляция + темп ----
 {id:'a1',f:'ast',name:'Звёздная пыль',cost:1,power:2,icon:'✨',text:'Классовая карта. При раскрытии: возьми карту.',onReveal:c=>draw(c.owner)},
 {id:'a2',f:'ast',name:'Чёрный кот',cost:1,power:2,icon:'🐈‍⬛',text:'Темповая карта. При раскрытии: следующая сыгранная тобой карта стоит на 1 меньше.',onReveal:c=>{G.discount[c.owner]=1;}},
-{id:'a3',f:'ast',name:'Гадалка',cost:2,power:2,icon:'🔮',text:'Классовая карта. При раскрытии: первая карта, сыгранная соперником на следующем ходу, стоит на 1 энергию больше.',onReveal:c=>{const f=other(c.owner);G.surcharge[f]=1;G.surchargeTurn[f]=G.turn+1;say('⛓ Первая карта соперника на следующем ходу стоит на +1 энергию');}},
+{id:'a3',f:'ast',name:'Гадалка',cost:2,power:2,icon:'🔮',text:'Классовая карта. При раскрытии: первая карта, сыгранная соперником на следующем ходу, стоит на 1 энергию больше.',onReveal:c=>{const f=other(c.owner);G.surcharge[f]=1;G.surchargeTurn[f]=G.turn+1;say(tx('log.surcharge','⛓ Первая карта соперника на следующем ходу стоит на +1 энергию'));}},
 {id:'a4',f:'ast',name:'Комета',cost:2,power:3,icon:'☄️',text:'Темповая карта. При раскрытии: +2 силы, если у тебя есть карта в другой локации.',onReveal:c=>{if(allRev(c.owner).some(t=>t!==c&&t.lane!==c.lane))buff(c,2);}},
 {id:'a5',f:'ast',name:'Лунная сова',cost:3,power:2,icon:'🦉',text:'Классовая карта. Если это не финальный ход, выбери открытую локацию: соперник не сможет выкладывать туда карты на следующем ходу.'},
 {id:'a6',f:'ast',name:'Астролябия',cost:3,power:3,icon:'🧭',text:'Темповая карта. В конце каждого хода: +1 силы себе.',endTurn:c=>buff(c,1)},
@@ -59,7 +98,7 @@ const CARDS=[
 // ---- Хранитель ----
 {id:'k1',f:'kee',name:'Карманник',cost:1,power:2,icon:'🤏',tag:'foe',text:'При раскрытии: −1 силы случайной вражеской карте здесь.',onReveal:c=>{const t=rndOf(foes(c));if(t)buff(t,-1);}},
 {id:'k2',f:'kee',name:'Тень',cost:1,power:1,icon:'👤',tag:'foe',text:'В конце хода: +1 силы, если здесь у врага больше карт, чем у тебя.',endTurn:c=>{if(foes(c).length>cardsIn(c.lane,c.owner).length)buff(c,1);}},
-{id:'k3',f:'kee',name:'Шпион',cost:2,power:2,icon:'🕵️',text:'При раскрытии: добавь в руку копию случайной карты из руки врага.',onReveal:c=>{const h=G.hand[other(c.owner)];if(h.length&&G.hand[c.owner].length<7){const s=rndOf(h);G.hand[c.owner].push(inst(s.def,c.owner));say(`Шпион скопировал «${c.owner==='p'?s.def.name:'?'}»`);}}},
+{id:'k3',f:'kee',name:'Шпион',cost:2,power:2,icon:'🕵️',text:'При раскрытии: добавь в руку копию случайной карты из руки врага.',onReveal:c=>{const h=G.hand[other(c.owner)];if(h.length&&G.hand[c.owner].length<7){const s=rndOf(h);G.hand[c.owner].push(inst(s.def,c.owner));say(tx('log.spy',`Шпион скопировал «${c.owner==='p'?s.def.name:'?'}»`,{card:c.owner==='p'?cardName(s.def):'?'}));}}},
 {id:'k4',f:'kee',name:'Ворон',cost:2,power:2,icon:'🪶',tag:'foe',text:'При раскрытии: −2 силы самой сильной вражеской карте здесь.',onReveal:c=>{const t=maxBy(foes(c));if(t)buff(t,-2);}},
 {id:'k5',f:'kee',name:'Маска',cost:3,power:3,icon:'🎭',text:'Постоянно: вражеские карты здесь −1.',ongoing:(s,t)=>t.owner!==s.owner&&t.lane===s.lane?-1:0},
 {id:'k6',f:'kee',name:'Капкан',cost:3,power:2,icon:'🪤',text:'При раскрытии: следующая вражеская карта, сыгранная здесь, получит −3.',onReveal:c=>{G.trap[c.lane][c.owner]=true;}},
@@ -141,7 +180,7 @@ function buff(c,n){if(!n||!c)return;c.buff+=n;c.flash={t:(n>0?'+':'')+n,up:n>0,a
 // destroyed. Keyed by the match state object, so every new match starts empty (GIFTED-004C).
 const AI_PUBLIC_HISTORY=new WeakMap();
 function publicHistory(){let h=AI_PUBLIC_HISTORY.get(G);if(!h){h={destroyed:{p:[],e:[]}};AI_PUBLIC_HISTORY.set(G,h);}return h;}
-function destroy(c){if(c.revealed&&c.lane>=0)publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id});const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(`💥 «${c.def.name}» уничтожена`);}
+function destroy(c){if(c.revealed&&c.lane>=0)publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id});const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(tx('log.destroyed',`💥 «${c.def.name}» уничтожена`,{card:cardName(c.def)}));}
 const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
 let logLines=[];
 function say(t){logLines.push(t);if(logLines.length>2)logLines.shift();}
@@ -152,7 +191,7 @@ function effCost(o,c){return Math.max(0,c.def.cost-(G.discount[o]?1:0)+surcharge
 function capOf(l,turn=G.turn){const L=loc(l);return L&&!locationRuleDisabled(l,turn)&&L.cap?L.cap:4;}
 function canPlay(o,l,turn=G.turn){if(G.blockedUntil[o][l]===turn)return false;const L=loc(l);if(L&&!locationRuleDisabled(l,turn)&&L.canPlay&&!L.canPlay(turn))return false;
  return G.board[l].filter(c=>c.owner===o).length<capOf(l,turn);}
-function moveCard(c,l){if(!c||c.lane<0||c.lane===l||!canPlay(c.owner,l))return false;const from=G.board[c.lane],i=from.indexOf(c);if(i<0)return false;from.splice(i,1);G.board[l].push(c);c.lane=l;say(`↔️ «${c.def.name}» перемещена в ${loc(l).name}`);return true;}
+function moveCard(c,l){if(!c||c.lane<0||c.lane===l||!canPlay(c.owner,l))return false;const from=G.board[c.lane],i=from.indexOf(c);if(i<0)return false;from.splice(i,1);G.board[l].push(c);c.lane=l;say(tx('log.moved',`↔️ «${c.def.name}» перемещена в ${loc(l).name}`,{card:cardName(c.def),loc:locName(loc(l))}));return true;}
 function place(o,c,l){
  if(matchHooks.beforePlace&&!matchHooks.beforePlace(o,c,l))return false;
  const cost=effCost(o,c);c.paid=cost;c.usedDisc=!!G.discount[o]&&c.def.cost>0;c.usedSurcharge=surchargeOf(o)>0;if(c.usedDisc)G.discount[o]=0;if(c.usedSurcharge)G.surcharge[o]=0;
@@ -755,12 +794,12 @@ function* astroSteps(c){
  if(id==='a5'&&G.turn<6){
   const lanes=[0,1,2].filter(l=>G.locRev[l]&&canPlay(foe,l,G.turn+1));
   const target=yield {kind:'lane',effect:id,title:'Лунная сова: выбери локацию для блока',options:lanes,owner:o,score:l=>astroLaneScore(l,o,'block')};
-  if(target!==null){G.blockedUntil[foe][target]=G.turn+1;say(`⛔ Соперник не сможет играть в ${loc(target).name} на следующем ходу`);}
+  if(target!==null){G.blockedUntil[foe][target]=G.turn+1;say(tx('log.blocked',`⛔ Соперник не сможет играть в ${loc(target).name} на следующем ходу`,{loc:locName(loc(target))}));}
  }
  if(id==='a7'&&G.turn<6){
   const lanes=[0,1,2].filter(l=>G.locRev[l]);
   const target=yield {kind:'lane',effect:id,title:'Галактика: выбери правило для отключения',options:lanes,owner:o,score:l=>astroLaneScore(l,o,'suppress')};
-  if(target!==null){G.locDisabledUntil[target]=G.turn+1;say(`⏸ Правило локации «${loc(target).name}» отключено на следующем ходу`);}
+  if(target!==null){G.locDisabledUntil[target]=G.turn+1;say(tx('log.suppressed',`⏸ Правило локации «${loc(target).name}» отключено на следующем ходу`,{loc:locName(loc(target))}));}
  }
  if(id==='a9'){
   for(const lane of [0,1,2].filter(l=>l!==c.lane)){
@@ -770,7 +809,7 @@ function* astroSteps(c){
     const diff=laneTotal(lane,o)-laneTotal(lane,foe);
     return -Math.abs(diff)+(diff<0?1:0)+(laneWinner(lane)===o?0.25:0);
    }};
-   if(target){buff(target,2);say(`🎡 «${target.def.name}» получила +2 силы`);}
+   if(target){buff(target,2);say(tx('log.wheel',`🎡 «${target.def.name}» получила +2 силы`,{card:cardName(target.def)}));}
   }
  }
  if(id==='a10'){
@@ -816,8 +855,8 @@ function revealOrder(first){
 }
 function revealCard(c){
  c.revealed=true;c.pending=false;c.revAt=now();
- say(`${c.owner==='p'?'Ты':'Враг'}: «${c.def.name}»`);
- const tr=G.trap[c.lane];if(tr[other(c.owner)]){tr[other(c.owner)]=false;buff(c,-3);say(`🪤 Капкан! «${c.def.name}» −3`);}
+ say(tx(c.owner==='p'?'log.reveal.p':'log.reveal.e',`${c.owner==='p'?'Ты':'Враг'}: «${c.def.name}»`,{card:cardName(c.def)}));
+ const tr=G.trap[c.lane];if(tr[other(c.owner)]){tr[other(c.owner)]=false;buff(c,-3);say(tx('log.trap',`🪤 Капкан! «${c.def.name}» −3`,{card:cardName(c.def)}));}
  const L=loc(c.lane);if(L&&!locationRuleDisabled(c.lane)&&L.onPlay)L.onPlay(c);
  if(c.def.onReveal&&c.lane>=0)c.def.onReveal(c);
 }
@@ -886,7 +925,7 @@ async function endTurn(){if(aiWorldRefusesAsync())return;
  const session=G;
  G.phase='reveal';G.sel=null;matchView.changed();
  const first=initiative();
- say(first==='p'?'Твои карты раскрываются первыми':'Карты врага раскрываются первыми');
+ say(first==='p'?tx('log.first.p','Твои карты раскрываются первыми'):tx('log.first.e','Карты врага раскрываются первыми'));
  for(const c of revealOrder(first)){
   if(c.lane<0)continue;
   revealCard(c);
@@ -920,11 +959,33 @@ function finish(){
 
 /* ================= ОТРИСОВКА ================= */
 const $=id=>HAS_DOM?document.getElementById(id):null;
+// Display-only language helpers (never reached from rules or AI worlds).
+function pluralForm(n){try{return new Intl.PluralRules(LANG).select(n);}catch{return n===1?'one':'other';}}
+function fmtNum(n){try{return new Intl.NumberFormat(LANG).format(n);}catch{return String(n);}}
+// txn(key, russian, n, params): a count message; the translation gives one template per plural category.
+function txn(key,ru,n,params){
+ const forms=LOCALE&&LOCALE.strings[key];
+ if(!forms||typeof forms!=='object')return ru;
+ const form=forms[pluralForm(n)];
+ return fillText(typeof form==='string'?form:forms.other,{...params,n:fmtNum(n)});
+}
+// Library text without the leading type tag ("Артефакт."/"Герой.", shown as a badge instead).
+function libraryText(d){const re=LOCALE&&LOCALE.tagPrefix?new RegExp(LOCALE.tagPrefix):/^(Артефакт|Герой)\.\s*/;return cardText(d).replace(re,'');}
+// Titles of the Astromancer choices: the engine keeps its Russian titles (the AI reads them), the screen
+// shows the current language. Keyed by the card effect; Wheel of Fortune names the location of its options.
+const CHOICE_TITLES={'Лунная сова: выбери локацию для блока':'choice.a5','Галактика: выбери правило для отключения':'choice.a7',
+ 'Астромантка: выбери карту':'choice.a10.pick','Астромантка: выбери карту соперника для сброса':'choice.a10.discard',
+ 'Сверхновая: выбери свою карту для перемещения':'choice.a12.card','Сверхновая: выбери новую локацию':'choice.a12.lane'};
+function choiceTitle(c){
+ if(!LOCALE)return c.title;
+ if(c.title.startsWith('Колесо судьбы: ')){const card=c.cards&&c.cards[0],L=card&&card.lane>=0?loc(card.lane):null;return L?tx('choice.a9',c.title,{loc:locName(L)}):c.title;}
+ return CHOICE_TITLES[c.title]?tx(CHOICE_TITLES[c.title],c.title):c.title;
+}
 function cardInfo(c){const F=FACTIONS[c.def.f];
- return `<b>${c.def.icon} ${c.def.name}</b><span class="tag" style="background:${F.color}33;color:${F.color}">${F.name}</span>
- <span class="tag" style="background:#2563eb33;color:#93b4ff">⚡${c.def.cost}</span><span class="tag" style="background:#ffffff1a">⚔ ${c.revealed?power(c):c.def.power}</span><br>${c.def.text}`;}
+ return `<b>${c.def.icon} ${cardName(c.def)}</b><span class="tag" style="background:${F.color}33;color:${F.color}">${facName(c.def.f)}</span>
+ <span class="tag" style="background:#2563eb33;color:#93b4ff">⚡${c.def.cost}</span><span class="tag" style="background:#ffffff1a">⚔ ${c.revealed?power(c):c.def.power}</span><br>${cardText(c.def)}`;}
 function miniCard(c){
- if(c.owner==='e'&&!c.revealed)return `<div class="mc back" data-uid="${c.uid}" aria-label="Закрытая карта"></div>`;
+ if(c.owner==='e'&&!c.revealed)return `<div class="mc back" data-uid="${c.uid}" aria-label="${tx('aria.hiddenCard','Закрытая карта')}"></div>`;
  const p=power(c),d=p-c.def.power;
  const fl=c.flash&&now()-c.flash.at<800?`<span class="fl ${c.flash.up?'up':'dn'}">${c.flash.t}</span>`:'';
  const pop=c.revAt&&now()-c.revAt<500?' pop':'';
@@ -936,10 +997,10 @@ function slots(l,o){const cs=G.board[l].filter(c=>c.owner===o);const cap=capOf(l
  return `<div class="slots">${h}</div>`;}
 function tableDeck(owner){
  const n=G.deck[owner].length;
- return '<div class="table-deck'+(n?'':' empty')+'" role="img" aria-label="Колода: '+n+' карт"><span>'+n+'</span></div>';
+ return '<div class="table-deck'+(n?'':' empty')+'" role="img" aria-label="'+txn('aria.deck','Колода: '+n+' карт',n)+'"><span>'+n+'</span></div>';
 }
 function tableReserves(){
- return '<div class="opponent-fan" role="img" aria-label="Рука соперника: '+G.hand.e.length+' карт">'+G.hand.e.map((_,i)=>'<i class="card-back" style="--i:'+i+';--n:'+G.hand.e.length+'"></i>').join('')+'</div>'+tableDeck('e');
+ return '<div class="opponent-fan" role="img" aria-label="'+txn('aria.oppHand','Рука соперника: '+G.hand.e.length+' карт',G.hand.e.length)+'">'+G.hand.e.map((_,i)=>'<i class="card-back" style="--i:'+i+';--n:'+G.hand.e.length+'"></i>').join('')+'</div>'+tableDeck('e');
 }
 /* ================= ПОРТ ОТОБРАЖЕНИЯ (UI) ================= */
 // The browser implementation of matchView (GIFTED-004E B2): redraw, result dialog, the human seat's choices.
@@ -950,20 +1011,20 @@ function finishAstroChoice(value){
 }
 function astroChoiceHtml(){
  if(!astroChoice)return '';
- const c=astroChoice,title=escapeHtml(c.title);
+ const c=astroChoice,title=escapeHtml(choiceTitle(c));
  let options='';
- if(c.kind==='list-card')options=`<div class="astro-inline-options">${c.cards.map((card,i)=>`<button class="astro-inline-option" data-i="${i}" type="button"><b>${card.def.icon||'✦'} ${escapeHtml(card.def.name)}</b><span>⚡ ${card.def.cost} · ⚔ ${card.def.power}</span><small>${escapeHtml(card.def.text||'Без эффекта.')}</small></button>`).join('')}</div>`;
- const prompt=c.kind==='board-card'?'Нажми на подсвеченную карту на столе.':c.kind==='lane'?'Нажми на одну из подсвеченных локаций.':'Выбери карту из списка.';
- return `<section class="astro-inline"><header><b>${title}</b><span>${prompt}</span></header>${options}${c.optional?'<button class="astro-skip" type="button">Оставить как есть</button>':''}</section>`;
+ if(c.kind==='list-card')options=`<div class="astro-inline-options">${c.cards.map((card,i)=>`<button class="astro-inline-option" data-i="${i}" type="button"><b>${card.def.icon||'✦'} ${escapeHtml(cardName(card.def))}</b><span>⚡ ${card.def.cost} · ⚔ ${card.def.power}</span><small>${escapeHtml(cardText(card.def)||tx('card.noEffect','Без эффекта.'))}</small></button>`).join('')}</div>`;
+ const prompt=c.kind==='board-card'?tx('choice.prompt.board','Нажми на подсвеченную карту на столе.'):c.kind==='lane'?tx('choice.prompt.lane','Нажми на одну из подсвеченных локаций.'):tx('choice.prompt.list','Выбери карту из списка.');
+ return `<section class="astro-inline"><header><b>${title}</b><span>${prompt}</span></header>${options}${c.optional?'<button class="astro-skip" type="button">'+tx('choice.skip','Оставить как есть')+'</button>':''}</section>`;
 }
 function escapeHtml(value){return String(value).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
 function showMatchResult({w,lanes,res},finishedSession,resultVersion){
  setTimeout(()=>{
   if(G!==finishedSession||resultViewVersion!==resultVersion||G.phase!=='over'||gameMode!=='normal')return;
-  const t=res==='p'?'Победа! 🏆':res==='e'?'Поражение':'Ничья';
-  openOv(`<h2>${t}</h2><p>Локации: ты ${w.p} — враг ${w.e}${w.p===w.e?' (решила общая сила)':''}</p>
-  <div class="res">${lanes.map(x=>`<div>${x.L.icon} ${x.L.name}<b style="color:${x.w==='p'?'var(--good)':x.w==='e'?'var(--bad)':'var(--mut)'}">${x.p} : ${x.e}</b></div>`).join('')}</div>
-  <div class="row"><button class="btn" id="again">Ещё партию</button><button class="btn sec" id="pick">Сменить героя</button><button class="btn sec" id="resultHome">Главное меню</button></div>`);
+  const t=res==='p'?tx('result.win','Победа! 🏆'):res==='e'?tx('result.loss','Поражение'):tx('result.draw','Ничья');
+  openOv(`<h2>${t}</h2><p>${tx('result.locs',`Локации: ты ${w.p} — враг ${w.e}`,{p:w.p,e:w.e})}${w.p===w.e?tx('result.tiebreak',' (решила общая сила)'):''}</p>
+  <div class="res">${lanes.map(x=>`<div>${x.L.icon} ${locName(x.L)}<b style="color:${x.w==='p'?'var(--good)':x.w==='e'?'var(--bad)':'var(--mut)'}">${x.p} : ${x.e}</b></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="again">${tx('result.again','Ещё партию')}</button><button class="btn sec" id="pick">${tx('result.pick','Сменить героя')}</button><button class="btn sec" id="resultHome">${tx('result.home','Главное меню')}</button></div>`);
   document.getElementById('again').onclick=()=>{closeOv();newGame(G.fac.p);};
   document.getElementById('pick').onclick=()=>heroPick();
   document.getElementById('resultHome').onclick=()=>{leaveMatch();tutorialActive=false;splashScreen();};
@@ -989,30 +1050,30 @@ function render(){
  const PF=FACTIONS[G.fac.p],EF=FACTIONS[G.fac.e];
  $('opponentReserve').innerHTML=tableReserves();
  $('playerDeck').innerHTML=tableDeck('p');
- $('eWho').innerHTML=`${avImg(G.fac.e)}<b>${EF.name}</b><span class="muted">рука ${G.hand.e.length} · колода ${G.deck.e.length}</span>`;
- $('pWho').innerHTML=`${avImg(G.fac.p)}<b>${PF.name}</b><span class="muted">колода ${G.deck.p.length}</span>`;
- $('turn').textContent=`Ход ${G.turn}/6`;
+ $('eWho').innerHTML=`${avImg(G.fac.e)}<b>${facName(G.fac.e)}</b><span class="muted">${tx('who.enemy',`рука ${G.hand.e.length} · колода ${G.deck.e.length}`,{hand:G.hand.e.length,deck:G.deck.e.length})}</span>`;
+ $('pWho').innerHTML=`${avImg(G.fac.p)}<b>${facName(G.fac.p)}</b><span class="muted">${tx('who.player',`колода ${G.deck.p.length}`,{deck:G.deck.p.length})}</span>`;
+ $('turn').textContent=tx('turn',`Ход ${G.turn}/6`,{turn:G.turn});
  const sel=G.sel&&G.hand.p.find(c=>c.uid===G.sel);
  let b='';
  for(let l=0;l<3;l++){
   const L=loc(l),wp=laneWinner(l),blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=L&&locationRuleDisabled(l);
   const astroLaneTarget=astroChoice&&astroChoice.kind==='lane'&&astroChoice.lanes.includes(l);
   const can=sel&&G.phase==='plan'&&canPlay('p',l)&&effCost('p',sel)<=G.turn-G.spent.p;
-  const status=blocked?'⛔ Ты не можешь играть здесь в этом ходу.':foeBlocked?'⛔ Соперник не может играть здесь в этом ходу.':suppressed?'⏸ Правило отключено на этот ход.':'';
+  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';
   b+=`<div class="lane${can?' can':''}${blocked?' locked':''}${astroLaneTarget?' astro-lane-target':''}" data-l="${l}">${slots(l,'e')}
    <div class="loc${L?'':' hidden'}${blocked?' blocked':''}${suppressed?' suppressed':''}" data-l="${l}" style="${L?`background:linear-gradient(#160f0950,#160f09bb),url(${IMG[LOCIMG[L.id]]}) center/cover`:''}"><div class="sc${wp==='e'?' win':''}">${laneTotal(l,'e')}</div>
-   <div class="ln">${L?L.name:'Неизведанная земля'}</div><div class="lt">${L?L.text+(status?'<br>'+status:''):'Откроется на ходу '+(l+1)}</div>
+   <div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div><div class="lt">${L?locText(L)+(status?'<br>'+status:''):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
    <div class="sc${wp==='p'?' win':''}">${laneTotal(l,'p')}</div></div>${slots(l,'p')}</div>`;}
  $('board').innerHTML=b;
  $('log').textContent=logLines.join(' · ');
  const left=G.turn-G.spent.p;
- $('energy').textContent=`Энергия ${left}/${G.turn}${surchargeOf('p')?' · +1 к следующей карте':''}`;
+ $('energy').textContent=tx('energy',`Энергия ${left}/${G.turn}`,{left,turn:G.turn})+(surchargeOf('p')?tx('energy.surcharge',' · +1 к следующей карте'):'');
  $('end').disabled=G.phase!=='plan';
- $('end').textContent=G.phase==='plan'?(G.turn===6?'Финальный ход':'Завершить ход'):'Раскрытие…';
+ $('end').textContent=G.phase==='plan'?(G.turn===6?tx('end.final','Финальный ход'):tx('end.turn','Завершить ход')):tx('end.reveal','Раскрытие…');
  $('hand').innerHTML=G.hand.p.map(c=>{const ec=effCost('p',c);
-  return `<div role="button" tabindex="0" aria-label="${c.def.name}, энергия ${ec}, сила ${c.def.power}" class="hc f-${c.def.f}${G.sel===c.uid?' sel':''}${ec>left?' dim':''}" data-uid="${c.uid}">${face(c.def)}<span class="cost${ec<c.def.cost?' cheap':ec>c.def.cost?' taxed':''}">${ec}</span><div class="nm">${c.def.name}</div><span class="pw">${c.def.power}</span></div>`;}).join('')||'<div style="color:var(--mut);font-size:12px;padding:30px 6px">Рука пуста</div>';
+  return `<div role="button" tabindex="0" aria-label="${tx('hand.aria',`${c.def.name}, энергия ${ec}, сила ${c.def.power}`,{name:cardName(c.def),cost:ec,power:c.def.power})}" class="hc f-${c.def.f}${G.sel===c.uid?' sel':''}${ec>left?' dim':''}" data-uid="${c.uid}">${face(c.def)}<span class="cost${ec<c.def.cost?' cheap':ec>c.def.cost?' taxed':''}">${ec}</span><div class="nm">${cardName(c.def)}</div><span class="pw">${c.def.power}</span></div>`;}).join('')||'<div style="color:var(--mut);font-size:12px;padding:30px 6px">'+tx('hand.empty','Рука пуста')+'</div>';
  const ic=G.info;
- $('info').innerHTML=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?'Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.':'Карты раскрываются…');
+ $('info').innerHTML=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?tx('info.plan','Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.'):tx('info.reveal','Карты раскрываются…'));
  renderCoach();
 }
 function findCard(uid){for(const l of G.board)for(const c of l)if(c.uid===uid)return c;return G.hand.p.find(c=>c.uid===uid);}
@@ -1029,17 +1090,17 @@ if(HAS_DOM){
   }
   const sel=G.sel&&G.hand.p.find(c=>c.uid===G.sel);
   if(sel&&l>=0&&G.phase==='plan'){
-   if(!canPlay('p',l)){G.info='Сюда сейчас нельзя сыграть карту.';render();return;}
-   if(effCost('p',sel)>G.turn-G.spent.p){G.info='Не хватает энергии ⚡';render();return;}
+   if(!canPlay('p',l)){G.info=tx('info.cantPlay','Сюда сейчас нельзя сыграть карту.');render();return;}
+   if(effCost('p',sel)>G.turn-G.spent.p){G.info=tx('info.noEnergy','Не хватает энергии ⚡');render();return;}
    place('p',sel,l);tutorialEvent('place');G.sel=null;G.info=cardInfo(sel);render();return;}
   if(mc){const c=findCard(+mc.dataset.uid);if(!c)return;
-   if(c.owner==='p'&&c.pending&&G.phase==='plan'){unplace(c);tutorialEvent('undo');G.info=`«${c.def.name}» возвращена в руку.`;render();return;}
-   G.info=(c.owner==='e'&&!c.revealed)?'Карта врага ещё не раскрыта.':cardInfo(c);render();return;}
-  const lc=e.target.closest('.loc');if(lc){const L=loc(+lc.dataset.l);G.info=L?`<b>${L.icon} ${L.name}</b><br>${L.text}`:'Локация откроется позже.';render();}
+   if(c.owner==='p'&&c.pending&&G.phase==='plan'){unplace(c);tutorialEvent('undo');G.info=tx('info.returned',`«${c.def.name}» возвращена в руку.`,{card:cardName(c.def)});render();return;}
+   G.info=(c.owner==='e'&&!c.revealed)?tx('info.enemyHidden','Карта врага ещё не раскрыта.'):cardInfo(c);render();return;}
+  const lc=e.target.closest('.loc');if(lc){const L=loc(+lc.dataset.l);G.info=L?`<b>${L.icon} ${locName(L)}</b><br>${locText(L)}`:tx('info.locLater','Локация откроется позже.');render();}
  });
  $('info').addEventListener('click',e=>{if(!astroChoice)return;const skip=e.target.closest('.astro-skip');if(skip&&astroChoice.optional){finishAstroChoice(null);return;}const option=e.target.closest('.astro-inline-option');if(option&&astroChoice.kind==='list-card'){const card=astroChoice.cards[+option.dataset.i];if(card)finishAstroChoice(card);}});
  $('end').onclick=()=>{tutorialEvent('end');G.info=null;endTurn();};
- $('menuBtn').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;openOv('<h2>Выйти в главное меню?</h2><p>Текущая партия будет прервана.</p><div class="row"><button class="btn" id="confirmGameHome">Выйти в меню</button><button class="btn sec" id="cancelGameHome">Продолжить игру</button></div>');$('confirmGameHome').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;leaveMatch();tutorialActive=false;tutorialStep=0;logLines=[];splashScreen();};$('cancelGameHome').onclick=closeOv;};
+ $('menuBtn').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;openOv('<h2>'+tx('menu.title','Выйти в главное меню?')+'</h2><p>'+tx('menu.body','Текущая партия будет прервана.')+'</p><div class="row"><button class="btn" id="confirmGameHome">'+tx('menu.leave','Выйти в меню')+'</button><button class="btn sec" id="cancelGameHome">'+tx('menu.stay','Продолжить игру')+'</button></div>');$('confirmGameHome').onclick=()=>{if(!G||gameMode!=='normal'||G.phase!=='plan')return;leaveMatch();tutorialActive=false;tutorialStep=0;logLines=[];splashScreen();};$('cancelGameHome').onclick=closeOv;};
  $('helpBtn').onclick=()=>{tutorialActive=true;tutorialStep=G&&G.board.some(l=>l.some(c=>c.owner==='p'&&c.pending))?2:0;render();};
  $('hand').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.hc')){e.preventDefault();e.target.closest('.hc').click();}});
  $('libBtn').onclick=()=>library(G?G.fac.p:'eng','game');
@@ -1048,14 +1109,14 @@ function openOv(h){$('ov').classList.remove('splash-overlay');$('ovbox').classLi
 function closeOv(){$('ov').classList.add('hide');}
 let libFrom='game';
 function library(tab,from){if(from)libFrom=from;
- const tabs=[...Object.entries(FACTIONS).map(([k,F])=>[k,F.icon+' '+F.name]),['loc','🗺️ Локации']];
+ const tabs=[...Object.entries(FACTIONS).map(([k,F])=>[k,F.icon+' '+facName(k)]),['loc',tx('lib.locTab','🗺️ Локации')]];
  let body;
- if(tab==='loc')body=LOCS.map(L=>`<div class="lc"><div class="li" style="background-image:url(${IMG[LOCIMG[L.id]]})"></div><div class="tx"><b>${L.name}</b><br>${L.text}</div></div>`).join('');
+ if(tab==='loc')body=LOCS.map(L=>`<div class="lc"><div class="li" style="background-image:url(${IMG[LOCIMG[L.id]]})"></div><div class="tx"><b>${locName(L)}</b><br>${locText(L)}</div></div>`).join('');
  else body=CARDS.filter(c=>c.f===tab).map(d=>`<div class="lc"><div class="hc f-${d.f}">${face(d)}<span class="cost">${d.cost}</span><span class="pw">${d.power}</span></div>
-  <div class="tx"><b>${d.icon} ${d.name}</b>${d.hero?'<span class="tg">герой</span>':''}${d.art?'<span class="tg">артефакт</span>':''}<br><span class="mu">⚡ ${d.cost} энергии · ⚔ ${d.power} силы</span><br>${d.text.replace(/^(Артефакт|Герой)\.\s*/,'')||'Без эффекта.'}</div></div>`).join('');
- openOv(`<div class="lhead"><h2>📖 Библиотека карт</h2><button class="x" id="libx">✕</button></div>
+  <div class="tx"><b>${d.icon} ${cardName(d)}</b>${d.hero?'<span class="tg">'+tx('lib.tag.hero','герой')+'</span>':''}${d.art?'<span class="tg">'+tx('lib.tag.art','артефакт')+'</span>':''}<br><span class="mu">${tx('lib.stats',`⚡ ${d.cost} энергии · ⚔ ${d.power} силы`,{cost:d.cost,power:d.power})}</span><br>${libraryText(d)||tx('card.noEffect','Без эффекта.')}</div></div>`).join('');
+ openOv(`<div class="lhead"><h2>${tx('lib.title','📖 Библиотека карт')}</h2><button class="x" id="libx">✕</button></div>
  <div class="tabs">${tabs.map(([k,n])=>`<button class="tab${k===tab?' on':''}" data-t="${k}">${n}</button>`).join('')}</div>
- <p>${tab==='loc'?'В каждой партии выпадают три случайные локации из девяти. Они открываются на ходах 1–3.':FACTIONS[tab].desc}</p>
+ <p>${tab==='loc'?tx('lib.locIntro','В каждой партии выпадают три случайные локации из девяти. Они открываются на ходах 1–3.'):facDesc(tab)}</p>
  <div class="lib">${body}</div>`);
  $('ov').scrollTop=0;
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>library(b.dataset.t));
@@ -1078,29 +1139,31 @@ function renderCoach(){
  document.querySelectorAll('.teach').forEach(e=>e.classList.remove('teach'));
  if(!tutorialActive||!G)return;
  let title,body,target;
- if(G.phase==='over'){title='Матч завершён';body='Сравни силу в трёх локациях. При равенстве числа выигранных локаций решает общая сила.';}
- else if(G.phase==='reveal'){title='Карты раскрываются';body='Первой раскрывает карты сторона с большей общей силой на поле, при равенстве — случайно. Срабатывают эффекты карт и локаций.';}
- else if(tutorialStep>=4){title=`Ход ${G.turn} из 6`;body='Энергия обновилась. Локации открываются на ходах 1–3. Забери большинство; на Кривой арене выигрывает меньшая сила.';target='board';}
- else if(!G.hand.p.some(c=>effCost('p',c)<=G.turn-G.spent.p)&&!G.board.some(l=>l.some(c=>c.owner==='p'&&c.pending))){title='Сейчас не хватает энергии';body='Можно пропустить ход. На следующем ходу энергии станет больше, и ты возьмёшь ещё карту.';target='end';}
- else if(tutorialStep===2){title='Попробуй вернуть карту';body='До раскрытия нажми на свою выложенную карту или потяни её вниз в руку. Энергия вернётся.';target='board';}
- else if(tutorialStep===3){title='Заверши подготовку';body='Сыграй карту снова. Когда всё готово, нажми «Завершить ход». Враг тоже готовит карты скрытно.';target='end';}
- else if(G.sel){title='Выбери локацию';body='Нажми на подсвеченную локацию. Можно также потянуть карту из руки вверх и отпустить над нужной локацией.';target='board';}
- else{title='Выбери карту';body='Синее число — стоимость, светлое — сила. Нажми на доступную карту в руке. Цель — выиграть больше локаций, чем соперник.';target='hand';}
+ if(G.phase==='over'){title=tx('coach.over.t','Матч завершён');body=tx('coach.over.b','Сравни силу в трёх локациях. При равенстве числа выигранных локаций решает общая сила.');}
+ else if(G.phase==='reveal'){title=tx('coach.reveal.t','Карты раскрываются');body=tx('coach.reveal.b','Первой раскрывает карты сторона с большей общей силой на поле, при равенстве — случайно. Срабатывают эффекты карт и локаций.');}
+ else if(tutorialStep>=4){title=tx('coach.turn.t',`Ход ${G.turn} из 6`,{turn:G.turn});body=tx('coach.turn.b','Энергия обновилась. Локации открываются на ходах 1–3. Забери большинство; на Кривой арене выигрывает меньшая сила.');target='board';}
+ else if(!G.hand.p.some(c=>effCost('p',c)<=G.turn-G.spent.p)&&!G.board.some(l=>l.some(c=>c.owner==='p'&&c.pending))){title=tx('coach.noEnergy.t','Сейчас не хватает энергии');body=tx('coach.noEnergy.b','Можно пропустить ход. На следующем ходу энергии станет больше, и ты возьмёшь ещё карту.');target='end';}
+ else if(tutorialStep===2){title=tx('coach.undo.t','Попробуй вернуть карту');body=tx('coach.undo.b','До раскрытия нажми на свою выложенную карту или потяни её вниз в руку. Энергия вернётся.');target='board';}
+ else if(tutorialStep===3){title=tx('coach.ready.t','Заверши подготовку');body=tx('coach.ready.b','Сыграй карту снова. Когда всё готово, нажми «Завершить ход». Враг тоже готовит карты скрытно.');target='end';}
+ else if(G.sel){title=tx('coach.lane.t','Выбери локацию');body=tx('coach.lane.b','Нажми на подсвеченную локацию. Можно также потянуть карту из руки вверх и отпустить над нужной локацией.');target='board';}
+ else{title=tx('coach.card.t','Выбери карту');body=tx('coach.card.b','Синее число — стоимость, светлое — сила. Нажми на доступную карту в руке. Цель — выиграть больше локаций, чем соперник.');target='hand';}
  if(target)$(target).classList.add('teach');
- el.innerHTML=`<div><small>ОБУЧЕНИЕ</small><b>${title}</b><p>${body}</p></div><button class="coach-close" aria-label="Завершить обучение">${G.phase==='over'?'Понятно':'Пропустить'}</button>`;
+ el.innerHTML=`<div><small>${tx('coach.label','ОБУЧЕНИЕ')}</small><b>${title}</b><p>${body}</p></div><button class="coach-close" aria-label="${tx('coach.closeAria','Завершить обучение')}">${G.phase==='over'?tx('coach.ok','Понятно'):tx('coach.skip','Пропустить')}</button>`;
  el.querySelector('button').onclick=finishTutorial;
 }
 function startMatch(training){gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}
 function splashScreen(){
  resultViewVersion++;
- openOv(`<section class="splash splash-poster" aria-label="Постер Game of Gifts">
- <img class="splash-poster-art" src="assets/ui/splash-poster-v2.webp" alt="Инженер заносит карту, Астромантка сидит за столом с колодой, Хранитель закрывает лицо веером карт">
- <nav class="splash-actions" aria-label="Главное меню">
- <button class="menu-action" id="splashPlay" type="button" aria-label="Игра"><span class="menu-action-fallback">ИГРА</span><img src="assets/ui/menu-game-v2.webp?v=approved-medallions-1" alt="" width="1254" height="1254"></button>
- <button class="menu-action" id="firstBattle" type="button" aria-label="Обучение"><span class="menu-action-fallback">ОБУЧЕНИЕ</span><img src="assets/ui/menu-tutorial-v2.webp?v=approved-medallions-1" alt="" width="1254" height="1254"></button>
- ${Tutorial.completed()?'':'<small class="menu-recommendation">Впервые здесь? Начни с обучения «Первая битва»</small>'}
+ const splash=`<section class="splash splash-poster" aria-label="${tx('splash.aria','Постер Game of Gifts')}">
+ <img class="splash-poster-art" src="assets/ui/splash-poster-v2.webp" alt="${tx('splash.alt','Инженер заносит карту, Астромантка сидит за столом с колодой, Хранитель закрывает лицо веером карт')}">
+ <nav class="splash-actions" aria-label="${tx('splash.nav','Главное меню')}">
+ <button class="menu-action" id="splashPlay" type="button" aria-label="${tx('splash.play','Игра')}"><span class="menu-action-fallback">ИГРА</span><img src="assets/ui/menu-game-v2.webp?v=approved-medallions-1" alt="" width="1254" height="1254"></button>
+ <button class="menu-action" id="firstBattle" type="button" aria-label="${tx('splash.tutorial','Обучение')}"><span class="menu-action-fallback">ОБУЧЕНИЕ</span><img src="assets/ui/menu-tutorial-v2.webp?v=approved-medallions-1" alt="" width="1254" height="1254"></button>
+ ${Tutorial.completed()?'':'<small class="menu-recommendation">'+tx('splash.recommend','Впервые здесь? Начни с обучения «Первая битва»')+'</small>'}
  </nav>
- </section>`);
+ </section>`;
+ // The medallions keep their approved art (L1b); in another language only their text fallback is translated.
+ openOv(LOCALE?splash.replace('<span class="menu-action-fallback">ИГРА</span>','<span class="menu-action-fallback">'+tx('splash.playFallback','ИГРА')+'</span>').replace('<span class="menu-action-fallback">ОБУЧЕНИЕ</span>','<span class="menu-action-fallback">'+tx('splash.tutorialFallback','ОБУЧЕНИЕ')+'</span>'):splash);
  $('ovbox').classList.add('splash-box');
  $('ov').classList.add('splash-overlay');
  document.querySelectorAll('.menu-action img').forEach(img=>{const btn=img.closest('.menu-action');const check=()=>btn.classList.toggle('art-loaded',img.complete&&img.naturalWidth>0);img.addEventListener('load',check);img.addEventListener('error',check);check();});
@@ -1109,9 +1172,9 @@ function splashScreen(){
 }
 function heroPick(){
  resultViewVersion++;
- openOv(`<div class="pick-heading"><small>GAME OF GIFTS</small><h2>Выбери своего героя</h2><p>Три стиля игры. Шесть ходов. Одна победа.</p></div>
- <div class="heroes">${Object.entries(FACTIONS).map(([k,F])=>`<button class="hero hero-card" data-f="${k}" aria-pressed="${k===pickedHero}" style="--hero-color:${F.color}"><img src="${IMG[AV[k]]}" alt=""><div class="hero-copy"><small>${k==='eng'?'СОЗИДАНИЕ':k==='ast'?'ЗВЁЗДНАЯ МАГИЯ':'ТЕНЕВОЙ КОНТРОЛЬ'}</small><b>${F.name}</b><span>${F.desc}</span><em>${k===pickedHero?'Выбран':'Выбрать'}</em></div></button>`).join('')}</div>
- <div class="pick-actions"><button class="btn" id="startMatch">В бой · ${FACTIONS[pickedHero].name}</button><button class="btn sec" id="pickLib">Все карты</button><button class="btn sec" id="pickHome">Главное меню</button></div><p class="pick-rule">Выиграй большинство локаций. При равенстве решает общая сила.</p>`);
+ openOv(`<div class="pick-heading"><small>GAME OF GIFTS</small><h2>${tx('pick.title','Выбери своего героя')}</h2><p>${tx('pick.sub','Три стиля игры. Шесть ходов. Одна победа.')}</p></div>
+ <div class="heroes">${Object.entries(FACTIONS).map(([k,F])=>`<button class="hero hero-card" data-f="${k}" aria-pressed="${k===pickedHero}" style="--hero-color:${F.color}"><img src="${IMG[AV[k]]}" alt=""><div class="hero-copy"><small>${k==='eng'?tx('pick.style.eng','СОЗИДАНИЕ'):k==='ast'?tx('pick.style.ast','ЗВЁЗДНАЯ МАГИЯ'):tx('pick.style.kee','ТЕНЕВОЙ КОНТРОЛЬ')}</small><b>${facName(k)}</b><span>${facDesc(k)}</span><em>${k===pickedHero?tx('pick.selected','Выбран'):tx('pick.choose','Выбрать')}</em></div></button>`).join('')}</div>
+ <div class="pick-actions"><button class="btn" id="startMatch">${tx('pick.start',`В бой · ${FACTIONS[pickedHero].name}`,{hero:facName(pickedHero)})}</button><button class="btn sec" id="pickLib">${tx('pick.lib','Все карты')}</button><button class="btn sec" id="pickHome">${tx('pick.home','Главное меню')}</button></div><p class="pick-rule">${tx('pick.rule','Выиграй большинство локаций. При равенстве решает общая сила.')}</p>`);
  $('ovbox').classList.add('hero-box');
  document.querySelectorAll('.hero').forEach(b=>b.onclick=()=>{pickedHero=b.dataset.f;heroPick();});
  $('startMatch').onclick=()=>startMatch(false);
@@ -1150,12 +1213,39 @@ function installGestures(){
   if(drag.ghost){
    suppressClickUntil=Date.now()+500;
    const c=drag.c,target=document.elementFromPoint(e.clientX,e.clientY),lane=target&&target.closest('.lane');
-   if(G.phase==='plan'&&c.lane<0&&lane){const l=+lane.dataset.l;if(canPlay('p',l)&&effCost('p',c)<=G.turn-G.spent.p){place('p',c,l);tutorialEvent('place');G.sel=null;G.info=cardInfo(c);}else G.info='Сюда нельзя сыграть карту: проверь энергию и свободные места.';}
-   else if(G.phase==='plan'&&c.pending&&target&&target.closest('#hand')){unplace(c);tutorialEvent('undo');G.info='Карта возвращена в руку.';}
+   if(G.phase==='plan'&&c.lane<0&&lane){const l=+lane.dataset.l;if(canPlay('p',l)&&effCost('p',c)<=G.turn-G.spent.p){place('p',c,l);tutorialEvent('place');G.sel=null;G.info=cardInfo(c);}else G.info=tx('info.dropFail','Сюда нельзя сыграть карту: проверь энергию и свободные места.');}
+   else if(G.phase==='plan'&&c.pending&&target&&target.closest('#hand')){unplace(c);tutorialEvent('undo');G.info=tx('info.dropReturned','Карта возвращена в руку.');}
    clear();render();
   }else clear();
  });
  window.addEventListener('pointercancel',clear);window.addEventListener('blur',clear);
 }
+/* ================= НАСТРОЙКИ: ЯЗЫК ================= */
+// index.html is written in Russian; in another language its static texts follow. In Russian nothing is touched.
+function applyStaticTexts(){
+ if(!HAS_DOM||typeof document.querySelector!=='function')return;
+ const q=sel=>document.querySelector(sel),set=(sel,text)=>{const e=q(sel);if(e)e.textContent=text;};
+ if(document.documentElement)document.documentElement.lang=LANG;
+ set('#menuBtn',tx('static.menu','Меню'));set('#libBtn',tx('static.cards','Карты'));
+ const help=q('#helpBtn');if(help)help.setAttribute('aria-label',tx('static.helpAria','Обучение'));
+ if(!G)set('#end',tx('end.turn','Завершить ход'));
+ const lb=q('#langBtn');if(lb){lb.setAttribute('aria-label',tx('settings.btnAria','Настройки и язык'));set('#langBtn .lang-code',LANG.toUpperCase());}
+}
+// A minimal settings screen with the language choice, reachable before the match (splash and hero choice).
+let settingsFrom='splash';
+function openSettings(){settingsFrom=$('ovbox').classList.contains('hero-box')?'pick':'splash';renderSettings();}
+function renderSettings(){
+ resultViewVersion++;
+ const langs=['ru',...Object.keys(LOCALES).filter(c=>c!=='ru'&&langSupported(c))];
+ const label=c=>c==='ru'?'Русский':String(LOCALES[c].label||c);
+ const name=tx('settings.lang','Язык');
+ openOv(`<div class="settings"><h2>${tx('settings.title','⚙️ Настройки')}</h2><p class="settings-label">${name}${name==='Language'?'':' · Language'}</p>
+ <div class="lang-options" role="group" aria-label="${name}">${langs.map(c=>`<button class="btn lang-option${c===LANG?' on':''}" type="button" data-lang="${c}" lang="${c}" aria-pressed="${c===LANG}">${escapeHtml(label(c))}</button>`).join('')}</div>
+ <button class="btn sec" id="settingsBack" type="button">${tx('settings.back','Назад')}</button></div>`);
+ document.querySelectorAll('.lang-option').forEach(b=>b.onclick=()=>{if(setLang(b.dataset.lang,true)){applyStaticTexts();renderSettings();}});
+ $('settingsBack').onclick=()=>{if(settingsFrom==='pick')heroPick();else splashScreen();};
+}
+if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
+if(HAS_DOM&&LOCALE)applyStaticTexts();
 if(HAS_DOM){installGestures();splashScreen();}
 
