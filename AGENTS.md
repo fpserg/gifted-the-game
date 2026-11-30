@@ -19,6 +19,7 @@
 - Keep changes focused. Do not include unrelated edits or generated secrets.
 - Infrastructure files (`.github/workflows/**`, `.github/CODEOWNERS`, `AGENTS.md`, and autonomy-policy docs) require Product Owner review and must never be auto-merged.
 - A Builder cannot approve or merge its own work. Follow docs/ORCHESTRATOR_POLICY.md for independent inspection recorded against the current SHA, required checks, authorization and repository protections. Formal GitHub approval by a second account is not required under the Alpha policy.
+- Inspector is a role, not a vendor or model: the Architect assigns one independent Inspector from the pool (docs/ORCHESTRATOR_POLICY.md, "Пул инспекторов", Issue #80). A Builder session or its continuation never inspects its own work, even on another model; a different model alone does not prove independence. Missing evidence is reported as BLOCKED / INSUFFICIENT EVIDENCE / NOT RUN, never replaced by self-assessment.
 - Do not merge Level 1/2 work or make product decisions on behalf of the Architect/Product Owner.
 
 ## Report format
