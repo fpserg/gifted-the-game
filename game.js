@@ -285,8 +285,11 @@ function tacticianState(obs){
  const card=(id,owner,x={})=>({uid:x.uid??fake--,def:id==='?'?AI_UNKNOWN_CARD:CARDS.find(d=>d.id===id),owner,lane:x.lane??-1,buff:x.buff||0,
   revealed:!!x.revealed,pending:!!x.pending,paid:0,usedDisc:false,usedSurcharge:false,flash:null});
  const ph=(n,owner)=>Array.from({length:n},()=>card('?',owner));
+ // Buff of an own card from its observed power. In a Strategist world a modelled side may hold an unknown card
+ // ('?', AI_UNKNOWN_CARD, power 0): its buff is 0 (#63; it used to throw and force the Strategist fallback).
+ const buffOf=c=>c.id==='?'?0:c.power-CARDS.find(d=>d.id===c.id).power;
  const st={turn:T,fac:{p:null,e:null},phase:'plan',sel:null,info:null,busy:false,board:[[],[],[]],
-  hand:{[o]:obs.me.hand.map(h=>card(h.id,o,{uid:h.uid,buff:h.power-CARDS.find(d=>d.id===h.id).power})),[f]:ph(obs.foe.handCount,f)},
+  hand:{[o]:obs.me.hand.map(h=>card(h.id,o,{uid:h.uid,buff:buffOf(h)})),[f]:ph(obs.foe.handCount,f)},
   deck:{[o]:ph(obs.me.deckCount,o),[f]:ph(obs.foe.deckCount,f)},discard:{p:[],e:[]},
   locs:obs.lanes.map(l=>l.location?LOCS.find(x=>x.id===l.location):AI_UNKNOWN_LOC),locRev:obs.lanes.map(l=>!!l.location),
   spent:{[o]:T-obs.energy,[f]:0},discount:{[o]:obs.me.discount,[f]:obs.foe.discount},
@@ -295,7 +298,7 @@ function tacticianState(obs){
   locDisabledUntil:obs.lanes.map(l=>l.ruleDisabled?T:0),trap:obs.lanes.map(l=>({[o]:l.trap.me,[f]:l.trap.foe}))};
  for(const l of obs.lanes){
   for(const c of l.revealed)st.board[l.lane].push(card(c.id,c.owner==='me'?o:f,{uid:c.uid,lane:l.lane,buff:c.buff,revealed:true}));
-  for(const c of l.myPending)st.board[l.lane].push(card(c.id,o,{uid:c.uid,lane:l.lane,buff:c.power-CARDS.find(d=>d.id===c.id).power,pending:true}));
+  for(const c of l.myPending)st.board[l.lane].push(card(c.id,o,{uid:c.uid,lane:l.lane,buff:buffOf(c),pending:true}));
  }
  return st;
 }
