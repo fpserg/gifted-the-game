@@ -26,7 +26,8 @@
 // binary, exit code and stderr of a wrapper without its binary, no DevTools endpoint, no websocket). After a
 // successful start every DevTools call is bounded by --cdp-timeout-ms (30 s) and the run by --max-ms (20 min): a
 // timeout there is an incomplete run, FAIL, exit 1. A run that did not finish is never a PASS and never a detected
-// defect of a negative control. --preflight-only: only the browser preflight. --launch-controls: controls of that
+// defect of a negative control. --preflight-only: only the browser preflight. --label-controls: the caption visibility
+// rule on 16 direct cases in the browser (positive and negative). --launch-controls: controls of that
 // diagnosis with fake broken browsers (bounded time, exit code, message, no leftover processes) and a working one.
 'use strict';
 const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),crypto=require('crypto'),{spawn,execFileSync}=require('child_process');
@@ -80,6 +81,10 @@ const CONTROLS=[
  ['the L1b art named by the L1a URL (no unique version)',{file:'styles.css',from:'#splashPlay{--menu-art:url("assets/ui/menu-game-l1b.webp?v=l1b-1");}',to:'#splashPlay{--menu-art:url("assets/ui/menu-game-v2.webp?v=approved-medallions-1");}'}],
  ['the label hidden over the art',{file:'styles.css',from:'.menu-action.art-ready .menu-action-fallback,.menu-action#firstBattle.art-ready .menu-action-fallback{visibility:visible;',to:'.menu-action.art-ready .menu-action-fallback,.menu-action#firstBattle.art-ready .menu-action-fallback{visibility:hidden;'}],
  ['the L1b art replaces the L1a file at the old URL',{copy:[['assets/ui/menu-game-l1b.webp','assets/ui/menu-game-v2.webp'],['assets/ui/menu-tutorial-l1b.webp','assets/ui/menu-tutorial-v2.webp']]}],
+
+ ['the label colour transparent: rgba(255,224,138,0) (RGB not zero)',{file:'styles.css',from:'background:radial-gradient(closest-side,#000b,#0007 62%,#0000);color:#ffe08a;',to:'background:radial-gradient(closest-side,#000b,#0007 62%,#0000);color:rgba(255,224,138,0);'}],
+ ['the label text fill transparent',{file:'styles.css',from:'background:radial-gradient(closest-side,#000b,#0007 62%,#0000);color:#ffe08a;',to:'background:radial-gradient(closest-side,#000b,#0007 62%,#0000);color:#ffe08a;-webkit-text-fill-color:transparent;'}],
+ ['the label hidden by an ancestor opacity',{file:'styles.css',from:'.menu-action{container-type:inline-size;}',to:'.menu-action{container-type:inline-size;}.splash-actions{opacity:0;}'}],
 ];
 if(process.argv.includes('--controls')){
  const rows=[];const base=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-controls-'));
@@ -207,7 +212,32 @@ const REFS_JS=`(async()=>{const thumb=src=>new Promise(res=>{const im=new Image(
  const out={};for(const k of ['old-game','old-tutorial','new-game','new-tutorial']){const im=await thumb('/__ref/'+k+'?'+Math.random());if(!im)throw Error('reference '+k);
   const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);out[k]=[...g.getImageData(0,0,24,24).data];}return out;})()`;
 let REFS=null;
+// Visibility of the HTML caption (MINOR-1 of the PR #84 inspection, Issue #77 comment 7316243025). Visible only if:
+// non-empty text, a non-empty box, computed visibility 'visible' (inheritance from ancestors is already in the
+// computed value; a child with an explicit 'visible' is painted under a hidden ancestor), no 'display:none' on the
+// element or an ancestor, effective opacity (product over the element and all ancestors) above 0.05, and a text
+// colour whose alpha is above 0.05 for both 'color' and '-webkit-text-fill-color' (any rgb()/rgba()/hsl()/color()
+// form, e.g. rgba(255, 224, 138, 0) is invisible although its RGB is not zero).
+const LABEL_VISIBLE=`function labelVisible(el){
+ const no=why=>({visible:false,why});
+ if(!el||!el.isConnected)return no('missing');
+ if(!(el.textContent||'').trim())return no('empty text');
+ const r=el.getBoundingClientRect();if(!(r.width>0&&r.height>0))return no('no box');
+ const s=getComputedStyle(el);
+ if(s.visibility!=='visible')return no('visibility '+s.visibility);
+ const part=v=>{v=String(v).trim();return v.endsWith('%')?parseFloat(v)/100:parseFloat(v);};
+ const alpha=c=>{c=String(c||'').trim();if(!c||c==='transparent')return 0;const m=/^[a-z-]+\\((.*)\\)$/i.exec(c);if(!m)return 1;
+  const body=m[1];if(body.includes('/'))return part(body.split('/').pop());const p=body.split(',');return p.length===4?part(p[3]):1;};
+ const fill=s.getPropertyValue('-webkit-text-fill-color');
+ const a=Math.min(alpha(s.color),fill?alpha(fill):1);
+ if(!(a>0.05))return no('text colour alpha '+a+' ('+s.color+(fill?' / fill '+fill:'')+')');
+ let op=1;
+ for(let n=el;n&&n.nodeType===1;n=n.parentElement){const cs=getComputedStyle(n);if(cs.display==='none')return no('display:none on '+n.tagName.toLowerCase()+(n.id?'#'+n.id:''));op*=+cs.opacity;}
+ if(!(op>0.05))return no('effective opacity '+op);
+ return {visible:true,why:'alpha '+a+', opacity '+op};
+}`;
 const COUNT=()=>`(async()=>{
+ ${LABEL_VISIBLE}
  const thumb=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
  const px=im=>{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);return g.getImageData(0,0,24,24).data;};
  const mse=(a,b)=>{let s=0,n=0;for(let i=0;i<a.length;i+=4){const w=Math.min(a[i+3],b[i+3])/255;for(let k=0;k<3;k++){s+=w*(a[i+k]-b[i+k])**2;}n+=w*3;}return n?s/n:1e9;};
@@ -217,7 +247,7 @@ const COUNT=()=>`(async()=>{
   const kind=btn.id==='splashPlay'?'game':'tutorial',row={id:btn.id,classes:btn.className,layers:[]};
   const lab=btn.querySelector('.menu-action-fallback'),ls=lab&&getComputedStyle(lab);
   row.label=lab?lab.textContent:'';
-  row.labelVisible=!!(lab&&ls.display!=='none'&&ls.visibility==='visible'&&+ls.opacity>0&&ls.color!=='rgba(0, 0, 0, 0)'&&lab.getBoundingClientRect().width>0&&lab.textContent.trim());
+  const lv=labelVisible(lab);row.labelVisible=lv.visible;row.labelWhy=lv.why;
   const classify=im=>{if(!im||!im.naturalWidth)return 'none';const p=px(im),o=mse(p,refs['old-'+kind]),n=mse(p,refs['new-'+kind]);return o<n*0.6?'L1a-with-word':n<o*0.6?'L1b-blank':'unknown('+Math.round(o)+'/'+Math.round(n)+')';};
   for(const img of btn.querySelectorAll('img')){const s=getComputedStyle(img);const shown=s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0.05&&img.complete&&img.naturalWidth>0;
    row.layers.push({layer:'img '+img.getAttribute('src'),shown,art:shown?classify(img):'hidden'});}
@@ -234,7 +264,7 @@ async function measure(b,scenario,step,expectArt){
  const rows=await b.ev(COUNT());
  for(const r of rows){
   const ok=r.captions===1&&!r.unknown&&(!expectArt||r.layers.some(l=>l.shown&&l.art===expectArt));
-  results.push({scenario,step,id:r.id,ok,captions:r.captions,label:r.labelVisible?r.label:'(hidden)',art:r.layers.filter(l=>l.shown).map(l=>l.art).join('+')||'none',detail:r.layers.map(l=>`${l.layer}: ${l.art}`).join('; ')});
+  results.push({scenario,step,id:r.id,ok,captions:r.captions,label:r.labelVisible?r.label:'(hidden)',art:r.layers.filter(l=>l.shown).map(l=>l.art).join('+')||'none',detail:`label: ${r.labelVisible?'visible':'hidden'} (${r.labelWhy}); `+r.layers.map(l=>`${l.layer}: ${l.art}`).join('; ')});
  }
  if(rows.length!==2)results.push({scenario,step,id:'-',ok:false,captions:'-',label:'-',art:'-',detail:'expected 2 medallion buttons, found '+rows.length});
 }
@@ -264,6 +294,39 @@ const listen=()=>new Promise(r=>{server.listen(port||0,'127.0.0.1',()=>{port=ser
 (async()=>{
  await preflight();
  if(args.includes('--preflight-only')){console.log(`BROWSER OK: ${CHROME} (${CHROME_VERSION})`);process.exit(0);}
+ if(args.includes('--label-controls')){
+  // Direct controls of labelVisible() in the real browser: every case must be classified as expected.
+  const CASES=[
+   ['positive: the L1b caption colour','<span class="t" style="color:#ffe08a">ИГРА</span>',true],
+   ['positive: half-transparent colour','<span class="t" style="color:rgba(255,224,138,.5)">PLAY</span>',true],
+   ['rgba(255,224,138,0): RGB not zero, alpha 0','<span class="t" style="color:rgba(255,224,138,0)">ИГРА</span>',false],
+   ['rgb(255 224 138 / 0%) (modern syntax)','<span class="t" style="color:rgb(255 224 138 / 0%)">ИГРА</span>',false],
+   ['hsla(45,100%,77%,0)','<span class="t" style="color:hsla(45,100%,77%,0)">ИГРА</span>',false],
+   ['color: transparent','<span class="t" style="color:transparent">ИГРА</span>',false],
+   ['-webkit-text-fill-color: transparent','<span class="t" style="color:#ffe08a;-webkit-text-fill-color:transparent">ИГРА</span>',false],
+   ['own opacity 0','<span class="t" style="color:#ffe08a;opacity:0">ИГРА</span>',false],
+   ['ancestor opacity 0','<div style="opacity:0"><button><span class="t" style="color:#ffe08a">ИГРА</span></button></div>',false],
+   ['ancestor opacity 0.2 × own 0.2 (effective 0.04)','<div style="opacity:.2"><span class="t" style="color:#ffe08a;opacity:.2">ИГРА</span></div>',false],
+   ['ancestor visibility hidden (inherited)','<div style="visibility:hidden"><span class="t" style="color:#ffe08a">ИГРА</span></div>',false],
+   ['positive: ancestor visibility hidden, caption visibility visible (painted by CSS)','<div style="visibility:hidden"><span class="t" style="color:#ffe08a;visibility:visible">ИГРА</span></div>',true],
+   ['own visibility hidden','<span class="t" style="color:#ffe08a;visibility:hidden">ИГРА</span>',false],
+   ['ancestor display none','<div style="display:none"><span class="t" style="color:#ffe08a">ИГРА</span></div>',false],
+   ['empty text','<span class="t" style="color:#ffe08a;display:inline-block;width:40px;height:10px"> </span>',false],
+   ['zero box','<span class="t" style="color:#ffe08a;display:inline-block;width:0;height:0;overflow:hidden">ИГРА</span>',false],
+  ];
+  const b=await launch(CHROME,tmp);const rows=[];
+  try{
+   for(const [name,html,want] of CASES){
+    const r=await withTimeout(b.send('Runtime.evaluate',{expression:`(()=>{${LABEL_VISIBLE};document.body.innerHTML=${JSON.stringify(html)};return labelVisible(document.querySelector('.t'));})()`,returnByValue:true}),CDP_MS,'label case');
+    const v=r.result.value;rows.push([name,v.visible===want?'OK':'FAIL',`${v.visible?'visible':'hidden'} (${v.why}), expected ${want?'visible':'hidden'}`]);
+   }
+  }finally{b.close();}
+  await sleep(300);try{fs.rmSync(tmp,{recursive:true,force:true,maxRetries:10,retryDelay:200});}catch{}
+  console.log('| Label case | Result | Observed |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2]} |`);
+  const bad=rows.filter(r=>r[1]!=='OK');
+  if(bad.length){console.error(`FAIL: ${bad.length} label visibility case(s) misclassified`);process.exit(1);}
+  console.log(`PASS: ${rows.length} label visibility cases (${CASES.filter(c=>c[2]).length} positive, ${CASES.filter(c=>!c[2]).length} negative) in ${CHROME_VERSION}`);process.exit(0);
+ }
  const watchdog=setTimeout(()=>{console.error(`FAIL: incomplete run, exceeded ${MAX_MS} ms (browser ${CHROME}); not a PASS`);process.exit(1);},MAX_MS);watchdog.unref();
  await listen();
  for(const [name,fn] of Object.entries(S)){try{await fn();}catch(e){results.push({scenario:name,step:'error',id:'-',ok:false,infra:true,captions:'-',label:'-',art:'-',detail:e.message});if(!server.listening)await listen();}}
