@@ -1,0 +1,29 @@
+== 390x844 pr-ru 35 en 35 main 34 fatal None None None
+  sequence ru==main True  ru==en True
+  results ru/en/main ['e'] ['e'] ['e']
+  RU PR vs main identical screenshots 25 / 34
+   differs ('splash', (3, 0, 780, 1597))
+   differs ('hero-pick', (578, 0, 780, 149))
+   differs ('hero-pick-bottom', (578, 0, 780, 149))
+   differs ('choice-lane', (19, 679, 265, 927))
+   differs ('choice-card', (264, 216, 765, 814))
+   differs ('lesson-review-1', (66, 216, 106, 672))
+   differs ('lesson-review-2', (64, 215, 355, 672))
+   differs ('lesson-review-6', (314, 637, 357, 672))
+   differs ('splash-after-lesson', (578, 0, 780, 149))
+== 360x740 pr-ru 35 en 35 main 34 fatal None None None
+  sequence ru==main True  ru==en True
+  results ru/en/main ['e'] ['e'] ['e']
+  RU PR vs main identical screenshots 26 / 34
+   differs ('splash', (0, 0, 720, 1389))
+   differs ('hero-pick', (518, 0, 720, 149))
+   differs ('hero-pick-bottom', (518, 0, 720, 149))
+   differs ('match-turn4-before-end', (469, 187, 605, 333))
+   differs ('choice-card', (235, 215, 706, 813))
+   differs ('choice-lane', (38, 231, 690, 1448))
+   differs ('lesson-review-6', (85, 51, 603, 574))
+   differs ('splash-after-lesson', (518, 0, 720, 149))
+   EN vs RU lesson-turn1 | page taller in EN 842->845
+   EN vs RU lesson-review-2 | page taller in EN 874->877
+   EN vs RU lesson-review-6 | hand off-screen only in EN (ru bottom 739, en 755, H 740)
+   EN vs RU lesson-final | hand off-screen only in EN (ru bottom 739, en 755, H 740)

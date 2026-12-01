@@ -1,0 +1,157 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T04:57:18.017Z",
+ "walks": [],
+ "lang": [],
+ "pwa": {
+  "vp": "390x844",
+  "controlled": true,
+  "secure": true,
+  "caches": [
+   "game-of-gifts-v11-l10n"
+  ],
+  "cachedShell": [
+   "/",
+   "/styles.css?v=l10n-1",
+   "/game.js?v=l10n-1",
+   "/manifest.json",
+   "/tutorial.js?v=l10n-1",
+   "/locales/en.js?v=l10n-1",
+   "/assets/ui/splash-poster-v2.webp",
+   "/assets/ui/card-back.webp",
+   "/assets/ui/table.webp",
+   "/assets/icons/icon-192.png",
+   "/assets/icons/icon-512.png",
+   "/assets/icons/apple-touch-icon.png",
+   "/assets/icons/favicon-32.png",
+   "/assets/cards/e1.webp",
+   "/assets/cards/e2.webp",
+   "/assets/cards/e3.webp",
+   "/assets/cards/e4.webp",
+   "/assets/cards/e5.webp",
+   "/assets/cards/e6.webp",
+   "/assets/cards/e7.webp",
+   "/assets/cards/e8.webp",
+   "/assets/cards/e9.webp",
+   "/assets/cards/e10.webp",
+   "/assets/cards/e11.webp",
+   "/assets/cards/e12.webp",
+   "/assets/cards/a1.webp",
+   "/assets/cards/a2.webp",
+   "/assets/cards/a3.webp",
+   "/assets/cards/a4.webp",
+   "/assets/cards/a5.webp",
+   "/assets/cards/a6.webp",
+   "/assets/cards/a7.webp",
+   "/assets/cards/a8.webp",
+   "/assets/cards/a9.webp",
+   "/assets/cards/a10.webp",
+   "/assets/cards/a11.webp",
+   "/assets/cards/a12.webp",
+   "/assets/cards/k1.webp",
+   "/assets/cards/k2.webp",
+   "/assets/cards/k3.webp",
+   "/assets/cards/k4.webp",
+   "/assets/cards/k5.webp",
+   "/assets/cards/k6.webp",
+   "/assets/cards/k7.webp",
+   "/assets/cards/k8.webp",
+   "/assets/cards/k9.webp",
+   "/assets/cards/k10.webp",
+   "/assets/cards/k11.webp",
+   "/assets/cards/k12.webp",
+   "/assets/locations/loc_arena.webp",
+   "/assets/locations/loc_fog.webp",
+   "/assets/locations/loc_forge.webp",
+   "/assets/locations/loc_library.webp",
+   "/assets/locations/loc_observatory.webp",
+   "/assets/locations/loc_tower.webp",
+   "/assets/locations/loc_treasury.webp",
+   "/assets/locations/loc_waste.webp",
+   "/assets/locations/loc_well.webp",
+   "/index.html",
+   "/assets/ui/menu-game-v2.webp?v=approved-medallions-1",
+   "/assets/ui/menu-tutorial-v2.webp?v=approved-medallions-1"
+  ],
+  "manifest": {
+   "url": "http://127.0.0.1:40487/manifest.json",
+   "errors": [],
+   "parsed": {
+    "id": "./",
+    "name": "Game of Gifts",
+    "short_name": "Game of Gifts",
+    "description": "Карточная игра Game of Gifts",
+    "lang": "ru",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#160f0b",
+    "theme_color": "#160f0b",
+    "icons": [
+     {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+     },
+     {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+     }
+    ]
+   }
+  },
+  "installability": [],
+  "offline": {
+   "LANG": "en",
+   "enLoaded": true,
+   "heading": "Play",
+   "errors": [],
+   "pick": "Choose your hero"
+  },
+  "standaloneMatches": false,
+  "standaloneAudit": {
+   "lang": "en",
+   "docOverflowX": false,
+   "offscreen": [],
+   "clipped": [],
+   "tinyText": [],
+   "smallTargets": [],
+   "leaks": [],
+   "placeholders": [],
+   "lowContrast": [],
+   "overlay": true,
+   "end": null,
+   "layout": {
+    "H": 844,
+    "scrollH": 844,
+    "bottom": [
+     192,
+     231,
+     39
+    ],
+    "hand": [
+     236,
+     344,
+     108
+    ],
+    "info": [
+     139,
+     187,
+     48
+    ],
+    "board": null,
+    "coach": null,
+    "ovbox": [
+     0,
+     844,
+     844
+    ]
+   }
+  }
+ },
+ "errors": [],
+ "finishedAt": "2026-12-01T04:57:20.849Z"
+}

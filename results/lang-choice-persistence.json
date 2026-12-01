@@ -1,0 +1,391 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T04:48:01.759Z",
+ "walks": [],
+ "lang": [
+  {
+   "vp": "390x844",
+   "cases": [
+    {
+     "device": "en-US,en",
+     "navigator": [
+      "en-US",
+      "en"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    },
+    {
+     "device": "ru-RU,ru",
+     "navigator": [
+      "ru-RU",
+      "ru"
+     ],
+     "LANG": "ru",
+     "htmlLang": "ru",
+     "stored": null,
+     "btn": "RU",
+     "errors": [],
+     "expected": "ru",
+     "pass": true
+    },
+    {
+     "device": "de-DE,de",
+     "navigator": [
+      "de-DE",
+      "de"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    },
+    {
+     "device": "uk-UA,ru,en",
+     "navigator": [
+      "uk-UA",
+      "ru",
+      "en"
+     ],
+     "LANG": "ru",
+     "htmlLang": "ru",
+     "stored": null,
+     "btn": "RU",
+     "errors": [],
+     "expected": "ru",
+     "pass": true
+    },
+    {
+     "device": "fr-FR,en-GB",
+     "navigator": [
+      "fr-FR",
+      "en-GB"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    }
+   ],
+   "errors": [],
+   "persistence": [
+    {
+     "label": "device en, no choice",
+     "LANG": "en",
+     "html": "en",
+     "stored": null,
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "settings: chose Русский",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "⚙️ Настройки",
+     "playAria": null,
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "aria-pressed after RU",
+     "value": "ru:true en:false"
+    },
+    {
+     "label": "back to splash (RU)",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "reload (device still en)",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "browser restart, same profile",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "hero choice: settings -> English -> back",
+     "LANG": "en",
+     "html": "en",
+     "stored": "en",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "Choose your hero",
+     "playAria": null,
+     "tutorialCompleted": "true",
+     "backToPick": true,
+     "startLabel": "To battle · Engineer"
+    },
+    {
+     "label": "reload after English",
+     "LANG": "en",
+     "html": "en",
+     "stored": "en",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "stored \"xx\" (unsupported), device en",
+     "LANG": "en",
+     "html": "en",
+     "stored": "xx",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    }
+   ],
+   "persistencePass": true
+  },
+  {
+   "vp": "360x740",
+   "cases": [
+    {
+     "device": "en-US,en",
+     "navigator": [
+      "en-US",
+      "en"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    },
+    {
+     "device": "ru-RU,ru",
+     "navigator": [
+      "ru-RU",
+      "ru"
+     ],
+     "LANG": "ru",
+     "htmlLang": "ru",
+     "stored": null,
+     "btn": "RU",
+     "errors": [],
+     "expected": "ru",
+     "pass": true
+    },
+    {
+     "device": "de-DE,de",
+     "navigator": [
+      "de-DE",
+      "de"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    },
+    {
+     "device": "uk-UA,ru,en",
+     "navigator": [
+      "uk-UA",
+      "ru",
+      "en"
+     ],
+     "LANG": "ru",
+     "htmlLang": "ru",
+     "stored": null,
+     "btn": "RU",
+     "errors": [],
+     "expected": "ru",
+     "pass": true
+    },
+    {
+     "device": "fr-FR,en-GB",
+     "navigator": [
+      "fr-FR",
+      "en-GB"
+     ],
+     "LANG": "en",
+     "htmlLang": "en",
+     "stored": null,
+     "btn": "EN",
+     "errors": [],
+     "expected": "en",
+     "pass": true
+    }
+   ],
+   "errors": [],
+   "persistence": [
+    {
+     "label": "device en, no choice",
+     "LANG": "en",
+     "html": "en",
+     "stored": null,
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "settings: chose Русский",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "⚙️ Настройки",
+     "playAria": null,
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "aria-pressed after RU",
+     "value": "ru:true en:false"
+    },
+    {
+     "label": "back to splash (RU)",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "reload (device still en)",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "browser restart, same profile",
+     "LANG": "ru",
+     "html": "ru",
+     "stored": "ru",
+     "btn": "RU",
+     "menu": "Меню",
+     "cards": "Карты",
+     "end": "Завершить ход",
+     "heading": "",
+     "playAria": "Игра",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "hero choice: settings -> English -> back",
+     "LANG": "en",
+     "html": "en",
+     "stored": "en",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "Choose your hero",
+     "playAria": null,
+     "tutorialCompleted": "true",
+     "backToPick": true,
+     "startLabel": "To battle · Engineer"
+    },
+    {
+     "label": "reload after English",
+     "LANG": "en",
+     "html": "en",
+     "stored": "en",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    },
+    {
+     "label": "stored \"xx\" (unsupported), device en",
+     "LANG": "en",
+     "html": "en",
+     "stored": "xx",
+     "btn": "EN",
+     "menu": "Menu",
+     "cards": "Cards",
+     "end": "End turn",
+     "heading": "",
+     "playAria": "Play",
+     "tutorialCompleted": "true"
+    }
+   ],
+   "persistencePass": true
+  }
+ ],
+ "pwa": null,
+ "errors": [],
+ "finishedAt": "2026-12-01T04:48:16.271Z"
+}

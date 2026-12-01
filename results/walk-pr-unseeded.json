@@ -1,0 +1,3288 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T04:48:24.151Z",
+ "walks": [
+  {
+   "vp": "390x844",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "390x844-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "390x844-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "390x844-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "390x844-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "390x844-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "390x844-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "390x844-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "390x844-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "390x844-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "390x844-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "390x844-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "390x844-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "390x844-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Астролябия» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "390x844-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Астролябия» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "390x844-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "390x844-ru-16-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "390x844-ru-17-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «В конце хода: +1 силы случайной карте ка» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Чёрный кот» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "390x844-ru-18-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «В конце хода: +1 силы случайной карте ка» 9px",
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Галактика» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 56
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-option",
+     "file": "390x844-ru-19-choice-option.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «В конце хода: +1 силы случайной карте ка» 9px",
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Лунная сова» 9.5px",
+      "div.nm «Сверхновая» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Астромантка: выбери карту соперника для сброса"
+    },
+    {
+     "name": "choice-card",
+     "file": "390x844-ru-20-choice-card.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «В конце хода: +1 силы случайной карте ка» 9px",
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Лунная сова» 9.5px",
+      "div.nm «Сверхновая» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Колесо судьбы: выбери карту в локации «Библиотека»"
+    },
+    {
+     "name": "result",
+     "file": "390x844-ru-21-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "390x844-ru-22-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "390x844-ru-23-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "390x844-ru-24-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "390x844-ru-25-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "390x844-ru-26-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "390x844-ru-27-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "390x844-ru-28-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "390x844-ru-29-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "390x844-ru-30-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px",
+      "div.nm «Инженер» 9.5px",
+      "div.nm «Дерево-остров» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "390x844-ru-31-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "390x844-ru-32-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Не больше 2 карт на сторону.» 9px",
+      "div.nm «Заводной жук» 9.5px",
+      "div.nm «Механик» 9.5px",
+      "div.nm «Кузнец» 9.5px",
+      "div.nm «Дирижабль» 9.5px",
+      "div.nm «Огненная роза» 9.5px",
+      "div.nm «Великая машина» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "390x844-ru-33-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "390x844-ru-34-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true"
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "390x844-en-01-splash.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "390x844-en-02-settings.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [
+      "Русский"
+     ],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "390x844-en-03-hero-pick.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «CREATION» 8px",
+      "small «STAR MAGIC» 8px",
+      "small «SHADOW CONTROL» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «STAR MAGIC» 4.34",
+      "em «Choose» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "390x844-en-04-hero-pick-bottom.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «CREATION» 8px",
+      "small «STAR MAGIC» 8px",
+      "small «SHADOW CONTROL» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «STAR MAGIC» 4.34",
+      "em «Choose» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "390x844-en-05-library.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "390x844-en-06-library-eng-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "390x844-en-07-library-ast.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "390x844-en-08-library-ast-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "390x844-en-09-library-kee.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "390x844-en-10-library-kee-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "390x844-en-11-library-loc.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "390x844-en-12-library-loc-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "390x844-en-13-match-plan.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Astrolabe» 9.5px",
+      "div.nm «Astromancer» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "390x844-en-14-match-card-selected.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Astrolabe» 9.5px",
+      "div.nm «Astromancer» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "390x844-en-15-match-library.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "390x844-en-16-match-lane-highlight.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Astrolabe» 9.5px",
+      "div.nm «Astromancer» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "390x844-en-17-match-menu-dialog.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "390x844-en-18-match-turn4-before-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «End of turn: +1 Power to a random card o» 9px",
+      "div.lt «Cards here −1 Power.» 9px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Astromancer» 9.5px",
+      "div.nm «Nebula» 9.5px",
+      "div.nm «Wheel of Fortune» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-option",
+     "file": "390x844-en-19-choice-option.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «End of turn: +1 Power to a random card o» 9px",
+      "div.lt «Cards here −1 Power.» 9px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Nebula» 9.5px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Galaxy» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Астромантка: выбери карту"
+    },
+    {
+     "name": "choice-option",
+     "file": "390x844-en-20-choice-option.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «End of turn: +1 Power to a random card o» 9px",
+      "div.lt «Cards here −1 Power.» 9px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Nebula» 9.5px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Comet» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Астромантка: выбери карту соперника для сброса"
+    },
+    {
+     "name": "choice-card",
+     "file": "390x844-en-21-choice-card.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «End of turn: +1 Power to a random card o» 9px",
+      "div.lt «Cards here −1 Power.» 9px",
+      "div.nm «Nebula» 9.5px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Comet» 9.5px",
+      "div.nm «Moon Owl» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери свою карту для перемещения"
+    },
+    {
+     "name": "choice-lane",
+     "file": "390x844-en-22-choice-lane.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.lt «End of turn: +1 Power to a random card o» 9px",
+      "div.lt «Cards here −1 Power.» 9px",
+      "div.nm «Nebula» 9.5px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Comet» 9.5px",
+      "div.nm «Moon Owl» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери новую локацию"
+    },
+    {
+     "name": "result",
+     "file": "390x844-en-23-result.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "390x844-en-24-result-bottom.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "390x844-en-25-lesson-intro.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "390x844-en-26-lesson-turn1.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "390x844-en-27-lesson-error.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "390x844-en-28-lesson-place.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "390x844-en-29-lesson-undo.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "390x844-en-30-lesson-ready.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 93,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "390x844-en-31-lesson-review-1.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "390x844-en-32-lesson-review-2.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «When you play a card here, draw a card.» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px",
+      "div.nm «Engineer» 9.5px",
+      "div.nm «Island Tree» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "390x844-en-33-lesson-exit-dialog.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "390x844-en-34-lesson-review-6.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «When you play a card here, draw a card.» 9px",
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.nm «Clockwork Beetle» 9.5px",
+      "div.nm «Mechanic» 9.5px",
+      "div.nm «Blacksmith» 9.5px",
+      "div.nm «Airship» 9.5px",
+      "div.nm «Fire Rose» 9.5px",
+      "div.nm «Great Machine» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 117,
+      "h": 39
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "390x844-en-35-lesson-final.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "390x844-en-36-splash-after-lesson.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "en",
+    "stored": null,
+    "navigator": [
+     "en-US",
+     "en"
+    ]
+   },
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true"
+  },
+  {
+   "vp": "360x740",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "360x740-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "360x740-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "360x740-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "360x740-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "360x740-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "360x740-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "360x740-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "360x740-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "360x740-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "360x740-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "360x740-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "360x740-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "360x740-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Чёрный кот» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Галактика» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "360x740-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Чёрный кот» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Галактика» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "360x740-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "360x740-ru-16-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Чёрный кот» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Галактика» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "360x740-ru-17-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "360x740-ru-18-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.lt «Карты здесь −1 силы.» 9px",
+      "div.lt «Сыгранная здесь карта: удача (50%) — +3 » 9px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Сверхновая» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 122,
+      "h": 52
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "360x740-ru-19-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «После 4-го хода сюда нельзя играть.» 9px",
+      "div.lt «Карты здесь −1 силы.» 9px",
+      "div.lt «Сыгранная здесь карта: удача (50%) — +3 » 9px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Астромантка» 9.5px",
+      "div.nm «Сверхновая» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Галактика: выбери правило для отключения"
+    },
+    {
+     "name": "result",
+     "file": "360x740-ru-20-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "360x740-ru-21-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "360x740-ru-22-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "360x740-ru-23-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "360x740-ru-24-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "360x740-ru-25-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "360x740-ru-26-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "360x740-ru-27-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "360x740-ru-28-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "360x740-ru-29-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px",
+      "div.nm «Инженер» 9.5px",
+      "div.nm «Дерево-остров» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "360x740-ru-30-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "360x740-ru-31-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Не больше 2 карт на сторону.» 9px",
+      "div.nm «Заводной жук» 9.5px",
+      "div.nm «Механик» 9.5px",
+      "div.nm «Кузнец» 9.5px",
+      "div.nm «Дирижабль» 9.5px",
+      "div.nm «Огненная роза» 9.5px",
+      "div.nm «Великая машина» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "360x740-ru-32-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "360x740-ru-33-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true"
+  },
+  {
+   "vp": "360x740",
+   "lang": "en",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "360x740-en-01-splash.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "360x740-en-02-settings.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [
+      "Русский"
+     ],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "360x740-en-03-hero-pick.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «CREATION» 8px",
+      "small «STAR MAGIC» 8px",
+      "small «SHADOW CONTROL» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «STAR MAGIC» 4.34",
+      "em «Choose» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "360x740-en-04-hero-pick-bottom.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «CREATION» 8px",
+      "small «STAR MAGIC» 8px",
+      "small «SHADOW CONTROL» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «STAR MAGIC» 4.34",
+      "em «Choose» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "360x740-en-05-library.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "360x740-en-06-library-eng-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "360x740-en-07-library-ast.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "360x740-en-08-library-ast-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "360x740-en-09-library-kee.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "360x740-en-10-library-kee-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "360x740-en-11-library-loc.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "360x740-en-12-library-loc-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "360x740-en-13-match-plan.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Fortune Teller» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Moon Owl» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "360x740-en-14-match-card-selected.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Fortune Teller» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Moon Owl» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "360x740-en-15-match-library.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "360x740-en-16-match-menu-dialog.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "360x740-en-17-match-lane-highlight.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Fortune Teller» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Moon Owl» 9.5px",
+      "div.nm «Black Cat» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "360x740-en-18-choice-lane.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Here the side with less Power wins.» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Galaxy» 9.5px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Astromancer» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Лунная сова: выбери локацию для блока"
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "360x740-en-19-match-turn4-before-end.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here. ⛔ T» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Here the side with less Power wins.» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Astromancer» 9.5px",
+      "div.nm «Stardust» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "360x740-en-20-choice-lane.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here. ⛔ T» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Here the side with less Power wins.» 9px",
+      "div.nm «Wheel of Fortune» 9.5px",
+      "div.nm «Black Cat» 9.5px",
+      "div.nm «Astromancer» 9.5px",
+      "div.nm «Stardust» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Галактика: выбери правило для отключения"
+    },
+    {
+     "name": "choice-option",
+     "file": "360x740-en-21-choice-option.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Here the side with less Power wins.» 9px",
+      "div.nm «Stardust» 9.5px",
+      "div.nm «Astrolabe» 9.5px",
+      "div.nm «Supernova» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Астромантка: выбери карту"
+    },
+    {
+     "name": "choice-option",
+     "file": "360x740-en-22-choice-option.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Cards costing 1–2 get +2 Power here.» 9px",
+      "div.lt «A card played here: luck (50%) — +3 Powe» 9px",
+      "div.lt «Here the side with less Power wins.» 9px",
+      "div.nm «Stardust» 9.5px",
+      "div.nm «Astrolabe» 9.5px",
+      "div.nm «Supernova» 9.5px",
+      "div.nm «Starfall» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Астромантка: выбери карту соперника для сброса"
+    },
+    {
+     "name": "result",
+     "file": "360x740-en-23-result.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "360x740-en-24-result-bottom.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "360x740-en-25-lesson-intro.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "360x740-en-26-lesson-turn1.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "360x740-en-27-lesson-error.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "360x740-en-28-lesson-place.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Gift Box» 9.5px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "360x740-en-29-lesson-undo.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "360x740-en-30-lesson-ready.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 76,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "360x740-en-31-lesson-review-1.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «Opens on turn 2» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Hourglass» 9.5px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "360x740-en-32-lesson-review-2.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «When you play a card here, draw a card.» 9px",
+      "div.lt «Opens on turn 3» 9px",
+      "div.nm «Golden Duck» 9.5px",
+      "div.nm «Crystal Dome» 9.5px",
+      "div.nm «Engineer» 9.5px",
+      "div.nm «Island Tree» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "360x740-en-33-lesson-exit-dialog.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "360x740-en-34-lesson-review-6.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «A card played here gets +1 Power.» 9px",
+      "div.lt «When you play a card here, draw a card.» 9px",
+      "div.lt «No more than 2 cards per side.» 9px",
+      "div.nm «Clockwork Beetle» 9.5px",
+      "div.nm «Mechanic» 9.5px",
+      "div.nm «Blacksmith» 9.5px",
+      "div.nm «Airship» 9.5px",
+      "div.nm «Fire Rose» 9.5px",
+      "div.nm «Great Machine» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 99,
+      "h": 36
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "360x740-en-35-lesson-final.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "360x740-en-36-splash-after-lesson.png",
+     "lang": "en",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "en",
+    "stored": null,
+    "navigator": [
+     "en-US",
+     "en"
+    ]
+   },
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true"
+  }
+ ],
+ "lang": [],
+ "pwa": null,
+ "errors": [],
+ "finishedAt": "2026-12-01T04:50:23.518Z"
+}
