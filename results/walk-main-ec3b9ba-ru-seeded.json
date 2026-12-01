@@ -1,0 +1,7563 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T12:36:57.065Z",
+ "walks": [
+  {
+   "vp": "390x844",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "390x844-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       0,
+       844,
+       844
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "390x844-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       251,
+       235
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "390x844-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       718,
+       702
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "390x844-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       718,
+       702
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "390x844-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1317,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "390x844-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -477,
+       824,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "390x844-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1539,
+       1523
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "390x844-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -699,
+       824,
+       1523
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "390x844-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1317,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "390x844-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -477,
+       824,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "390x844-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       881,
+       865
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "390x844-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       192,
+       231,
+       39
+      ],
+      "hand": [
+       236,
+       344,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -41,
+       824,
+       865
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "390x844-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       574,
+       613,
+       39
+      ],
+      "hand": [
+       618,
+       726,
+       108
+      ],
+      "info": [
+       501,
+       569,
+       69
+      ],
+      "board": [
+       114,
+       475,
+       361
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "390x844-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       557,
+       596,
+       39
+      ],
+      "hand": [
+       601,
+       709,
+       108
+      ],
+      "info": [
+       501,
+       552,
+       51
+      ],
+      "board": [
+       114,
+       475,
+       361
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "390x844-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       557,
+       596,
+       39
+      ],
+      "hand": [
+       601,
+       709,
+       108
+      ],
+      "info": [
+       501,
+       552,
+       51
+      ],
+      "board": [
+       114,
+       475,
+       361
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       1539,
+       1523
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "390x844-ru-16-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       557,
+       596,
+       39
+      ],
+      "hand": [
+       601,
+       709,
+       108
+      ],
+      "info": [
+       501,
+       552,
+       51
+      ],
+      "board": [
+       114,
+       475,
+       361
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "390x844-ru-17-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       574,
+       613,
+       39
+      ],
+      "hand": [
+       618,
+       726,
+       108
+      ],
+      "info": [
+       501,
+       569,
+       69
+      ],
+      "board": [
+       114,
+       475,
+       361
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       149,
+       133
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "390x844-ru-18-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       539,
+       578,
+       39
+      ],
+      "hand": [
+       583,
+       691,
+       108
+      ],
+      "info": [
+       486,
+       534,
+       48
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Лунная сова: выбери локацию для блока"
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "390x844-ru-19-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 56
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       594,
+       650,
+       56
+      ],
+      "hand": [
+       655,
+       763,
+       108
+      ],
+      "info": [
+       521,
+       589,
+       69
+      ],
+      "board": [
+       114,
+       483,
+       369
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-card",
+     "file": "390x844-ru-20-choice-card.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       578,
+       617,
+       39
+      ],
+      "hand": [
+       622,
+       730,
+       108
+      ],
+      "info": [
+       486,
+       573,
+       87
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери свою карту для перемещения"
+    },
+    {
+     "name": "choice-lane",
+     "file": "390x844-ru-21-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       578,
+       617,
+       39
+      ],
+      "hand": [
+       622,
+       730,
+       108
+      ],
+      "info": [
+       486,
+       573,
+       87
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери новую локацию"
+    },
+    {
+     "name": "result",
+     "file": "390x844-ru-22-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       551,
+       590,
+       39
+      ],
+      "hand": [
+       595,
+       703,
+       108
+      ],
+      "info": [
+       498,
+       546,
+       48
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       270,
+       254
+      ]
+     },
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "390x844-ru-23-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       551,
+       590,
+       39
+      ],
+      "hand": [
+       595,
+       703,
+       108
+      ],
+      "info": [
+       498,
+       546,
+       48
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       270,
+       254
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "390x844-ru-24-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       551,
+       590,
+       39
+      ],
+      "hand": [
+       595,
+       703,
+       108
+      ],
+      "info": [
+       498,
+       546,
+       48
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       333,
+       317
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "390x844-ru-25-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 850,
+      "bottom": [
+       674,
+       713,
+       39
+      ],
+      "hand": [
+       718,
+       832,
+       114
+      ],
+      "info": [
+       477,
+       545,
+       69
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       550,
+       669,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "390x844-ru-26-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       653,
+       692,
+       39
+      ],
+      "hand": [
+       697,
+       811,
+       114
+      ],
+      "info": [
+       477,
+       525,
+       48
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       530,
+       648,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "390x844-ru-27-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       656,
+       695,
+       39
+      ],
+      "hand": [
+       700,
+       814,
+       114
+      ],
+      "info": [
+       477,
+       528,
+       51
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       533,
+       651,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "390x844-ru-28-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 848,
+      "bottom": [
+       672,
+       711,
+       39
+      ],
+      "hand": [
+       716,
+       830,
+       114
+      ],
+      "info": [
+       477,
+       528,
+       51
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       533,
+       667,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "390x844-ru-29-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 143,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 848,
+      "bottom": [
+       672,
+       711,
+       39
+      ],
+      "hand": [
+       716,
+       830,
+       114
+      ],
+      "info": [
+       477,
+       528,
+       51
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       533,
+       667,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "390x844-ru-30-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       653,
+       692,
+       39
+      ],
+      "hand": [
+       697,
+       811,
+       114
+      ],
+      "info": [
+       477,
+       525,
+       48
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       530,
+       648,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "390x844-ru-31-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px",
+      "div.nm «Инженер» 9.5px",
+      "div.nm «Дерево-остров» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 882,
+      "bottom": [
+       706,
+       745,
+       39
+      ],
+      "hand": [
+       750,
+       864,
+       114
+      ],
+      "info": [
+       477,
+       525,
+       48
+      ],
+      "board": [
+       114,
+       451,
+       337
+      ],
+      "coach": [
+       530,
+       701,
+       171
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "390x844-ru-32-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       658,
+       697,
+       39
+      ],
+      "hand": [
+       702,
+       816,
+       114
+      ],
+      "info": [
+       462,
+       513,
+       51
+      ],
+      "board": [
+       114,
+       436,
+       322
+      ],
+      "coach": [
+       518,
+       653,
+       135
+      ],
+      "ovbox": [
+       16,
+       149,
+       133
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "390x844-ru-33-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Не больше 2 карт на сторону.» 9px",
+      "div.nm «Заводной жук» 9.5px",
+      "div.nm «Механик» 9.5px",
+      "div.nm «Кузнец» 9.5px",
+      "div.nm «Дирижабль» 9.5px",
+      "div.nm «Огненная роза» 9.5px",
+      "div.nm «Великая машина» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 128,
+      "h": 39
+     },
+     "layout": {
+      "H": 844,
+      "scrollH": 851,
+      "bottom": [
+       675,
+       714,
+       39
+      ],
+      "hand": [
+       719,
+       833,
+       114
+      ],
+      "info": [
+       462,
+       510,
+       48
+      ],
+      "board": [
+       114,
+       436,
+       322
+      ],
+      "coach": [
+       515,
+       670,
+       155
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "390x844-ru-34-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 851,
+      "bottom": [
+       675,
+       714,
+       39
+      ],
+      "hand": [
+       719,
+       833,
+       114
+      ],
+      "info": [
+       462,
+       510,
+       48
+      ],
+      "board": [
+       114,
+       436,
+       322
+      ],
+      "coach": [
+       515,
+       670,
+       155
+      ],
+      "ovbox": [
+       16,
+       438,
+       422
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "390x844-ru-35-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 844,
+      "scrollH": 844,
+      "bottom": [
+       539,
+       578,
+       39
+      ],
+      "hand": [
+       583,
+       691,
+       108
+      ],
+      "info": [
+       486,
+       534,
+       48
+      ],
+      "board": [
+       114,
+       460,
+       346
+      ],
+      "coach": null,
+      "ovbox": [
+       0,
+       844,
+       844
+      ]
+     },
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "medallions": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      20,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      80.9,
+      685.1,
+      41.5,
+      17.1
+     ],
+     "text_box": [
+      80.859375,
+      685.140625,
+      41.46875,
+      17
+     ],
+     "fontPx": 15.6,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.25,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      207,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      252,
+      686.8,
+      72.8,
+      13.7
+     ],
+     "text_box": [
+      251.96875,
+      685.84375,
+      72.84375,
+      14
+     ],
+     "fontPx": 12.48,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.44,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-ru-medal-firstBattle"
+    }
+   ],
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true",
+   "unreachable": []
+  },
+  {
+   "vp": "360x740",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "360x740-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       0,
+       740,
+       740
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "360x740-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       251,
+       235
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "360x740-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       735,
+       719
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "360x740-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       1,
+       720,
+       719
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "360x740-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1317,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "360x740-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -581,
+       720,
+       1301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "360x740-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1591,
+       1575
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "360x740-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -855,
+       720,
+       1575
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "360x740-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1362,
+       1346
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "360x740-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -626,
+       720,
+       1346
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "360x740-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       881,
+       865
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "360x740-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -145,
+       720,
+       865
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "360x740-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       570,
+       606,
+       36
+      ],
+      "hand": [
+       611,
+       719,
+       108
+      ],
+      "info": [
+       496,
+       565,
+       69
+      ],
+      "board": [
+       114,
+       470,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "360x740-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       552,
+       588,
+       36
+      ],
+      "hand": [
+       593,
+       701,
+       108
+      ],
+      "info": [
+       496,
+       547,
+       51
+      ],
+      "board": [
+       114,
+       470,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "360x740-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       552,
+       588,
+       36
+      ],
+      "hand": [
+       593,
+       701,
+       108
+      ],
+      "info": [
+       496,
+       547,
+       51
+      ],
+      "board": [
+       114,
+       470,
+       356
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       1591,
+       1575
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "360x740-ru-16-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       552,
+       588,
+       36
+      ],
+      "hand": [
+       593,
+       701,
+       108
+      ],
+      "info": [
+       496,
+       547,
+       51
+      ],
+      "board": [
+       114,
+       470,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "360x740-ru-17-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 753,
+      "bottom": [
+       570,
+       622,
+       52
+      ],
+      "hand": [
+       627,
+       735,
+       108
+      ],
+      "info": [
+       496,
+       565,
+       69
+      ],
+      "board": [
+       114,
+       470,
+       356
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       149,
+       133
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "360x740-ru-18-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       536,
+       572,
+       36
+      ],
+      "hand": [
+       577,
+       685,
+       108
+      ],
+      "info": [
+       483,
+       531,
+       48
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Лунная сова: выбери локацию для блока"
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "360x740-ru-19-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 122,
+      "h": 52
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 785,
+      "bottom": [
+       583,
+       635,
+       52
+      ],
+      "hand": [
+       640,
+       748,
+       108
+      ],
+      "info": [
+       510,
+       578,
+       69
+      ],
+      "board": [
+       95,
+       472,
+       377
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-card",
+     "file": "360x740-ru-20-choice-card.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 758,
+      "bottom": [
+       591,
+       627,
+       36
+      ],
+      "hand": [
+       632,
+       740,
+       108
+      ],
+      "info": [
+       483,
+       586,
+       103
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери свою карту для перемещения"
+    },
+    {
+     "name": "choice-lane",
+     "file": "360x740-ru-21-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 742,
+      "bottom": [
+       575,
+       611,
+       36
+      ],
+      "hand": [
+       616,
+       724,
+       108
+      ],
+      "info": [
+       483,
+       570,
+       87
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери новую локацию"
+    },
+    {
+     "name": "result",
+     "file": "360x740-ru-22-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       548,
+       584,
+       36
+      ],
+      "hand": [
+       589,
+       697,
+       108
+      ],
+      "info": [
+       495,
+       543,
+       48
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       270,
+       254
+      ]
+     },
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "360x740-ru-23-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       548,
+       584,
+       36
+      ],
+      "hand": [
+       589,
+       697,
+       108
+      ],
+      "info": [
+       495,
+       543,
+       48
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       270,
+       254
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "360x740-ru-24-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       548,
+       584,
+       36
+      ],
+      "hand": [
+       589,
+       697,
+       108
+      ],
+      "info": [
+       495,
+       543,
+       48
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       384,
+       368
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "360x740-ru-25-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 842,
+      "bottom": [
+       669,
+       705,
+       36
+      ],
+      "hand": [
+       710,
+       824,
+       114
+      ],
+      "info": [
+       472,
+       541,
+       69
+      ],
+      "board": [
+       114,
+       446,
+       332
+      ],
+      "coach": [
+       546,
+       664,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "360x740-ru-26-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 822,
+      "bottom": [
+       571,
+       607,
+       36
+      ],
+      "hand": [
+       612,
+       726,
+       114
+      ],
+      "info": [
+       394,
+       442,
+       48
+      ],
+      "board": [
+       36,
+       368,
+       332
+      ],
+      "coach": [
+       447,
+       566,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "360x740-ru-27-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 825,
+      "bottom": [
+       574,
+       610,
+       36
+      ],
+      "hand": [
+       615,
+       729,
+       114
+      ],
+      "info": [
+       394,
+       445,
+       51
+      ],
+      "board": [
+       36,
+       368,
+       332
+      ],
+      "coach": [
+       450,
+       569,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "360x740-ru-28-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 857,
+      "bottom": [
+       606,
+       642,
+       36
+      ],
+      "hand": [
+       647,
+       761,
+       114
+      ],
+      "info": [
+       394,
+       445,
+       51
+      ],
+      "board": [
+       36,
+       368,
+       332
+      ],
+      "coach": [
+       450,
+       601,
+       151
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "360x740-ru-29-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 124,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 841,
+      "bottom": [
+       590,
+       626,
+       36
+      ],
+      "hand": [
+       631,
+       745,
+       114
+      ],
+      "info": [
+       394,
+       445,
+       51
+      ],
+      "board": [
+       36,
+       368,
+       332
+      ],
+      "coach": [
+       450,
+       585,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "360x740-ru-30-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 822,
+      "bottom": [
+       571,
+       607,
+       36
+      ],
+      "hand": [
+       612,
+       726,
+       114
+      ],
+      "info": [
+       394,
+       442,
+       48
+      ],
+      "board": [
+       36,
+       368,
+       332
+      ],
+      "coach": [
+       447,
+       566,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "360x740-ru-31-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px",
+      "div.nm «Инженер» 9.5px",
+      "div.nm «Дерево-остров» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 874,
+      "bottom": [
+       607,
+       643,
+       36
+      ],
+      "hand": [
+       648,
+       762,
+       114
+      ],
+      "info": [
+       378,
+       426,
+       48
+      ],
+      "board": [
+       20,
+       352,
+       332
+      ],
+      "coach": [
+       431,
+       602,
+       171
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "360x740-ru-32-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 828,
+      "bottom": [
+       567,
+       603,
+       36
+      ],
+      "hand": [
+       608,
+       722,
+       114
+      ],
+      "info": [
+       371,
+       422,
+       51
+      ],
+      "board": [
+       26,
+       345,
+       319
+      ],
+      "coach": [
+       427,
+       562,
+       135
+      ],
+      "ovbox": [
+       16,
+       207,
+       191
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "360x740-ru-33-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Не больше 2 карт на сторону.» 9px",
+      "div.nm «Заводной жук» 9.5px",
+      "div.nm «Механик» 9.5px",
+      "div.nm «Кузнец» 9.5px",
+      "div.nm «Дирижабль» 9.5px",
+      "div.nm «Огненная роза» 9.5px",
+      "div.nm «Великая машина» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 740,
+      "scrollH": 845,
+      "bottom": [
+       584,
+       620,
+       36
+      ],
+      "hand": [
+       625,
+       739,
+       114
+      ],
+      "info": [
+       371,
+       419,
+       48
+      ],
+      "board": [
+       26,
+       345,
+       319
+      ],
+      "coach": [
+       424,
+       579,
+       155
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "360x740-ru-34-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 845,
+      "bottom": [
+       584,
+       620,
+       36
+      ],
+      "hand": [
+       625,
+       739,
+       114
+      ],
+      "info": [
+       371,
+       419,
+       48
+      ],
+      "board": [
+       26,
+       345,
+       319
+      ],
+      "coach": [
+       424,
+       579,
+       155
+      ],
+      "ovbox": [
+       16,
+       497,
+       481
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "360x740-ru-35-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 740,
+      "scrollH": 740,
+      "bottom": [
+       536,
+       572,
+       36
+      ],
+      "hand": [
+       577,
+       685,
+       108
+      ],
+      "info": [
+       483,
+       531,
+       48
+      ],
+      "board": [
+       114,
+       457,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       0,
+       740,
+       740
+      ]
+     },
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "medallions": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      19,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      73.1,
+      588.4,
+      42.5,
+      17.6
+     ],
+     "text_box": [
+      73.109375,
+      588.421875,
+      42.546875,
+      17
+     ],
+     "fontPx": 16,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.28,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      190,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      230.5,
+      590.6,
+      70.1,
+      13.2
+     ],
+     "text_box": [
+      230.53125,
+      589.625,
+      70.109375,
+      14
+     ],
+     "fontPx": 12,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.46,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-ru-medal-firstBattle"
+    }
+   ],
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true",
+   "unreachable": []
+  },
+  {
+   "vp": "320x568",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "320x568-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       0,
+       568,
+       568
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "320x568-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       251,
+       235
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "320x568-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       807,
+       791
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "320x568-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 8px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 8px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 8px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -243,
+       548,
+       791
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "320x568-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1393,
+       1377
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "320x568-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -829,
+       548,
+       1377
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "320x568-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1714,
+       1698
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "320x568-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -1150,
+       548,
+       1698
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "320x568-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       1451,
+       1435
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "320x568-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -887,
+       548,
+       1435
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "320x568-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       16,
+       898,
+       882
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "320x568-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 568,
+      "bottom": [
+       192,
+       228,
+       36
+      ],
+      "hand": [
+       233,
+       341,
+       108
+      ],
+      "info": [
+       139,
+       187,
+       48
+      ],
+      "board": null,
+      "coach": null,
+      "ovbox": [
+       -334,
+       548,
+       882
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "320x568-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 110,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 789,
+      "bottom": [
+       606,
+       658,
+       52
+      ],
+      "hand": [
+       663,
+       771,
+       108
+      ],
+      "info": [
+       515,
+       601,
+       86
+      ],
+      "board": [
+       133,
+       489,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "320x568-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 110,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 772,
+      "bottom": [
+       394,
+       446,
+       52
+      ],
+      "hand": [
+       451,
+       559,
+       108
+      ],
+      "info": [
+       320,
+       389,
+       69
+      ],
+      "board": [
+       -62,
+       294,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "320x568-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 772,
+      "bottom": [
+       565,
+       617,
+       52
+      ],
+      "hand": [
+       622,
+       730,
+       108
+      ],
+      "info": [
+       491,
+       560,
+       69
+      ],
+      "board": [
+       109,
+       465,
+       356
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       1714,
+       1698
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "320x568-ru-16-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Звёздная пыль» 9.5px",
+      "div.nm «Комета» 9.5px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Лунная сова» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 110,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 772,
+      "bottom": [
+       411,
+       463,
+       52
+      ],
+      "hand": [
+       468,
+       576,
+       108
+      ],
+      "info": [
+       337,
+       406,
+       69
+      ],
+      "board": [
+       -45,
+       311,
+       356
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "320x568-ru-17-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 789,
+      "bottom": [
+       582,
+       634,
+       52
+      ],
+      "hand": [
+       639,
+       747,
+       108
+      ],
+      "info": [
+       491,
+       577,
+       86
+      ],
+      "board": [
+       109,
+       465,
+       356
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       196,
+       180
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "320x568-ru-18-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Звездопад» 9.5px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 749,
+      "bottom": [
+       434,
+       485,
+       51
+      ],
+      "hand": [
+       490,
+       598,
+       108
+      ],
+      "info": [
+       381,
+       429,
+       48
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Лунная сова: выбери локацию для блока"
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "320x568-ru-19-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Сверхновая» 9.5px",
+      "div.nm «Астролябия» 9.5px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 108,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 815,
+      "bottom": [
+       499,
+       551,
+       52
+      ],
+      "hand": [
+       556,
+       664,
+       108
+      ],
+      "info": [
+       426,
+       494,
+       69
+      ],
+      "board": [
+       0,
+       388,
+       388
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-card",
+     "file": "320x568-ru-20-choice-card.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 804,
+      "bottom": [
+       489,
+       540,
+       51
+      ],
+      "hand": [
+       545,
+       653,
+       108
+      ],
+      "info": [
+       381,
+       484,
+       103
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери свою карту для перемещения"
+    },
+    {
+     "name": "choice-lane",
+     "file": "320x568-ru-21-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Здесь побеждает тот, у кого меньше силы.» 9px",
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.nm «Туманность» 9.5px",
+      "div.nm «Колесо судьбы» 9.5px",
+      "div.nm «Галактика» 9.5px",
+      "div.nm «Астромантка» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 788,
+      "bottom": [
+       473,
+       524,
+       51
+      ],
+      "hand": [
+       529,
+       637,
+       108
+      ],
+      "info": [
+       381,
+       468,
+       87
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери новую локацию"
+    },
+    {
+     "name": "result",
+     "file": "320x568-ru-22-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 749,
+      "bottom": [
+       434,
+       485,
+       51
+      ],
+      "hand": [
+       490,
+       598,
+       108
+      ],
+      "info": [
+       381,
+       429,
+       48
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       317,
+       301
+      ]
+     },
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "320x568-ru-23-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 749,
+      "bottom": [
+       434,
+       485,
+       51
+      ],
+      "hand": [
+       490,
+       598,
+       108
+      ],
+      "info": [
+       381,
+       429,
+       48
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       317,
+       301
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "320x568-ru-24-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 749,
+      "bottom": [
+       434,
+       485,
+       51
+      ],
+      "hand": [
+       490,
+       598,
+       108
+      ],
+      "info": [
+       381,
+       429,
+       48
+      ],
+      "board": [
+       0,
+       343,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       16,
+       404,
+       388
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "320x568-ru-25-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 118,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 892,
+      "bottom": [
+       589,
+       641,
+       52
+      ],
+      "hand": [
+       646,
+       760,
+       114
+      ],
+      "info": [
+       358,
+       444,
+       86
+      ],
+      "board": [
+       0,
+       332,
+       332
+      ],
+      "coach": [
+       449,
+       584,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "320x568-ru-26-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 118,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 854,
+      "bottom": [
+       551,
+       603,
+       52
+      ],
+      "hand": [
+       608,
+       722,
+       114
+      ],
+      "info": [
+       358,
+       406,
+       48
+      ],
+      "board": [
+       0,
+       332,
+       332
+      ],
+      "coach": [
+       411,
+       546,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "320x568-ru-27-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Подарочный ящик» 9.5px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 118,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 841,
+      "bottom": [
+       379,
+       431,
+       52
+      ],
+      "hand": [
+       436,
+       550,
+       114
+      ],
+      "info": [
+       199,
+       250,
+       51
+      ],
+      "board": [
+       -159,
+       173,
+       332
+      ],
+      "coach": [
+       255,
+       374,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "320x568-ru-28-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 117,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 873,
+      "bottom": [
+       570,
+       622,
+       52
+      ],
+      "hand": [
+       627,
+       741,
+       114
+      ],
+      "info": [
+       358,
+       409,
+       51
+      ],
+      "board": [
+       0,
+       332,
+       332
+      ],
+      "coach": [
+       414,
+       565,
+       151
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "320x568-ru-29-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 117,
+      "h": 52
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 873,
+      "bottom": [
+       570,
+       622,
+       52
+      ],
+      "hand": [
+       627,
+       741,
+       114
+      ],
+      "info": [
+       358,
+       409,
+       51
+      ],
+      "board": [
+       0,
+       332,
+       332
+      ],
+      "coach": [
+       414,
+       565,
+       151
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "320x568-ru-30-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Откроется на ходу 2» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Песочные часы» 9.5px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": true,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 885,
+      "bottom": [
+       529,
+       580,
+       51
+      ],
+      "hand": [
+       585,
+       699,
+       114
+      ],
+      "info": [
+       304,
+       352,
+       48
+      ],
+      "board": [
+       -54,
+       278,
+       332
+      ],
+      "coach": [
+       357,
+       524,
+       167
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "320x568-ru-31-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Откроется на ходу 3» 9px",
+      "div.nm «Золотая утка» 9.5px",
+      "div.nm «Хрустальный купол» 9.5px",
+      "div.nm «Инженер» 9.5px",
+      "div.nm «Дерево-остров» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 938,
+      "bottom": [
+       564,
+       615,
+       51
+      ],
+      "hand": [
+       620,
+       734,
+       114
+      ],
+      "info": [
+       286,
+       334,
+       48
+      ],
+      "board": [
+       -72,
+       260,
+       332
+      ],
+      "coach": [
+       339,
+       559,
+       219
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "320x568-ru-32-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 877,
+      "bottom": [
+       574,
+       626,
+       52
+      ],
+      "hand": [
+       631,
+       745,
+       114
+      ],
+      "info": [
+       345,
+       414,
+       69
+      ],
+      "board": [
+       0,
+       319,
+       319
+      ],
+      "coach": [
+       419,
+       569,
+       151
+      ],
+      "ovbox": [
+       16,
+       207,
+       191
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "320x568-ru-33-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.lt «Сыгранная здесь карта получает +1 силы.» 9px",
+      "div.lt «Сыграв карту здесь, возьми карту.» 9px",
+      "div.lt «Не больше 2 карт на сторону.» 9px",
+      "div.nm «Заводной жук» 9.5px",
+      "div.nm «Механик» 9.5px",
+      "div.nm «Кузнец» 9.5px",
+      "div.nm «Дирижабль» 9.5px",
+      "div.nm «Огненная роза» 9.5px",
+      "div.nm «Великая машина» 9.5px"
+     ],
+     "smallTargets": [
+      "#helpBtn.lbtn «?» 23×31"
+     ],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 109,
+      "h": 36
+     },
+     "layout": {
+      "H": 568,
+      "scrollH": 920,
+      "bottom": [
+       577,
+       628,
+       51
+      ],
+      "hand": [
+       633,
+       747,
+       114
+      ],
+      "info": [
+       316,
+       364,
+       48
+      ],
+      "board": [
+       -41,
+       278,
+       319
+      ],
+      "coach": [
+       369,
+       572,
+       203
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "320x568-ru-34-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 920,
+      "bottom": [
+       577,
+       628,
+       51
+      ],
+      "hand": [
+       633,
+       747,
+       114
+      ],
+      "info": [
+       316,
+       364,
+       48
+      ],
+      "board": [
+       -41,
+       278,
+       319
+      ],
+      "coach": [
+       369,
+       572,
+       203
+      ],
+      "ovbox": [
+       16,
+       516,
+       500
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "320x568-ru-35-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 568,
+      "scrollH": 730,
+      "bottom": [
+       393,
+       444,
+       51
+      ],
+      "hand": [
+       449,
+       557,
+       108
+      ],
+      "info": [
+       340,
+       388,
+       48
+      ],
+      "board": [
+       -41,
+       302,
+       343
+      ],
+      "coach": null,
+      "ovbox": [
+       0,
+       568,
+       568
+      ]
+     },
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "medallions": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      18,
+      351,
+      134,
+      134
+     ],
+     "label": [
+      63.5,
+      409.6,
+      42.5,
+      17.6
+     ],
+     "text_box": [
+      63.515625,
+      409.609375,
+      42.546875,
+      17
+     ],
+     "fontPx": 16,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.32,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      168,
+      351,
+      134,
+      134
+     ],
+     "label": [
+      200.1,
+      411.8,
+      70.1,
+      13.2
+     ],
+     "text_box": [
+      200.140625,
+      410.8125,
+      70.109375,
+      14
+     ],
+     "fontPx": 12,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.52,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-ru-medal-firstBattle"
+    }
+   ],
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true",
+   "unreachable": []
+  },
+  {
+   "vp": "844x390",
+   "lang": "ru",
+   "screens": [
+    {
+     "name": "splash",
+     "file": "844x390-ru-01-splash.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       0,
+       390,
+       390
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "settings",
+     "file": "844x390-ru-02-settings.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       76,
+       310,
+       235
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick",
+     "file": "844x390-ru-03-hero-pick.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 7px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 7px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 7px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       40,
+       346,
+       305
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "hero-pick-bottom",
+     "file": "844x390-ru-04-hero-pick-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "small «СОЗИДАНИЕ» 7px",
+      "small «ЗВЁЗДНАЯ МАГИЯ» 7px",
+      "small «ТЕНЕВОЙ КОНТРОЛЬ» 7px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "small «ЗВЁЗДНАЯ МАГИЯ» 4.34",
+      "em «Выбрать» 4.34"
+     ],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       40,
+       346,
+       305
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library",
+     "file": "844x390-ru-05-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -448,
+       834,
+       1282
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-eng-end",
+     "file": "844x390-ru-06-library-eng-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -912,
+       370,
+       1282
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast",
+     "file": "844x390-ru-07-library-ast.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -496,
+       882,
+       1378
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-ast-end",
+     "file": "844x390-ru-08-library-ast-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -1008,
+       370,
+       1378
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee",
+     "file": "844x390-ru-09-library-kee.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -448,
+       834,
+       1282
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-kee-end",
+     "file": "844x390-ru-10-library-kee-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -912,
+       370,
+       1282
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc",
+     "file": "844x390-ru-11-library-loc.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -230,
+       616,
+       845
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "library-loc-end",
+     "file": "844x390-ru-12-library-loc-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       96,
+       48
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -476,
+       370,
+       845
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-plan",
+     "file": "844x390-ru-13-match-plan.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Звёздная пыль» 9px",
+      "div.nm «Комета» 9px",
+      "div.nm «Звездопад» 9px",
+      "div.nm «Лунная сова» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       12,
+       378,
+       366
+      ],
+      "hand": [
+       300,
+       408,
+       108
+      ],
+      "info": [
+       48,
+       138,
+       90
+      ],
+      "board": [
+       92,
+       295,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-card-selected",
+     "file": "844x390-ru-14-match-card-selected.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Звёздная пыль» 9px",
+      "div.nm «Комета» 9px",
+      "div.nm «Звездопад» 9px",
+      "div.nm «Лунная сова» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       122,
+       90
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-library",
+     "file": "844x390-ru-15-match-library.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -2,
+       364,
+       366
+      ],
+      "hand": [
+       286,
+       394,
+       108
+      ],
+      "info": [
+       34,
+       124,
+       90
+      ],
+      "board": [
+       78,
+       281,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       -496,
+       882,
+       1378
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-lane-highlight",
+     "file": "844x390-ru-16-match-lane-highlight.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Звёздная пыль» 9px",
+      "div.nm «Комета» 9px",
+      "div.nm «Звездопад» 9px",
+      "div.nm «Лунная сова» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       122,
+       90
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "match-menu-dialog",
+     "file": "844x390-ru-17-match-menu-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -2,
+       364,
+       366
+      ],
+      "hand": [
+       286,
+       394,
+       108
+      ],
+      "info": [
+       34,
+       124,
+       90
+      ],
+      "board": [
+       78,
+       281,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       127,
+       259,
+       133
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-lane",
+     "file": "844x390-ru-18-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Звездопад» 9px",
+      "div.nm «Сверхновая» 9px",
+      "div.nm «Астролябия» 9px",
+      "div.nm «Туманность» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       108,
+       76
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Лунная сова: выбери локацию для блока"
+    },
+    {
+     "name": "match-turn4-before-end",
+     "file": "844x390-ru-19-match-turn4-before-end.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [
+      "#log «⛔ Соперник не сможет играть в Кривая аре» [overflow]"
+     ],
+     "tinyText": [
+      "div.nm «Сверхновая» 9px",
+      "div.nm «Астролябия» 9px",
+      "div.nm «Туманность» 9px",
+      "div.nm «Колесо судьбы» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       122,
+       90
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "choice-card",
+     "file": "844x390-ru-20-choice-card.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Туманность» 9px",
+      "div.nm «Колесо судьбы» 9px",
+      "div.nm «Галактика» 9px",
+      "div.nm «Астромантка» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       122,
+       90
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери свою карту для перемещения"
+    },
+    {
+     "name": "choice-lane",
+     "file": "844x390-ru-21-choice-lane.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Туманность» 9px",
+      "div.nm «Колесо судьбы» 9px",
+      "div.nm «Галактика» 9px",
+      "div.nm «Астромантка» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «2» 2.97",
+      "span.pw.dn «1» 2.97",
+      "span.pw.dn «5» 2.97",
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 160,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       122,
+       90
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": null
+     },
+     "axUnnamed": [],
+     "choiceTitle": "Сверхновая: выбери новую локацию"
+    },
+    {
+     "name": "result",
+     "file": "844x390-ru-22-result.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       80,
+       48
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       97,
+       289,
+       192
+      ]
+     },
+     "axUnnamed": [],
+     "result": "e"
+    },
+    {
+     "name": "result-bottom",
+     "file": "844x390-ru-23-result-bottom.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       80,
+       48
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       97,
+       289,
+       192
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-intro",
+     "file": "844x390-ru-24-lesson-intro.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       80,
+       48
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       44,
+       342,
+       298
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-turn1",
+     "file": "844x390-ru-25-lesson-turn1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Подарочный ящик» 9px",
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       538,
+       677,
+       139
+      ],
+      "hand": [
+       682,
+       790,
+       108
+      ],
+      "info": [
+       386,
+       434,
+       48
+      ],
+      "board": [
+       100,
+       342,
+       242
+      ],
+      "coach": [
+       439,
+       533,
+       94
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-error",
+     "file": "844x390-ru-26-lesson-error.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Подарочный ящик» 9px",
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       438,
+       577,
+       139
+      ],
+      "hand": [
+       582,
+       690,
+       108
+      ],
+      "info": [
+       286,
+       334,
+       48
+      ],
+      "board": [
+       0,
+       242,
+       242
+      ],
+      "coach": [
+       339,
+       433,
+       94
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-place",
+     "file": "844x390-ru-27-lesson-place.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Подарочный ящик» 9px",
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": true,
+      "hit": true,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       140,
+       279,
+       139
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       -12,
+       36,
+       48
+      ],
+      "board": [
+       -298,
+       -56,
+       242
+      ],
+      "coach": [
+       41,
+       135,
+       94
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-undo",
+     "file": "844x390-ru-28-lesson-undo.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       438,
+       577,
+       139
+      ],
+      "hand": [
+       582,
+       690,
+       108
+      ],
+      "info": [
+       286,
+       334,
+       48
+      ],
+      "board": [
+       0,
+       242,
+       242
+      ],
+      "coach": [
+       339,
+       433,
+       94
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-ready",
+     "file": "844x390-ru-29-lesson-ready.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       438,
+       577,
+       139
+      ],
+      "hand": [
+       582,
+       690,
+       108
+      ],
+      "info": [
+       286,
+       334,
+       48
+      ],
+      "board": [
+       0,
+       242,
+       242
+      ],
+      "coach": [
+       339,
+       433,
+       94
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-1",
+     "file": "844x390-ru-30-lesson-review-1.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Песочные часы» 9px",
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": true,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 806,
+      "bottom": [
+       261,
+       400,
+       139
+      ],
+      "hand": [
+       405,
+       513,
+       108
+      ],
+      "info": [
+       105,
+       153,
+       48
+      ],
+      "board": [
+       -181,
+       61,
+       242
+      ],
+      "coach": [
+       158,
+       256,
+       98
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-2",
+     "file": "844x390-ru-31-lesson-review-2.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Золотая утка» 9px",
+      "div.nm «Хрустальный купол» 9px",
+      "div.nm «Инженер» 9px",
+      "div.nm «Дерево-остров» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «2» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 843,
+      "bottom": [
+       298,
+       437,
+       139
+      ],
+      "hand": [
+       442,
+       550,
+       108
+      ],
+      "info": [
+       105,
+       153,
+       48
+      ],
+      "board": [
+       -181,
+       61,
+       242
+      ],
+      "coach": [
+       158,
+       293,
+       135
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-exit-dialog",
+     "file": "844x390-ru-32-lesson-exit-dialog.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 802,
+      "bottom": [
+       406,
+       545,
+       139
+      ],
+      "hand": [
+       550,
+       658,
+       108
+      ],
+      "info": [
+       254,
+       302,
+       48
+      ],
+      "board": [
+       -32,
+       210,
+       242
+      ],
+      "coach": [
+       307,
+       401,
+       94
+      ],
+      "ovbox": [
+       127,
+       259,
+       133
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-review-6",
+     "file": "844x390-ru-33-lesson-review-6.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [
+      "div.nm «Заводной жук» 9px",
+      "div.nm «Механик» 9px",
+      "div.nm «Кузнец» 9px",
+      "div.nm «Дирижабль» 9px",
+      "div.nm «Огненная роза» 9px",
+      "div.nm «Великая машина» 9px"
+     ],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [
+      "span.pw.dn «3» 2.97"
+     ],
+     "overlay": false,
+     "end": {
+      "inView": false,
+      "hit": false,
+      "w": 792,
+      "h": 44
+     },
+     "layout": {
+      "H": 390,
+      "scrollH": 826,
+      "bottom": [
+       281,
+       420,
+       139
+      ],
+      "hand": [
+       425,
+       533,
+       108
+      ],
+      "info": [
+       105,
+       153,
+       48
+      ],
+      "board": [
+       -181,
+       61,
+       242
+      ],
+      "coach": [
+       158,
+       276,
+       118
+      ],
+      "ovbox": null
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "lesson-final",
+     "file": "844x390-ru-34-lesson-final.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 826,
+      "bottom": [
+       281,
+       420,
+       139
+      ],
+      "hand": [
+       425,
+       533,
+       108
+      ],
+      "info": [
+       105,
+       153,
+       48
+      ],
+      "board": [
+       -181,
+       61,
+       242
+      ],
+      "coach": [
+       158,
+       276,
+       118
+      ],
+      "ovbox": [
+       2,
+       384,
+       383
+      ]
+     },
+     "axUnnamed": []
+    },
+    {
+     "name": "splash-after-lesson",
+     "file": "844x390-ru-35-splash-after-lesson.png",
+     "lang": "ru",
+     "docOverflowX": false,
+     "offscreen": [],
+     "clipped": [],
+     "tinyText": [],
+     "smallTargets": [],
+     "leaks": [],
+     "placeholders": [],
+     "lowContrast": [],
+     "overlay": true,
+     "end": null,
+     "layout": {
+      "H": 390,
+      "scrollH": 390,
+      "bottom": [
+       -4,
+       362,
+       366
+      ],
+      "hand": [
+       284,
+       392,
+       108
+      ],
+      "info": [
+       32,
+       80,
+       48
+      ],
+      "board": [
+       76,
+       279,
+       203
+      ],
+      "coach": null,
+      "ovbox": [
+       0,
+       390,
+       390
+      ]
+     },
+     "axUnnamed": []
+    }
+   ],
+   "errors": [],
+   "detected": {
+    "LANG": "ru",
+    "stored": null,
+    "navigator": [
+     "ru-RU",
+     "ru"
+    ]
+   },
+   "medallions": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      283,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      299.4,
+      270.5,
+      61.2,
+      25.3
+     ],
+     "text_box": [
+      299.40625,
+      270.546875,
+      61.171875,
+      25
+     ],
+     "fontPx": 23,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.65,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": false,
+     "bg": "none",
+     "btn": [
+      467,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      458.5,
+      272.8,
+      111,
+      20.9
+     ],
+     "text_box": [
+      458.515625,
+      271.75,
+      110.984375,
+      21
+     ],
+     "fontPx": 19,
+     "color": "rgb(39, 24, 6)",
+     "fits": true,
+     "inside": false,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 1.19,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-ru-medal-firstBattle"
+    }
+   ],
+   "settingsBackToPick": true,
+   "langBtnHiddenInMatch": true,
+   "tutorialCompleted": "true",
+   "unreachable": [
+    ".tab[data-t=\"ast\"]",
+    ".tab[data-t=\"kee\"]",
+    ".tab[data-t=\"loc\"]",
+    "#libx"
+   ]
+  }
+ ],
+ "lang": [],
+ "pwa": null,
+ "errors": [],
+ "finishedAt": "2026-12-01T12:40:12.355Z"
+}

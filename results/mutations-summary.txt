@@ -1,0 +1,56 @@
+== M1-label-transparent
+builder browser: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp84/mut/M1-label-transparent old=ec3b9ba, browser Chro
+inspector probe: FAIL: 10/24 measurements with exactly one caption (M1-label-transparent)
+check-medallion-assets: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M2-label-opacity0
+builder browser: FAIL: 16 measurement(s) without exactly one visible caption (new=/home/claude/insp84/mut/M2-label-opacity0 old=ec3b9ba, browser Chrome/153.0.8010.12)
+inspector probe: FAIL: 10/24 measurements with exactly one caption (M2-label-opacity0)
+check-medallion-assets: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M3-L1a-bytes-at-L1b-url
+builder browser: Node.js v22.23.5
+inspector probe: FAIL: 10/24 measurements with exactly one caption (M3-L1a-bytes-at-L1b-url)
+check-medallion-assets: Node.js v22.23.5
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M4-art-ready-without-load
+builder browser: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp84/mut/M4-art-ready-without-load old=ec3b9ba, browser
+inspector probe: FAIL: 22/24 measurements with exactly one caption (M4-art-ready-without-load)
+check-medallion-assets: Node.js v22.23.5
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M5-sw-install-without-reload
+builder browser: FAIL: 2 measurement(s) without exactly one visible caption (new=/home/claude/insp84/mut/M5-sw-install-without-reload old=ec3b9ba, browser Chrome/153.0.8010.12)
+inspector probe: PASS: 24/24 measurements with exactly one caption (M5-sw-install-without-reload)
+check-medallion-assets: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/
+check-pwa-navigation-cache: }
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M7-benign-unversioned-unique-url
+builder browser: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp84/mut/M7-benign-unversioned-unique-url old=ec3b9ba, 
+inspector probe: PASS: 24/24 measurements with exactly one caption (M7-benign-unversioned-unique-url)
+check-medallion-assets: Node.js v22.23.5
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: 
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M8-benign-label-colour
+builder browser: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp84/mut/M8-benign-label-colour old=ec3b9ba, browser Ch
+inspector probe: PASS: 24/24 measurements with exactly one caption (M8-benign-label-colour)
+check-medallion-assets: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files
+== M9-sw-shell-L1a-art
+builder browser: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp84/mut/M9-sw-shell-L1a-art old=ec3b9ba, browser Chrom
+inspector probe: PASS: 24/24 measurements with exactly one caption (M9-sw-shell-L1a-art)
+check-medallion-assets: Node.js v22.23.5
+check-pwa-navigation-cache: PASS: 18 PWA navigation/cache regression cases
+check-menu-remediation: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-menu-assets-smoke: PASS: both menu medallions are valid 1254x1254 extended WebP files

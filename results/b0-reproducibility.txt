@@ -1,0 +1,15 @@
+2026-12-01T13:02:03Z
+commit 0c776969a1deeb6ce59167ddb855f97b6d570688; parameters games=1 balance=200
+  site A: /tmp/repro-A6mgME/a (cwd /, TZ UTC, 180 s)
+  site B: /tmp/repro-A6mgME/a much longer directory name/nested/deeper/checkout-b (cwd /tmp, TZ Pacific/Kiritimati, 180 s)
+  PASS all six components computed: novice, rules, tutorial, ui, ai, balance
+  PASS novice: identical in both worktrees and here (223aa4d10c46b4de)
+  PASS rules: identical in both worktrees and here (ab025e6a890eb5f7)
+  PASS tutorial: identical in both worktrees and here (657dd943eb12ccfb)
+  PASS ui: identical in both worktrees and here (fd611c2766271aed)
+  PASS ai: identical in both worktrees and here (79d8d0f99c02cc86)
+  PASS balance: identical in both worktrees and here (7e136ea847e60656)
+  PASS no checkout path appears in any component result or detail
+PASS: behaviour components reproducible across checkouts, working directories, time zones and locales
+EXIT=0
+2026-12-01T13:10:10Z

@@ -1,0 +1,38 @@
+2026-12-01T12:28:00Z
+PASS     positive (2010 s)
+DETECTED novice-constant (0 s)
+DETECTED novice-dispatch-comment (1 s)
+DETECTED novice-threshold (0 s)
+DETECTED tactician-constant (193 s)
+DETECTED tactician-uncertainty (9 s)
+DETECTED strategist-seed (215 s)
+DETECTED sandbox-rng (10 s)
+DETECTED match-rng-draw (1 s)
+DETECTED initiative-tie (1 s)
+DETECTED card-cost (1 s)
+DETECTED location-effect (1 s)
+DETECTED astro-target (1 s)
+DETECTED tutorial-text (1 s)
+DETECTED ui-render (1 s)
+DETECTED ui-library (1 s)
+| Контроль | Область | Ожидаемый компонент | Результат шлюза | с | Итог |
+|---|---|---|---|---|---|
+| positive (unchanged copy in another directory, all 6 components) | — | GATE PASS | GATE PASS, 6/6 | 2010 | PASS |
+| novice-constant | Новичок | novice | novice: contract broken (live noviceAiPlan body differs from live aiPlan at 2923eaf) (not computed: rules, tutorial, ui, ai, balance) | 0 | PASS |
+| novice-dispatch-comment | Новичок (диспетчеризация, обход комментарием) | novice | novice: contract broken (live aiPlan (legacy dispatch) differs from the pinned text; dispatch probe 0: aiPlan('p') does not act as noviceAiPlan('p'); dispatch p | 1 | PASS |
+| novice-threshold | Новичок | novice | novice: contract broken (live noviceAiPlan body differs from live aiPlan at 2923eaf) (not computed: rules, tutorial, ui, ai, balance) | 0 | PASS |
+| tactician-constant | Тактик | ai | ai strategist-novice-pve: differs in configurations 4,7 (not computed: ai, balance) | 193 | PASS |
+| tactician-uncertainty | Тактик (модель линии) | ai | ai tactician-novice-pve: differs in configurations 0,11,12,15,17 (not computed: ai, balance) | 9 | PASS |
+| strategist-seed | Стратег | ai | ai strategist-novice-pve: differs in configurations 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 (not computed: ai, balance) | 215 | PASS |
+| sandbox-rng | RNG песочницы ИИ | ai | ai tactician-novice-pve: differs in configurations 15 (not computed: ai, balance) | 10 | PASS |
+| match-rng-draw | RNG матча (лишний вызов) | rules/ui/ai/balance | rules: ab025e6a890eb5f7 → 4737d61919232fc8 (not computed: tutorial, ui, ai, balance) | 1 | PASS |
+| initiative-tie | Правило инициативы | rules/tutorial/ui/ai/balance | rules: ab025e6a890eb5f7 → d8883414f6cb96f9 (not computed: tutorial, ui, ai, balance) | 1 | PASS |
+| card-cost | Правило карты (стоимость k1) | rules/ui/ai/balance | rules: ab025e6a890eb5f7 → 8b9697a63b729530 (not computed: tutorial, ui, ai, balance) | 1 | PASS |
+| location-effect | Правило локации (Кузня) | rules/ui/ai/balance | rules: ab025e6a890eb5f7 → 0b243cc4f7cd5233 (not computed: tutorial, ui, ai, balance) | 1 | PASS |
+| astro-target | Выбор цели (Астромантка, режим подавления) | rules/ui/ai/balance | rules: ab025e6a890eb5f7 → fcf462a296c0bc29 (not computed: tutorial, ui, ai, balance) | 1 | PASS |
+| tutorial-text | Обучение (текст урока) | tutorial | tutorial: 657dd943eb12ccfb → 8e8e24f904fcc6bd (not computed: ui, ai, balance) | 1 | PASS |
+| ui-render | UI стола (разметка) | tutorial/ui | tutorial: 657dd943eb12ccfb → a89e66f47c66a9c4 (not computed: ui, ai, balance) | 1 | PASS |
+| ui-library | UI библиотеки (текст) | ui | ui: fd611c2766271aed → 5ce52779d5308f23 (not computed: ai, balance) | 1 | PASS |
+PASS: positive control GATE PASS on all 6 components, 15/15 changes detected
+EXIT=0
+2026-12-01T13:08:47Z

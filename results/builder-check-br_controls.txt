@@ -1,0 +1,9 @@
+| Control | Result | First failing measurement |
+|---|---|---|
+| positive: this tree | PASS | PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=working tree old=ec3b9ba, browser Chrome/153.0.8010.12) |
+| PR #84 HEAD 01d3d09 (new art at the L1a URL) | DETECTED | \| http \| new build, reload, L1a art in HTTP cache \| splashPlay \| 2 ✗ \| ИГРА \| L1a-with-word \| |
+| the DOM <img> (L1a art) is shown again | DETECTED | \| cold \| new build \| splashPlay \| 2 ✗ \| ИГРА \| L1a-with-word+L1b-blank \| |
+| the L1b art named by the L1a URL (no unique version) | DETECTED | \| cold \| new build \| splashPlay \| 2 ✗ \| ИГРА \| L1a-with-word \| |
+| the label hidden over the art | DETECTED | \| cold \| new build \| splashPlay \| 0 ✗ \| (hidden) \| L1b-blank \| |
+| the L1b art replaces the L1a file at the old URL | DETECTED | \| oldpage \| L1a page (cached HTML), art refetched from the new server \| splashPlay \| 0 ✗ \| (hidden) \| L1b-blank \| |
+PASS: positive and 5/5 negative controls detected

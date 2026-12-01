@@ -1,0 +1,41 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T12:43:03.166Z",
+ "walks": [],
+ "lang": [],
+ "pwa": null,
+ "errors": [],
+ "upgrade": {
+  "vp": "390x844",
+  "before": {
+   "caches": [
+    "game-of-gifts-v11-l10n"
+   ],
+   "i18n": "en",
+   "title": "Play"
+  },
+  "afterFirst": {
+   "LANG": "en",
+   "caches": [
+    "game-of-gifts-v12-l1b"
+   ]
+  },
+  "afterSecond": {
+   "LANG": "en",
+   "caches": [
+    "game-of-gifts-v12-l1b"
+   ],
+   "enCached": true,
+   "playAria": "Play",
+   "ready": [
+    "splashPlay:false:visible",
+    "firstBattle:false:visible"
+   ],
+   "stored": null,
+   "tutorialCompleted": "true",
+   "errors": []
+  }
+ },
+ "finishedAt": "2026-12-01T12:43:11.087Z"
+}

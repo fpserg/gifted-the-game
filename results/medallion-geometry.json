@@ -1,0 +1,636 @@
+{
+ "head": null,
+ "chrome": "Chrome/153.0.8010.12",
+ "startedAt": "2026-12-01T12:41:24.481Z",
+ "walks": [],
+ "lang": [],
+ "pwa": null,
+ "errors": [],
+ "medal": [
+  {
+   "vp": "390x844",
+   "lang": "ru",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      20,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      72.5,
+      682.3,
+      58.1,
+      22.9
+     ],
+     "text_box": [
+      78.046875,
+      683.671875,
+      47.09375,
+      19
+     ],
+     "fontPx": 17.1987,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      207,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      231.3,
+      682.3,
+      114.2,
+      22.9
+     ],
+     "text_box": [
+      236.8125,
+      683.671875,
+      103.15625,
+      19
+     ],
+     "fontPx": 17.1987,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.63,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-ru-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "390x844",
+   "lang": "en",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "PLAY",
+     "aria": "Play",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      20,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      72.5,
+      682.3,
+      58.3,
+      22.9
+     ],
+     "text_box": [
+      77.953125,
+      683.671875,
+      47.28125,
+      19
+     ],
+     "fontPx": 17.1987,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-en-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "TUTORIAL",
+     "aria": "Tutorial",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      207,
+      612,
+      164,
+      164
+     ],
+     "label": [
+      235.1,
+      682.3,
+      106.5,
+      22.9
+     ],
+     "text_box": [
+      240.640625,
+      683.671875,
+      95.515625,
+      19
+     ],
+     "fontPx": 17.1987,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.58,
+     "hitButton": true,
+     "focusable": true,
+     "files": "390x844-en-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "360x740",
+   "lang": "ru",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      19,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      67.6,
+      586.7,
+      53.6,
+      21.1
+     ],
+     "text_box": [
+      72.65625,
+      587.890625,
+      43.453125,
+      17
+     ],
+     "fontPx": 15.8747,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      190,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      212.9,
+      586.7,
+      105.3,
+      21.1
+     ],
+     "text_box": [
+      218,
+      587.890625,
+      95.1875,
+      17
+     ],
+     "fontPx": 15.8747,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.63,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-ru-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "360x740",
+   "lang": "en",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "PLAY",
+     "aria": "Play",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      19,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      67.5,
+      586.7,
+      53.8,
+      21.1
+     ],
+     "text_box": [
+      72.578125,
+      587.890625,
+      43.625,
+      17
+     ],
+     "fontPx": 15.8747,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-en-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "TUTORIAL",
+     "aria": "Tutorial",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      190,
+      522,
+      151,
+      151
+     ],
+     "label": [
+      216.5,
+      586.7,
+      98.3,
+      21.1
+     ],
+     "text_box": [
+      221.53125,
+      587.890625,
+      88.125,
+      17
+     ],
+     "fontPx": 15.8747,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.58,
+     "hitButton": true,
+     "focusable": true,
+     "files": "360x740-en-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "320x568",
+   "lang": "ru",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      18,
+      351,
+      134,
+      134
+     ],
+     "label": [
+      61,
+      409,
+      47.7,
+      18.8
+     ],
+     "text_box": [
+      65.453125,
+      410,
+      38.65625,
+      16
+     ],
+     "fontPx": 14.111,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      168,
+      351,
+      134,
+      134
+     ],
+     "label": [
+      188.3,
+      409,
+      93.7,
+      18.8
+     ],
+     "text_box": [
+      192.84375,
+      410,
+      84.6875,
+      16
+     ],
+     "fontPx": 14.111,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.63,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-ru-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "320x568",
+   "lang": "en",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "PLAY",
+     "aria": "Play",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      18,
+      368,
+      134,
+      134
+     ],
+     "label": [
+      60.9,
+      425.8,
+      47.8,
+      18.8
+     ],
+     "text_box": [
+      65.375,
+      426.796875,
+      38.8125,
+      16
+     ],
+     "fontPx": 14.111,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.29,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-en-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "TUTORIAL",
+     "aria": "Tutorial",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      168,
+      368,
+      134,
+      134
+     ],
+     "label": [
+      191.5,
+      425.8,
+      87.4,
+      18.8
+     ],
+     "text_box": [
+      195.984375,
+      426.796875,
+      78.40625,
+      16
+     ],
+     "fontPx": 14.111,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.58,
+     "hitButton": true,
+     "focusable": true,
+     "files": "320x568-en-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "844x390",
+   "lang": "ru",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "ИГРА",
+     "aria": "Игра",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      283,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      311.4,
+      275.9,
+      37.2,
+      14.6
+     ],
+     "text_box": [
+      314.921875,
+      276.421875,
+      30.140625,
+      12
+     ],
+     "fontPx": 11,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.32,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-ru-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "ОБУЧЕНИЕ",
+     "aria": "Обучение",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      467,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      477.5,
+      275.9,
+      73,
+      14.6
+     ],
+     "text_box": [
+      480.984375,
+      276.421875,
+      66.015625,
+      12
+     ],
+     "fontPx": 11,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.71,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-ru-medal-firstBattle"
+    }
+   ]
+  },
+  {
+   "vp": "844x390",
+   "lang": "en",
+   "m": [
+    {
+     "id": "splashPlay",
+     "text": "PLAY",
+     "aria": "Play",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-game-l1b.webp?v=l1b-1\")",
+     "btn": [
+      283,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      311.3,
+      275.9,
+      37.3,
+      14.6
+     ],
+     "text_box": [
+      314.859375,
+      276.421875,
+      30.265625,
+      12
+     ],
+     "fontPx": 11,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.32,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-en-medal-splashPlay"
+    },
+    {
+     "id": "firstBattle",
+     "text": "TUTORIAL",
+     "aria": "Tutorial",
+     "artReady": true,
+     "bg": "url(\"http://127.0.0.1:32963/assets/ui/menu-tutorial-l1b.webp?v=l1b-1\")",
+     "btn": [
+      467,
+      229,
+      94,
+      108
+     ],
+     "label": [
+      479.9,
+      275.9,
+      68.2,
+      14.6
+     ],
+     "text_box": [
+      483.4375,
+      276.421875,
+      61.125,
+      12
+     ],
+     "fontPx": 11,
+     "color": "rgb(255, 224, 138)",
+     "fits": true,
+     "inside": true,
+     "inViewport": true,
+     "offsetX": 0,
+     "offsetY": 0,
+     "widthShare": 0.65,
+     "hitButton": true,
+     "focusable": true,
+     "files": "844x390-en-medal-firstBattle"
+    }
+   ]
+  }
+ ],
+ "finishedAt": "2026-12-01T12:42:01.886Z"
+}

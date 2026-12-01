@@ -1,0 +1,14 @@
+2026-12-01T12:28:00Z
+novice: 223aa4d10c46b4de (0 s)
+rules: ab025e6a890eb5f7 (1 s)
+tutorial: 657dd943eb12ccfb (0 s)
+ui: fd611c2766271aed (0 s)
+ai: 1143d13662ae7e0b (2041 s)
+balance: 95983fc41e329ea1 (1 s)
+GATE PASS: all 6 components (novice, rules, tutorial, ui, ai, balance) identical to the approved baseline a659fc5e4f3812ef… (this checkout; in the played scenarios only)
+
+real	34m2.468s
+user	29m56.739s
+sys	0m11.088s
+EXIT=0
+2026-12-01T13:02:03Z

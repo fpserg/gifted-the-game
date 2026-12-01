@@ -1,0 +1,15 @@
+syntax: ok
+menu_assets: PASS: both menu medallions are valid 1254x1254 extended WebP files
+first_battle: [[[4,2],[0,0],[0,0]],[[2,5],[2,0],[0,0]],[[2,5],[5,3],[0,0]],[[9,9],[6,3],[0,0]],[[11,9],[11,8],[0,0]],[[11,9],[12,8],[0,5]]]
+ui: PASS: Inline board/deck choices, Starfall/Gadalka effects, and next-card tax cost all work.
+menu_rem: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+pwa: PASS: 18 PWA navigation/cache regression cases
+medallion: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/fallback, HTTP fallback, SW network-first
+localization: PASS: localization L1a (37139 checks): 148 message keys at 151 call sites = English keys, parameters match; 36 cards, 9 locations, 3 heroes, 3 AI names, 18 lesson texts complete; card/location numbers RU = EN = rules; 12
+ru_pres: PASS: Russian texts preserved against main 7934730 (pinned SHA-256): layer 1 historical segments/distinct game.js 219/206, tutorial.js 56/54, index.html 4/4, manifest.json 1/1, plus 22 allowed new copies; layer 2 730 ren
+novice: PASS: Novice implementation contract (live noviceAiPlan body = live aiPlan at 2923eaf, sha256 292745d4a0fc36b8; live dispatch, aiStrategy, aiChoose, registerAiStrategy, descriptor, registration, unambiguous declarations,
+integrity: 56 PASS, 0 FAIL
+ai_arch: PASS: 90 normal matches and the tutorial (both lots) keep baseline 2923eaf RNG order and state; strategy registry, per-side choice, legal actions and target choices; observe() unchanged by hidden state at 1080 planning p
+tactician: PASS: tactician scenarios (eng synergy, kee destroy, ast effect, two lanes, skip/rules, unknown locations, opponent still to act, target choice, initiative branches) for both sides; 60 full matches vs Novice (360 plans):
+ai_mut: PASS: controls pass; all 16 mutants detected by check-ai-architecture.cjs / check-tactician.cjs with the expected message
+sim_bal: PASS: simulator 3000 games/run (seed 20261118), 3 pairs x 2 seats, counters consistent, same seed identical, seed 20261119 differs; AI per seat (Novice default, independent p/e)

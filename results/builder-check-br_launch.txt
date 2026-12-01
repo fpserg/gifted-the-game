@@ -1,0 +1,14 @@
+| Launch control | Result | Observed |
+|---|---|---|
+| positive: working browser (preflight) | OK | exit 0 (expected 0), 928 ms: BROWSER OK: /usr/bin/google-chrome (Chrome/153.0.8010.12) |
+| no browser binary | OK | exit 2 (expected 2), 215 ms: NOT RUN: no browser binary (/tmp/medallion-launch-0XP4Mu/missing-chrome); set CHROME_BIN |
+| wrapper without its binary | OK | exit 2 (expected 2), 546 ms: NOT RUN: no working browser within 4000 ms: /tmp/medallion-launch-0XP4Mu/chromium-wrapper: start: process exited with code 127 — stderr: chromium: cannot exec /usr/lib/chromium/chromium \| /tmp/medalli |
+| starts, never opens DevTools | OK | exit 2 (expected 2), 4476 ms: NOT RUN: no working browser within 4000 ms: /tmp/medallion-launch-0XP4Mu/chrome-silent: DevTools endpoint: no answer within 4000 ms |
+| DevTools endpoint, websocket never opens | OK | exit 2 (expected 2), 4393 ms: NOT RUN: no working browser within 4000 ms: /tmp/medallion-launch-0XP4Mu/chrome-halfway: DevTools websocket: no answer within 4000 ms |
+| negative control without a working browser is not "detected" | OK | exit 2 (expected 2), 733 ms: NOT RUN: no working browser within 4000 ms: /tmp/medallion-launch-0XP4Mu/chromium-wrapper: start: process exited with code 127 — stderr: chromium: cannot exec /usr/lib/chromium/chromium \| /tmp/medalli |
+| controls without a working browser are NOT RUN | OK | exit 2 (expected 2), 4202 ms: NOT RUN: 6 control(s) without a working browser; not a PASS |
+| working browser, DevTools calls time out: FAIL, not PASS | OK | exit 1 (expected 1), 4506 ms: FAIL: incomplete run, 8 scenario(s) did not run to the end (new=working tree old=ec3b9ba, browser Chrome/153.0.8010.12): cold: timeout 1 ms: DevTools Page.enable ; http: timeout 1 ms: DevTools Page.en |
+| working browser, run exceeds its limit: FAIL, not PASS | OK | exit 1 (expected 1), 8907 ms: FAIL: incomplete run, exceeded 8000 ms (browser /usr/bin/google-chrome); not a PASS |
+| no leftover processes of the fake browsers | OK | none |
+PASS: 10 launch controls (bounded NOT RUN for broken browsers, FAIL for incomplete runs, positive preflight)
+launch-controls rc=0 29s
