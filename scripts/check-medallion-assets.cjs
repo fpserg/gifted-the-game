@@ -4,8 +4,18 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 
+// #77 L1b: one blank approved medallion per action for every language (GD decision
+// https://github.com/fpserg/gifted-the-game/issues/77#issuecomment-7289781282), prepared from the approved PNG
+// sources by docs/l1b/prepare-medallions.py (transparency outside the circle, WebP); see docs/l1b/medallion-provenance.json.
+const APPROVED_WEBP={'menu-game-v2.webp':'1d43b9fa173c7ad3f970c4bfa01aff115d07e5f86b3c7cfb0dc8cbd6c69fb115','menu-tutorial-v2.webp':'f8db88bfb8c018859626abb3b4d140b04f93479eb94a61dc4086258d7b68ad88'};
+const provenance=JSON.parse(fs.readFileSync('docs/l1b/medallion-provenance.json','utf8'));
 for(const file of ['menu-game-v2.webp','menu-tutorial-v2.webp']){
  const bytes=fs.readFileSync('assets/ui/'+file);
+ const sha=require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+ assert.equal(sha,APPROVED_WEBP[file],file+' is not the prepared approved L1b medallion');
+ assert.equal(provenance.files[file].output_sha256,sha,file+' provenance mismatch');
+ assert.match(provenance.files[file].source_sha256,/^(66761d52d020344ae63de135b3b4c3d8ae2382af38c699556b2024a3f0b5c67c|84b3c37f6dbe6df5e8ee4fe607726ac5d1fcdd85c5a092374fe8b5b75aec4052)$/,file+' source is not an approved PNG');
+ assert(bytes[20]&0x10,file+' must carry alpha (transparent outside the medallion)');
  assert(bytes.length>100000,file+' is unexpectedly small');
  assert.equal(bytes.toString('ascii',0,4),'RIFF',file+' is not binary RIFF');
  assert.equal(bytes.toString('ascii',8,12),'WEBP',file+' is not binary WebP');
@@ -46,7 +56,10 @@ for(const [id,file,label] of [
  assert(url.startsWith('assets/ui/'+file+'?v='),'Unexpected menu art path/version: '+url);
  shellHas(url);
 }
-assert.match(css,/\.menu-action\.art-loaded \.menu-action-fallback\s*\{\s*visibility:\s*hidden/);
+// L1b: over the blank art the localized HTML label is visible, with one rule for both buttons and all languages.
+assert.match(css,/\.menu-action\.art-loaded \.menu-action-fallback,\.menu-action#firstBattle\.art-loaded \.menu-action-fallback\{visibility:visible;[^}]*white-space:nowrap;[^}]*\}/);
+assert.match(css,/\.menu-action\{container-type:inline-size;\}/);
+assert(!/\.menu-action\.art-loaded \.menu-action-fallback\s*\{\s*visibility:\s*hidden/.test(css),'the label must not be hidden over the art');
 assert.match(css,/\.menu-action\.art-loaded\s*\{[^}]*border:\s*0/);
 assert.match(css,/\.menu-action\.art-loaded img\s*\{\s*opacity:\s*1/);
 assert.match(css,/\.menu-action#firstBattle\.art-loaded\s*\{\s*background:\s*none/);
@@ -74,5 +87,5 @@ async function runFetch(){
  networkResponse={ok:true,status:200,clone(){return this;}};
  cachedResponse={ok:true,source:'stale'};
  assert.strictEqual(await runFetch(),networkResponse,'online valid image should take priority');
- console.log('PASS: two WebP binaries, menu CSS/DOM wiring, HTML/SW version alignment, image load/fallback, HTTP fallback, SW network-first');
+ console.log('PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/fallback, HTTP fallback, SW network-first');
 })().catch(e=>{console.error(e);process.exitCode=1;});

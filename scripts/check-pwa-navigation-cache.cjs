@@ -10,8 +10,9 @@ const SCOPE = 'https://example.test/gifted-the-game/';
 const INDEX = './index.html';
 const shell = label => '<!doctype html><div id="app"></div><script src="tutorial.js"></script><script src="game.js"></script>' + label;
 const cacheName = source.match(/const CACHE_NAME = '([^']+)'/)?.[1];
-// #77 L1a: the shell gained locales/en.js and new script versions, so the cache name moved from v10 to v11.
-assert.equal(cacheName, 'game-of-gifts-v11-l10n');
+// #77 L1a moved the cache name from v10 to v11 (locales/en.js, new script versions); #77 L1b to v12 (new
+// approved medallion art and label styles).
+assert.equal(cacheName, 'game-of-gifts-v12-l1b');
 
 class Response {
   constructor(body = '', { status = 200, contentType = 'text/html' } = {}) {

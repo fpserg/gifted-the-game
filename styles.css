@@ -342,8 +342,12 @@ html,body{background:#160e09}
 .menu-action#firstBattle .menu-action-fallback{font-size:clamp(12px,3.2vw,19px);}
 .menu-action img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s ease;}
 .menu-action.art-loaded img{opacity:1;}
-/* The original painted medallion replaces, rather than overlays, fallback lettering. */
-.menu-action.art-loaded .menu-action-fallback{visibility:hidden;}
+/* #77 L1b: one blank approved medallion for all languages; the localized HTML label is the visible caption.
+   Same size and geometry for both buttons and every language, centred on the star field, golden with a dark
+   outline for contrast; long words fit by container width (font-size before cqw is the fallback). */
+.menu-action{container-type:inline-size;}
+.menu-action.art-loaded .menu-action-fallback,.menu-action#firstBattle.art-loaded .menu-action-fallback{visibility:visible;max-width:82%;padding:.14em .32em;border-radius:.6em;background:radial-gradient(closest-side,#000b,#0007 62%,#0000);color:#ffe08a;font-size:clamp(13px,4vw,19px);font-size:max(11px,10.5cqw);line-height:1.05;letter-spacing:.03em;white-space:nowrap;text-align:center;pointer-events:none;
+ text-shadow:0 0 1px #2a1400,0 1px 0 #3d1f00,1px 0 0 #3d1f00,-1px 0 0 #3d1f00,0 -1px 0 #3d1f00,0 2px 3px #000d,0 0 10px #000a,0 0 18px #ffbf4a66;}
 /* Once decoded, display the exact illustrated medallion, without a second CSS rim. */
 .menu-action.art-loaded{padding:0;border:0;background:none;box-shadow:none;}
 /* ID-specific fallback background must not show through transparent WebP edges. */

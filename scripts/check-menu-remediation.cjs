@@ -39,7 +39,8 @@ vm.runInContext(fs.readFileSync('tutorial.js','utf8')+'\n'+fs.readFileSync('game
 const run=code=>vm.runInContext(code,context);
 (async()=>{
  const css=fs.readFileSync('styles.css','utf8');
- assert.match(css,/\.menu-action\.art-loaded \.menu-action-fallback\s*\{\s*visibility:\s*hidden\s*;/);
+ // #77 L1b: the approved medallion art is blank; over it the localized HTML label stays visible.
+ assert.match(css,/\.menu-action\.art-loaded \.menu-action-fallback,\.menu-action#firstBattle\.art-loaded \.menu-action-fallback\{visibility:visible;/);
  assert.match(css,/\.menu-action\.art-loaded img\s*\{\s*opacity:\s*1\s*;/);
  assert.equal(images.length,2);
  assert(images.every((img,i)=>!medallions[i].classes.has('art-loaded')));
