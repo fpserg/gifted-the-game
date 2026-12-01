@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+// #77 L1b, MAJOR of the PR #84 inspection: no double captions on the main-menu medallions when the game is
+// updated. Real headless Chrome (CDP), a local server that switches between builds, real HTTP cache, real
+// service workers, offline. For every medallion button the visible captions are counted:
+//   - the HTML label, if it is rendered (display, visibility, opacity, colour);
+//   - every rendered art layer (the <img> in the DOM and a CSS background image) whose pixels are the L1a art
+//     with the baked-in word, classified in the page by comparing a thumbnail with the two reference arts.
+// Exactly one visible caption per button is required in every scenario:
+//   cold      fresh browser, new build
+//   http      L1a build loaded without a service worker (HTTP cache, max-age like GitHub Pages), then the new build
+//   upgrade   L1a build with its service worker, then the new build online: first and second load, the new worker,
+//             and after the HTTP cache expired (the L1b art must then be shown)
+//   artfail   L1a service worker active, new build, the network fails every medallion image (old worker falls back
+//             to its offline copy of the L1a art)
+//   offline   L1a build with its service worker, server gone: the cached L1a game
+//   newoff    after the upgrade, server gone: with the HTTP cache still fresh and after it expired (the new worker's
+//             own offline shell must be the new build: L1b art)
+//   noart     fresh browser, new build, every medallion image missing: text fallback
+//   oldpage   an L1a page still served from a cache (old HTML/CSS/JS) whose art is fetched from the new server
+//             (the L1a worker refetches medallions network-first): the L1a URLs must still give the L1a art
+//   old       fresh browser, L1a build (no regression of the old build)
+// Usage: node scripts/check-medallion-upgrade-browser.cjs [--new=<git ref>|--new-dir=<dir>] [--old=<git ref>] [--expect-fail] [--controls]
+// Default: new = the working tree, old = main ec3b9ba (L1a). --expect-fail: a negative control that must FAIL.
+// Needs google-chrome; without it the check reports NOT RUN and exits 2.
+'use strict';
+const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),crypto=require('crypto'),{spawn,execFileSync}=require('child_process');
+const ROOT=path.resolve(__dirname,'..');
+const args=process.argv.slice(2),arg=n=>(args.find(a=>a.startsWith(`--${n}=`))||'').slice(n.length+3)||null;
+const OLD_REF=arg('old')||'ec3b9ba6c6659f66a4ceca57eb3f59d6578047b9',NEW_REF=arg('new'),NEW_DIR=arg('new-dir'),EXPECT_FAIL=args.includes('--expect-fail');
+// --controls: the defective PR #84 HEAD and mutations of this tree must each FAIL (children with --expect-fail).
+const CONTROLS=[
+ ['PR #84 HEAD 01d3d09 (new art at the L1a URL)',{ref:'01d3d099d3579069e4d6f28382bf60c3b796f392'}],
+ ['the DOM <img> (L1a art) is shown again',{file:'styles.css',from:'.menu-action img{display:none!important;}',to:'.menu-action img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}'}],
+ ['the L1b art named by the L1a URL (no unique version)',{file:'styles.css',from:'#splashPlay{--menu-art:url("assets/ui/menu-game-l1b.webp?v=l1b-1");}',to:'#splashPlay{--menu-art:url("assets/ui/menu-game-v2.webp?v=approved-medallions-1");}'}],
+ ['the label hidden over the art',{file:'styles.css',from:'.menu-action.art-ready .menu-action-fallback,.menu-action#firstBattle.art-ready .menu-action-fallback{visibility:visible;',to:'.menu-action.art-ready .menu-action-fallback,.menu-action#firstBattle.art-ready .menu-action-fallback{visibility:hidden;'}],
+ ['the L1b art replaces the L1a file at the old URL',{copy:[['assets/ui/menu-game-l1b.webp','assets/ui/menu-game-v2.webp'],['assets/ui/menu-tutorial-l1b.webp','assets/ui/menu-tutorial-v2.webp']]}],
+];
+if(process.argv.includes('--controls')){
+ const rows=[];const base=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-controls-'));
+ const run=(extra)=>{try{return {code:0,out:execFileSync(process.execPath,[__filename,...extra,'--expect-fail'],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe']})};}catch(e){return {code:e.status,out:(e.stdout||'')+(e.stderr||'')};}};
+ const pos=(()=>{try{return {code:0,out:execFileSync(process.execPath,[__filename],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe']})};}catch(e){return {code:e.status,out:(e.stdout||'')+(e.stderr||'')};}})();
+ rows.push(['positive: this tree',pos.code===0?'PASS':'FAIL',(pos.out.trim().split('\n').pop()||'').slice(0,200)]);
+ for(const [name,c] of CONTROLS){
+  let extra;
+  if(c.ref)extra=['--new='+c.ref];
+  else{const dir=path.join(base,'m'+rows.length);fs.mkdirSync(dir);
+   execFileSync('sh',['-c','git -C "$0" ls-files -z | (cd "$0" && xargs -0 tar -cf - --) | tar -xf - -C "$1"',ROOT,dir]);
+   for(const f of ['styles.css','game.js','index.html','service-worker.js','assets/ui/menu-game-l1b.webp','assets/ui/menu-tutorial-l1b.webp','assets/ui/menu-game-v2.webp','assets/ui/menu-tutorial-v2.webp'])fs.copyFileSync(path.join(ROOT,f),path.join(dir,f));
+   if(c.file){const fp=path.join(dir,c.file),t=fs.readFileSync(fp,'utf8');if(t.split(c.from).length!==2){rows.push([name,'FAIL','mutation anchor not found once']);continue;}fs.writeFileSync(fp,t.replace(c.from,()=>c.to));}
+   for(const [a,b2] of c.copy||[])fs.copyFileSync(path.join(dir,a),path.join(dir,b2));
+   extra=['--new-dir='+dir];}
+  const r=run(extra);const line=r.out.split('\n').filter(l=>/✗|PASS \(negative|FAIL \(negative/.test(l));
+  rows.push([name,r.code===0?'DETECTED':'NOT DETECTED',(line.find(l=>/✗/.test(l))||line.pop()||r.out.slice(-200)).trim().slice(0,220)]);
+ }
+ fs.rmSync(base,{recursive:true,force:true});
+ console.log('| Control | Result | First failing measurement |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,'\\|')} |`);
+ const bad=rows.filter((r,i)=>i?r[1]!=='DETECTED':r[1]!=='PASS');
+ if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
+ console.log(`PASS: positive and ${CONTROLS.length}/${CONTROLS.length} negative controls detected`);process.exit(0);
+}
+const CHROME=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(f=>fs.existsSync(f));
+if(!CHROME){console.log('NOT RUN: no Chrome/Chromium for the real-browser upgrade check');process.exit(2);}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-upgrade-'));
+const exportRef=(ref,dir)=>{fs.mkdirSync(dir,{recursive:true});const tar=execFileSync('git',['-C',ROOT,'archive','--format=tar',ref],{maxBuffer:256<<20});execFileSync('tar',['-x','-C',dir],{input:tar});return dir;};
+const OLD=exportRef(OLD_REF,path.join(tmp,'old'));
+const NEW=NEW_DIR?path.resolve(NEW_DIR):NEW_REF?exportRef(NEW_REF,path.join(tmp,'new')):ROOT;
+// Reference arts: the L1a art with the baked word (old build) and the approved blank L1b art (by SHA-256).
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const REF={'old-game':fs.readFileSync(path.join(OLD,'assets/ui/menu-game-v2.webp')),'old-tutorial':fs.readFileSync(path.join(OLD,'assets/ui/menu-tutorial-v2.webp'))};
+const APPROVED={'new-game':'1d43b9fa173c7ad3f970c4bfa01aff115d07e5f86b3c7cfb0dc8cbd6c69fb115','new-tutorial':'f8db88bfb8c018859626abb3b4d140b04f93479eb94a61dc4086258d7b68ad88'};
+for(const f of fs.readdirSync(path.join(NEW,'assets/ui'))){const b=fs.readFileSync(path.join(NEW,'assets/ui',f));for(const [k,h] of Object.entries(APPROVED))if(sha(b)===h)REF[k]=b;}
+for(const k of ['new-game','new-tutorial'])if(!REF[k])throw Error(`the new build has no approved L1b art (${k})`);
+if(sha(REF['old-game'])===APPROVED['new-game'])throw Error('the old build already has the L1b art');
+
+// ---------- server ----------
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
+const state={dir:OLD,artDir:null,failArt:false,missingArt:false,log:[]};
+const server=http.createServer((q,r)=>{
+ let p=decodeURIComponent(q.url.split('?')[0]);
+ if(p.startsWith('/__ref/')){const b=REF[p.slice(7)];if(!b){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':'image/webp','cache-control':'no-store'});return r.end(b);}
+ if(p==='/')p='/index.html';
+ const isArt=/^\/assets\/ui\/menu-/.test(p);
+ state.log.push(p);
+ if(isArt&&state.failArt){r.writeHead(503);return r.end();}
+ if(isArt&&state.missingArt){r.writeHead(404);return r.end();}
+ const dir=isArt&&state.artDir?state.artDir:state.dir,f=path.join(dir,p);
+ if(!f.startsWith(dir)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}
+ const body=fs.readFileSync(f),etag='"'+sha(body).slice(0,16)+'"';
+ // Like GitHub Pages: every file max-age=600 with an ETag.
+ const h={'content-type':TYPES[path.extname(f)]||'application/octet-stream','cache-control':'max-age=600','etag':etag};
+ if(q.headers['if-none-match']===etag){r.writeHead(304,h);return r.end();}
+ r.writeHead(200,h);r.end(body);
+});
+
+// ---------- browser ----------
+let port;
+async function browser(){
+ const ud=fs.mkdtempSync(path.join(tmp,'profile-')),dbg=9400+Math.floor(Math.random()*500);
+ const proc=spawn(CHROME,['--headless=new','--disable-gpu','--no-sandbox','--no-first-run','--hide-scrollbars','--no-proxy-server','--disable-background-networking','--disable-component-update','--disable-sync','--disable-features=Translate',`--remote-debugging-port=${dbg}`,`--user-data-dir=${ud}`,'about:blank'],{stdio:'ignore'});
+ for(let i=0;i<150;i++){try{await (await fetch(`http://127.0.0.1:${dbg}/json/version`)).json();break;}catch{await sleep(100);}}
+ const t=await (await fetch(`http://127.0.0.1:${dbg}/json/new?about:blank`,{method:'PUT'})).json();
+ const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+ let id=0;const pend=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);}};
+ const send=(method,params={})=>new Promise((res,rej)=>{const i=++id;pend.set(i,m=>m.error?rej(new Error(method+': '+m.error.message)):res(m.result));ws.send(JSON.stringify({id:i,method,params}));});
+ const ev=async expr=>{const r=await send('Runtime.evaluate',{expression:expr,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(expr.slice(0,80)+': '+JSON.stringify(r.exceptionDetails).slice(0,300));return r.result.value;};
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
+ await send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',acceptLanguage:'ru-RU',platform:'iPhone'});
+ const open=async(how='navigate')=>{
+  if(how==='reload')await send('Page.reload',{});else await send('Page.navigate',{url:`http://127.0.0.1:${port}/index.html`});
+  for(let i=0;i<60;i++){await sleep(100);try{if(await ev("document.readyState==='complete'&&!!document.querySelector('#splashPlay')"))break;}catch{}}
+  await sleep(1200);// images, transitions (0.2 s), art detection
+ };
+ const swReady=async cacheName=>{for(let i=0;i<100;i++){const s=await ev(`(async()=>{const r=await navigator.serviceWorker.getRegistration();return {active:!!(r&&r.active),controller:!!navigator.serviceWorker.controller,keys:await caches.keys()}})()`);if(s.active&&s.controller&&(!cacheName||s.keys.some(k=>cacheName.test(k))))return s;await sleep(150);}throw Error('service worker not ready');};
+ const close=()=>{try{ws.close();}catch{}proc.kill();};
+ return {send,ev,open,swReady,close};
+}
+// Count the visible captions per medallion button, in the page.
+// Reference thumbnails are computed once while the server is up and passed into every later measurement.
+const REFS_JS=`(async()=>{const thumb=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+ const out={};for(const k of ['old-game','old-tutorial','new-game','new-tutorial']){const im=await thumb('/__ref/'+k+'?'+Math.random());if(!im)throw Error('reference '+k);
+  const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);out[k]=[...g.getImageData(0,0,24,24).data];}return out;})()`;
+let REFS=null;
+const COUNT=()=>`(async()=>{
+ const thumb=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+ const px=im=>{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);return g.getImageData(0,0,24,24).data;};
+ const mse=(a,b)=>{let s=0,n=0;for(let i=0;i<a.length;i+=4){const w=Math.min(a[i+3],b[i+3])/255;for(let k=0;k<3;k++){s+=w*(a[i+k]-b[i+k])**2;}n+=w*3;}return n?s/n:1e9;};
+ const refs=${JSON.stringify(REFS)};
+ const out=[];
+ for(const btn of document.querySelectorAll('.menu-action')){
+  const kind=btn.id==='splashPlay'?'game':'tutorial',row={id:btn.id,classes:btn.className,layers:[]};
+  const lab=btn.querySelector('.menu-action-fallback'),ls=lab&&getComputedStyle(lab);
+  row.label=lab?lab.textContent:'';
+  row.labelVisible=!!(lab&&ls.display!=='none'&&ls.visibility==='visible'&&+ls.opacity>0&&ls.color!=='rgba(0, 0, 0, 0)'&&lab.getBoundingClientRect().width>0&&lab.textContent.trim());
+  const classify=im=>{if(!im||!im.naturalWidth)return 'none';const p=px(im),o=mse(p,refs['old-'+kind]),n=mse(p,refs['new-'+kind]);return o<n*0.6?'L1a-with-word':n<o*0.6?'L1b-blank':'unknown('+Math.round(o)+'/'+Math.round(n)+')';};
+  for(const img of btn.querySelectorAll('img')){const s=getComputedStyle(img);const shown=s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0.05&&img.complete&&img.naturalWidth>0;
+   row.layers.push({layer:'img '+img.getAttribute('src'),shown,art:shown?classify(img):'hidden'});}
+  for(const el of [btn,...btn.querySelectorAll('*')])for(const pseudo of [null,'::before','::after']){const s=getComputedStyle(el,pseudo);const m=[...s.backgroundImage.matchAll(/url\\("?([^")]+)"?\\)/g)].map(x=>x[1]);
+   for(const u of m){const shown=s.display!=='none'&&s.visibility==='visible'&&+s.opacity>0.05&&(pseudo?s.content!=='none':true);const im=shown?await thumb(u):null;
+    row.layers.push({layer:'background '+(pseudo||el.tagName)+' '+u.replace(location.origin,''),shown:shown&&!!(im&&im.naturalWidth),art:shown?classify(im):'hidden'});}}
+  row.captions=(row.labelVisible?1:0)+row.layers.filter(l=>l.shown&&l.art==='L1a-with-word').length;
+  row.unknown=row.layers.filter(l=>l.shown&&/^unknown/.test(l.art)).length;
+  out.push(row);}
+ return out;})()`;
+const results=[];
+async function measure(b,scenario,step,expectArt){
+ if(!REFS)REFS=await b.ev(REFS_JS);
+ const rows=await b.ev(COUNT());
+ for(const r of rows){
+  const ok=r.captions===1&&!r.unknown&&(!expectArt||r.layers.some(l=>l.shown&&l.art===expectArt));
+  results.push({scenario,step,id:r.id,ok,captions:r.captions,label:r.labelVisible?r.label:'(hidden)',art:r.layers.filter(l=>l.shown).map(l=>l.art).join('+')||'none',detail:r.layers.map(l=>`${l.layer}: ${l.art}`).join('; ')});
+ }
+ if(rows.length!==2)results.push({scenario,step,id:'-',ok:false,captions:'-',label:'-',art:'-',detail:'expected 2 medallion buttons, found '+rows.length});
+}
+const S={
+ async cold(){state.dir=NEW;const b=await browser();try{await b.open();await measure(b,'cold','new build','L1b-blank');}finally{b.close();}},
+ async http(){state.dir=OLD;const b=await browser();try{await b.send('Network.setBypassServiceWorker',{bypass:true});
+  await b.ev("navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(r=>Promise.all(r.map(x=>x.unregister())))").catch(()=>{});
+  await b.open();await measure(b,'http','L1a build (no worker)');state.dir=NEW;await b.open('reload');await measure(b,'http','new build, reload, L1a art in HTTP cache');
+  await b.open();await measure(b,'http','new build, navigation, HTTP cache');}finally{b.close();}},
+ async upgrade(){state.dir=OLD;const b=await browser();try{await b.open();await b.swReady(/v11/);await b.open();await measure(b,'upgrade','L1a build with its worker');
+  state.dir=NEW;await b.open();await measure(b,'upgrade','new build, first load (old worker)');await sleep(1500);await b.open();await measure(b,'upgrade','new build, second load');
+  await b.swReady(/v1[2-9]|v[2-9]\d/);await b.open();await measure(b,'upgrade','new build, new worker, HTTP cache still fresh');
+  await down();await b.open();await measure(b,'newoff','server gone, new worker, HTTP cache still fresh');
+  await b.send('Network.clearBrowserCache');await b.open();await measure(b,'newoff','server gone, new worker, HTTP cache expired','L1b-blank');
+  await listen();await b.open();await measure(b,'upgrade','new build online, HTTP cache expired','L1b-blank');}finally{b.close();}},
+ async artfail(){state.dir=OLD;const b=await browser();try{await b.open();await b.swReady(/v11/);await b.open();
+  state.dir=NEW;state.failArt=true;await b.open();await measure(b,'artfail','new build, images fail, old worker');await b.open();await measure(b,'artfail','new build, images fail, second load');
+  await b.send('Network.clearBrowserCache');await b.open();await measure(b,'artfail','new build, images fail, old worker, HTTP cache expired');}finally{state.failArt=false;b.close();}},
+ async offline(){state.dir=OLD;const b=await browser();try{await b.open();await b.swReady(/v11/);await b.open();state.dir=NEW;
+  await down();await b.open();await measure(b,'offline','server gone, L1a worker offline');await listen();}finally{b.close();}},
+ async noart(){state.dir=NEW;state.missingArt=true;const b=await browser();try{await b.open();await measure(b,'noart','new build, images missing');}finally{state.missingArt=false;b.close();}},
+ async oldpage(){state.dir=OLD;state.artDir=NEW;const b=await browser();try{await b.open();await measure(b,'oldpage','L1a page (cached HTML), art refetched from the new server','L1a-with-word');}finally{state.artDir=null;b.close();}},
+ async old(){state.dir=OLD;const b=await browser();try{await b.open();await measure(b,'old','L1a build, fresh','L1a-with-word');}finally{b.close();}},
+};
+const down=()=>new Promise(r=>{server.close(()=>r());server.closeAllConnections();});
+const listen=()=>new Promise(r=>{server.listen(port||0,'127.0.0.1',()=>{port=server.address().port;r();});});
+(async()=>{
+ await listen();
+ for(const [name,fn] of Object.entries(S)){try{await fn();}catch(e){results.push({scenario:name,step:'error',id:'-',ok:false,captions:'-',label:'-',art:'-',detail:e.message});if(!server.listening)await listen();}}
+ await down();fs.rmSync(tmp,{recursive:true,force:true});
+ console.log('| Scenario | Step | Button | Captions | HTML label | Rendered art |\n|---|---|---|---|---|---|');
+ for(const r of results)console.log(`| ${r.scenario} | ${r.step} | ${r.id} | ${r.captions}${r.ok?'':' ✗'} | ${r.label} | ${r.art} |`);
+ const bad=results.filter(r=>!r.ok);
+ for(const r of bad)console.log(`  ✗ ${r.scenario} / ${r.step} / ${r.id}: ${r.detail}`);
+ const what=`new=${NEW_DIR||NEW_REF||'working tree'} old=${OLD_REF.slice(0,7)}`;
+ if(EXPECT_FAIL){if(bad.length){console.log(`PASS (negative control): ${bad.length} failing measurement(s) detected for ${what}`);process.exit(0);}console.error(`FAIL (negative control): no defect detected for ${what}`);process.exit(1);}
+ if(bad.length){console.error(`FAIL: ${bad.length} measurement(s) without exactly one visible caption (${what})`);process.exit(1);}
+ console.log(`PASS: exactly one visible caption on both medallions in ${results.length} measurements, ${Object.keys(S).length} scenarios (${what})`);
+})().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});

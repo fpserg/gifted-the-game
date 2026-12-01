@@ -3,13 +3,13 @@ const APP_SHELL = [
   './',
   './index.html',
   './styles.css?v=l1b-1',
-  './game.js?v=l10n-1',
+  './game.js?v=l1b-1',
   './manifest.json',
   './tutorial.js?v=l10n-1',
   './locales/en.js?v=l10n-1',
   './assets/ui/splash-poster-v2.webp',
-  './assets/ui/menu-game-v2.webp?v=approved-medallions-1',
-  './assets/ui/menu-tutorial-v2.webp?v=approved-medallions-1',
+  './assets/ui/menu-game-l1b.webp?v=l1b-1',
+  './assets/ui/menu-tutorial-l1b.webp?v=l1b-1',
   './assets/ui/card-back.webp',
   './assets/ui/table.webp',
   './assets/icons/icon-192.png',
@@ -38,7 +38,9 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     try {
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(APP_SHELL);
+      // Bypass the HTTP cache: the offline shell must be exactly this version (an index.html or a stylesheet
+      // still fresh in the HTTP cache would mix generations offline, #77 L1b).
+      await cache.addAll(APP_SHELL.map(url => new Request(url, { cache: 'reload' })));
       // Validate the *stored* responses: never fetch a second copy after validation.
       // Both entry URLs must be good before skipWaiting can replace the active worker.
       for (const entry of ['./', './index.html']) {

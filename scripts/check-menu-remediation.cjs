@@ -39,13 +39,14 @@ vm.runInContext(fs.readFileSync('tutorial.js','utf8')+'\n'+fs.readFileSync('game
 const run=code=>vm.runInContext(code,context);
 (async()=>{
  const css=fs.readFileSync('styles.css','utf8');
- // #77 L1b: the approved medallion art is blank; over it the localized HTML label stays visible.
- assert.match(css,/\.menu-action\.art-loaded \.menu-action-fallback,\.menu-action#firstBattle\.art-loaded \.menu-action-fallback\{visibility:visible;/);
- assert.match(css,/\.menu-action\.art-loaded img\s*\{\s*opacity:\s*1\s*;/);
+ // #77 L1b: the blank approved art comes from versioned --menu-art URLs (.art-ready) with the localized HTML label
+ // visible over it; the L1a <img> in the DOM is never shown (its .art-loaded class no longer drives the CSS).
+ assert.match(css,/\.menu-action\.art-ready \.menu-action-fallback,\.menu-action#firstBattle\.art-ready \.menu-action-fallback\{visibility:visible;/);
+ assert.match(css,/\.menu-action img\{display:none!important;\}/);
  assert.equal(images.length,2);
  assert(images.every((img,i)=>!medallions[i].classes.has('art-loaded')));
  for(const img of images){img.complete=true;img.naturalWidth=1254;img.handlers.load();}
- assert(medallions.every(b=>b.classes.has('art-loaded')),'art must replace text after load');
+ assert(medallions.every(b=>b.classes.has('art-loaded')),'the L1a image load state is still tracked (.art-loaded, not used by the L1b CSS)');
  for(const img of images){img.naturalWidth=0;img.handlers.error();}
  assert(medallions.every(b=>!b.classes.has('art-loaded')),'text fallback must return on error');
  assert.equal(typeof el('splashPlay').onclick,'function');

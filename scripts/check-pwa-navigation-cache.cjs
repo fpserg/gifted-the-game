@@ -27,6 +27,9 @@ class Response {
 }
 class Request {
   constructor(path = '', mode = 'navigate') {
+    // #77 L1b: the worker installs with new Request(url, { cache: 'reload' }); keep that init.
+    if (path instanceof Request) { mode = path.mode; this.cache = path.cache; path = path.url; }
+    if (mode && typeof mode === 'object') { this.cache = mode.cache; mode = mode.mode || 'cors'; }
     this.url = new URL(path, SCOPE).href;
     this.mode = mode;
     this.method = 'GET';
@@ -54,7 +57,7 @@ function harness({ online = new Response(shell('NEW INDEX')), oldCaches = {} } =
       // rejecting installation must clean it even if an implementation wrote early.
       async addAll(paths) {
         for (const path of paths) {
-          const response = await fetch(new Request(path, 'same-origin'));
+          const response = await fetch(path instanceof Request ? path : new Request(path, 'same-origin'));
           if (!response.ok) throw new TypeError('Cache.addAll failed: ' + path);
           await this.put(path, response);
         }
@@ -81,7 +84,7 @@ function harness({ online = new Response(shell('NEW INDEX')), oldCaches = {} } =
     clients: { claim: async () => { lifecycle.claims++; } }
   };
   const fetch = async (request, options) => {
-    calls.push({ url: request.url, options });
+    calls.push({ url: request.url, options, cache: request.cache });
     const response = typeof fetchValue === 'function' ? await fetchValue(request, options) : fetchValue;
     if (response instanceof Error) throw response;
     return response.clone();
@@ -263,6 +266,8 @@ function installResponse(overrides = {}) {
     assert.equal(h.calls.filter(x => x.url === new URL('./', SCOPE).href).length, 1, 'root fetched exactly once');
     assert.equal(h.calls.filter(x => x.url === new URL(INDEX, SCOPE).href).length, 1, 'index fetched exactly once');
     assert(h.calls.length > 50, 'app resources must be loaded, not directly seeded');
+    // #77 L1b: the offline shell bypasses the HTTP cache, so a stale index/stylesheet cannot mix generations.
+    assert(h.calls.every(x => x.cache === 'reload'), 'install must fetch the shell with cache: reload');
     assert.equal(h.cached(oldName).body, shell('PREVIOUS VALID SHELL'), 'old cache retained before activation');
     await h.activate();
     assert.equal(h.lifecycle.activated, true);
