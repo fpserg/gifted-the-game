@@ -1167,6 +1167,9 @@ function splashScreen(){
  $('ovbox').classList.add('splash-box');
  $('ov').classList.add('splash-overlay');
  document.querySelectorAll('.menu-action img').forEach(img=>{const btn=img.closest('.menu-action');const check=()=>btn.classList.toggle('art-loaded',img.complete&&img.naturalWidth>0);img.addEventListener('load',check);img.addEventListener('error',check);check();});
+ // #77 L1b: the approved art is named only by the versioned stylesheet (--menu-art) and shown once that exact file
+ // has loaded; the L1a <img> above stays in the DOM (B0 contract) and is hidden by that stylesheet.
+ document.querySelectorAll('.menu-action').forEach(btn=>{const m=/url\(\s*(["']?)(.+?)\1\s*\)/.exec(getComputedStyle(btn).getPropertyValue('--menu-art'));if(!m)return;const art=new Image();art.onload=()=>btn.classList.toggle('art-ready',art.naturalWidth>0);art.src=m[2];});
  $('splashPlay').onclick=heroPick;
  $('firstBattle').onclick=()=>Tutorial.intro();
 }

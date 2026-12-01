@@ -1,0 +1,66 @@
+{
+ "decision": "GD https://github.com/fpserg/gifted-the-game/issues/77#issuecomment-7289781282; receipt BG #issuecomment-7290521231",
+ "tool": "docs/l1b/prepare-medallions.py (Pillow 12.3.0, numpy 2.5.3, scipy 1.18.1; output is deterministic)",
+ "files": {
+  "menu-game-l1b.webp": {
+   "source": "menu-game-blank-approved.png",
+   "source_sha256": "66761d52d020344ae63de135b3b4c3d8ae2382af38c699556b2024a3f0b5c67c",
+   "size": [
+    1254,
+    1254
+   ],
+   "background_rgb": [
+    227.0,
+    226.0,
+    226.0
+   ],
+   "opaque_px_identical": 1108813,
+   "edge_px": 10037,
+   "transparent_px": 453666,
+   "transparent_max_saturation": 13.0,
+   "transparent_max_dist": 27.892651361962706,
+   "object_center": [
+    621.0,
+    622.2
+   ],
+   "object_radius_max": 606.3,
+   "output": "assets/ui/menu-game-l1b.webp",
+   "output_bytes": 396730,
+   "output_sha256": "1d43b9fa173c7ad3f970c4bfa01aff115d07e5f86b3c7cfb0dc8cbd6c69fb115",
+   "webp_vs_source_mean_abs": 3.929,
+   "webp_vs_source_p99_abs": 32.0,
+   "webp_alpha_exterior_max": 0,
+   "webp_alpha_interior_min": 255
+  },
+  "menu-tutorial-l1b.webp": {
+   "source": "menu-tutorial-blank-approved.png",
+   "source_sha256": "84b3c37f6dbe6df5e8ee4fe607726ac5d1fcdd85c5a092374fe8b5b75aec4052",
+   "size": [
+    1254,
+    1254
+   ],
+   "background_rgb": [
+    228.0,
+    227.0,
+    227.0
+   ],
+   "opaque_px_identical": 1108784,
+   "edge_px": 10052,
+   "transparent_px": 453680,
+   "transparent_max_saturation": 13.0,
+   "transparent_max_dist": 27.748873851023216,
+   "object_center": [
+    620.7,
+    622.2
+   ],
+   "object_radius_max": 605.6,
+   "output": "assets/ui/menu-tutorial-l1b.webp",
+   "output_bytes": 408356,
+   "output_sha256": "f8db88bfb8c018859626abb3b4d140b04f93479eb94a61dc4086258d7b68ad88",
+   "webp_vs_source_mean_abs": 3.813,
+   "webp_vs_source_p99_abs": 33.0,
+   "webp_alpha_exterior_max": 0,
+   "webp_alpha_interior_min": 255
+  }
+ }
+}
