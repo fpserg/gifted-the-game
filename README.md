@@ -7,7 +7,8 @@
 ## Структура
 - [index.html](index.html) — экран игры.
 - [styles.css](styles.css) — стили, включая мобильную раскладку и поддержку безопасных отступов iPhone.
-- [game.js](game.js) — данные карт, правила и логика игры.
+- [game.js](game.js) — данные карт, правила и логика игры; русский — исходный язык интерфейса.
+- [locales/en.js](locales/en.js) — английский перевод (отдельный ресурс; новые языки — так же).
 - [assets/cards](assets/cards) — 36 иллюстраций карт в WebP.
 - [assets/locations](assets/locations) — 9 иллюстраций локаций в WebP.
 - [assets/ASSETS_MANIFEST.json](assets/ASSETS_MANIFEST.json) — исходные имена и контрольные суммы изображений.
@@ -15,6 +16,7 @@
 - [docs/gifted-cards.md](docs/gifted-cards.md) — карты и локации.
 - [docs/art-prompts.md](docs/art-prompts.md) — промпты новых иллюстраций.
 - [docs/WORK_HANDOFF.md](docs/WORK_HANDOFF.md) — порядок передачи разработки.
+- [docs/LOCALIZATION_STANDARD.md](docs/LOCALIZATION_STANDARD.md) — стандарт локализации RU/EN; [docs/l10n-glossary.md](docs/l10n-glossary.md) — глоссарий.
 - [legacy/gifted-domes-game-original.html](legacy/gifted-domes-game-original.html) — исходная самодостаточная версия.
 
 ## Принципы
