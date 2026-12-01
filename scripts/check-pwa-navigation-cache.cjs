@@ -10,7 +10,8 @@ const SCOPE = 'https://example.test/gifted-the-game/';
 const INDEX = './index.html';
 const shell = label => '<!doctype html><div id="app"></div><script src="tutorial.js"></script><script src="game.js"></script>' + label;
 const cacheName = source.match(/const CACHE_NAME = '([^']+)'/)?.[1];
-assert.equal(cacheName, 'game-of-gifts-v10-nav-cache-guard');
+// #77 L1a: the shell gained locales/en.js and new script versions, so the cache name moved from v10 to v11.
+assert.equal(cacheName, 'game-of-gifts-v11-l10n');
 
 class Response {
   constructor(body = '', { status = 200, contentType = 'text/html' } = {}) {
