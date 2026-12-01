@@ -8,7 +8,7 @@
 - [index.html](index.html) — экран игры.
 - [styles.css](styles.css) — стили, включая мобильную раскладку и поддержку безопасных отступов iPhone.
 - [game.js](game.js) — данные карт, правила и логика игры; русский — исходный язык интерфейса.
-- [locales/en.js](locales/en.js) — английский перевод (отдельный ресурс; новые языки — так же).
+- [locales/en.js](locales/en.js) — английский перевод (отдельный ресурс; совместимые языки добавляются так же после отдельной оценки и решения — см. стандарт).
 - [assets/cards](assets/cards) — 36 иллюстраций карт в WebP.
 - [assets/locations](assets/locations) — 9 иллюстраций локаций в WebP.
 - [assets/ASSETS_MANIFEST.json](assets/ASSETS_MANIFEST.json) — исходные имена и контрольные суммы изображений.

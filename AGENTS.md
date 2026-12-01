@@ -7,7 +7,7 @@
 - Read applicable tests and workflow definitions before changing them. Treat user-provided task context as scope, not as proof of current repository state.
 
 ## Product constraints
-- Preserve three factions, 36 cards, nine locations, six turns, approved rules, the Russian and English UI under `docs/LOCALIZATION_STANDARD.md` (Russian is the source language; every full user release ships both complete), approved visual style, and iPhone/PWA usability.
+- Preserve three factions, 36 cards, nine locations, six turns, approved rules, the Russian and English UI under `docs/LOCALIZATION_STANDARD.md` (Russian is the source language; every full user release ships both complete; the B0 baseline and the fixed Russian text base stay unchanged historical evidence, and approved text or behaviour changes follow the standard's separate procedure; no new languages without a separate decision), approved visual style, and iPhone/PWA usability.
 - Do not change card costs, strength, effects, location rules, victory conditions, token economics, rewards, monetization, wallets, payments, or smart-contract behavior without an explicit Product Owner decision.
 - Ordinary matches may play onto unrevealed locations; tutorial restrictions remain scenario-specific.
 - No pay-to-win changes. Rewards paid in GIFTED come only from game revenue under approved decisions.
