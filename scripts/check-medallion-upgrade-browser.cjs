@@ -21,12 +21,58 @@
 //   old       fresh browser, L1a build (no regression of the old build)
 // Usage: node scripts/check-medallion-upgrade-browser.cjs [--new=<git ref>|--new-dir=<dir>] [--old=<git ref>] [--expect-fail] [--controls]
 // Default: new = the working tree, old = main ec3b9ba (L1a). --expect-fail: a negative control that must FAIL.
-// Needs google-chrome; without it the check reports NOT RUN and exits 2.
+// Browser: CHROME_BIN or the first existing of google-chrome(-stable), chromium(-browser). A preflight launch must
+// start and answer DevTools within --launch-timeout-ms (30 s); otherwise NOT RUN, exit 2, with the reason (missing
+// binary, exit code and stderr of a wrapper without its binary, no DevTools endpoint, no websocket). After a
+// successful start every DevTools call is bounded by --cdp-timeout-ms (30 s) and the run by --max-ms (20 min): a
+// timeout there is an incomplete run, FAIL, exit 1. A run that did not finish is never a PASS and never a detected
+// defect of a negative control. --preflight-only: only the browser preflight. --launch-controls: controls of that
+// diagnosis with fake broken browsers (bounded time, exit code, message, no leftover processes) and a working one.
 'use strict';
 const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),crypto=require('crypto'),{spawn,execFileSync}=require('child_process');
 const ROOT=path.resolve(__dirname,'..');
 const args=process.argv.slice(2),arg=n=>(args.find(a=>a.startsWith(`--${n}=`))||'').slice(n.length+3)||null;
 const OLD_REF=arg('old')||'ec3b9ba6c6659f66a4ceca57eb3f59d6578047b9',NEW_REF=arg('new'),NEW_DIR=arg('new-dir'),EXPECT_FAIL=args.includes('--expect-fail');
+// --launch-controls: the diagnosis of a browser that does not work must be bounded and honest.
+if(process.argv.includes('--launch-controls')){
+ const {spawnSync}=require('child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-launch-'));const marker=path.basename(dir);// in every fake's command line
+ const exe=(name,body)=>{const f=path.join(dir,name);fs.writeFileSync(f,body,{mode:0o755});return f;};
+ // a wrapper whose real binary is missing (like /usr/bin/chromium without /usr/lib/chromium/chromium)
+ const wrapper=exe('chromium-wrapper','#!/bin/sh\necho "chromium: cannot exec /usr/lib/chromium/chromium" >&2\nexec /usr/lib/chromium/chromium-missing-'+marker+' "$@"\n');
+ // a process that starts and never opens the DevTools endpoint
+ const silent=exe('chrome-silent','#!/usr/bin/env node\nsetTimeout(()=>{},3600000);\n');
+ // a process that answers the DevTools HTTP endpoint but never completes the websocket
+ const halfway=exe('chrome-halfway','#!/usr/bin/env node\nconst http=require("http"),net=require("net");const port=+process.argv.find(a=>a.startsWith("--remote-debugging-port=")).split("=")[1];\nconst tcp=net.createServer(()=>{}).listen(0,"127.0.0.1",()=>{http.createServer((q,r)=>{r.writeHead(200,{"content-type":"application/json"});r.end(JSON.stringify(q.url.startsWith("/json/version")?{Browser:"fake"}:{webSocketDebuggerUrl:"ws://127.0.0.1:"+tcp.address().port+"/devtools/page/x"}));}).listen(port,"127.0.0.1");});\nsetTimeout(()=>{},3600000);// '+marker+'\n');
+ const L='--launch-timeout-ms=4000';
+ const cases=[
+  ['positive: working browser (preflight)',{},['--preflight-only'],0,/^BROWSER OK: /m,60000],
+  ['no browser binary',{CHROME_BIN:path.join(dir,'missing-chrome')},[],2,/NOT RUN: no browser binary/,15000],
+  ['wrapper without its binary',{CHROME_BIN:wrapper},[L],2,/NOT RUN: no working browser.*exited with code 127.*cannot exec/,15000],
+  ['starts, never opens DevTools',{CHROME_BIN:silent},[L],2,/NOT RUN: no working browser.*DevTools endpoint: no answer within 4000 ms/,20000],
+  ['DevTools endpoint, websocket never opens',{CHROME_BIN:halfway},[L],2,/NOT RUN: no working browser.*DevTools websocket/,20000],
+  ['negative control without a working browser is not "detected"',{CHROME_BIN:wrapper},[L,'--expect-fail','--new=01d3d099d3579069e4d6f28382bf60c3b796f392'],2,/NOT RUN: no working browser/,15000],
+  ['controls without a working browser are NOT RUN',{CHROME_BIN:wrapper,MEDALLION_LAUNCH_TIMEOUT_MS:'4000'},['--controls'],2,/NOT RUN: \d+ control\(s\) without a working browser/,180000],
+  ['working browser, DevTools calls time out: FAIL, not PASS',{},['--cdp-timeout-ms=1'],1,/FAIL: incomplete run/,240000],
+  ['working browser, run exceeds its limit: FAIL, not PASS',{},['--max-ms=8000'],1,/FAIL: incomplete run, exceeded 8000 ms/,60000],
+ ];
+ const rows=[];
+ for(const [name,env,extra,code,re,bound] of cases){
+  const t0=Date.now();const r=spawnSync(process.execPath,[__filename,...extra],{env:{...process.env,...env},encoding:'utf8',timeout:bound,killSignal:'SIGKILL',maxBuffer:64<<20});
+  const ms=Date.now()-t0,out=(r.stdout||'')+(r.stderr||''),line=(out.split('\n').find(l=>re.test(l))||out.trim().split('\n').pop()||'').trim();
+  const ok=!r.signal&&r.status===code&&re.test(out)&&ms<bound;
+  rows.push([name,ok?'OK':'FAIL',`exit ${r.signal?'killed after '+bound+' ms':r.status} (expected ${code}), ${ms} ms: ${line.slice(0,200)}`]);
+ }
+ const left=spawnSync('pgrep',['-f',marker],{encoding:'utf8'}).stdout.trim();
+ rows.push(['no leftover processes of the fake browsers',left?'FAIL':'OK',left?'pids '+left.replace(/\n/g,' '):'none']);
+ if(left)spawnSync('pkill',['-9','-f',marker]);
+ fs.rmSync(dir,{recursive:true,force:true});
+ console.log('| Launch control | Result | Observed |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,'\\|')} |`);
+ const bad=rows.filter(r=>r[1]!=='OK');
+ if(bad.length){console.error(`FAIL: ${bad.length} launch control(s) not as expected`);process.exit(1);}
+ console.log(`PASS: ${rows.length} launch controls (bounded NOT RUN for broken browsers, FAIL for incomplete runs, positive preflight)`);process.exit(0);
+}
+const CHILD_MS=(+(process.env.MEDALLION_MAX_MS||0)||20*60000)+120000;
 // --controls: the defective PR #84 HEAD and mutations of this tree must each FAIL (children with --expect-fail).
 const CONTROLS=[
  ['PR #84 HEAD 01d3d09 (new art at the L1a URL)',{ref:'01d3d099d3579069e4d6f28382bf60c3b796f392'}],
@@ -37,9 +83,10 @@ const CONTROLS=[
 ];
 if(process.argv.includes('--controls')){
  const rows=[];const base=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-controls-'));
- const run=(extra)=>{try{return {code:0,out:execFileSync(process.execPath,[__filename,...extra,'--expect-fail'],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe']})};}catch(e){return {code:e.status,out:(e.stdout||'')+(e.stderr||'')};}};
- const pos=(()=>{try{return {code:0,out:execFileSync(process.execPath,[__filename],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe']})};}catch(e){return {code:e.status,out:(e.stdout||'')+(e.stderr||'')};}})();
- rows.push(['positive: this tree',pos.code===0?'PASS':'FAIL',(pos.out.trim().split('\n').pop()||'').slice(0,200)]);
+ const child=extra=>{try{return {code:0,out:execFileSync(process.execPath,[__filename,...extra],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe'],timeout:CHILD_MS,killSignal:'SIGKILL'})};}catch(e){return {code:e.signal?'timeout':e.status,out:(e.stdout||'')+(e.stderr||'')};}};
+ const run=extra=>child([...extra,'--expect-fail']);
+ const pos=child([]);
+ rows.push(['positive: this tree',pos.code===0?'PASS':pos.code===2?'NOT RUN':'FAIL',(pos.out.trim().split('\n').pop()||'').slice(0,200)]);
  for(const [name,c] of CONTROLS){
   let extra;
   if(c.ref)extra=['--new='+c.ref];
@@ -50,16 +97,61 @@ if(process.argv.includes('--controls')){
    for(const [a,b2] of c.copy||[])fs.copyFileSync(path.join(dir,a),path.join(dir,b2));
    extra=['--new-dir='+dir];}
   const r=run(extra);const line=r.out.split('\n').filter(l=>/✗|PASS \(negative|FAIL \(negative/.test(l));
-  rows.push([name,r.code===0?'DETECTED':'NOT DETECTED',(line.find(l=>/✗/.test(l))||line.pop()||r.out.slice(-200)).trim().slice(0,220)]);
+  rows.push([name,r.code===0?'DETECTED':r.code===2?'NOT RUN':'NOT DETECTED',(line.find(l=>/✗/.test(l))||line.pop()||r.out.slice(-200)).trim().slice(0,220)]);
  }
  fs.rmSync(base,{recursive:true,force:true});
  console.log('| Control | Result | First failing measurement |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,'\\|')} |`);
- const bad=rows.filter((r,i)=>i?r[1]!=='DETECTED':r[1]!=='PASS');
- if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
+ const bad=rows.filter((r,i)=>i?r[1]!=='DETECTED':r[1]!=='PASS'),nr=bad.filter(r=>r[1]==='NOT RUN');
+ if(bad.length>nr.length){console.error(`FAIL: ${bad.length-nr.length} control(s) not as expected`);process.exit(1);}
+ if(nr.length){console.log(`NOT RUN: ${nr.length} control(s) without a working browser; not a PASS`);process.exit(2);}
  console.log(`PASS: positive and ${CONTROLS.length}/${CONTROLS.length} negative controls detected`);process.exit(0);
 }
-const CHROME=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(f=>fs.existsSync(f));
-if(!CHROME){console.log('NOT RUN: no Chrome/Chromium for the real-browser upgrade check');process.exit(2);}
+// ---------- browser launch: bounded, diagnosed ----------
+// A browser that cannot start (missing binary, a wrapper without its binary, a process that never opens the
+// DevTools endpoint or never answers it) is NOT RUN, exit 2, within LAUNCH_MS; it is never a PASS and never counts
+// as a detected defect. Once a browser has started, any later timeout (CDP_MS per DevTools call, MAX_MS for the
+// whole run) is an incomplete run: FAIL, exit 1.
+const num=(n,d)=>{const v=+(arg(n)||process.env['MEDALLION_'+n.toUpperCase().replace(/-/g,'_')]||d);return v>0?v:d;};
+const LAUNCH_MS=num('launch-timeout-ms',30000),CDP_MS=num('cdp-timeout-ms',30000),MAX_MS=num('max-ms',20*60000);
+const CANDIDATES=process.env.CHROME_BIN?[process.env.CHROME_BIN]:['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'];
+class LaunchError extends Error{}
+const notRun=msg=>{console.log('NOT RUN: '+msg);process.exit(2);};
+const withTimeout=(p,ms,what)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error(`timeout ${ms} ms: ${what}`)),ms);p.then(v=>{clearTimeout(t);res(v);},e=>{clearTimeout(t);rej(e);});});
+async function launch(bin,dir){
+ const ud=fs.mkdtempSync(path.join(dir,'profile-')),dbg=9400+Math.floor(Math.random()*500);
+ let exited=null,err='';
+ const proc=spawn(bin,['--headless=new','--disable-gpu','--no-sandbox','--no-first-run','--hide-scrollbars','--no-proxy-server','--disable-background-networking','--disable-component-update','--disable-sync','--disable-features=Translate',`--remote-debugging-port=${dbg}`,`--user-data-dir=${ud}`,'about:blank'],{stdio:['ignore','ignore','pipe'],detached:true});
+ proc.stderr.on('data',d=>{err=(err+d).slice(-1500);});
+ proc.on('exit',(code,sig)=>{exited={code,sig};});proc.on('error',e=>{exited={code:null,sig:null,error:e.message};});
+ const kill=()=>{try{process.kill(-proc.pid,'SIGKILL');}catch{try{proc.kill('SIGKILL');}catch{}}};
+ const fail=stage=>{kill();const why=exited?(exited.error||`process exited ${exited.code===null?'by signal '+exited.sig:'with code '+exited.code}`):`no answer within ${LAUNCH_MS} ms`;
+  throw new LaunchError(`${bin}: ${stage}: ${why}${err.trim()?' — stderr: '+err.trim().split('\n').slice(-3).join(' | ').slice(0,400):''}`);};
+ const deadline=Date.now()+LAUNCH_MS;const left=()=>Math.max(1,deadline-Date.now());
+ let ver=null;
+ while(!ver){if(exited)fail('start');if(Date.now()>deadline)fail('DevTools endpoint');
+  try{ver=await withTimeout(fetch(`http://127.0.0.1:${dbg}/json/version`).then(r=>r.json()),Math.min(2000,left()),'json/version');}catch{await sleep(100);}}
+ let t;try{t=await withTimeout(fetch(`http://127.0.0.1:${dbg}/json/new?about:blank`,{method:'PUT'}).then(r=>r.json()),left(),'json/new');}catch{fail('DevTools target');}
+ const ws=new WebSocket(t.webSocketDebuggerUrl);
+ try{await withTimeout(new Promise((res,rej)=>{ws.onopen=res;ws.onerror=()=>rej(new Error('websocket error'));}),left(),'websocket');}catch{try{ws.close();}catch{}fail('DevTools websocket');}
+ let id=0;const pend=new Map();
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);}};
+ ws.onclose=()=>{for(const f of pend.values())f({error:{message:'DevTools connection closed'}});pend.clear();};
+ const raw=(method,params,ms)=>withTimeout(new Promise((res,rej)=>{const i=++id;pend.set(i,m=>m.error?rej(new Error(method+': '+m.error.message)):res(m.result));ws.send(JSON.stringify({id:i,method,params}));}),ms,'DevTools '+method);
+ const send=(method,params={})=>raw(method,params,CDP_MS);
+ try{await withTimeout(raw('Runtime.evaluate',{expression:'1+1',returnByValue:true},left()).then(r=>{if(!r||!r.result||r.result.value!==2)throw Error('bad answer');}),left(),'first evaluation');}catch{try{ws.close();}catch{}fail('first DevTools evaluation');}
+ const close=()=>{try{ws.close();}catch{}kill();};
+ return {send,close,version:ver.Browser||'?'};
+}
+// Preflight: the first candidate that exists must actually start and answer; otherwise NOT RUN.
+let CHROME=null,CHROME_VERSION=null;
+const preflight=async()=>{
+ const found=CANDIDATES.filter(f=>fs.existsSync(f));
+ if(!found.length)notRun(`no browser binary (${CANDIDATES.join(', ')}); set CHROME_BIN`);
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-preflight-')),why=[];
+ try{for(const bin of found){try{const b=await launch(bin,dir);CHROME_VERSION=b.version;b.close();CHROME=bin;return;}catch(e){why.push(e.message);}}}
+ finally{await sleep(200);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:10,retryDelay:200});}catch{}}
+ notRun('no working browser within '+LAUNCH_MS+' ms: '+why.join(' ; '));
+};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'medallion-upgrade-'));
 const exportRef=(ref,dir)=>{fs.mkdirSync(dir,{recursive:true});const tar=execFileSync('git',['-C',ROOT,'archive','--format=tar',ref],{maxBuffer:256<<20});execFileSync('tar',['-x','-C',dir],{input:tar});return dir;};
@@ -96,13 +188,7 @@ const server=http.createServer((q,r)=>{
 // ---------- browser ----------
 let port;
 async function browser(){
- const ud=fs.mkdtempSync(path.join(tmp,'profile-')),dbg=9400+Math.floor(Math.random()*500);
- const proc=spawn(CHROME,['--headless=new','--disable-gpu','--no-sandbox','--no-first-run','--hide-scrollbars','--no-proxy-server','--disable-background-networking','--disable-component-update','--disable-sync','--disable-features=Translate',`--remote-debugging-port=${dbg}`,`--user-data-dir=${ud}`,'about:blank'],{stdio:'ignore'});
- for(let i=0;i<150;i++){try{await (await fetch(`http://127.0.0.1:${dbg}/json/version`)).json();break;}catch{await sleep(100);}}
- const t=await (await fetch(`http://127.0.0.1:${dbg}/json/new?about:blank`,{method:'PUT'})).json();
- const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
- let id=0;const pend=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);}};
- const send=(method,params={})=>new Promise((res,rej)=>{const i=++id;pend.set(i,m=>m.error?rej(new Error(method+': '+m.error.message)):res(m.result));ws.send(JSON.stringify({id:i,method,params}));});
+ const {send,close}=await launch(CHROME,tmp);
  const ev=async expr=>{const r=await send('Runtime.evaluate',{expression:expr,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(expr.slice(0,80)+': '+JSON.stringify(r.exceptionDetails).slice(0,300));return r.result.value;};
  await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
@@ -113,7 +199,6 @@ async function browser(){
   await sleep(1200);// images, transitions (0.2 s), art detection
  };
  const swReady=async cacheName=>{for(let i=0;i<100;i++){const s=await ev(`(async()=>{const r=await navigator.serviceWorker.getRegistration();return {active:!!(r&&r.active),controller:!!navigator.serviceWorker.controller,keys:await caches.keys()}})()`);if(s.active&&s.controller&&(!cacheName||s.keys.some(k=>cacheName.test(k))))return s;await sleep(150);}throw Error('service worker not ready');};
- const close=()=>{try{ws.close();}catch{}proc.kill();};
  return {send,ev,open,swReady,close};
 }
 // Count the visible captions per medallion button, in the page.
@@ -177,14 +262,20 @@ const S={
 const down=()=>new Promise(r=>{server.close(()=>r());server.closeAllConnections();});
 const listen=()=>new Promise(r=>{server.listen(port||0,'127.0.0.1',()=>{port=server.address().port;r();});});
 (async()=>{
+ await preflight();
+ if(args.includes('--preflight-only')){console.log(`BROWSER OK: ${CHROME} (${CHROME_VERSION})`);process.exit(0);}
+ const watchdog=setTimeout(()=>{console.error(`FAIL: incomplete run, exceeded ${MAX_MS} ms (browser ${CHROME}); not a PASS`);process.exit(1);},MAX_MS);watchdog.unref();
  await listen();
- for(const [name,fn] of Object.entries(S)){try{await fn();}catch(e){results.push({scenario:name,step:'error',id:'-',ok:false,captions:'-',label:'-',art:'-',detail:e.message});if(!server.listening)await listen();}}
- await down();fs.rmSync(tmp,{recursive:true,force:true});
+ for(const [name,fn] of Object.entries(S)){try{await fn();}catch(e){results.push({scenario:name,step:'error',id:'-',ok:false,infra:true,captions:'-',label:'-',art:'-',detail:e.message});if(!server.listening)await listen();}}
+ await down();await sleep(300);try{fs.rmSync(tmp,{recursive:true,force:true,maxRetries:10,retryDelay:200});}catch(e){console.log('note: temporary files left: '+e.message);}
  console.log('| Scenario | Step | Button | Captions | HTML label | Rendered art |\n|---|---|---|---|---|---|');
  for(const r of results)console.log(`| ${r.scenario} | ${r.step} | ${r.id} | ${r.captions}${r.ok?'':' ✗'} | ${r.label} | ${r.art} |`);
  const bad=results.filter(r=>!r.ok);
  for(const r of bad)console.log(`  ✗ ${r.scenario} / ${r.step} / ${r.id}: ${r.detail}`);
- const what=`new=${NEW_DIR||NEW_REF||'working tree'} old=${OLD_REF.slice(0,7)}`;
+ const what=`new=${NEW_DIR||NEW_REF||'working tree'} old=${OLD_REF.slice(0,7)}, browser ${CHROME_VERSION}`;
+ const infra=results.filter(r=>r.infra);
+ // Errors of the run itself (browser, DevTools, timeouts) are never a detected defect and never a PASS.
+ if(infra.length){console.error(`FAIL: incomplete run, ${infra.length} scenario(s) did not run to the end (${what}): `+infra.map(r=>r.scenario+': '+r.detail).join(' ; '));process.exit(1);}
  if(EXPECT_FAIL){if(bad.length){console.log(`PASS (negative control): ${bad.length} failing measurement(s) detected for ${what}`);process.exit(0);}console.error(`FAIL (negative control): no defect detected for ${what}`);process.exit(1);}
  if(bad.length){console.error(`FAIL: ${bad.length} measurement(s) without exactly one visible caption (${what})`);process.exit(1);}
  console.log(`PASS: exactly one visible caption on both medallions in ${results.length} measurements, ${Object.keys(S).length} scenarios (${what})`);
