@@ -1,0 +1,19 @@
+| Label case | Result | Observed |
+|---|---|---|
+| positive: the L1b caption colour | OK | visible (alpha 1, opacity 1), expected visible |
+| positive: half-transparent colour | OK | visible (alpha 0.5, opacity 1), expected visible |
+| rgba(255,224,138,0): RGB not zero, alpha 0 | OK | hidden (text colour alpha 0 (rgba(255, 224, 138, 0) / fill rgba(255, 224, 138, 0))), expected hidden |
+| rgb(255 224 138 / 0%) (modern syntax) | OK | hidden (text colour alpha 0 (rgba(255, 224, 138, 0) / fill rgba(255, 224, 138, 0))), expected hidden |
+| hsla(45,100%,77%,0) | OK | hidden (text colour alpha 0 (rgba(255, 226, 138, 0) / fill rgba(255, 226, 138, 0))), expected hidden |
+| color: transparent | OK | hidden (text colour alpha 0 (rgba(0, 0, 0, 0) / fill rgba(0, 0, 0, 0))), expected hidden |
+| -webkit-text-fill-color: transparent | OK | hidden (text colour alpha 0 (rgb(255, 224, 138) / fill rgba(0, 0, 0, 0))), expected hidden |
+| own opacity 0 | OK | hidden (effective opacity 0), expected hidden |
+| ancestor opacity 0 | OK | hidden (effective opacity 0), expected hidden |
+| ancestor opacity 0.2 × own 0.2 (effective 0.04) | OK | hidden (effective opacity 0.04000000000000001), expected hidden |
+| ancestor visibility hidden (inherited) | OK | hidden (visibility hidden), expected hidden |
+| positive: ancestor visibility hidden, caption visibility visible (painted by CSS) | OK | visible (alpha 1, opacity 1), expected visible |
+| own visibility hidden | OK | hidden (visibility hidden), expected hidden |
+| ancestor display none | OK | hidden (no box), expected hidden |
+| empty text | OK | hidden (empty text), expected hidden |
+| zero box | OK | hidden (no box), expected hidden |
+PASS: 16 label visibility cases (3 positive, 13 negative) in Chrome/153.0.8010.12

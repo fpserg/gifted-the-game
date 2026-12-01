@@ -1,0 +1,47 @@
+fatal: not a git repository (or any of the parent directories): .git
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: git -C /home/claude/trees/c0c67e6 archive --format=tar ec3b9ba6c6659f66a4ceca57eb3f59d6578047b9
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at exportRef (/home/claude/trees/c0c67e6/scripts/check-medallion-upgrade-browser.cjs:157:74)
+    at Object.<anonymous> (/home/claude/trees/c0c67e6/scripts/check-medallion-upgrade-browser.cjs:158:11)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(69) [Uint8Array] [
+      102,  97, 116,  97, 108,  58,  32, 110, 111, 116,  32,
+       97,  32, 103, 105, 116,  32, 114, 101, 112, 111, 115,
+      105, 116, 111, 114, 121,  32,  40, 111, 114,  32,  97,
+      110, 121,  32, 111, 102,  32, 116, 104, 101,  32, 112,
+       97, 114, 101, 110, 116,  32, 100, 105, 114, 101,  99,
+      116, 111, 114, 105, 101, 115,  41,  58,  32,  46, 103,
+      105, 116,  10
+    ]
+  ],
+  pid: 20342,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(69) [Uint8Array] [
+    102,  97, 116,  97, 108,  58,  32, 110, 111, 116,  32,
+     97,  32, 103, 105, 116,  32, 114, 101, 112, 111, 115,
+    105, 116, 111, 114, 121,  32,  40, 111, 114,  32,  97,
+    110, 121,  32, 111, 102,  32, 116, 104, 101,  32, 112,
+     97, 114, 101, 110, 116,  32, 100, 105, 114, 101,  99,
+    116, 111, 114, 105, 101, 115,  41,  58,  32,  46, 103,
+    105, 116,  10
+  ]
+}
+
+Node.js v22.23.5

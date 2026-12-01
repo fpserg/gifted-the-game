@@ -1,0 +1,39 @@
+| Scenario | Step | Button | Captions | HTML label | Rendered art |
+|---|---|---|---|---|---|
+| cold | new build | splashPlay | 1 | ИГРА | L1b-blank |
+| cold | new build | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| http | L1a build (no worker) | splashPlay | 1 | (hidden) | L1a-with-word |
+| http | L1a build (no worker) | firstBattle | 1 | (hidden) | L1a-with-word |
+| http | new build, reload, L1a art in HTTP cache | splashPlay | 1 | ИГРА | L1b-blank |
+| http | new build, reload, L1a art in HTTP cache | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| http | new build, navigation, HTTP cache | splashPlay | 1 | ИГРА | L1b-blank |
+| http | new build, navigation, HTTP cache | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| upgrade | L1a build with its worker | splashPlay | 1 | (hidden) | L1a-with-word |
+| upgrade | L1a build with its worker | firstBattle | 1 | (hidden) | L1a-with-word |
+| upgrade | new build, first load (old worker) | splashPlay | 1 | (hidden) | L1a-with-word |
+| upgrade | new build, first load (old worker) | firstBattle | 1 | (hidden) | L1a-with-word |
+| upgrade | new build, second load | splashPlay | 1 | ИГРА | L1b-blank |
+| upgrade | new build, second load | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| upgrade | new build, new worker, HTTP cache still fresh | splashPlay | 1 | ИГРА | L1b-blank |
+| upgrade | new build, new worker, HTTP cache still fresh | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| newoff | server gone, new worker, HTTP cache still fresh | splashPlay | 1 | ИГРА | L1b-blank |
+| newoff | server gone, new worker, HTTP cache still fresh | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| newoff | server gone, new worker, HTTP cache expired | splashPlay | 1 | ИГРА | L1b-blank |
+| newoff | server gone, new worker, HTTP cache expired | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| upgrade | new build online, HTTP cache expired | splashPlay | 1 | ИГРА | L1b-blank |
+| upgrade | new build online, HTTP cache expired | firstBattle | 1 | ОБУЧЕНИЕ | L1b-blank |
+| artfail | new build, images fail, old worker | splashPlay | 1 | (hidden) | L1a-with-word |
+| artfail | new build, images fail, old worker | firstBattle | 1 | (hidden) | L1a-with-word |
+| artfail | new build, images fail, second load | splashPlay | 1 | (hidden) | L1a-with-word |
+| artfail | new build, images fail, second load | firstBattle | 1 | (hidden) | L1a-with-word |
+| artfail | new build, images fail, old worker, HTTP cache expired | splashPlay | 1 | ИГРА | none |
+| artfail | new build, images fail, old worker, HTTP cache expired | firstBattle | 1 | ОБУЧЕНИЕ | none |
+| offline | server gone, L1a worker offline | splashPlay | 1 | (hidden) | L1a-with-word |
+| offline | server gone, L1a worker offline | firstBattle | 1 | (hidden) | L1a-with-word |
+| noart | new build, images missing | splashPlay | 1 | ИГРА | none |
+| noart | new build, images missing | firstBattle | 1 | ОБУЧЕНИЕ | none |
+| oldpage | L1a page (cached HTML), art refetched from the new server | splashPlay | 1 | (hidden) | L1a-with-word |
+| oldpage | L1a page (cached HTML), art refetched from the new server | firstBattle | 1 | (hidden) | L1a-with-word |
+| old | L1a build, fresh | splashPlay | 1 | (hidden) | L1a-with-word |
+| old | L1a build, fresh | firstBattle | 1 | (hidden) | L1a-with-word |
+PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=/home/claude/insp86/e2e/E0-unchanged old=ec3b9ba, browser Chrome/153.0.8010.12)
