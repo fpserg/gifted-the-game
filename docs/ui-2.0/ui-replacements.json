@@ -1,5 +1,5 @@
 {
  "kind": "gifted-ui-replacements",
- "note": "Legitimate replacements of required UI elements (UI-C level 2, #91 MINOR-A). Each entry: from, to, issue53Item (UI-01..UI-08), status (DESIGN APPROVED or READY), decision (link to that comment), pr. Changed only in the PR of the package that makes the replacement.",
+ "note": "CLOSED in P1 (#91, Architect 7359514333): must stay empty. A format check cannot prove that a decision exists, so no required UI element can be waived here; any entry fails scripts/check-ui-matrix-browser.cjs before the browser starts. Opening the registry needs a separately approved replacement mechanism with independently verified PO decisions and Architect READY scope.",
  "replacements": []
 }

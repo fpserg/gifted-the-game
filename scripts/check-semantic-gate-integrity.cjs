@@ -10,7 +10,8 @@
 //     (a component replaced and combined recomputed, also with forged pins) are refused — in-process and by the CLI.
 //  B2. Verdict of --check: with empty pins (CANDIDATE mode) a full match is CANDIDATE MATCH — DIAGNOSTIC ONLY,
 //     exit 3, never GATE PASS; differences exit 1; GATE PASS (exit 0) only in approved mode (fixture and real pins).
-//  C. Partial runs are DIAGNOSTIC ONLY (exit 3); unknown components, bad files and writes onto existing files refused.
+//  C. Partial runs are DIAGNOSTIC ONLY (exit 3); unknown, repeated or empty component lists (NIT-A, #91), bad files and
+//     writes onto existing files are refused (exit 2).
 //  D. Projection and journal guards: an unclassified field of G or of a card, a journal line without a message key,
 //     two cards with one name — all fail loudly instead of passing silently.
 //  E. (--full-cli, about 20 min) the standard CLI on the committed tool and the approved file: the full --check
@@ -146,6 +147,11 @@ const once=(src,a,b)=>{const n=src.split(a).length-1;if(n!==1)throw Error(`ancho
  ok(g.status===3&&/DIAGNOSTIC ONLY/.test(g.stdout)&&!/GATE PASS/.test(g.stdout),`--only=novice on intact code → exit ${g.status}: ${last(g)}`);
  g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice,rules-S,tutorial-S,ui-S,progress']);
  ok(g.status===3&&/DIAGNOSTIC ONLY/.test(g.stdout),`fast components on intact code → exit ${g.status}`);
+ // NIT-A (#91): repeated or empty component lists are refused explicitly (no TypeError, no silent full run)
+ for(const [o,re] of [[['--only='],/empty component list/],[['--only=,novice'],/empty item/],[['--only=novice,'],/empty item/],[['--only=ui-S,ui-S,ui-S,ui-S,ui-S,ui-S,ui-S'],/repeats component\(s\): ui-S/],
+  [['--only=novice,rules-S,tutorial-S,ui-S,progress,novice,rules-S'],/repeats component\(s\): novice, rules-S/],[['--only'],/--only needs =/],[['--only=novice','--only=rules-S'],/more than once/]]){
+  const q=Date.now(),r=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,...o]);
+  ok(r.status===2&&re.test(r.stderr)&&!/TypeError|\n\s+at /.test(r.stderr)&&Date.now()-q<10000,`${o.join(' ')} → exit ${r.status}, explicit usage error before computing`);}
  g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=nothing']);ok(g.status===2&&/unknown component/.test(g.stderr),`unknown component → exit ${g.status}`);
  g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice,rules']);ok(g.status===2,`B0 component name instead of B0-S → exit ${g.status}`);
  {const before=sha(fs.readFileSync(BASELINE));g=node('behaviour-semantic.cjs',[`--write=${BASELINE}`]);

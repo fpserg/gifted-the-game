@@ -355,7 +355,16 @@ if(require.main===module)(async()=>{
   const it=integrity(fs.readFileSync(path.resolve(check)));
   if(it.errors.length){console.error('INTEGRITY FAIL: '+it.errors.join('; '));process.exit(2);}
   const ref=it.ref;
-  const only=arg('only',null)?arg('only').split(','):ORDER;
+  // NIT-A (#91): an explicit component list must be a non-empty set of known B0-S components without repeats;
+  // `--only=` (empty), empty items, repeats or a repeated --only flag are refused (exit 2). No --only = the full gate.
+  const onlyFlags=argv.filter(x=>x==='--only'||x.startsWith('--only='));
+  if(onlyFlags.length>1){console.error('usage: --only given more than once');process.exit(2);}
+  if(onlyFlags.length&&!onlyFlags[0].startsWith('--only=')){console.error('usage: --only needs =<component,…>');process.exit(2);}
+  const raw=onlyFlags.length?onlyFlags[0].slice(7):null;
+  if(raw!==null){const parts=raw.split(',');
+   if(!raw.trim()||parts.some(x=>!x.trim())){console.error('usage: --only with an empty component list or an empty item');process.exit(2);}
+   const dup=parts.filter((x,i)=>parts.indexOf(x)!==i);if(dup.length){console.error('usage: --only repeats component(s): '+[...new Set(dup)].join(', '));process.exit(2);}}
+  const only=raw!==null?raw.split(','):ORDER;
   const unknown=only.filter(k=>!ORDER.includes(k));if(unknown.length){console.error('unknown component(s): '+unknown.join(', '));process.exit(2);}
   // --fail-fast (negative controls): stop at the first component that differs; a pass still needs every component.
   const ff=flag('fail-fast')?Object.fromEntries(ORDER.map(k=>[k,ref.components[k].sha256])):false;

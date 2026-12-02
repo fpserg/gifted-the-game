@@ -13,15 +13,16 @@
 //               clips it (content lost), except inside a horizontally scrollable container that is itself on screen.
 //   M-NOSCROLL  (match) the document is not taller than the layout viewport (px).
 //   M-HIT       (match) every control of the scenario (#end, #menuBtn, hand cards, lanes): ≥ 44×44 CSS px, entirely
-//               inside the emulated screen, the element hit at its centre is the control. P1 (MINOR-A): a control of
-//               UI_HIST that is missing or no longer visible is WORSE unless replaced under an approved decision.
+//               inside the emulated screen, the element hit at its centre is the control. P1 (MINOR-A/C): a control of
+//               UI_HIST that is missing, no longer visible or no longer renders is WORSE.
 //   M-LIBHEAD   (library) header inside the screen and the close button is the element hit at its centre (y, bottom).
 //   M-TEXT      (match) visible on-screen text ≥ 13 px: number of smaller text nodes, smallest size, Σ(13 − size).
 //   P1 additions (#91, recorded in a separate frozen file, the P0 record is not changed):
 //   M-REQUIRED  (splash, library, match) the required inventory of the scenario — splash: #splashPlay, #firstBattle;
 //               library: .lhead, #libx, the first entry (the list itself scrolls); match: #end, #menuBtn, #libBtn, #helpBtn, #turn, #energy,
 //               #opponentReserve, #playerDeck, each lane, each hand card — present, visible, inside the screen and
-//               NOT VISUALLY COVERED (MINOR-B): the stack at the centre is taken with pointer-events forced on for the
+//               really RENDERED (MINOR-C: effective opacity incl. filter:opacity() of ancestors > 0.05, and the
+//               element, a pseudo-element or a visible descendant paints something), and NOT VISUALLY COVERED (MINOR-B): the stack at the centre is taken with pointer-events forced on for the
 //               measurement only, so a layer with pointer-events:none counts; the first element above the item that
 //               paints (opacity > 0.05 and a background, an image or text, also an ancestor's ::before/::after) covers it.
 //   M-CLIP      (splash, library, match) visible text cut by its box (overflow ≠ visible with content larger than the
@@ -33,9 +34,8 @@
 //   HISTORICAL  fails as on UI_HIST and is not worse by any metric
 //   WORSE       fails as on UI_HIST but is worse by at least one metric (incl. a missing required element) → exit 1
 //   NEW         fails, passed on UI_HIST                                                                   → exit 1
-// Legitimate replacements of required elements: docs/ui-2.0/ui-replacements.json — each entry names the element
-// replaced, its replacement, the #53 item, the decision link (DESIGN APPROVED / READY comment) and the PR; any
-// malformed entry fails the run. A run that did not measure every row (tool error, a page that did not finish
+// Replacements of required elements: the registry docs/ui-2.0/ui-replacements.json is CLOSED in P1 (Architect
+// 7359514333) — it must be empty; any entry fails the run before the browser. No element can be waived. A run that did not measure every row (tool error, a page that did not finish
 // within --page-timeout, oracle error) is INCOMPLETE → exit 1.
 // Exit: 0 complete, no NEW/WORSE (historical defects listed, never counted as PASS); 1 NEW/WORSE/INCOMPLETE/tool
 // failure (any defect with --strict); 2 NOT RUN — no working browser (missing binary, a wrapper that exits, a process
@@ -115,7 +115,25 @@ const COMMON=String.raw`
  const de=document.scrollingElement||document.documentElement;
  const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/)[0]:''));
  const shown=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0;};
- const vis=e=>{if(!e||!e.isConnected)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement)if(!shown(a))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};`;
+ const vis=e=>{if(!e||!e.isConnected)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement)if(!shown(a))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+ // P1 MINOR-C (#91): a required element must really render. Effective opacity multiplies opacity and filter:opacity()
+ // of the element and every ancestor; the element, one of its pseudo-elements or a visible descendant inside its box
+ // must paint something (a non-transparent background, background image, border, shadow, text in a visible colour,
+ // or an image/svg/canvas/video). Transparent containers with visible contents pass through their contents.
+ const alpha=c=>{if(!c||c==='transparent')return 0;const m=(c.match(/[\d.]+/g)||[]).map(Number);return /^rgba|^hsla|color\(/.test(c)?(m.length>=4?m[m.length-1]:1):(m.length?1:0);};
+ const fop=f=>{let o=1;for(const m of (f||'').matchAll(/opacity\(\s*([\d.]+)(%?)\s*\)/g))o*=m[2]?(+m[1])/100:+m[1];return o;};
+ const effOpacity=e=>{let o=1;for(let a=e;a&&a.nodeType===1;a=a.parentElement){const s=getComputedStyle(a);o*=(+s.opacity)*fop(s.filter);}return o;};
+ const paintsBox=(e,pseudo)=>{const s=getComputedStyle(e,pseudo||null);
+  if(pseudo&&(s.content==='none'||s.content==='normal'))return false;if(s.display==='none'||s.visibility==='hidden'||(+s.opacity)*fop(s.filter)<=0.05)return false;
+  if(alpha(s.backgroundColor)>0.05||s.backgroundImage!=='none'||(s.boxShadow&&s.boxShadow!=='none'))return true;
+  for(const b of ['Top','Right','Bottom','Left'])if(parseFloat(s['border'+b+'Width'])>0&&s['border'+b+'Style']!=='none'&&alpha(s['border'+b+'Color'])>0.05)return true;
+  if(!pseudo&&/^(img|video|canvas|svg|iframe|object|embed)$/i.test(e.tagName))return true;
+  const fill=s.webkitTextFillColor||s.color,txt=pseudo?(s.content&&!/^["']{0,2}$/.test(s.content)):[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(txt&&parseFloat(s.fontSize)>0&&(alpha(fill)>0.05||(s.textShadow&&s.textShadow!=='none')))return true;return false;};
+ const rendered=e=>{if(effOpacity(e)<=0.05)return false;const r=e.getBoundingClientRect();
+  const one=x=>paintsBox(x)||paintsBox(x,'::before')||paintsBox(x,'::after');if(one(e))return true;
+  let n=0;for(const d of e.querySelectorAll('*')){if(++n>400)break;if(!vis(d)||effOpacity(d)<=0.05)continue;const q=d.getBoundingClientRect();
+   if(q.right<=r.left||q.left>=r.right||q.bottom<=r.top||q.top>=r.bottom)continue;if(one(d))return true;}return false;};`;
 const MEASURE=([W,H])=>String.raw`(()=>{const W=${W},H=${H};${COMMON}
  const scroller=e=>{for(let a=e.parentElement;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if((s.overflowX==='auto'||s.overflowX==='scroll')&&a.scrollWidth>a.clientWidth+1)return a;}return null;};
  const past=[];let worst=0;
@@ -127,7 +145,7 @@ const MEASURE=([W,H])=>String.raw`(()=>{const W=${W},H=${H};${COMMON}
  overflow.ok=overflow.widen===0&&overflow.past===0;
  const scrollY=Math.max(0,Math.round(de.scrollHeight-innerHeight));
  const hit=[];
- for(const sel of ['#end','#menuBtn','#hand .hc','#board .lane'])[...document.querySelectorAll(sel)].forEach((e,i)=>{if(!vis(e))return;const r=e.getBoundingClientRect();
+ for(const sel of ['#end','#menuBtn','#hand .hc','#board .lane'])[...document.querySelectorAll(sel)].forEach((e,i)=>{if(!vis(e)||!rendered(e))return;const r=e.getBoundingClientRect();
   const inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5,cx=r.left+r.width/2,cy=r.top+r.height/2;
   const top=cx>=0&&cy>=0&&cx<=W&&cy<=H?document.elementFromPoint(cx,cy):null,hitOk=!!top&&(top===e||e.contains(top));
   hit.push({c:sel+(sel==='#end'||sel==='#menuBtn'?'':'['+i+']'),w:Math.round(r.width),h:Math.round(r.height),inside,hit:hitOk,ok:r.width>=44&&r.height>=44&&inside&&hitOk});});
@@ -145,7 +163,7 @@ const LIBHEAD=([W,H])=>String.raw`(()=>{const H=${H},W=${W},h=document.querySele
 const REQUIRED=(inv,[W,H])=>String.raw`(()=>{const W=${W},H=${H},INV=${JSON.stringify(inv)};${COMMON}
  const force=document.createElement('style');force.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(force);
  try{
- const effOp=e=>{let o=1;for(let a=e;a&&a.nodeType===1;a=a.parentElement)o*=+getComputedStyle(a).opacity;return o;};
+ const effOp=effOpacity;   // opacity × filter:opacity() of the layer and its ancestors
  const paints=(e,pseudo)=>{const s=getComputedStyle(e,pseudo||null);
   if(pseudo&&(s.content==='none'||s.content==='normal'))return false;if(s.display==='none'||s.visibility==='hidden'||+s.opacity<=0.05)return false;
   const c=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number),a=c.length===4?c[3]:c.length===3?1:0;
@@ -161,7 +179,7 @@ const REQUIRED=(inv,[W,H])=>String.raw`(()=>{const W=${W},H=${H},INV=${JSON.stri
  const items=[];
  for(const sel0 of INV){const first=/:first$/.test(sel0),sel=sel0.replace(/:first$/,'');const els=[...document.querySelectorAll(sel)].slice(0,first?1:undefined);
   if(!els.length){items.push({c:sel,present:false,ok:false});continue;}
-  els.forEach((e,i)=>{const r=e.getBoundingClientRect(),v=vis(e),inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5,cv=v&&inside?cover(e):null;
+  els.forEach((e,i)=>{const r=e.getBoundingClientRect(),v=vis(e)&&rendered(e),inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5,cv=v&&inside?cover(e):null;
    items.push({c:els.length>1||first||/ \./.test(sel)?sel+'['+i+']':sel,present:true,visible:v,inside,cover:cv,ok:v&&inside&&!cv});});}
  // clipped text
  const clipped=[];
@@ -247,27 +265,21 @@ async function measureAll(root,bound,runDir){
 }
 
 // ---------- classification against UI_HIST ----------
+// Replacements of required elements (Architect 7359514333): a format check cannot prove that a decision exists, so
+// in P1 the registry is CLOSED — docs/ui-2.0/ui-replacements.json must be exactly
+// {"kind":"gifted-ui-replacements","note":<text>,"replacements":[]}. Any entry, any other field or a malformed file
+// fails the run before any browser starts (exit 1). Opening it needs a separately approved replacement mechanism
+// with independently verified PO decisions and Architect READY scope; this tool never waives a required element.
 function loadReplacements(){
  if(!fs.existsSync(REPL))return {list:[],errors:['missing '+path.relative(REPO,REPL)]};
  let j;try{j=JSON.parse(fs.readFileSync(REPL,'utf8'));}catch{return {list:[],errors:['ui-replacements.json is not JSON']};}
- const e=[];if(!j||j.kind!=='gifted-ui-replacements'||!Array.isArray(j.replacements))e.push('ui-replacements.json: kind/replacements');
- for(const [i,r] of ((j&&j.replacements)||[]).entries()){const at=`replacement ${i}`;
-  if(!r||typeof r.from!=='string'||typeof r.to!=='string'||!r.from||!r.to)e.push(at+': from/to');
-  if(!/^UI-0[1-8]$/.test(r&&r.issue53Item||''))e.push(at+': issue53Item must be UI-01…UI-08');
-  if(!/^https:\/\/github\.com\/fpserg\/gifted-the-game\/(issues|pull)\/\d+#issuecomment-\d+$/.test(r&&r.decision||''))e.push(at+': decision must link the DESIGN APPROVED/READY comment');
-  if(!/^#\d+$/.test(r&&r.pr||''))e.push(at+': pr');
-  if(!/^(DESIGN APPROVED|READY)$/.test(r&&r.status||''))e.push(at+': status must be DESIGN APPROVED or READY');}
- return {list:e.length?[]:(j.replacements||[]),errors:e};
+ const e=[];
+ if(!j||typeof j!=='object'||Array.isArray(j)||JSON.stringify(Object.keys(j).sort())!=='["kind","note","replacements"]'||j.kind!=='gifted-ui-replacements'||typeof j.note!=='string'||!Array.isArray(j.replacements))
+  e.push('ui-replacements.json must be exactly {kind:"gifted-ui-replacements", note, replacements:[]}');
+ else if(j.replacements.length)e.push(`ui-replacements.json holds ${j.replacements.length} replacement(s): the replacement registry is closed in P1 (no approved replacement mechanism; required elements cannot be waived)`);
+ return {list:[],errors:e};
 }
 const base=c=>c.replace(/\[\d+\]$/,'');
-// A replacement lets `from` be absent when its `to` is present and passes in the same scenario (looked up in the
-// scenario's M-REQUIRED rows): `from` is then left out of both the current and the UI_HIST measurement of the row.
-const scenarioOf=k=>k.split(' ').slice(0,2).join(' ');
-function applyReplacements(rows,k,m,L){const id=k.split(' ')[2];if(!L.length||(id!=='M-HIT'&&id!=='M-REQUIRED'))return m;
- const sc=scenarioOf(k),req=Object.entries(rows).filter(([q])=>q.startsWith(sc+' M-REQUIRED ')).flatMap(([,r])=>r.m.items);
- const drop=L.filter(r=>req.some(x=>base(x.c)===r.to&&x.ok)).map(r=>r.from);if(!drop.length)return m;
- return id==='M-HIT'?{...m,controls:m.controls.filter(c=>!drop.includes(base(c.c)))}:{...m,items:m.items.filter(x=>!drop.includes(base(x.c)))};}
-const rowOk=(id,m,ok)=>id==='M-HIT'?m.controls.length>0&&m.controls.every(c=>c.ok):id==='M-REQUIRED'?m.items.every(x=>x.ok):ok;
 const missingFrom=(old,cur)=>{const now=new Set(cur.map(x=>x.c));return old.filter(o=>!now.has(o.c)).map(o=>o.c);};
 const worseBy={
  'M-OVERFLOW':(a,b)=>a.widen>b.widen||a.past>b.past||a.worst>b.worst+1,
@@ -282,15 +294,14 @@ const worseBy={
    a.items.some(x=>!x.ok&&!b.items.some(o=>o.c===x.c));},
  'M-CLIP':(a,b)=>a.count>b.count||a.list.some(x=>!b.list.includes(x)),
 };
-function classify(rows,hist,L){
+function classify(rows,hist){
  const out=[];
- for(const [k,h0] of Object.entries(hist.rows)){const r0=rows[k],id=k.split(' ')[2];
-  if(!r0){out.push({k,status:'MISSING'});continue;}
-  const rm=applyReplacements(rows,k,r0.m,L),hm=applyReplacements(rows,k,h0.m,L),r={ok:rowOk(id,rm,r0.ok),m:rm},h={ok:rowOk(id,hm,h0.ok),m:hm};
-  // MINOR-A: in M-HIT a control of UI_HIST that is missing now is WORSE even when the remaining controls all pass
+ for(const [k,h] of Object.entries(hist.rows)){const r=rows[k],id=k.split(' ')[2];
+  if(!r){out.push({k,status:'MISSING'});continue;}
+  // MINOR-A: in M-HIT a control of UI_HIST that is missing (or no longer renders) is WORSE even when the rest pass
   const gone=id==='M-HIT'?missingFrom(h.m.controls,r.m.controls):[];
   const st=gone.length?'WORSE':r.ok?(h.ok?'PASS':'IMPROVED'):h.ok?'NEW':worseBy[id](r.m,h.m)?'WORSE':'HISTORICAL';
-  out.push({k,status:st,same:JSON.stringify(r0.m)===JSON.stringify(h0.m),m:r0.m,h:h0.m,...(gone.length?{gone}:{}),...(rm!==r0.m?{replaced:true}:{})});}
+  out.push({k,status:st,same:JSON.stringify(r.m)===JSON.stringify(h.m),m:r.m,h:h.m,...(gone.length?{gone}:{})});}
  for(const k of Object.keys(rows))if(!hist.rows[k])out.push({k,status:'UNEXPECTED',m:rows[k].m});
  return out;
 }
@@ -328,13 +339,13 @@ const once=(f,a,b)=>{const s=fs.readFileSync(f,'utf8'),n=s.split(a).length-1;if(
 const self=(args,env={},timeout=500000)=>spawnSync(process.execPath,[__filename,...args],{encoding:'utf8',maxBuffer:1<<26,timeout,env:{...process.env,...env}});
 const report=o=>{try{return JSON.parse(fs.readFileSync(path.join(o,'ui-matrix.json'),'utf8'));}catch{return null;}};
 const hc=(j,id,...st)=>st.reduce((a,s)=>a+((j.byCheck[id]||{})[s]||0),0);
+const regWith=(t,list)=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');const j=JSON.parse(fs.readFileSync(f,'utf8'));j.replacements=list;fs.writeFileSync(f,JSON.stringify(j,null,1));};
 const quiet=j=>!j.counts.NEW&&!j.counts.WORSE&&!j.incomplete;
 // a copy of the tool layout (script, records, replacements, oracle) for controls that change those files
 function toolCopy(mut){const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
  for(const [f,src] of [['scripts/check-ui-matrix-browser.cjs',__filename],['docs/ui-2.0/ui-matrix-hist.json',HIST],['docs/ui-2.0/ui-matrix-hist-p1.json',HIST_P1],['docs/ui-2.0/ui-replacements.json',REPL],['tools/ui-2.0/label-pixel-oracle.cjs',ORACLE]]){
   fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.copyFileSync(src,path.join(t,f));}
  if(mut)mut(t);return t;}
-const DECISION={from:'#menuBtn',to:'#libBtn',issue53Item:'UI-08',status:'DESIGN APPROVED',decision:'https://github.com/fpserg/gifted-the-game/issues/53#issuecomment-7351466849',pr:'#999'};
 function controls(){
  const C=[
   ['P0 unchanged UI','',null,0,j=>quiet(j)&&j.identical===j.total,'measurements identical to UI_HIST'],
@@ -344,7 +355,6 @@ function controls(){
   ['P3 hand card names 9 → 11 px','#hand .hc .nm{font-size:11px!important}',null,0,
    j=>quiet(j)&&j.classified.filter(c=>c.k.includes('M-TEXT')&&c.m&&c.h&&c.m.deficit<c.h.deficit).length>=12,'M-TEXT: smaller deficit'],
   ['P4 transparent full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:transparent}',null,0,j=>quiet(j)&&j.identical===j.total,'nothing covered (MINOR-B positive)'],
-  ['P5 replaced control with an approved decision (#menuBtn → #libBtn)','#menuBtn{display:none!important}',null,0,j=>quiet(j),'no WORSE: replacement traced (MINOR-A positive)',{repl:[DECISION]}],
   ['N1 body min-width 520 px','body{min-width:520px!important}',null,1,j=>hc(j,'M-OVERFLOW','NEW')>=28,'M-OVERFLOW NEW'],
   ['N1b board min-width 640 px','#board{min-width:640px!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-OVERFLOW match')&&c.status==='NEW').length===10,'M-OVERFLOW NEW in the 10 portrait matches'],
   ['N1c end button pushed past the right edge','#end{position:relative!important;left:100vw!important}',null,1,j=>hc(j,'M-HIT','WORSE')>=12&&hc(j,'M-OVERFLOW','NEW')>=14,'M-HIT WORSE, M-OVERFLOW NEW'],
@@ -354,7 +364,13 @@ function controls(){
   ['N5 menu button hidden (visibility:hidden)','#menuBtn{visibility:hidden!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&c.status==='WORSE'&&(c.gone||[]).includes('#menuBtn')).length===14&&hc(j,'M-REQUIRED','WORSE','NEW')>=14,'M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A)'],
   ['N5b end button removed (display:none)','#end{display:none!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (control gone) ×14'],
   ['N5c library close button hidden','#libx{visibility:hidden!important}',null,1,j=>hc(j,'M-REQUIRED','WORSE','NEW')>=14,'M-REQUIRED library WORSE/NEW'],
-  ['N5d replacement without an approved decision','#menuBtn{display:none!important}',null,1,j=>j.incomplete>0&&/ui-replacements/.test(JSON.stringify(j.tool)),'malformed replacement → FAIL',{repl:[{...DECISION,decision:'trust me'}]}],
+  // MINOR-C (#91): a required element that no longer renders is gone; legitimate transparency is not
+  ['P6 lanes as transparent containers with visible contents','#board .lane{background:transparent!important;border-color:transparent!important;box-shadow:none!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical: contents still render (MINOR-C positive)'],
+  ['P7 end button filter:opacity(.9)','#end{filter:opacity(.9)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical (MINOR-C positive)'],
+  ['N8 end button filter:opacity(0)','#end{filter:opacity(0)!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14&&hc(j,'M-REQUIRED','NEW','WORSE')>=12,'M-HIT WORSE (#end gone) ×14, M-REQUIRED (Inspector O6)'],
+  ['N8b end button rendered fully transparent','#end{background:none!important;color:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (#end gone) ×14 (Inspector O8)'],
+  ['N8c ancestor of the end button filter:opacity(0)','#bottom{filter:opacity(0)!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (#end gone) ×14'],
+  ['N8d menu button opacity .02','#menuBtn{opacity:.02!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#menuBtn')).length===14,'M-HIT WORSE (#menuBtn gone) ×14'],
   ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')===38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered on every screen with a measurable item (MINOR-B)'],
   ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
   ['N7 card names clipped by ellipsis','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:20px!important;display:block!important}',null,1,j=>hc(j,'M-CLIP','NEW','WORSE')>=10,'M-CLIP NEW/WORSE'],
@@ -363,7 +379,7 @@ function controls(){
  ];
  let fail=0;const rows=[];
  for(const [name,css,mut,exp,test,what,opt={}] of C){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
-  const tool=opt.repl?toolCopy(t=>fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-replacements.json'),JSON.stringify({kind:'gifted-ui-replacements',replacements:opt.repl},null,1))):null;
+  const tool=null;
   const t=Date.now(),r=tool?spawnSync(process.execPath,[path.join(tool,'scripts/check-ui-matrix-browser.cjs'),`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],{encoding:'utf8',maxBuffer:1<<26,timeout:500000})
    :self([`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])]),j=report(o);
   let ok=false;try{ok=r.status===exp&&!!j&&!!test(j);}catch{}if(!ok)fail++;
@@ -377,7 +393,11 @@ function controls(){
    ['T1b P1 UI_HIST record edited',t=>{const f=path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('"scrollY": 77','"scrollY": 177'));},[],1,/ui-matrix-hist-p1\.json SHA-256/],
    ['T2 oracle changed by one byte',t=>fs.appendFileSync(path.join(t,'tools/ui-2.0/label-pixel-oracle.cjs'),'\n'),[],1,/label-pixel-oracle\.cjs SHA-256/],
    ['T3 --record over an existing file',null,['--record=EXISTING'],2,/refusing to write over an existing file/],
-   ['T4 replacements file not JSON',t=>fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-replacements.json'),'{'),[],1,/ui-replacements\.json is not JSON/]]){
+   ['T4 replacements file not JSON',t=>fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-replacements.json'),'{'),[],1,/ui-replacements\.json is not JSON/],
+   ['T5 well-formed replacement with a fabricated decision link (Inspector R6)',t=>regWith(t,[{from:'#end',to:'#libBtn',issue53Item:'UI-02',status:'DESIGN APPROVED',decision:'https://github.com/fpserg/gifted-the-game/issues/53#issuecomment-1',pr:'#999'}]),[],1,/registry is closed in P1/],
+   ['T6 malformed replacement entry',t=>regWith(t,[{from:'#end'}]),[],1,/registry is closed in P1/],
+   ['T7 extra field in the replacement registry',t=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');const j=JSON.parse(fs.readFileSync(f,'utf8'));j.approvedBy='PO';fs.writeFileSync(f,JSON.stringify(j));},[],1,/must be exactly/],
+   ['T8 replacement registry missing',t=>fs.rmSync(path.join(t,'docs/ui-2.0/ui-replacements.json')),[],1,/missing docs\/ui-2\.0\/ui-replacements\.json/]]){
    const t=toolCopy(mut);const args=a.map(x=>x==='--record=EXISTING'?`--record=${path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json')}`:x);
    const {r,ms,last}=run(t,args);const ok=r.status===exp&&re.test(last)&&ms<5000;if(!ok)fail++;
    rows.push(`| ${name} | exit ${exp} before any browser | ${r.status} | ${last.slice(0,70)} | ${ms} ms | ${ok?'PASS':'FAIL'} |`);fs.rmSync(t,{recursive:true,force:true});}}
@@ -387,7 +407,7 @@ function controls(){
   rows.push(`| R reproducibility | two runs: identical measurements in all 182 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+n+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
   fs.rmSync(o1,{recursive:true,force:true});fs.rmSync(o2,{recursive:true,force:true});}
  console.log('| Control | Expected | Exit | Classification | Time | Result |\n|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 5/5, reproducibility`);process.exit(fail?1:0);
+ console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 9/9, reproducibility`);process.exit(fail?1:0);
 }
 // NIT-1: every child of a launch control runs with TMPDIR inside this control's own directory, so its browser
 // profile path carries that directory; leftovers are looked for, and killed, ONLY among processes naming it.
@@ -438,7 +458,7 @@ async function launchControls(){
  const record=arg('record',null);let H=null,L=null;
  if(record&&fs.existsSync(path.resolve(record))){console.error('refusing to write over an existing file: '+record);process.exit(2);}
  if(!record){H=loadHist();if(H.errors.length){console.error('FAIL: '+H.errors.join('; '));process.exit(1);}
-  L=loadReplacements();if(L.errors.length&&/not JSON|missing/.test(L.errors[0])){console.error('FAIL: '+L.errors.join('; '));process.exit(1);}}
+  L=loadReplacements();if(L.errors.length){console.error('FAIL: '+L.errors.join('; '));process.exit(1);}}
  const OUT=path.resolve(arg('out',fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-'))));fs.mkdirSync(OUT,{recursive:true});
  const runDir=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-run-'));process.once('exit',()=>{try{fs.rmSync(runDir,{recursive:true,force:true});}catch{}});
  const t0=Date.now();let run;
@@ -452,8 +472,7 @@ async function launchControls(){
   const rec={kind:'gifted-ui-matrix-hist',issue:'#91',uiHist:UI_HIST,browser:run.ver,files:filesOf(ROOT),viewports:VIEWPORTS,langs:LANGS,inventory:INVENTORY,
    rng:'seeded Math.random per scenario (sha256 of language and viewport), harness only',p0:{file:'docs/ui-2.0/ui-matrix-hist.json',sha256:HIST_SHA},rows:run.rows};
   fs.writeFileSync(path.resolve(record),JSON.stringify(rec,null,1)+'\n');console.log(`recorded ${Object.keys(run.rows).length} rows of ${ROOT} (${run.ver}) to ${record}; the ${Object.keys(p0.rows).length} P0 rows equal the P0 record`);process.exit(0);}
- const cls=classify(run.rows,H.hist,L.list);let oracle=null;
- if(L.errors.length)run.tool.push('ui-replacements.json: '+L.errors.join('; '));
+ const cls=classify(run.rows,H.hist);let oracle=null;
  if(!flag('no-oracle')){oracle=oracleRun(ROOT,path.join(OUT,'oracle'),Math.max(30000,BOUND-(Date.now()-t0)));
   if(!oracle.error){for(const id of oracle.mismatches)cls.push({k:`ru 390x844 M-CAPTION ${id}`,status:EVIDENCE_MISMATCHES.split(',').includes(id)?'HISTORICAL':'NEW'});
    for(const id of EVIDENCE_MISMATCHES.split(','))if(!oracle.mismatches.includes(id))cls.push({k:`ru 390x844 M-CAPTION ${id}`,status:'IMPROVED'});}}
@@ -461,7 +480,7 @@ async function launchControls(){
  const counts=Object.fromEntries(ST.map(s=>[s,0]));for(const c of cls)counts[c.status]++;
  const byCheck={};for(const c of cls){const id=c.k.split(' ')[2];byCheck[id]=byCheck[id]||Object.fromEntries(ST.map(s=>[s,0]));byCheck[id][c.status]++;}
  const measured=cls.filter(c=>c.h),identical=measured.filter(c=>c.same).length;
- console.log(`${run.ver}; root ${ROOT}; ${Math.round((Date.now()-t0)/1000)} s; RNG seeded per scenario; compared with UI_HIST ${UI_HIST.slice(0,7)} (P0 + P1 records, SHA-256 verified); replacements: ${L.list.length}`);
+ console.log(`${run.ver}; root ${ROOT}; ${Math.round((Date.now()-t0)/1000)} s; RNG seeded per scenario; compared with UI_HIST ${UI_HIST.slice(0,7)} (P0 + P1 records, SHA-256 verified); replacement registry closed and empty`);
  console.log('| Где | Проверка | Экран | Статус | Измерение | UI_HIST |\n|---|---|---|---|---|---|');
  for(const c of cls){const [lang,vp,id,scr]=c.k.split(' ');console.log(`| ${lang} ${vp} | ${id} | ${scr} | ${c.status}${c.gone?' (gone: '+c.gone.join(', ')+')':''} | ${id==='M-CAPTION'?'rule ≠ pixels':brief(id,c.m)} | ${c.h?(c.same?'identical':brief(id,c.h)):''} |`);}
  console.log('| all | M-SAFEAREA | — | NOT RUN | env(safe-area-inset-*) cannot be emulated in headless Chrome (physical iPhone: PO) | |');
