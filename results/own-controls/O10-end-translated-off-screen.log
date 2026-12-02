@@ -1,0 +1,104 @@
+Chrome/153.0.8010.12; root /home/claude/insp90b/own2/O10-end-translated-off-screen; 12 s; RNG seeded per scenario; compared with UI_HIST 81e3413 (docs/ui-2.0/ui-matrix-hist.json, SHA-256 verified)
+| Где | Проверка | Экран | Статус | Измерение | UI_HIST |
+|---|---|---|---|---|---|
+| ru 390x844 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [637…780], #ov [0…780]) | widen 0px, 0 past the edge |
+| ru 390x844 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| ru 390x844 | M-OVERFLOW | library | NEW | widen 390px, 27 past the edge (worst 390px: #end [637…780], #ov [0…780]) | widen 0px, 0 past the edge |
+| ru 390x844 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [637…780]) | widen 0px, 0 past the edge |
+| ru 390x844 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 390x844 | M-HIT | match | WORSE | 2/9: #end 143×39 off-screen not hit; #menuBtn 52×31 | 2/9: #end 143×39; #menuBtn 52×31 |
+| ru 390x844 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) | identical |
+| ru 375x667 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [622…765], #ov [0…765]) | widen 0px, 0 past the edge |
+| ru 375x667 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| ru 375x667 | M-OVERFLOW | library | NEW | widen 390px, 27 past the edge (worst 390px: #end [622…765], #ov [0…765]) | widen 0px, 0 past the edge |
+| ru 375x667 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [622…765]) | widen 0px, 0 past the edge |
+| ru 375x667 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 77px |
+| ru 375x667 | M-HIT | match | WORSE | 6/9: #end 143×39 off-screen not hit; #menuBtn 52×31; #hand .hc[0] 64×90 off-screen not hit | 6/9: #end 143×39; #menuBtn 52×31; #hand .hc[0] 64×90 off-screen not hit |
+| ru 375x667 | M-TEXT | match | HISTORICAL | 23 nodes < 13 px, min 9px, deficit 45.5 (9px×3 9.5px×4 11px×4 12px×11 12.5px×1) | identical |
+| ru 360x740 | M-OVERFLOW | splash | NEW | widen 391px, 12 past the edge (worst 391px: #end [627…750], #ov [0…751]) | widen 0px, 0 past the edge |
+| ru 360x740 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| ru 360x740 | M-OVERFLOW | library | NEW | widen 391px, 29 past the edge (worst 391px: #end [627…750], #ov [0…751]) | widen 0px, 0 past the edge |
+| ru 360x740 | M-OVERFLOW | match | NEW | widen 391px, 1 past the edge (worst 390px: #end [627…750]) | widen 0px, 0 past the edge |
+| ru 360x740 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 360x740 | M-HIT | match | WORSE | 2/9: #end 124×36 off-screen not hit; #menuBtn 52×31 | 2/9: #end 124×36; #menuBtn 52×31 |
+| ru 360x740 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 57.5 (9px×3 9.5px×4 11px×11 12px×9 12.5px×1) | identical |
+| ru 320x568 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [587…710], #ov [0…710]) | widen 0px, 0 past the edge |
+| ru 320x568 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| ru 320x568 | M-OVERFLOW | library | NEW | widen 390px, 30 past the edge (worst 390px: #end [587…710], #ov [0…710]) | widen 0px, 0 past the edge |
+| ru 320x568 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [592…710]) | widen 0px, 0 past the edge |
+| ru 320x568 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 221px |
+| ru 320x568 | M-HIT | match | HISTORICAL | 6/9: #end 118×52 off-screen not hit; #menuBtn 52×31; #hand .hc[0] 64×90 off-screen not hit | identical |
+| ru 320x568 | M-TEXT | match | HISTORICAL | 13 nodes < 13 px, min 9px, deficit 24.5 (9px×3 11px×3 12px×6 12.5px×1) | identical |
+| ru 430x932 | M-OVERFLOW | splash | NEW | widen 391px, 12 past the edge (worst 391px: #end [677…820], #ov [0…821]) | widen 0px, 0 past the edge |
+| ru 430x932 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| ru 430x932 | M-OVERFLOW | library | NEW | widen 391px, 26 past the edge (worst 391px: #end [677…820], #ov [0…821]) | widen 0px, 0 past the edge |
+| ru 430x932 | M-OVERFLOW | match | NEW | widen 391px, 1 past the edge (worst 390px: #end [677…820]) | widen 0px, 0 past the edge |
+| ru 430x932 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 430x932 | M-HIT | match | WORSE | 2/9: #end 143×39 off-screen not hit; #menuBtn 52×31 | 2/9: #end 143×39; #menuBtn 52×31 |
+| ru 430x932 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) | identical |
+| ru 844x390 | M-OVERFLOW | splash | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| ru 844x390 | M-LIBHEAD | library | HISTORICAL | header y=-213..-177, close hit false | identical |
+| ru 844x390 | M-OVERFLOW | library | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| ru 844x390 | M-OVERFLOW | match | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| ru 844x390 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 844x390 | M-HIT | match | WORSE | 6/9: #end 160×44 off-screen not hit; #menuBtn 59×26; #hand .hc[0] 50×68 off-screen | 5/9: #menuBtn 59×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| ru 844x390 | M-TEXT | match | HISTORICAL | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) | identical |
+| ru 667x375 | M-OVERFLOW | splash | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| ru 667x375 | M-LIBHEAD | library | HISTORICAL | header y=-220..-184, close hit false | identical |
+| ru 667x375 | M-OVERFLOW | library | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| ru 667x375 | M-OVERFLOW | match | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| ru 667x375 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 667x375 | M-HIT | match | WORSE | 6/9: #end 160×44 off-screen not hit; #menuBtn 59×26; #hand .hc[0] 50×68 off-screen | 5/9: #menuBtn 59×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| ru 667x375 | M-TEXT | match | HISTORICAL | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) | identical |
+| en 390x844 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [688…780], #ov [0…780]) | widen 0px, 0 past the edge |
+| en 390x844 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| en 390x844 | M-OVERFLOW | library | NEW | widen 390px, 28 past the edge (worst 390px: #end [688…780], #ov [0…780]) | widen 0px, 0 past the edge |
+| en 390x844 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [688…780]) | widen 0px, 0 past the edge |
+| en 390x844 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 390x844 | M-HIT | match | WORSE | 2/9: #end 93×39 off-screen not hit; #menuBtn 49×31 | 2/9: #end 93×39; #menuBtn 49×31 |
+| en 390x844 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) | identical |
+| en 375x667 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [673…765], #ov [0…765]) | widen 0px, 0 past the edge |
+| en 375x667 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| en 375x667 | M-OVERFLOW | library | NEW | widen 390px, 28 past the edge (worst 390px: #end [673…765], #ov [0…765]) | widen 0px, 0 past the edge |
+| en 375x667 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [673…765]) | widen 0px, 0 past the edge |
+| en 375x667 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 63px |
+| en 375x667 | M-HIT | match | WORSE | 6/9: #end 93×39 off-screen not hit; #menuBtn 49×31; #hand .hc[0] 64×90 off-screen | 6/9: #end 93×39; #menuBtn 49×31; #hand .hc[0] 64×90 off-screen |
+| en 375x667 | M-TEXT | match | HISTORICAL | 23 nodes < 13 px, min 9px, deficit 45.5 (9px×3 9.5px×4 11px×4 12px×11 12.5px×1) | identical |
+| en 360x740 | M-OVERFLOW | splash | NEW | widen 391px, 12 past the edge (worst 391px: #end [674…750], #ov [0…751]) | widen 0px, 0 past the edge |
+| en 360x740 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| en 360x740 | M-OVERFLOW | library | NEW | widen 391px, 28 past the edge (worst 391px: #end [674…750], #ov [0…751]) | widen 0px, 0 past the edge |
+| en 360x740 | M-OVERFLOW | match | NEW | widen 391px, 1 past the edge (worst 390px: #end [674…750]) | widen 0px, 0 past the edge |
+| en 360x740 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 360x740 | M-HIT | match | WORSE | 2/9: #end 76×36 off-screen not hit; #menuBtn 49×31 | 2/9: #end 76×36; #menuBtn 49×31 |
+| en 360x740 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 57.5 (9px×3 9.5px×4 11px×11 12px×9 12.5px×1) | identical |
+| en 320x568 | M-OVERFLOW | splash | NEW | widen 390px, 12 past the edge (worst 390px: #end [634…710], #ov [0…710]) | widen 0px, 0 past the edge |
+| en 320x568 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| en 320x568 | M-OVERFLOW | library | NEW | widen 390px, 29 past the edge (worst 390px: #end [634…710], #ov [0…710]) | widen 0px, 0 past the edge |
+| en 320x568 | M-OVERFLOW | match | NEW | widen 390px, 1 past the edge (worst 390px: #end [634…710]) | widen 0px, 0 past the edge |
+| en 320x568 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 186px |
+| en 320x568 | M-HIT | match | HISTORICAL | 6/9: #end 76×36 off-screen not hit; #menuBtn 49×31; #hand .hc[0] 64×90 off-screen not hit | identical |
+| en 320x568 | M-TEXT | match | HISTORICAL | 13 nodes < 13 px, min 9px, deficit 24.5 (9px×3 11px×3 12px×6 12.5px×1) | identical |
+| en 430x932 | M-OVERFLOW | splash | NEW | widen 391px, 12 past the edge (worst 391px: #end [728…820], #ov [0…821]) | widen 0px, 0 past the edge |
+| en 430x932 | M-LIBHEAD | library | NEW | header y=33..69, close hit false | header y=33..69, close hit true |
+| en 430x932 | M-OVERFLOW | library | NEW | widen 391px, 27 past the edge (worst 391px: #end [728…820], #ov [0…821]) | widen 0px, 0 past the edge |
+| en 430x932 | M-OVERFLOW | match | NEW | widen 391px, 1 past the edge (worst 390px: #end [728…820]) | widen 0px, 0 past the edge |
+| en 430x932 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 430x932 | M-HIT | match | WORSE | 2/9: #end 93×39 off-screen not hit; #menuBtn 49×31 | 2/9: #end 93×39; #menuBtn 49×31 |
+| en 430x932 | M-TEXT | match | HISTORICAL | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) | identical |
+| en 844x390 | M-OVERFLOW | splash | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| en 844x390 | M-LIBHEAD | library | HISTORICAL | header y=-195..-159, close hit false | identical |
+| en 844x390 | M-OVERFLOW | library | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| en 844x390 | M-OVERFLOW | match | NEW | widen 0px, 1 past the edge (worst 374px: #end [1058…1218]) | widen 0px, 0 past the edge |
+| en 844x390 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 844x390 | M-HIT | match | WORSE | 6/9: #end 160×44 off-screen not hit; #menuBtn 56×26; #hand .hc[0] 50×68 off-screen | 5/9: #menuBtn 56×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| en 844x390 | M-TEXT | match | HISTORICAL | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) | identical |
+| en 667x375 | M-OVERFLOW | splash | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| en 667x375 | M-LIBHEAD | library | HISTORICAL | header y=-202..-166, close hit false | identical |
+| en 667x375 | M-OVERFLOW | library | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| en 667x375 | M-OVERFLOW | match | NEW | widen 0px, 1 past the edge (worst 374px: #end [881…1041]) | widen 0px, 0 past the edge |
+| en 667x375 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 667x375 | M-HIT | match | WORSE | 6/9: #end 160×44 off-screen not hit; #menuBtn 56×26; #hand .hc[0] 50×68 off-screen | 5/9: #menuBtn 56×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| en 667x375 | M-TEXT | match | HISTORICAL | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) | identical |
+| all | M-SAFEAREA | — | NOT RUN | env(safe-area-inset-*) cannot be emulated in headless Chrome (physical iPhone: PO) | |
+PASS 10; IMPROVED 4; HISTORICAL 20; WORSE 12; NEW 52; NOT RUN 1; identical to UI_HIST 30/98; report /home/claude/insp90b/own2/O10-end-translated-off-screen.out/ui-matrix.json
+FAIL: 52 NEW and 12 WORSE defect(s) against UI_HIST

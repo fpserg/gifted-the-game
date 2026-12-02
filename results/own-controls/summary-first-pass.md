@@ -1,0 +1,16 @@
+| Control | Kind | Expected | Exit | Counts / by check |
+|---|---|---|---|---|
+| Q1-transparent-overlay-pointer-events-none | positive | exit 0 | 0 | PASS 62, HISTORICAL 36 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| Q2-main-tree | positive | exit 0, identical 98/98 | 0 | PASS 62, HISTORICAL 36 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O1-end-button-removed | negative | WORSE/NEW (control gone) | 1 | PASS 62, HISTORICAL 35, WORSE 1 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 13/WORSE 1 |
+| O2-menu-button-invisible | negative | WORSE/NEW (control gone) | 0 | PASS 62, HISTORICAL 36 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O3-opaque-layer-pointer-events-none | negative | detected (controls visually covered) | 0 | PASS 62, HISTORICAL 36 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O4-mixed-text-names-up-menu-down | negative | M-TEXT WORSE (min lower) | 1 | PASS 62, HISTORICAL 8, WORSE 28 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:WORSE 14; M-TEXT:WORSE 14 |
+| O5-mixed-hit-menu-up-end-down | negative | M-HIT WORSE (end smaller) | 1 | PASS 61, HISTORICAL 8, WORSE 28, NEW 1 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 1/WORSE 3/NEW 1; M-HIT:WORSE 14; M-TEXT:HISTORICAL 3/WORSE 11 |
+| O6-info-pushed-far-below | negative | detected | 1 | PASS 44, HISTORICAL 32, WORSE 4, NEW 18 | M-OVERFLOW:NEW 12; M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:WORSE 4/NEW 6; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O7-info-clipped-by-app | negative | detected (hint text lost) | 1 | PASS 50, HISTORICAL 36, NEW 12 | M-OVERFLOW:NEW 12; M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O8-lanes-in-scrollable-board | negative | M-HIT WORSE (lanes off-screen) | 1 | PASS 62, HISTORICAL 24, WORSE 12 | M-LIBHEAD:HISTORICAL 4; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 2/WORSE 12; M-TEXT:HISTORICAL 14 |
+| O9-text-ellipsis-clipped | negative | detected (text cut) | 2 | no report |
+| O10-end-translated-off-screen | negative | M-HIT WORSE | 2 | no report |
+| O11-library-close-hidden | negative | M-LIBHEAD NEW | 1 | PASS 52, HISTORICAL 36, NEW 10 | M-LIBHEAD:HISTORICAL 4/NEW 10; M-NOSCROLL:HISTORICAL 4; M-HIT:HISTORICAL 14; M-TEXT:HISTORICAL 14 |
+| O12-viewport-meta-1000 | negative | M-OVERFLOW NEW | 1 | PASS 10, IMPROVED 4, HISTORICAL 18, WORSE 14, NEW 52 | M-OVERFLOW:NEW 42; M-LIBHEAD:HISTORICAL 4/NEW 10; M-NOSCROLL:IMPROVED 4; M-HIT:WORSE 14; M-TEXT:HISTORICAL 14 |

@@ -1,0 +1,9 @@
+| Control | Expected | Exit | Time | Leftover processes | Last line | Result |
+|---|---|---|---|---|---|---|
+| N7 missing browser binary | NOT RUN, exit 2, < 20 s, no leftovers | 2 | 40 ms | none | NOT RUN: cannot start the browser: ENOENT | PASS |
+| N8 wrapper whose target is missing (exit 127) | NOT RUN, exit 2, < 20 s, no leftovers | 2 | 56 ms | none | NOT RUN: the browser is not usable: exited with code 127 | PASS |
+| N8b wrapper that prints an error and exits 1 | NOT RUN, exit 2, < 20 s, no leftovers | 2 | 41 ms | none | NOT RUN: the browser is not usable: exited with code 1 | PASS |
+| N9 process without DevTools (never answers) | NOT RUN, exit 2, < 30 s, no leftovers | 2 | 15548 ms | none | NOT RUN: the browser did not answer Browser.getVersion within 15000 ms | PASS |
+| N9b process that closes the DevTools pipe and keeps running | NOT RUN, exit 2, < 30 s, no leftovers | 2 | 41 ms | none | NOT RUN: the browser DevTools pipe: EPIPE | PASS |
+| N10 run bound exceeded (working Chrome) | NOT RUN, exit 2, < 20 s, no leftovers | 2 | 4112 ms | none | NOT RUN: browser run exceeded 4000 ms | PASS |
+PASS: launch controls 6/6 — bounded NOT RUN (exit 2), no leftover processes

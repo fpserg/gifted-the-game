@@ -1,0 +1,1 @@
+NOT RUN: the browser did not answer Browser.getVersion within 15000 ms

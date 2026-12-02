@@ -1,0 +1,8 @@
+| B0 component | v1 hash reproduced (= approved B0) | B0-S dual | B0-S port-only | equal |
+|---|---|---|---|---|
+| rules | yes ab025e6a890eb5f7 / ab025e6a890eb5f7 | aa32cd5a7b44ec39 | — (rules is port-only already) | yes |
+| tutorial | yes 657dd943eb12ccfb / 657dd943eb12ccfb | 738f975f3e913bc9 | 738f975f3e913bc9 | yes |
+| ui | yes fd611c2766271aed / fd611c2766271aed | 038cb7a37a7b963a | 038cb7a37a7b963a | yes |
+rules-S journal events without a key: 0
+(1 s)
+PASS: dual run — B0 v1 rules/tutorial/ui hashes reproduced in the same steps; B0-S identical in the dual and the port-only run; navigation does not change semantics

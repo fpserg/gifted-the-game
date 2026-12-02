@@ -1,0 +1,30 @@
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 62, HISTORICAL 36 | 13 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 62, IMPROVED 4, HISTORICAL 32 | 13 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect, nothing worse | 0 | PASS 62, HISTORICAL 36 | 18 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit, nothing worse | 0 | PASS 62, HISTORICAL 36 | 21 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 22, IMPROVED 4, HISTORICAL 21, WORSE 11, NEW 40 | 18 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 52, IMPROVED 4, HISTORICAL 20, WORSE 12, NEW 10 | 19 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE (off-screen), M-OVERFLOW NEW | 1 | PASS 10, IMPROVED 4, HISTORICAL 20, WORSE 12, NEW 52 | 17 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 52, HISTORICAL 22, WORSE 14, NEW 10 | 18 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE (min 6 px, deficit up) | 1 | PASS 62, HISTORICAL 24, WORSE 12 | 18 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW (a fix that regresses layout) | 1 | PASS 60, IMPROVED 6, HISTORICAL 26, WORSE 4, NEW 2 | 18 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 54, HISTORICAL 30, MISSING 14, INCOMPLETE 16 | 18 s | PASS |
+| Control | Expected | Exit | Classification | Time | Result |
+|---|---|---|---|---|---|
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 62, HISTORICAL 36 | 13 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 62, IMPROVED 4, HISTORICAL 32 | 13 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect, nothing worse | 0 | PASS 62, HISTORICAL 36 | 18 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit, nothing worse | 0 | PASS 62, HISTORICAL 36 | 21 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 22, IMPROVED 4, HISTORICAL 21, WORSE 11, NEW 40 | 18 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 52, IMPROVED 4, HISTORICAL 20, WORSE 12, NEW 10 | 19 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE (off-screen), M-OVERFLOW NEW | 1 | PASS 10, IMPROVED 4, HISTORICAL 20, WORSE 12, NEW 52 | 17 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 52, HISTORICAL 22, WORSE 14, NEW 10 | 18 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE (min 6 px, deficit up) | 1 | PASS 62, HISTORICAL 24, WORSE 12 | 18 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW (a fix that regresses layout) | 1 | PASS 60, IMPROVED 6, HISTORICAL 26, WORSE 4, NEW 2 | 18 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 54, HISTORICAL 30, MISSING 14, INCOMPLETE 16 | 18 s | PASS |
+| T1 UI_HIST record edited (one measurement) | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist.json SHA-256 ee2e0909b83a2ab03e816c2a | 35 ms | PASS |
+| T2 oracle changed by one byte | exit 1 before any browser | 1 | FAIL: ../../../tmp/ui-matrix-tool-JPLTKj/tools/ui-2.0/label-pixel-orac | 44 ms | PASS |
+| T3 --record over an existing file | exit 2 before any browser | 2 | refusing to write over an existing file: /tmp/ui-matrix-tool-JPLTKj/do | 61 ms | PASS |
+| R reproducibility | two runs: identical measurements in all 98 rows | — | 98/98 identical | — | PASS |
+PASS: measurement controls 11/11, tool integrity 3/3, reproducibility
+controls exit=0 226s

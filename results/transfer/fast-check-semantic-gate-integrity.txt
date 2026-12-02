@@ -1,0 +1,85 @@
+A. Schema and consistency (refused before computing)
+  PASS the candidate itself is valid
+  PASS combinedSha256 replaced by zeros → layer refuses (combinedSha256 does not match the components); CLI exit 2
+  PASS component missing (progress) → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+  PASS extra component → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+  PASS component hash changed → layer refuses (combinedSha256 does not match the components); CLI exit 2
+  PASS component hash not hex → layer refuses (component ui-S sha256); CLI exit 2
+  PASS kind changed → layer refuses (kind/issue); CLI exit 2
+  PASS issue changed → layer refuses (kind/issue); CLI exit 2
+  PASS extra top-level field → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+  PASS top-level field code removed → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+  PASS unknown field in a component → layer refuses (component tutorial-S has unknown fields); CLI exit 2
+  PASS novice not equal to approved B0 → layer refuses (novice: not equal to the approved B0 value); CLI exit 2
+  PASS ai not equal to approved B0 → layer refuses (ai: not equal to the approved B0 value); CLI exit 2
+  PASS balance bridge detail removed → layer refuses (balance: not equal to the approved B0 value); CLI exit 2
+  PASS rules-S case count changed → layer refuses (rules-S: 324 cases); CLI exit 2
+  PASS tutorial-S step count changed → layer refuses (tutorial-S: 56 steps); CLI exit 2
+  PASS rules-S journal lines without key → layer refuses (rules-S: journal events without a message key); CLI exit 2
+  PASS components out of the declared set (renamed) → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+  PASS array instead of object → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+  PASS code.commit removed → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+  PASS code.gameSha256 not hex → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+  PASS extra field in code → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+  PASS combinedSha256 missing → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+  PASS component hash in upper case → layer refuses (component ui-S sha256); CLI exit 2
+  PASS balance not equal to approved B0 → layer refuses (balance: not equal to the approved B0 value); CLI exit 2
+  PASS not JSON → exit 2
+B. Approved mode on an isolated fixture (pins of a synthetic file, never of the real candidate)
+  PASS the fixture is not the real candidate (other file, other combined, other commit)
+  PASS the fixture is schema-valid
+  PASS byte-exact fixture accepted under its pins (approved mode)
+  PASS rules-S detail value changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS progress detail value list changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS rules-S data hash in detail changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS ui-S detail changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS novice detail b0 hash changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS code.gameSha256 changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS component hash changed and combined recomputed (consistent forgery) → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS two component hashes swapped and combined recomputed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+  PASS (layers) schema layer alone accepts a nested detail substitution, so the file pin is required and checked first
+  PASS (layers) bound to another commit → refused by the commit pin
+  PASS (layers) consistent forgery → refused by the combined pin alone
+  PASS reformatted (same JSON value) → refused by the pin
+  PASS trailing newline removed → refused by the pin
+  PASS extra trailing space → refused by the pin
+  PASS CRLF line ends → refused by the pin
+  PASS another self-consistent file (the real candidate) under the fixture pins → refused by the file pin
+  PASS inspection case: ui-S replaced by a×64 and combined recomputed → refused (baseline file SHA-256 is not the approved B0-S file)
+  PASS same forgery with the file pin forged too → refused by the combined pin (combinedSha256 is not the approved B0-S)
+  PASS file and combined pins forged, provenance pin intact → refused by the base commit pin
+  PASS incomplete pins (only fileSha256 set) → refused
+  PASS incomplete pins (only combined and commit set) → refused
+  PASS the tool as committed is in CANDIDATE mode (no pins)
+B2. Verdict of --check: a candidate match is never a gate pass
+  PASS empty APPROVED, all 7 identical → exit 3, CANDIDATE MATCH, no GATE PASS
+  PASS empty APPROVED, one component differs → exit 1
+  PASS partial run → exit 3
+  PASS fixture approved mode, all identical, combined = pin → exit 0 GATE PASS
+  PASS approved mode, components equal to the file but combined ≠ approved pin → exit 1
+  PASS incomplete pins at verdict → exit 2
+  PASS approved mode, ai differs → exit 1
+  PASS no B0-S is approved in this package: APPROVED pins are null (set only after the Architect decision)
+  PASS the tool never writes its own source
+C. Partial runs, writes, usage
+  PASS --only=novice on intact code → exit 3: novice: 223aa4d10c46b4de (0 s)
+  PASS fast components on intact code → exit 3
+  PASS unknown component → exit 2
+  PASS B0 component name instead of B0-S → exit 2
+  PASS --write onto the candidate → refused, file unchanged (exit 2)
+  PASS --write onto a copy → refused (exit 2)
+  PASS --write onto any existing file → refused (exit 2)
+  PASS no mode → usage, exit 2
+  PASS missing file → error exit 2
+  PASS the CLI --check decides only through verdict() with the committed APPROVED (no other GATE PASS path in the CLI)
+  PASS GATE PASS appears once in the tool, after the CANDIDATE-mode return
+  PASS standard CLI, empty APPROVED, fast components → exit 3, mode CANDIDATE, no GATE PASS
+D. Projection, journal and naming guards
+  PASS unclassified field of G (added in newGame) → throws (unclassified field G.extraField); CLI exit 2
+  PASS unclassified field of a card → throws (unclassified card field glow); CLI exit 2
+  PASS two cards with one name (journal parameters ambiguous) → throws (ambiguous card name Шпион); CLI exit 2
+  PASS journal line with no message key → counted (677); a candidate with it is refused by the schema layer
+  PASS unchanged copy in another directory → rules-S identical, 0 lines without key
+  PASS (sanity) a rule change changes rules-S
+
+78 PASS, 0 FAIL
