@@ -3,13 +3,13 @@
 - **Задача:** #89 (UI-P0, L1), родитель #53. Основание — аудит `docs/ui-2.0/UI-00-contract-audit.md` (§6.2–6.4, §7, §9).
 - **База:** main `1a5e883321465521cca3c506d35a21b496c5714b`. `UI_HIST` = `81e3413110d6fe7ba5def69cf3ea8c97e549d89f`; код игры, тесты и ассеты в базе и в `UI_HIST` совпадают (между ними только документ аудита).
 - **Что изменено:** только новые файлы тестов и документации. `game.js`, `tutorial.js`, HTML/CSS, ассеты, SW, локализация, исторические B0/RU-файлы и пины, существующие проверки и CI не изменялись. Зависимости не добавлялись.
-- **Что не утверждается:** B0-S не утверждён. `APPROVED` в `scripts/behaviour-semantic.cjs` пуст (`null`) до решения Architect. Кандидат лежит в `docs/ui-2.0/semantic-baseline.json`. Ничего из этого не включено в CI: это пакет P1, отдельное решение PO. Будущие требования #53 (UI-01…08) не считаются выполненными.
+- **Что не утверждается:** B0-S не утверждён. `APPROVED` в `scripts/behaviour-semantic.cjs` пуст (`null`) до решения Architect. Кандидат лежит в `docs/ui-2.0/semantic-baseline.json`. Пока `APPROVED` пуст, `--check` работает в режиме CANDIDATE: полное совпадение — это `CANDIDATE MATCH — DIAGNOSTIC ONLY`, выход 3, а не прохождение шлюза (§2.4). Ничего из этого не включено в CI: это пакет P1, отдельное решение PO. Будущие требования #53 (UI-01…08) не считаются выполненными.
 
 ## 1. Состав
 
 | Файл | Назначение |
 |---|---|
-| `scripts/behaviour-semantic.cjs` | B0-S: семантический контракт. Режимы `--dual`, `--write=<новый файл>`, `--check=<файл> [--only] [--fail-fast]`. Выход 0/1/2/3 как у B0. |
+| `scripts/behaviour-semantic.cjs` | B0-S: семантический контракт. Режимы `--dual`, `--write=<новый файл>`, `--check=<файл> [--only] [--fail-fast]`. Выход: 0 — GATE PASS, только в утверждённом режиме; 1 — DIFFERENT; 2 — ошибка целостности; 3 — DIAGNOSTIC ONLY (частичный прогон или совпадение с кандидатом). |
 | `docs/ui-2.0/semantic-baseline.json` | Кандидат B0-S на `1a5e883` (combined `2713f7cb5e1fd53b…`, SHA-256 файла `9278b4a60f2be6ca…`). |
 | `scripts/check-ui-contract.cjs` | UI-C, уровень 1: Node и DOM-заглушка, RU и EN, 3 героя, реальные обработчики. |
 | `scripts/check-ui-matrix-browser.cjs` | UI-C, уровень 2: Chrome, 7 размеров и ориентаций, RU и EN, а также пиксельный эталон подписей. |
@@ -18,7 +18,7 @@
 | `docs/ui-2.0/assertion-ledger.json` | Реестр: 343 записи. |
 | `scripts/check-ui-ledger.cjs` | Машинная проверка реестра, `--controls` (искажения реестра), `--risky` (список для ручной сверки). |
 | `scripts/check-semantic-controls.cjs` | Позитивный и отрицательные контроли B0-S и UI-C (28 изменений и позитивный контроль). |
-| `scripts/check-semantic-gate-integrity.cjs` | Целостность шлюза B0-S (59 проверок). |
+| `scripts/check-semantic-gate-integrity.cjs` | Целостность шлюза B0-S: 78 быстрых проверок плюс полный штатный CLI с `--full-cli`. |
 | `scripts/check-semantic-reproducibility.cjs` | Воспроизводимость: две копии, разные пути, TZ и локали. |
 
 ## 2. B0-S: что фиксируется
@@ -67,6 +67,35 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 ### 2.3 Мост и кандидат
 
 Кандидат записан командой `--write` (полный прогон, около 20 мин). `novice`, `ai` и `balance` совпадают с утверждённым B0 (`equalToB0:true`): `223aa4d1…`, `1143d136…`, `95983fc4…`. Запись в существующий файл (включая сам кандидат или копию утверждённого) отклоняется.
+
+### 2.4 Кандидат и утверждённый шлюз (исправление MAJOR инспекции 7337818393, решение Architect 7338231464)
+
+- **Режим CANDIDATE** — все три пина `APPROVED` пусты, как в P0. `--check` сравнивает только с кандидатом:
+  - полное совпадение семи компонентов → `mode: CANDIDATE` и `CANDIDATE MATCH — DIAGNOSTIC ONLY … NOT a pass of the B0-S gate`, **выход 3**;
+  - несовпадение → выход 1;
+  - ошибка целостности → выход 2.
+  - `GATE PASS` в этом режиме не печатается никогда.
+- **Утверждённый режим** — только когда заданы все три внешних пина в исходнике: SHA-256 полного файла, combined SHA-256 и коммит происхождения. Тогда:
+  - проверяются байты файла, combined и коммит;
+  - пересчитанный combined обязан совпасть с пином;
+  - только после этого возможен `GATE PASS` (выход 0).
+  - Частично заданные пины отклоняются (выход 2).
+- **Решение** принимает одна функция `verdict()`; CLI выходит только по её коду.
+- **Проверки утверждённого режима** выполнены на изолированном синтетическом fixture: искусственные хэши компонентов и искусственный коммит. Реальный кандидат не закреплён и не утверждён. На fixture отклоняются:
+  - случай инспекции: `ui-S` = `a`×64 при пересчитанном combined;
+  - та же подмена при подделанном пине файла (ловит пин combined);
+  - подмена файла и combined при целом пине происхождения (ловит пин коммита);
+  - другой самосогласованный файл (реальный кандидат) при пинах fixture;
+  - вложенные подмены, переформатирование, CRLF, неполные пины.
+- **Отрицательный контроль штатного CLI с пустым `APPROVED`:**
+  - быстрые компоненты → выход 3, `mode: CANDIDATE`, без `GATE PASS`;
+  - полный `--check` всех семи компонентов (`--full-cli`) → выход 3, `CANDIDATE MATCH`, без `GATE PASS`.
+
+**Замещённые формулировки.** Ниже перечислены прежние формулировки, которые этим исправлением замещаются (supersede) и больше не действуют.
+- «GATE PASS 7/7» для полного B0-S в прежней версии этого отчёта (§6).
+- То же в Handoff к PR #90 (комментарий 7337647126) и в описании PR.
+- Правильная формулировка для P0: **CANDIDATE MATCH — DIAGNOSTIC ONLY** (7/7 совпадают с кандидатом). Это **не** прохождение утверждённого шлюза: утверждённого B0-S нет.
+- GATE PASS исторического B0 v1 (свой утверждённый эталон `a659fc5e…`) остаётся в силе.
 
 ## 3. UI-C
 
@@ -162,9 +191,11 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 | 3 контроля представления B0 | `tutorial-text`, `ui-library` (B0-S идентичен, ловит RU-сохранение), `ui-render` (B0-S идентичен, ловит `UIC-LEADER`) | 3/3 как ожидалось |
 | новые | отрисовка тратит RNG (`ui-S`); отрисовка меняет состояние (`tutorial-S`); выбор не сбрасывается при раскрытии (B0-S идентичен, `UIC-SELECT`); нет блокировки повторного раскрытия (`progress` + `UIC-END`); прогресс подсказок (`UIC-HINTS`); утечка скрытой руки (B0-S идентичен, `UIC-HIDDEN-HAND`); смена языка стирает прогресс; переименован ключ прогресса; старое раскрытие трогает новый матч; ключ журнала с тем же русским текстом; Шпион раскрывает скрытую карту; другой ключ ошибки урока; выбор Астромантки без игрока | 13/13 как ожидалось |
 
-Целостность (`check-semantic-gate-integrity`, 59 PASS):
+Целостность (`check-semantic-gate-integrity`, 78 PASS; с `--full-cli` — 79):
 - схема отклоняет 24 повреждения;
-- закреплённый файл при имитации пинов отклоняет вложенные подмены, согласованный пересчёт, переформатирование, CRLF и лишний пробел;
+- утверждённый режим проверен на изолированном fixture (§2.4): вложенные и согласованные подмены, подмена файла, поддельные пины, неполные пины, переформатирование;
+- `verdict()`: совпадение с кандидатом → 3, отличие → 1, частичный прогон → 3, fixture в утверждённом режиме → 0, combined ≠ пину → 1;
+- штатный CLI с пустым `APPROVED` не даёт `GATE PASS`;
 - частичные прогоны — DIAGNOSTIC ONLY (выход 3);
 - неизвестный компонент и запись поверх файла отклоняются;
 - неклассифицированное поле `G` или карты и неоднозначное имя падают;
@@ -174,28 +205,32 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 
 ## 6. Команды и фактические результаты
 
-Прогоны на коммите `53c0f2e` (Chrome 153, Node v22, Linux, 2 ядра). Отличие следующего коммита — только `scripts/check-semantic-gate-integrity.cjs` и этот отчёт; результаты на точном HEAD — в Handoff к PR.
+Прогоны на коммите `7e8c2f3` — исправление MAJOR. Следующий коммит меняет только этот отчёт. Длительные проверки, чьи файлы не менялись с `53c0f2e`, перенесены с `53c0f2e`. Что именно перенесено и почему, отмечено в таблице:
+- `53c0f2e..7e8c2f3` меняет только `scripts/behaviour-semantic.cjs` (целостность, `verdict()`, CLI `--check`; вычисление компонентов не тронуто) и `scripts/check-semantic-gate-integrity.cjs`;
+- что вычисление не изменилось, подтверждает полный пересчёт всех семи компонентов на `7e8c2f3`: они идентичны кандидату;
+- игра, B0 v1, исторические проверки, браузерная матрица и эталон не менялись.
+
+Среда: Chrome 153, Node v22, Linux, 2 ядра.
 
 | Команда | Результат | Время |
 |---|---|---|
-| `node scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json` (полный B0-S) | **GATE PASS**, 7/7 компонентов (combined `2713f7cb5e1fd53b`, сравнение с кандидатом) | 1201 с |
-| `node scripts/behaviour-semantic.cjs --dual` | PASS | 1 с |
-| `node scripts/behaviour-baseline.cjs --check=docs/refactor-baseline/behaviour-baseline.json` (полный исторический B0) | **GATE PASS**, 6/6 = `a659fc5e…` | 1242 с |
-| `node scripts/check-behaviour-controls.cjs` | PASS: позитивный (полный, 6/6) + 15/15 | 1762 с |
-| `node scripts/check-behaviour-gate-integrity.cjs` | 56 PASS, 0 FAIL | 5 с |
-| `node scripts/check-behaviour-reproducibility.cjs` | PASS | 372 с |
-| `node scripts/check-semantic-controls.cjs` + `--with-ai` | PASS: позитивный + 24/24; ai 4/4 | 25 с + 279 с |
-| `node scripts/check-semantic-gate-integrity.cjs` | 59 PASS, 0 FAIL | 5 с |
-| `node scripts/check-semantic-reproducibility.cjs` | 4 PASS, 0 FAIL | 5 с |
-| `node scripts/check-ui-contract.cjs` | PASS, 474 проверки | <1 с |
-| `node scripts/check-ui-ledger.cjs` / `--controls` | PASS / PASS (11 искажений отклонены) | 1 с |
-| `node scripts/check-ui-matrix-browser.cjs` | COMPLETE: 62 PASS, 49 HISTORICAL DEFECT, 1 NOT RUN; эталон 11/24, как в evidence | 22 с |
-| существующие проверки (`check-ui`, `check-first-battle(-ui)`, `check-menu-*`, `check-medallion-*`, `check-localization`, `check-ru-preservation`, `check-pwa-navigation-cache`, `check-tactician`, `check-ai-mutations`, `check-ai-architecture 2923eaf`, `check-simulate-balance`, `check-novice-contract`, `check-strategist*`, `check-*-boundary`, `check-*-isolation`, `check-gadalka*`, `check-initiative`, `check-normal-regression`, `check-phone-page`) | PASS | — |
+| `node scripts/check-semantic-gate-integrity.cjs --full-cli` (`7e8c2f3`), включая полный `--check` B0-S штатным CLI | 79 PASS. Полный `--check`: все 7 компонентов идентичны кандидату (combined `2713f7cb5e1fd53b`), **CANDIDATE MATCH — DIAGNOSTIC ONLY, выход 3, без GATE PASS** | 1310 с |
+| `node scripts/behaviour-semantic.cjs --dual` (`7e8c2f3`) | PASS | 1 с |
+| `node scripts/behaviour-baseline.cjs --check=docs/refactor-baseline/behaviour-baseline.json` (полный исторический B0; перенос с `53c0f2e`) | **GATE PASS**, 6/6 = утверждённый `a659fc5e…` | 1242 с |
+| `node scripts/check-behaviour-controls.cjs` (перенос) | PASS: позитивный (полный, 6/6) + 15/15 | 1762 с |
+| `node scripts/check-behaviour-gate-integrity.cjs` (`7e8c2f3`) | 56 PASS, 0 FAIL | 6 с |
+| `node scripts/check-behaviour-reproducibility.cjs` (перенос) | PASS | 372 с |
+| `node scripts/check-semantic-controls.cjs` + ai-контроли (`7e8c2f3`) | PASS: позитивный + 24/24; ai 4/4 | 27 с + 280 с |
+| `node scripts/check-semantic-reproducibility.cjs` (`7e8c2f3`) | 4 PASS, 0 FAIL | 6 с |
+| `node scripts/check-ui-contract.cjs` (`7e8c2f3`) | PASS, 474 проверки | <1 с |
+| `node scripts/check-ui-ledger.cjs` / `--controls` (`7e8c2f3`) | PASS / PASS (11 искажений отклонены) | 1 с |
+| `node scripts/check-ui-matrix-browser.cjs` (перенос, скрипт и эталон не менялись) | COMPLETE: 62 PASS, 49 HISTORICAL DEFECT, 1 NOT RUN; эталон 11/24, как в evidence | 22 с |
+| существующие проверки (`check-ui`, `check-first-battle(-ui)`, `check-menu-*`, `check-medallion-*`, `check-localization`, `check-ru-preservation`, `check-pwa-navigation-cache`, `check-tactician`, `check-ai-mutations`, `check-ai-architecture 2923eaf`, `check-simulate-balance`, `check-novice-contract`, `check-strategist*`, `check-*-boundary`, `check-*-isolation`, `check-gadalka*`, `check-initiative`, `check-normal-regression`, `check-phone-page`; перенос, на `7e8c2f3` повторены `check-novice-contract`, `check-ru-preservation`, `check-localization`) | PASS | — |
 | `node scripts/check-initiative-regression.cjs` | **FAIL, существующий**: так же падает на main `1a5e883` (нужна база `ba06a99`, её нет в origin) | — |
 
 ## 7. Ограничения
 
-- B0-S не утверждён: нужны независимая инспекция и решение Architect (UI-00 §6.2, шаг 5). До этого `APPROVED` пуст, а `--check` сравнивает с кандидатом и пишет об этом.
+- B0-S не утверждён: нужны независимая инспекция и решение Architect (UI-00 §6.2, шаг 5). До этого `APPROVED` пуст, и `--check` даёт максимум `CANDIDATE MATCH — DIAGNOSTIC ONLY` (выход 3). Закрепить пины — отдельный коммит после решения Architect; Builder этого не делает.
 - В CI ничего не добавлено (P1).
 - Уровень 2 измеряет текущий UI, который этот пакет менять не вправе. Найденные дефекты — исторические, они переданы для #53 и не исправлялись.
 - Safe areas и физический iPhone — NOT RUN.
