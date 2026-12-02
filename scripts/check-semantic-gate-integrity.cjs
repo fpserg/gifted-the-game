@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// UI 2.0 P0 (#89): integrity of the B0-S gate (scripts/behaviour-semantic.cjs), analogous to the B0 integrity check
+// (scripts/check-behaviour-gate-integrity.cjs). Fast: no AI series is computed. Read-only for the repository.
+//  A. Schema/consistency layer: a damaged or substituted B0-S file is refused (exit 2) before anything is computed.
+//  B. Approved mode on an ISOLATED FIXTURE (a synthetic B0-S file with artificial hashes and base commit; the real
+//     candidate is never pinned): byte changes, nested substitutions, consistent recomputation, a substituted file
+//     and forged pins are refused; incomplete pins are refused; only the byte-exact fixture is accepted.
+//  B2. Verdict of --check: with empty APPROVED (CANDIDATE mode) a full match is CANDIDATE MATCH — DIAGNOSTIC ONLY,
+//     exit 3, never GATE PASS; differences stay exit 1; GATE PASS (exit 0) only in approved mode (fixture pins).
+//  C. Partial runs are DIAGNOSTIC ONLY (exit 3); unknown components, bad files and writes onto existing files refused.
+//  D. Projection and journal guards: an unclassified field of G or of a card, a journal line without a message key,
+//     two cards with one name — all fail loudly instead of passing silently.
+//  E. (--full-cli, about 20 min) the standard CLI on the committed tool and candidate: the full --check computes all
+//     7 components and must end with exit 3, CANDIDATE MATCH, without GATE PASS.
+// Usage: node scripts/check-semantic-gate-integrity.cjs [--baseline=docs/ui-2.0/semantic-baseline.json] [--full-cli]
+'use strict';
+const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process');
+const REPO=path.join(__dirname,'..');
+const arg=(k,d)=>{const a=process.argv.find(x=>x.startsWith(`--${k}=`));return a?a.slice(k.length+3):d;};
+const BASELINE=path.resolve(arg('baseline',path.join(REPO,'docs','ui-2.0','semantic-baseline.json')));
+const S=require('./behaviour-semantic.cjs');
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'semantic-integrity-'));let pass=0,failed=0;
+const ok=(c,m)=>{if(c){pass++;console.log('  PASS '+m);}else{failed++;console.log('  FAIL '+m);}};
+const node=(script,args)=>spawnSync(process.execPath,[path.join(__dirname,script),...args],{encoding:'utf8',maxBuffer:1<<28,timeout:900000});
+const last=p=>((p.stdout||'')+(p.stderr||'')).trim().split('\n').pop().slice(0,150);
+if(!fs.existsSync(BASELINE)){console.error('no B0-S candidate at '+BASELINE);process.exit(2);}
+const TEXT=fs.readFileSync(BASELINE,'utf8'),base=JSON.parse(TEXT),cp=()=>JSON.parse(JSON.stringify(base));
+const recombine=b=>{b.combinedSha256=S.combined(b.components);return b;};
+// Isolated test FIXTURE for the approved mode: a synthetic B0-S file with artificial component hashes and an
+// artificial base commit, so no test ever pins (approves) the real candidate. Its pins exist only in this test.
+const FIX=(()=>{const b=JSON.parse(TEXT);for(const k of S.ORDER){b.components[k].sha256=sha('fixture:'+k);if(b.components[k].detail&&'b0' in b.components[k].detail)b.components[k].detail.b0=sha('fixture:'+k);}
+ b.code.commit='f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1';recombine(b);return JSON.stringify(b,null,1)+'\n';})();
+const fix=()=>JSON.parse(FIX);
+const PIN={fileSha256:sha(FIX),combinedSha256:JSON.parse(FIX).combinedSha256,baseCommit:'f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1'};
+let k=0;const file=t=>{const f=path.join(tmp,'b'+(k++)+'.json');fs.writeFileSync(f,t);return f;};
+const G=fs.readFileSync(path.join(REPO,'game.js'),'utf8'),T=fs.readFileSync(path.join(REPO,'tutorial.js'),'utf8'),EN=fs.readFileSync(path.join(REPO,'locales','en.js'),'utf8');
+const root=(game=G,tut=T)=>{const d=path.join(tmp,'r'+(k++));fs.mkdirSync(path.join(d,'locales'),{recursive:true});fs.writeFileSync(path.join(d,'game.js'),game);fs.writeFileSync(path.join(d,'tutorial.js'),tut);fs.writeFileSync(path.join(d,'locales','en.js'),EN);return d;};
+const once=(src,a,b)=>{const n=src.split(a).length-1;if(n!==1)throw Error(`anchor found ${n} times: ${a.slice(0,60)}`);return src.replace(a,b);};
+(async()=>{try{
+ console.log('A. Schema and consistency (refused before computing)');
+ ok(S.validate(cp(),{}).length===0,'the candidate itself is valid');
+ const A=[
+  ['combinedSha256 replaced by zeros',b=>{b.combinedSha256='0'.repeat(64);}],
+  ['component missing (progress)',b=>{delete b.components.progress;}],
+  ['extra component',b=>{b.components.extra={sha256:'0'.repeat(64),detail:{}};}],
+  ['component hash changed',b=>{b.components['rules-S'].sha256='1'.repeat(64);}],
+  ['component hash not hex',b=>{b.components['ui-S'].sha256='z'.repeat(64);}],
+  ['kind changed',b=>{b.kind='gifted-behaviour-baseline';}],
+  ['issue changed',b=>{b.issue='#53';}],
+  ['extra top-level field',b=>{b.note='x';}],
+  ['top-level field code removed',b=>{delete b.code;}],
+  ['unknown field in a component',b=>{b.components['tutorial-S'].approved=true;}],
+  ['novice not equal to approved B0',b=>{b.components.novice.detail.equalToB0=false;}],
+  ['ai not equal to approved B0',b=>{b.components.ai.detail.equalToB0=false;}],
+  ['balance bridge detail removed',b=>{delete b.components.balance.detail;}],
+  ['rules-S case count changed',b=>{b.components['rules-S'].detail.cases=300;}],
+  ['tutorial-S step count changed',b=>{b.components['tutorial-S'].detail.steps=55;}],
+  ['rules-S journal lines without key',b=>{b.components['rules-S'].detail.untrackedEvents=1;}],
+  ['components out of the declared set (renamed)',b=>{b.components['rulesS']=b.components['rules-S'];delete b.components['rules-S'];}],
+  ['array instead of object',b=>{Object.keys(b).forEach(x=>delete b[x]);}],
+  ['code.commit removed',b=>{delete b.code.commit;}],
+  ['code.gameSha256 not hex',b=>{b.code.gameSha256='g'.repeat(64);}],
+  ['extra field in code',b=>{b.code.branch='main';}],
+  ['combinedSha256 missing',b=>{delete b.combinedSha256;}],
+  ['component hash in upper case',b=>{b.components['ui-S'].sha256=b.components['ui-S'].sha256.toUpperCase();}],
+  ['balance not equal to approved B0',b=>{b.components.balance.detail.equalToB0=false;}],
+ ];
+ for(const [name,f] of A){const b=cp();f(b);const e=S.validate(b,{});
+  const g=node('behaviour-semantic.cjs',[`--check=${file(JSON.stringify(b))}`,'--only=novice']);
+  ok(e.length>0&&g.status===2&&/INTEGRITY FAIL/.test(g.stderr),`${name} → layer refuses (${e[0]||'—'}); CLI exit ${g.status}`);}
+ {const g=node('behaviour-semantic.cjs',[`--check=${file('{"kind":')}`]);ok(g.status===2&&/not JSON/.test(g.stderr),'not JSON → exit '+g.status);}
+
+ console.log('B. Approved mode on an isolated fixture (pins of a synthetic file, never of the real candidate)');
+ ok(FIX!==TEXT&&PIN.fileSha256!==sha(TEXT)&&PIN.combinedSha256!==base.combinedSha256,'the fixture is not the real candidate (other file, other combined, other commit)');
+ ok(S.validate(fix(),{}).length===0,'the fixture is schema-valid');
+ ok(S.integrity(FIX,PIN).errors.length===0,'byte-exact fixture accepted under its pins (approved mode)');
+ const nested=[
+  ['rules-S detail value changed',b=>{b.components['rules-S'].detail.untrackedEvents=0;b.components['rules-S'].detail.cases=324;b.components['rules-S'].seconds=(b.components['rules-S'].seconds||0)+1;}],
+  ['progress detail value list changed',b=>{b.components.progress.detail.values[0]='x';}],
+  ['rules-S data hash in detail changed',b=>{b.components['rules-S'].detail.dataSha256='9'.repeat(64);}],
+  ['ui-S detail changed',b=>{b.components['ui-S'].detail={...b.components['ui-S'].detail,note:'x'};}],
+  ['novice detail b0 hash changed',b=>{b.components.novice.detail.b0='0'.repeat(64);}],
+  ['code.gameSha256 changed',b=>{b.code.gameSha256='3'.repeat(64);}],
+  ['component hash changed and combined recomputed (consistent forgery)',b=>{b.components['ui-S'].sha256='2'.repeat(64);recombine(b);}],
+  ['two component hashes swapped and combined recomputed',b=>{const c=b.components;[c['rules-S'].sha256,c['tutorial-S'].sha256]=[c['tutorial-S'].sha256,c['rules-S'].sha256];recombine(b);}],
+ ];
+ for(const [name,f] of nested){const b=fix();f(b);const t=JSON.stringify(b,null,1)+'\n';
+  ok(S.integrity(t,PIN).errors.length>0,`${name} → refused by the pin (${S.integrity(t,PIN).errors[0]||'ACCEPTED'})`);}
+ {const b=fix();b.components['rules-S'].detail.dataSha256='9'.repeat(64);b.components['tutorial-S'].detail.probes=3;
+  ok(S.validate(b,{}).length===0,'(layers) schema layer alone accepts a nested detail substitution, so the file pin is required and checked first');}
+ {const b=fix();b.code.commit='7d3891a8cef879a0ba3fb1aa80a69abe92fa9633';ok(S.validate(b,{baseCommit:PIN.baseCommit}).length>0,'(layers) bound to another commit → refused by the commit pin');}
+ {const b=fix();b.components['ui-S'].sha256='2'.repeat(64);recombine(b);ok(S.validate(b,{combinedSha256:PIN.combinedSha256}).length>0,'(layers) consistent forgery → refused by the combined pin alone');}
+ for(const [name,f] of [['reformatted (same JSON value)',t=>JSON.stringify(JSON.parse(t))+'\n'],['trailing newline removed',t=>t.replace(/\n$/,'')],['extra trailing space',t=>t+' '],['CRLF line ends',t=>t.replace(/\n/g,'\r\n')]])
+  ok(S.integrity(f(FIX),PIN).errors.length>0,`${name} → refused by the pin`);
+ ok(S.integrity(TEXT,PIN).errors.length>0,'another self-consistent file (the real candidate) under the fixture pins → refused by the file pin');
+ {const b=fix();b.components['ui-S'].sha256='a'.repeat(64);recombine(b);const t=JSON.stringify(b,null,1)+'\n';
+  const e=S.integrity(t,PIN).errors;ok(e.length>0,'inspection case: ui-S replaced by a×64 and combined recomputed → refused ('+(e[0]||'ACCEPTED')+')');
+  const e2=S.integrity(t,{...PIN,fileSha256:sha(t)}).errors;ok(e2.length>0,'same forgery with the file pin forged too → refused by the combined pin ('+(e2[0]||'ACCEPTED')+')');
+  const b2=JSON.parse(t);b2.code.commit=PIN.baseCommit;const t2=JSON.stringify(b2,null,1)+'\n';
+  ok(S.integrity(t2,{fileSha256:sha(t2),combinedSha256:b2.combinedSha256,baseCommit:'0'.repeat(40)}).errors.length>0,'file and combined pins forged, provenance pin intact → refused by the base commit pin');}
+ for(const [name,a] of [['only fileSha256 set',{fileSha256:PIN.fileSha256,combinedSha256:null,baseCommit:null}],['only combined and commit set',{fileSha256:null,combinedSha256:PIN.combinedSha256,baseCommit:PIN.baseCommit}]])
+  ok(S.approvedMode(a)==='incomplete'&&S.integrity(FIX,a).errors.some(x=>/incomplete approval pins/.test(x)),`incomplete pins (${name}) → refused`);
+ ok(S.approvedMode()==='candidate'&&S.integrity(TEXT).mode==='candidate','the tool as committed is in CANDIDATE mode (no pins)');
+
+ console.log('B2. Verdict of --check: a candidate match is never a gate pass');
+ {const ref=JSON.parse(TEXT),same=JSON.parse(JSON.stringify(ref.components)),all=S.ORDER;
+  let v=S.verdict({only:all,computed:same,ref});ok(v.code===3&&/CANDIDATE MATCH — DIAGNOSTIC ONLY/.test(v.line)&&!/GATE PASS/.test(v.line),'empty APPROVED, all 7 identical → exit 3, CANDIDATE MATCH, no GATE PASS');
+  const other={...same,'ui-S':{...same['ui-S'],sha256:'b'.repeat(64)}};
+  v=S.verdict({only:all,computed:other,ref});ok(v.code===1&&/DIFFERENT: ui-S/.test(v.line),'empty APPROVED, one component differs → exit 1');
+  v=S.verdict({only:['novice'],computed:{novice:same.novice},ref});ok(v.code===3&&/DIAGNOSTIC ONLY/.test(v.line),'partial run → exit 3');
+  const fr=fix(),fsame=JSON.parse(JSON.stringify(fr.components));
+  v=S.verdict({only:all,computed:fsame,ref:fr,approved:PIN});ok(v.code===0&&/GATE PASS/.test(v.line),'fixture approved mode, all identical, combined = pin → exit 0 GATE PASS');
+  v=S.verdict({only:all,computed:fsame,ref:fr,approved:{...PIN,combinedSha256:'c'.repeat(64)}});ok(v.code===1,'approved mode, components equal to the file but combined ≠ approved pin → exit 1');
+  v=S.verdict({only:all,computed:fsame,ref:fr,approved:{...PIN,baseCommit:null}});ok(v.code===2,'incomplete pins at verdict → exit 2');
+  v=S.verdict({only:all,computed:{...fsame,ai:{sha256:'d'.repeat(64)}},ref:fr,approved:PIN});ok(v.code===1,'approved mode, ai differs → exit 1');}
+ {const src=fs.readFileSync(path.join(__dirname,'behaviour-semantic.cjs'),'utf8');
+  ok(/const APPROVED=\{fileSha256:null,combinedSha256:null,baseCommit:null\};/.test(src)&&S.APPROVED.fileSha256===null,'no B0-S is approved in this package: APPROVED pins are null (set only after the Architect decision)');
+  ok(!/writeFileSync\([^)]*behaviour-semantic\.cjs/.test(src)&&!/writeFileSync\([^)]*__filename/.test(src),'the tool never writes its own source');}
+
+ console.log('C. Partial runs, writes, usage');
+ let g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice']);
+ ok(g.status===3&&/DIAGNOSTIC ONLY/.test(g.stdout)&&!/GATE PASS/.test(g.stdout),`--only=novice on intact code → exit ${g.status}: ${last(g)}`);
+ g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice,rules-S,tutorial-S,ui-S,progress']);
+ ok(g.status===3&&/DIAGNOSTIC ONLY/.test(g.stdout),`fast components on intact code → exit ${g.status}`);
+ g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=nothing']);ok(g.status===2&&/unknown component/.test(g.stderr),`unknown component → exit ${g.status}`);
+ g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice,rules']);ok(g.status===2,`B0 component name instead of B0-S → exit ${g.status}`);
+ {const before=sha(fs.readFileSync(BASELINE));g=node('behaviour-semantic.cjs',[`--write=${BASELINE}`]);
+  ok(g.status===2&&/refusing/.test(g.stderr)&&sha(fs.readFileSync(BASELINE))===before,`--write onto the candidate → refused, file unchanged (exit ${g.status})`);
+  const c=file(TEXT);g=node('behaviour-semantic.cjs',[`--write=${c}`]);ok(g.status===2&&/refusing/.test(g.stderr)&&fs.readFileSync(c,'utf8')===TEXT,`--write onto a copy → refused (exit ${g.status})`);
+  const o=path.join(tmp,'other.json');fs.writeFileSync(o,'{}');g=node('behaviour-semantic.cjs',[`--write=${o}`]);ok(g.status===2&&fs.readFileSync(o,'utf8')==='{}',`--write onto any existing file → refused (exit ${g.status})`);}
+ g=node('behaviour-semantic.cjs',[]);ok(g.status===2&&/usage/.test(g.stderr),'no mode → usage, exit '+g.status);
+ g=node('behaviour-semantic.cjs',[`--check=${path.join(tmp,'missing.json')}`]);ok(g.status!==0&&g.status!==3,'missing file → error exit '+g.status);
+
+ {const src=fs.readFileSync(path.join(__dirname,'behaviour-semantic.cjs'),'utf8');const cli=src.slice(src.indexOf(' if(check){'));
+  ok(/const v=verdict\(\{only,computed:c,ref\}\)/.test(cli)&&/process\.exit\(v\.code\)/.test(cli)&&!/GATE PASS/.test(cli),'the CLI --check decides only through verdict() with the committed APPROVED (no other GATE PASS path in the CLI)');
+  ok((src.match(/GATE PASS:/g)||[]).length===1&&/if\(mode==='candidate'\)return \{code:3/.test(src),'GATE PASS appears once in the tool, after the CANDIDATE-mode return');}
+ g=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,'--only=novice,rules-S,tutorial-S,ui-S,progress']);
+ ok(g.status===3&&/mode: CANDIDATE/.test(g.stdout)&&!/GATE PASS/.test(g.stdout),`standard CLI, empty APPROVED, fast components → exit ${g.status}, mode CANDIDATE, no GATE PASS`);
+ console.log('D. Projection, journal and naming guards');
+ const D=[
+  ['unclassified field of G (added in newGame)',once(G,"function startTurn(){","function startTurn(){G.extraField=1;"),/unclassified field/],
+  ['unclassified field of a card',once(G,"c.revealed=true;c.pending=false;c.revAt=now();","c.revealed=true;c.pending=false;c.revAt=now();c.glow=1;"),/unclassified card field/],
+  ['two cards with one name (journal parameters ambiguous)',once(G,"{id:'k1',f:'kee',name:'Карманник',","{id:'k1',f:'kee',name:'Шпион',"),/name|ambiguous|unique/i],
+ ];
+ for(const [name,game,re] of D){const d=root(game);let msg='';try{await S.rulesComponent(d);}catch(e){msg=String(e&&e.message||e);}
+  const gg=node('behaviour-semantic.cjs',[`--check=${BASELINE}`,`--root=${d}`,'--only=rules-S']);
+  ok(re.test(msg)&&gg.status===2,`${name} → throws (${msg.slice(0,70)}); CLI exit ${gg.status}`);}
+ {const d=root(once(G,"c.revealed=true;c.pending=false;c.revAt=now();","c.revealed=true;c.pending=false;c.revAt=now();say('raw line '+c.uid);"));
+  const r=await S.rulesComponent(d);const n=r.S.detail.untrackedEvents;
+  ok(n>0,`journal line with no message key → counted (${n}); a candidate with it is refused by the schema layer`);}
+ {const d=root(),r=await S.rulesComponent(d);ok(r.S.sha256===base.components['rules-S'].sha256&&r.S.detail.untrackedEvents===0,'unchanged copy in another directory → rules-S identical, 0 lines without key');}
+ {const d=root(once(G,"onPlay:c=>buff(c,1)","onPlay:c=>buff(c,2)"));const r=await S.rulesComponent(d);ok(r.S.sha256!==base.components['rules-S'].sha256,'(sanity) a rule change changes rules-S');}
+ if(process.argv.includes('--full-cli')){console.log('E. Standard CLI, full --check with empty APPROVED (all 7 components)');
+  const t=Date.now(),g=spawnSync(process.execPath,[path.join(__dirname,'behaviour-semantic.cjs'),`--check=${BASELINE}`],{encoding:'utf8',maxBuffer:1<<28,timeout:3600000});
+  ok(g.status===3&&/mode: CANDIDATE/.test(g.stdout)&&/CANDIDATE MATCH — DIAGNOSTIC ONLY: all 7 components identical/.test(g.stdout)&&!/GATE PASS/.test(g.stdout),
+   `full --check on the candidate → exit ${g.status} in ${Math.round((Date.now()-t)/1000)} s: ${last(g)}`);}
+}finally{fs.rmSync(tmp,{recursive:true,force:true});}
+console.log(`\n${pass} PASS, ${failed} FAIL`);process.exit(failed?1:0);
+})().catch(e=>{console.error(e);fs.rmSync(tmp,{recursive:true,force:true});process.exit(2);});
