@@ -68,10 +68,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Fixed historical commits read from git objects: UI_HIST 81e3413 (assertion ledger) and the RU base 7934730
-      # (RU preservation inside the B0-S controls). A missing commit makes the job fail.
-      - name: Fetch fixed historical commits (UI_HIST, RU base)
+      # Fixed historical commits read from git objects: the Novice reference 2923eaf (the B0 novice contract that the
+      # B0-S bridge carries), UI_HIST 81e3413 (assertion ledger) and the RU base 7934730 (RU preservation inside the
+      # B0-S controls). A missing commit makes the job fail.
+      - name: Fetch fixed historical commits (Novice reference, UI_HIST, RU base)
         run: |
+          git fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782
           git fetch --no-tags --depth=1 origin 81e3413110d6fe7ba5def69cf3ea8c97e549d89f
           git fetch --no-tags --depth=1 origin 7934730eef32777f11c5a6008b7ab80338d0ad3b
       - name: B0-S dual run on the current code (B0 v1 hashes reproduced, port = dual)
