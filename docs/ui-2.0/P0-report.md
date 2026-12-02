@@ -12,7 +12,8 @@
 | `scripts/behaviour-semantic.cjs` | B0-S: семантический контракт. Режимы `--dual`, `--write=<новый файл>`, `--check=<файл> [--only] [--fail-fast]`. Выход: 0 — GATE PASS, только в утверждённом режиме; 1 — DIFFERENT; 2 — ошибка целостности; 3 — DIAGNOSTIC ONLY (частичный прогон или совпадение с кандидатом). |
 | `docs/ui-2.0/semantic-baseline.json` | Кандидат B0-S на `1a5e883` (combined `2713f7cb5e1fd53b…`, SHA-256 файла `9278b4a60f2be6ca…`). |
 | `scripts/check-ui-contract.cjs` | UI-C, уровень 1: Node и DOM-заглушка, RU и EN, 3 героя, реальные обработчики. |
-| `scripts/check-ui-matrix-browser.cjs` | UI-C, уровень 2: Chrome, 7 размеров и ориентаций, RU и EN, а также пиксельный эталон подписей. |
+| `scripts/check-ui-matrix-browser.cjs` | UI-C, уровень 2: Chrome, 7 размеров и ориентаций, RU и EN, пиксельный эталон подписей. Классификация по замороженным измерениям `UI_HIST`, `--controls`, `--launch-controls`, `--record`. |
+| `docs/ui-2.0/ui-matrix-hist.json` | Замороженные измерения `UI_HIST` 81e3413: 98 строк, SHA-256 `b797cdaf1cb2f9c5…` закреплён в скрипте. |
 | `tools/ui-2.0/label-pixel-oracle.cjs` | Дословная копия `8c5e0da9731441cb08154d862788b5deb897caba:tools/matrix.cjs`. SHA-256 `58a29651657cbefb07c8c4ebc86f22c08741193af35e6ad0218e38cdf7e2a8b4` проверяется перед запуском. |
 | `scripts/build-ui-ledger.cjs` | Автоматическое построение реестра утверждений из git-объектов `UI_HIST`. Статусы задаются только правилами `classify()`. |
 | `docs/ui-2.0/assertion-ledger.json` | Реестр: 343 записи. |
@@ -116,23 +117,80 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 | `UIC-LANG` | в EN нет кириллицы на экранах матча, в RU — русские подсказки |
 | `UIC-RESULT` | экран результата называет исход |
 
-### 3.2 Уровень 2 (Chrome, матрица)
+### 3.2 Уровень 2 (Chrome, матрица) — переработан по Secondary 7345761459 и Architect 7349844370
 
-`node scripts/check-ui-matrix-browser.cjs` — **COMPLETE** (выход 0 = измерено и показано; `--strict` превращает любой дефект в FAIL). Измерения выполнены в Chrome 153 headless, RU и EN, на размерах 390×844, 375×667, 360×740, 320×568, 430×932, 844×390 и 667×375: 62 PASS, 49 HISTORICAL DEFECT, 1 NOT RUN.
+`node scripts/check-ui-matrix-browser.cjs` — Chrome 153 headless, RU и EN, размеры 390×844, 375×667, 360×740, 320×568, 430×932, 844×390 и 667×375.
 
-**Исторические дефекты текущего UI** — зафиксированы, PASS не считаются:
+**Что изменилось.**
+- **Границы экрана (MAJOR).** Всё сравнивается с шириной эмулируемого экрана `w`, а не с `innerWidth`: мобильная эмуляция расширяет layout viewport под широкое содержимое. Поэтому M-OVERFLOW = «layout расширен» (`max(innerWidth, scrollWidth) − w`) + «видимые элементы за краем `[0, w]`». Элементы за краем считаются, даже если предок с `overflow:hidden` их обрезает. Исключение — горизонтально прокручиваемый контейнер, который сам целиком на экране.
+- **Доступность кнопок (MAJOR).** M-HIT для каждой кнопки (`#end`, `#menuBtn`, карты руки, линии) проверяет: размер ≥ 44×44, кнопка целиком внутри экрана, `elementFromPoint` в её центре попадает в неё саму.
+- **Разграничение дефектов (MINOR-1).** Каждая строка классифицируется по замороженным измерениям `UI_HIST`: файл `docs/ui-2.0/ui-matrix-hist.json`, снят этим инструментом (`--record`) на дереве `git archive 81e3413`. SHA-256 файла закреплён в скрипте, происхождение проверяется. Статусы:
+  - PASS;
+  - IMPROVED;
+  - HISTORICAL — не хуже ни по одной метрике;
+  - **WORSE** — хуже хотя бы по одной метрике;
+  - **NEW** — на `UI_HIST` строка проходила.
+  - WORSE и NEW дают выход 1. Неполный прогон (пропущенный сценарий, ошибка инструмента или oracle) — INCOMPLETE, выход 1.
+- **Метрики тяжести (MINOR-1).**
+  - M-OVERFLOW: px расширения, число элементов за краем, худший выход в px;
+  - M-NOSCROLL: px;
+  - M-HIT: размеры, «внутри», «попадание» по каждой кнопке;
+  - M-TEXT: число узлов < 13 px, минимальный размер, дефицит Σ(13 − размер), гистограмма;
+  - M-LIBHEAD: y шапки, попадание в ✕.
+- **Неисправный Chrome (MINOR-2).**
+  - Запуск в собственной группе процессов.
+  - Обработчики `error` на процессе и на pipe DevTools.
+  - Выход браузера или закрытие pipe отменяют все ожидающие вызовы.
+  - Любой отказ — ограниченный по времени `NOT RUN`, выход 2, группа процессов убивается.
+- **Воспроизводимость (NIT).** `Math.random` фиксируется в самом харнессе: скрипт до любого кода страницы, зерно из языка и размера. Код игры не трогается. Измерения снимаются после загрузки шрифтов и изображений. Два снятия `UI_HIST` дали побайтно одинаковые файлы, два прогона HEAD — 98/98 одинаковых измерений.
 
-| Дефект | Где | Измерение |
+**Результат на HEAD:** **COMPLETE, выход 0** — PASS 62; IMPROVED 0; HISTORICAL 49; WORSE 0; NEW 0; NOT RUN 1 (safe areas). **Измерения идентичны `UI_HIST` в 98 из 98 строк.** Oracle: 11/24, набор расхождений совпадает с evidence `8c5e0da`.
+
+**Исторические дефекты текущего UI** — подтверждены сравнением с `UI_HIST`, PASS не считаются:
+
+| Проверка | Строк | Измерение |
 |---|---|---|
-| HD-LANDSCAPE-LIBRARY (известный, #53 7313057172, подтверждён) | библиотека, 844×390 и 667×375, RU и EN | шапка `y≈-195…-202`, кнопка закрытия не попадает под касание |
-| M-HIT (новая находка) | матч, все размеры | `#end` 76–93×36–39, `#menuBtn` 49×31 (ландшафт 56×26) — меньше 44×44 |
-| M-TEXT (новая находка) | матч, все размеры | 13–28 текстовых узлов меньше 13 px (12 px — имена, «Меню», «Карты»; 10–11 px в ландшафте) |
-| M-NOSCROLL (новая находка) | матч, 375×667 и 320×568 | документ выше окна на 63 и 186 px |
-| HD-CAPTION-RULE (известный, MINOR-A/B, #53 7327825785) | заставка, 390×844 | правило видимости подписи не совпадает с пикселями в 13 из 24 случаев: P03, V01–V04, V06, V07, H01–H04, H08, H07. Набор **совпадает** с evidence `8c5e0da` (Chrome 153) |
+| M-OVERFLOW | 0 из 42 | ничего за краем, layout не расширен |
+| M-LIBHEAD (HD-LANDSCAPE-LIBRARY, #53 7313057172) | 4 | 844×390 и 667×375: шапка y = −213/−220 (RU), −195/−202 (EN); ✕ не попадает под касание |
+| M-NOSCROLL | 4 | 375×667: 77/63 px, 320×568: 221/186 px (RU/EN) |
+| M-HIT | 14 | <ul><li>`#end` 143×39 (RU) и 93×39 (EN), 124×36 и 76×36 на 360 px;</li><li>`#menuBtn` 52×31 и 49×31, в ландшафте 59×26 и 56×26;</li><li>320×568: `#end` и все карты руки за нижним краем, касание не попадает;</li><li>375×667: карты руки за нижним краем;</li><li>ландшафт: карты руки частично за нижним краем.</li></ul> |
+| M-TEXT | 14 | 13–28 узлов < 13 px, минимум 9 px (`.loc .lt`, имена карт руки), дефицит 24,5–57,5 |
+| M-CAPTION (HD-CAPTION-RULE, #53 7327825785) | 13 | P03, V01–V04, V06, V07, H01–H04, H08, H07 — как в evidence |
 
-- Safe areas (`env(safe-area-inset-*)`) в headless Chrome не эмулируются — **NOT RUN**.
-- Физический iPhone и Safari — **NOT RUN**, за PO.
+- **Прежние формулировки.** Прежние описания §3.2 — «62 PASS, 49 HISTORICAL DEFECT», «M-OVERFLOW 42/42 PASS», «12 px — имена» — **замещаются**. 42 строки M-OVERFLOW прежней версии не были доказательством: измерение не могло провалиться. Числа текста были занижены, потому что учитывались и скрытые узлы.
+- Safe areas (`env(safe-area-inset-*)`) в headless Chrome не эмулируются — **NOT RUN**. Физический iPhone и Safari — **NOT RUN**, за PO.
 - RU aria без форм множественного числа («Колода: 1 карт», L1a, сохранено ради B0) — исторический дефект HD-RU-PLURAL, выводится уровнем 1.
+
+**Контроли измерений** (`--controls`) — **PASS**.
+
+| Контроль | Изменение копии UI | Ожидание | Факт |
+|---|---|---|---|
+| P0 | без изменений | выход 0, всё идентично `UI_HIST` | 0; PASS 62, HISTORICAL 36 |
+| P1 | шапка библиотеки исправлена в ландшафте | выход 0, M-LIBHEAD IMPROVED ×4 | 0; IMPROVED 4 |
+| P2 | `#menuBtn` 44 px в ландшафте | выход 0, 4 строки M-HIT — меньший исторический дефект | 0 |
+| P3 | имена карт руки 9 → 11 px | выход 0, меньший дефицит M-TEXT | 0 |
+| N1 | `body{min-width:520px}` | выход 1, M-OVERFLOW NEW | 1; NEW 40, WORSE 11 |
+| N1b | `#board{min-width:640px}` | выход 1, M-OVERFLOW NEW в 10 портретных матчах | 1; NEW 10, WORSE 12 |
+| N1c | `#end` за правым краем | выход 1, M-HIT WORSE, M-OVERFLOW NEW | 1 |
+| N1d | `#end` перекрыт слоем | выход 1, M-HIT WORSE (не попадает) | 1; WORSE 14 |
+| N2 | текст карт руки 12 → 6 px | выход 1, M-TEXT WORSE | 1; WORSE 12 (на 320×568 рука за экраном) |
+| N4 | `#end`/`#menuBtn` 44 px в портрете | выход 1: «исправление» сдвигает руку вниз — M-NOSCROLL WORSE/NEW | 1; WORSE 4, NEW 2 |
+| N3 | `startMatch` падает на 320 px | выход 1, INCOMPLETE | 1; MISSING 14 |
+| T1 | один байт записи `UI_HIST` | выход 1 до браузера | 1, 34 мс |
+| T2 | один байт oracle | выход 1 до браузера | 1, 38 мс |
+| T3 | `--record` поверх существующего файла | отказ, выход 2 | 2 |
+| R | два прогона без изменений | 98/98 одинаковых измерений | 98/98 |
+
+**Контроли запуска** (`--launch-controls`) — **PASS 6/6**. Всё — NOT RUN, выход 2, без оставшихся процессов.
+
+| Контроль | Факт |
+|---|---|
+| N7 нет бинарника | 54 мс, `ENOENT` |
+| N8 обёртка на отсутствующий бинарник, код 127 (случай Secondary) | 56 мс, `exited with code 127` |
+| N8b обёртка, код 1 | 49 мс |
+| N9 процесс без DevTools | 15,6 с |
+| N9b процесс закрывает pipe и живёт дальше | 57 мс, без необработанного `EPIPE` |
+| N10 превышена граница прогона | 4,1 с |
 
 ## 4. Реестр утверждений
 
@@ -224,9 +282,20 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 | `node scripts/check-semantic-reproducibility.cjs` (`7e8c2f3`) | 4 PASS, 0 FAIL | 6 с |
 | `node scripts/check-ui-contract.cjs` (`7e8c2f3`) | PASS, 474 проверки | <1 с |
 | `node scripts/check-ui-ledger.cjs` / `--controls` (`7e8c2f3`) | PASS / PASS (11 искажений отклонены) | 1 с |
-| `node scripts/check-ui-matrix-browser.cjs` (перенос, скрипт и эталон не менялись) | COMPLETE: 62 PASS, 49 HISTORICAL DEFECT, 1 NOT RUN; эталон 11/24, как в evidence | 22 с |
+| `node scripts/check-ui-matrix-browser.cjs` / `--controls` / `--launch-controls` | см. раздел «Повторная передача после Secondary» ниже | — |
 | существующие проверки (`check-ui`, `check-first-battle(-ui)`, `check-menu-*`, `check-medallion-*`, `check-localization`, `check-ru-preservation`, `check-pwa-navigation-cache`, `check-tactician`, `check-ai-mutations`, `check-ai-architecture 2923eaf`, `check-simulate-balance`, `check-novice-contract`, `check-strategist*`, `check-*-boundary`, `check-*-isolation`, `check-gadalka*`, `check-initiative`, `check-normal-regression`, `check-phone-page`; перенос, на `7e8c2f3` повторены `check-novice-contract`, `check-ru-preservation`, `check-localization`) | PASS | — |
 | `node scripts/check-initiative-regression.cjs` | **FAIL, существующий**: так же падает на main `1a5e883` (нужна база `ba06a99`, её нет в origin) | — |
+
+### Повторная передача после Secondary 7345761459 (Architect 7349844370)
+
+Изменены только:
+- `scripts/check-ui-matrix-browser.cjs`;
+- новый `docs/ui-2.0/ui-matrix-hist.json`;
+- этот отчёт.
+
+Результаты на точном HEAD приведены в Handoff к PR: матрица RU/EN с oracle, `--controls`, `--launch-controls`, `--launch-controls` из `check-medallion-upgrade-browser`, быстрые проверки.
+
+Длительные проверки переносятся из независимых результатов: полный исторический B0, 15 контролей, ai-контроли B0-S (Secondary 7345761459), полный B0-S (Primary 7342326701), реестр, UI-C L1, controls 24/24. Условие переноса — побайтная неизменность всех файлов, кроме трёх перечисленных; она проверяется командой `git diff --stat 4180750 HEAD`. От матрицы не зависит ни один из этих инструментов.
 
 ## 7. Ограничения
 
