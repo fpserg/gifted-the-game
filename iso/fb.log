@@ -1,0 +1,1 @@
+NOT RUN: the browser stopped answering (no answer to Runtime.evaluate within 15000 ms)

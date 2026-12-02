@@ -1,0 +1,52 @@
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 134, HISTORICAL 48 | 22 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 134, IMPROVED 8, HISTORICAL 40 | 21 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect | 0 | PASS 134, HISTORICAL 48 | 20 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit | 0 | PASS 134, HISTORICAL 48 | 20 s | PASS |
+| P4 transparent full-screen layer, pointer-events:none | exit 0, nothing covered (MINOR-B positive) | 0 | PASS 134, HISTORICAL 48 | 21 s | PASS |
+| P5 replaced control with an approved decision (#menuBtn → #libBtn) | exit 0, no WORSE: replacement traced (MINOR-A positive) | 0 | PASS 134, HISTORICAL 48 | 21 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 68, IMPROVED 4, HISTORICAL 29, WORSE 15, NEW 66 | 20 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 118, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 16 | 20 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE, M-OVERFLOW NEW | 1 | PASS 56, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 78 | 19 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 120, HISTORICAL 30, WORSE 18, NEW 14 | 21 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE | 1 | PASS 134, HISTORICAL 36, WORSE 12 | 21 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW | 1 | PASS 132, IMPROVED 6, HISTORICAL 38, WORSE 4, NEW 2 | 19 s | PASS |
+| N5 menu button hidden (visibility:hidden) | exit 1, M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 20 s | PASS |
+| N5b end button removed (display:none) | exit 1, M-HIT WORSE (control gone) ×14 | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 21 s | PASS |
+| N5c library close button hidden | exit 1, M-REQUIRED library WORSE/NEW | 1 | PASS 114, HISTORICAL 44, WORSE 4, NEW 20 | 20 s | PASS |
+| N5d replacement without an approved decision | exit 1, malformed replacement → FAIL | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6, INCOMPLETE 1 | 20 s | PASS |
+| N6 opaque full-screen layer, pointer-events:none | exit 1, M-REQUIRED covered on every screen with a measurable item (MINOR-B) | 1 | PASS 104, HISTORICAL 40, WORSE 8, NEW 30 | 19 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 21 s | PASS |
+| N7 card names clipped by ellipsis | exit 1, M-CLIP NEW/WORSE | 1 | PASS 123, HISTORICAL 48, NEW 11 | 20 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 116, HISTORICAL 40, MISSING 26, INCOMPLETE 28 | 20 s | PASS |
+| N11 page hangs at one viewport (NIT-2) | exit 1, INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured | 1 | PASS 112, HISTORICAL 44, MISSING 26, INCOMPLETE 28 | 51 s | PASS |
+| Control | Expected | Exit | Classification | Time | Result |
+|---|---|---|---|---|---|
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 134, HISTORICAL 48 | 22 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 134, IMPROVED 8, HISTORICAL 40 | 21 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect | 0 | PASS 134, HISTORICAL 48 | 20 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit | 0 | PASS 134, HISTORICAL 48 | 20 s | PASS |
+| P4 transparent full-screen layer, pointer-events:none | exit 0, nothing covered (MINOR-B positive) | 0 | PASS 134, HISTORICAL 48 | 21 s | PASS |
+| P5 replaced control with an approved decision (#menuBtn → #libBtn) | exit 0, no WORSE: replacement traced (MINOR-A positive) | 0 | PASS 134, HISTORICAL 48 | 21 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 68, IMPROVED 4, HISTORICAL 29, WORSE 15, NEW 66 | 20 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 118, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 16 | 20 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE, M-OVERFLOW NEW | 1 | PASS 56, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 78 | 19 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 120, HISTORICAL 30, WORSE 18, NEW 14 | 21 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE | 1 | PASS 134, HISTORICAL 36, WORSE 12 | 21 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW | 1 | PASS 132, IMPROVED 6, HISTORICAL 38, WORSE 4, NEW 2 | 19 s | PASS |
+| N5 menu button hidden (visibility:hidden) | exit 1, M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 20 s | PASS |
+| N5b end button removed (display:none) | exit 1, M-HIT WORSE (control gone) ×14 | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 21 s | PASS |
+| N5c library close button hidden | exit 1, M-REQUIRED library WORSE/NEW | 1 | PASS 114, HISTORICAL 44, WORSE 4, NEW 20 | 20 s | PASS |
+| N5d replacement without an approved decision | exit 1, malformed replacement → FAIL | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6, INCOMPLETE 1 | 20 s | PASS |
+| N6 opaque full-screen layer, pointer-events:none | exit 1, M-REQUIRED covered on every screen with a measurable item (MINOR-B) | 1 | PASS 104, HISTORICAL 40, WORSE 8, NEW 30 | 19 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 21 s | PASS |
+| N7 card names clipped by ellipsis | exit 1, M-CLIP NEW/WORSE | 1 | PASS 123, HISTORICAL 48, NEW 11 | 20 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 116, HISTORICAL 40, MISSING 26, INCOMPLETE 28 | 20 s | PASS |
+| N11 page hangs at one viewport (NIT-2) | exit 1, INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured | 1 | PASS 112, HISTORICAL 44, MISSING 26, INCOMPLETE 28 | 51 s | PASS |
+| T1 P0 UI_HIST record edited (one measurement) | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist.json SHA-256 ee2e0909b83a2ab03e816c2a | 60 ms | PASS |
+| T1b P1 UI_HIST record edited | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist-p1.json SHA-256 679398fa8c128cf467891 | 99 ms | PASS |
+| T2 oracle changed by one byte | exit 1 before any browser | 1 | FAIL: ../../../tmp/ui-matrix-tool-pdqvBA/tools/ui-2.0/label-pixel-orac | 72 ms | PASS |
+| T3 --record over an existing file | exit 2 before any browser | 2 | refusing to write over an existing file: /tmp/ui-matrix-tool-51ryTZ/do | 72 ms | PASS |
+| T4 replacements file not JSON | exit 1 before any browser | 1 | FAIL: ui-replacements.json is not JSON | 87 ms | PASS |
+| R reproducibility | two runs: identical measurements in all 182 rows | — | 182/182 identical | — | PASS |
+PASS: measurement controls 21/21, tool integrity 5/5, reproducibility
+EXIT=0 SEC=499

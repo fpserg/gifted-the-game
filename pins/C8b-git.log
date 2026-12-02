@@ -1,0 +1,19 @@
+novice: 223aa4d10c46b4de (0 s)
+novice: 223aa4d10c46b4de (0 s)
+rules-S: aa32cd5a7b44ec39 (1 s)
+tutorial-S: 738f975f3e913bc9 (0 s)
+ui-S: 038cb7a37a7b963a (0 s)
+progress: f5087b3238168f92 (0 s)
+novice: identical 223aa4d10c46b4de
+rules-S: identical aa32cd5a7b44ec39
+tutorial-S: identical 738f975f3e913bc9
+ui-S: identical 038cb7a37a7b963a
+progress: identical f5087b3238168f92
+progress: identical f5087b3238168f92
+progress: identical f5087b3238168f92
+FAIL: TypeError: Cannot read properties of undefined (reading 'sha256')
+    at /home/claude/pr93/scripts/behaviour-semantic.cjs:262:47
+    at Array.map (<anonymous>)
+    at combined (/home/claude/pr93/scripts/behaviour-semantic.cjs:262:29)
+    at verdict (/home/claude/pr93/scripts/behaviour-semantic.cjs:317:10)
+    at /home/claude/pr93/scripts/behaviour-semantic.cjs:364:11

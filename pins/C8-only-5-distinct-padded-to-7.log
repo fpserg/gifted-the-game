@@ -1,0 +1,15 @@
+novice: fb34854c284fbe7b (0 s)
+novice: 5e7ae603b67d4c77 (0 s)
+rules-S: aa32cd5a7b44ec39 (2 s)
+tutorial-S: 738f975f3e913bc9 (0 s)
+ui-S: 038cb7a37a7b963a (0 s)
+progress: f5087b3238168f92 (0 s)
+novice: DIFFERENT 5e7ae603b67d4c77
+rules-S: identical aa32cd5a7b44ec39
+tutorial-S: identical 738f975f3e913bc9
+ui-S: identical 038cb7a37a7b963a
+progress: identical f5087b3238168f92
+progress: identical f5087b3238168f92
+progress: identical f5087b3238168f92
+mode: APPROVED
+DIFFERENT: novice

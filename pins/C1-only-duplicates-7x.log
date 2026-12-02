@@ -1,0 +1,14 @@
+ui-S: 038cb7a37a7b963a (0 s)
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+ui-S: identical 038cb7a37a7b963a
+FAIL: TypeError: Cannot read properties of undefined (reading 'sha256')
+    at /tmp/pin93/p13/scripts/behaviour-semantic.cjs:262:47
+    at Array.map (<anonymous>)
+    at combined (/tmp/pin93/p13/scripts/behaviour-semantic.cjs:262:29)
+    at verdict (/tmp/pin93/p13/scripts/behaviour-semantic.cjs:317:10)
+    at /tmp/pin93/p13/scripts/behaviour-semantic.cjs:364:11

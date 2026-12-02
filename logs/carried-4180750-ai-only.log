@@ -1,0 +1,20 @@
+2026-12-02T12:35:48Z
+PASS     positive
+DETECTED tactician-constant (173 s)
+DETECTED tactician-uncertainty (7 s)
+DETECTED strategist-seed (159 s)
+DETECTED sandbox-rng (5 s)
+| Контроль | Область | Обязаны увидеть | Результат | с | Итог |
+|---|---|---|---|---|---|
+| positive | копия без изменений в другом каталоге | S identical, UI-C PASS, RU PASS | S exit 3 (progress: f5087b3238168f92 (0 s)); UI-C exit 0; RU exit 0 | 2 | PASS |
+| tactician-constant | Тактик | S:ai | S ai DIFFERENT | 173 | PASS |
+| tactician-uncertainty | Тактик (модель линии) | S:ai | S ai DIFFERENT | 7 | PASS |
+| strategist-seed | Стратег | S:ai | S ai DIFFERENT | 159 | PASS |
+| sandbox-rng | RNG песочницы ИИ | S:ai | S ai DIFFERENT | 5 | PASS |
+PASS: positive control + 4/4 changes as expected
+
+real	5m45.862s
+user	5m58.322s
+sys	0m2.965s
+EXIT=0
+2026-12-02T12:41:34Z

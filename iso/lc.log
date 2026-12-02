@@ -1,0 +1,11 @@
+| Control | Expected | Exit | Time | Own leftover processes | Last line | Result |
+|---|---|---|---|---|---|---|
+| N7 missing browser binary | NOT RUN, exit 2, < 20 s, no own leftovers | 2 | 177 ms | none | NOT RUN: cannot start the browser: ENOENT | PASS |
+| N8 wrapper whose target is missing (exit 127) | NOT RUN, exit 2, < 20 s, no own leftovers | 2 | 962 ms | none | NOT RUN: the browser DevTools pipe: ECONNRESET | PASS |
+| N8b wrapper that prints an error and exits 1 | NOT RUN, exit 2, < 20 s, no own leftovers | 2 | 178 ms | none | NOT RUN: the browser is not usable: exited with code 1 | PASS |
+| N9 process without DevTools (never answers) | NOT RUN, exit 2, < 30 s, no own leftovers | 2 | 15822 ms | none | NOT RUN: the browser did not answer Browser.getVersion within 15000 ms | PASS |
+| N9b process that closes the DevTools pipe and keeps running | NOT RUN, exit 2, < 30 s, no own leftovers | 2 | 189 ms | none | NOT RUN: the browser DevTools pipe: ECONNRESET | PASS |
+| N10 run bound exceeded (working Chrome) | NOT RUN, exit 2, < 20 s, no own leftovers | 2 | 4637 ms | none | NOT RUN: browser run exceeded 4000 ms | PASS |
+| N12 browser frozen mid-run (SIGSTOP) | NOT RUN, exit 2, < 60 s, no own leftovers | 2 | 23697 ms | none | NOT RUN: the browser stopped answering (no answer to Runtime.evaluate within 15000 ms) | PASS |
+| N13 renderer processes killed mid-run | FAIL INCOMPLETE, exit 1, < 120 s, no own leftovers | 1 | 27827 ms | none | FAIL: INCOMPLETE — 14 measurement(s) missing or failed | PASS |
+PASS: launch controls 8/8 — bounded, own processes only, no leftovers

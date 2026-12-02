@@ -1,0 +1,404 @@
+﻿2026-12-02T19:15:17.6392187Z Current runner version: '2.338.2'
+2026-12-02T19:15:17.6413568Z ##[group]Runner Image Provisioner
+2026-12-02T19:15:17.6414384Z Hosted Compute Agent
+2026-12-02T19:15:17.6414914Z Version: 20261111.635
+2026-12-02T19:15:17.6415465Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T19:15:17.6416512Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T19:15:17.6417160Z Worker ID: {40b80f9d-baf5-4a51-962b-ecf0e32adc46}
+2026-12-02T19:15:17.6417833Z Region: westus2
+2026-12-02T19:15:17.6418338Z Cloud: Azure
+2026-12-02T19:15:17.6418811Z ##[endgroup]
+2026-12-02T19:15:17.6420376Z ##[group]Operating System
+2026-12-02T19:15:17.6420974Z Ubuntu
+2026-12-02T19:15:17.6421513Z 26.04.1
+2026-12-02T19:15:17.6421993Z LTS
+2026-12-02T19:15:17.6422477Z ##[endgroup]
+2026-12-02T19:15:17.6423062Z ##[group]Runner Image
+2026-12-02T19:15:17.6423644Z Image: ubuntu-26.04
+2026-12-02T19:15:17.6424183Z Version: 20261122.9.1
+2026-12-02T19:15:17.6425250Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T19:15:17.6426782Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T19:15:17.6427656Z ##[endgroup]
+2026-12-02T19:15:17.6428662Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T19:15:17.6430274Z Contents: read
+2026-12-02T19:15:17.6430895Z Metadata: read
+2026-12-02T19:15:17.6431426Z ##[endgroup]
+2026-12-02T19:15:17.6433191Z Secret source: Actions
+2026-12-02T19:15:17.6434100Z Cache mode: write
+2026-12-02T19:15:17.6434739Z Prepare workflow directory
+2026-12-02T19:15:17.6703221Z Prepare all required actions
+2026-12-02T19:15:17.6743674Z Getting action download info
+2026-12-02T19:15:18.0790452Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T19:15:18.3030973Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-02T19:15:18.4973905Z Complete job name: ui-contract
+2026-12-02T19:15:18.5693381Z ##[group]Run actions/checkout@v4
+2026-12-02T19:15:18.5694083Z with:
+2026-12-02T19:15:18.5694451Z   repository: fpserg/gifted-the-game
+2026-12-02T19:15:18.5697894Z   token: ***
+2026-12-02T19:15:18.5698254Z   ssh-strict: true
+2026-12-02T19:15:18.5698614Z   ssh-user: git
+2026-12-02T19:15:18.5699008Z   persist-credentials: true
+2026-12-02T19:15:18.5699412Z   clean: true
+2026-12-02T19:15:18.5699780Z   sparse-checkout-cone-mode: true
+2026-12-02T19:15:18.5700204Z   fetch-depth: 1
+2026-12-02T19:15:18.5700554Z   fetch-tags: false
+2026-12-02T19:15:18.5700923Z   show-progress: true
+2026-12-02T19:15:18.5701277Z   lfs: false
+2026-12-02T19:15:18.5701608Z   submodules: false
+2026-12-02T19:15:18.5701967Z   set-safe-directory: true
+2026-12-02T19:15:18.5702371Z   allow-unsafe-pr-checkout: false
+2026-12-02T19:15:18.5702947Z ##[endgroup]
+2026-12-02T19:15:18.8399669Z Syncing repository: fpserg/gifted-the-game
+2026-12-02T19:15:18.8401611Z ##[group]Getting Git version info
+2026-12-02T19:15:18.8402670Z Working directory is '/home/runner/work/gifted-the-game/gifted-the-game'
+2026-12-02T19:15:18.8403969Z [command]/usr/bin/git version
+2026-12-02T19:15:18.8425699Z git version 2.56.1
+2026-12-02T19:15:18.8445053Z ##[endgroup]
+2026-12-02T19:15:18.8459378Z Temporarily overriding HOME='/home/runner/work/_temp/6e400dc0-f91e-4b63-a157-bd1fa3ff2c34' before making global git config changes
+2026-12-02T19:15:18.8461037Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:15:18.8464460Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-02T19:15:18.8520268Z Deleting the contents of '/home/runner/work/gifted-the-game/gifted-the-game'
+2026-12-02T19:15:18.8523352Z ##[group]Initializing the repository
+2026-12-02T19:15:18.8528108Z [command]/usr/bin/git init /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-02T19:15:18.8606325Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T19:15:18.8607385Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T19:15:18.8608530Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T19:15:18.8609124Z hint: call:
+2026-12-02T19:15:18.8609665Z hint:
+2026-12-02T19:15:18.8610270Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T19:15:18.8610816Z hint:
+2026-12-02T19:15:18.8611328Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T19:15:18.8612310Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T19:15:18.8612984Z hint:
+2026-12-02T19:15:18.8613402Z hint: 	git branch -m <name>
+2026-12-02T19:15:18.8613888Z hint:
+2026-12-02T19:15:18.8614481Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T19:15:18.8619674Z Initialized empty Git repository in /home/runner/work/gifted-the-game/gifted-the-game/.git/
+2026-12-02T19:15:18.8629624Z [command]/usr/bin/git remote add origin https://github.com/fpserg/gifted-the-game
+2026-12-02T19:15:18.8681725Z ##[endgroup]
+2026-12-02T19:15:18.8682699Z ##[group]Disabling automatic garbage collection
+2026-12-02T19:15:18.8685212Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T19:15:18.8721474Z ##[endgroup]
+2026-12-02T19:15:18.8722625Z ##[group]Setting up auth
+2026-12-02T19:15:18.8729054Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:15:18.8766193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T19:15:18.9208279Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:15:18.9242780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T19:15:18.9484854Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:15:18.9514876Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T19:15:18.9754401Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T19:15:18.9790458Z ##[endgroup]
+2026-12-02T19:15:18.9791126Z ##[group]Fetching the repository
+2026-12-02T19:15:18.9798593Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +75b0f2ea607d14dbb80e7945e9bc5e0b32d81028:refs/remotes/pull/93/merge
+2026-12-02T19:15:20.5799909Z From https://github.com/fpserg/gifted-the-game
+2026-12-02T19:15:20.5801128Z  * [new ref]         75b0f2ea607d14dbb80e7945e9bc5e0b32d81028 -> pull/93/merge
+2026-12-02T19:15:20.5808438Z ##[endgroup]
+2026-12-02T19:15:20.5810109Z ##[group]Determining the checkout info
+2026-12-02T19:15:20.5811810Z ##[endgroup]
+2026-12-02T19:15:20.5815134Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T19:15:20.7572392Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T19:15:20.7603079Z ##[group]Checking out the ref
+2026-12-02T19:15:20.7605811Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/93/merge
+2026-12-02T19:15:20.9345241Z Note: switching to 'refs/remotes/pull/93/merge'.
+2026-12-02T19:15:20.9345798Z 
+2026-12-02T19:15:20.9346259Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T19:15:20.9346931Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T19:15:20.9347591Z state without impacting any branches by switching back to a branch.
+2026-12-02T19:15:20.9347863Z 
+2026-12-02T19:15:20.9348069Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T19:15:20.9348574Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T19:15:20.9348809Z 
+2026-12-02T19:15:20.9349187Z   git switch -c <new-branch-name>
+2026-12-02T19:15:20.9349425Z 
+2026-12-02T19:15:20.9349551Z Or undo this operation with:
+2026-12-02T19:15:20.9349721Z 
+2026-12-02T19:15:20.9349827Z   git switch -
+2026-12-02T19:15:20.9349974Z 
+2026-12-02T19:15:20.9350175Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T19:15:20.9350437Z 
+2026-12-02T19:15:20.9350747Z HEAD is now at 75b0f2e Merge fb9141cdf552659dedbf4194825b99d59373db4e into 49de76ea874677f68fdaabc8ba683cbc134472d4
+2026-12-02T19:15:20.9359945Z ##[endgroup]
+2026-12-02T19:15:20.9568833Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T19:15:20.9593271Z 75b0f2ea607d14dbb80e7945e9bc5e0b32d81028
+2026-12-02T19:15:20.9918052Z ##[group]Run actions/setup-node@v4
+2026-12-02T19:15:20.9918348Z with:
+2026-12-02T19:15:20.9918562Z   node-version: 22
+2026-12-02T19:15:20.9918782Z   always-auth: false
+2026-12-02T19:15:20.9918999Z   check-latest: false
+2026-12-02T19:15:20.9921085Z   token: ***
+2026-12-02T19:15:20.9921292Z ##[endgroup]
+2026-12-02T19:15:21.1680419Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-02T19:15:21.1684668Z (node:2197) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T19:15:21.1685562Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T19:15:21.1687637Z ##[group]Environment details
+2026-12-02T19:15:22.2176409Z node: v22.23.5
+2026-12-02T19:15:22.2177404Z npm: 10.9.9
+2026-12-02T19:15:22.2177972Z yarn: 1.22.22
+2026-12-02T19:15:22.2179241Z ##[endgroup]
+2026-12-02T19:15:22.2311361Z ##[group]Run git fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782
+2026-12-02T19:15:22.2311933Z [36;1mgit fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782[0m
+2026-12-02T19:15:22.2312391Z [36;1mgit fetch --no-tags --depth=1 origin 81e3413110d6fe7ba5def69cf3ea8c97e549d89f[0m
+2026-12-02T19:15:22.2312811Z [36;1mgit fetch --no-tags --depth=1 origin 7934730eef32777f11c5a6008b7ab80338d0ad3b[0m
+2026-12-02T19:15:22.2351605Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:22.2351839Z ##[endgroup]
+2026-12-02T19:15:22.5061888Z From https://github.com/fpserg/gifted-the-game
+2026-12-02T19:15:22.5062509Z  * branch            2923eafca24d8b23ec0b3de71306ca555919b782 -> FETCH_HEAD
+2026-12-02T19:15:22.7612387Z From https://github.com/fpserg/gifted-the-game
+2026-12-02T19:15:22.7613011Z  * branch            81e3413110d6fe7ba5def69cf3ea8c97e549d89f -> FETCH_HEAD
+2026-12-02T19:15:23.0075220Z From https://github.com/fpserg/gifted-the-game
+2026-12-02T19:15:23.0075800Z  * branch            7934730eef32777f11c5a6008b7ab80338d0ad3b -> FETCH_HEAD
+2026-12-02T19:15:23.0118071Z ##[group]Run node scripts/behaviour-semantic.cjs --dual
+2026-12-02T19:15:23.0118421Z [36;1mnode scripts/behaviour-semantic.cjs --dual[0m
+2026-12-02T19:15:23.0149596Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:23.0149818Z ##[endgroup]
+2026-12-02T19:15:23.8670765Z | B0 component | v1 hash reproduced (= approved B0) | B0-S dual | B0-S port-only | equal |
+2026-12-02T19:15:23.8671478Z |---|---|---|---|---|
+2026-12-02T19:15:23.8672832Z | rules | yes ab025e6a890eb5f7 / ab025e6a890eb5f7 | aa32cd5a7b44ec39 | — (rules is port-only already) | yes |
+2026-12-02T19:15:23.8673537Z | tutorial | yes 657dd943eb12ccfb / 657dd943eb12ccfb | 738f975f3e913bc9 | 738f975f3e913bc9 | yes |
+2026-12-02T19:15:23.8674146Z | ui | yes fd611c2766271aed / fd611c2766271aed | 038cb7a37a7b963a | 038cb7a37a7b963a | yes |
+2026-12-02T19:15:23.8674631Z rules-S journal events without a key: 0
+2026-12-02T19:15:23.8674946Z (1 s)
+2026-12-02T19:15:23.8675760Z PASS: dual run — B0 v1 rules/tutorial/ui hashes reproduced in the same steps; B0-S identical in the dual and the port-only run; navigation does not change semantics
+2026-12-02T19:15:23.8832890Z ##[group]Run set +e
+2026-12-02T19:15:23.8833116Z [36;1mset +e[0m
+2026-12-02T19:15:23.8833564Z [36;1mnode scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json --only=novice,rules-S,tutorial-S,ui-S,progress[0m
+2026-12-02T19:15:23.8834207Z [36;1mstatus=$?[0m
+2026-12-02T19:15:23.8834380Z [36;1mset -e[0m
+2026-12-02T19:15:23.8834769Z [36;1mif [ "$status" -ne 3 ]; then echo "expected exit 3 (all fast components identical, DIAGNOSTIC ONLY), got $status"; exit 1; fi[0m
+2026-12-02T19:15:23.8863951Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:23.8864168Z ##[endgroup]
+2026-12-02T19:15:24.0678581Z novice: 223aa4d10c46b4de (0 s)
+2026-12-02T19:15:24.0679297Z novice: 223aa4d10c46b4de (0 s)
+2026-12-02T19:15:24.7541864Z rules-S: aa32cd5a7b44ec39 (1 s)
+2026-12-02T19:15:24.7810710Z tutorial-S: 738f975f3e913bc9 (0 s)
+2026-12-02T19:15:24.8050364Z ui-S: 038cb7a37a7b963a (0 s)
+2026-12-02T19:15:24.8164885Z progress: f5087b3238168f92 (0 s)
+2026-12-02T19:15:24.8165617Z novice: identical 223aa4d10c46b4de
+2026-12-02T19:15:24.8166232Z rules-S: identical aa32cd5a7b44ec39
+2026-12-02T19:15:24.8166639Z tutorial-S: identical 738f975f3e913bc9
+2026-12-02T19:15:24.8171700Z ui-S: identical 038cb7a37a7b963a
+2026-12-02T19:15:24.8172222Z progress: identical f5087b3238168f92
+2026-12-02T19:15:24.8172788Z mode: APPROVED
+2026-12-02T19:15:24.8173665Z DIAGNOSTIC ONLY: partial run identical — not a pass of the gate
+2026-12-02T19:15:24.8318221Z ##[group]Run node scripts/check-semantic-gate-integrity.cjs
+2026-12-02T19:15:24.8318603Z [36;1mnode scripts/check-semantic-gate-integrity.cjs[0m
+2026-12-02T19:15:24.8350030Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:24.8350247Z ##[endgroup]
+2026-12-02T19:15:24.8663772Z A. Schema and consistency (refused before computing)
+2026-12-02T19:15:24.8667414Z   PASS the candidate itself is valid
+2026-12-02T19:15:24.8944201Z   PASS combinedSha256 replaced by zeros → layer refuses (combinedSha256 does not match the components); CLI exit 2
+2026-12-02T19:15:24.9206597Z   PASS component missing (progress) → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+2026-12-02T19:15:24.9460093Z   PASS extra component → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+2026-12-02T19:15:24.9714362Z   PASS component hash changed → layer refuses (combinedSha256 does not match the components); CLI exit 2
+2026-12-02T19:15:24.9974983Z   PASS component hash not hex → layer refuses (component ui-S sha256); CLI exit 2
+2026-12-02T19:15:25.0228231Z   PASS kind changed → layer refuses (kind/issue); CLI exit 2
+2026-12-02T19:15:25.0552875Z   PASS issue changed → layer refuses (kind/issue); CLI exit 2
+2026-12-02T19:15:25.0832857Z   PASS extra top-level field → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+2026-12-02T19:15:25.1148915Z   PASS top-level field code removed → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+2026-12-02T19:15:25.1429620Z   PASS unknown field in a component → layer refuses (component tutorial-S has unknown fields); CLI exit 2
+2026-12-02T19:15:25.1702597Z   PASS novice not equal to approved B0 → layer refuses (novice: not equal to the approved B0 value); CLI exit 2
+2026-12-02T19:15:25.1971838Z   PASS ai not equal to approved B0 → layer refuses (ai: not equal to the approved B0 value); CLI exit 2
+2026-12-02T19:15:25.2257366Z   PASS balance bridge detail removed → layer refuses (balance: not equal to the approved B0 value); CLI exit 2
+2026-12-02T19:15:25.2534431Z   PASS rules-S case count changed → layer refuses (rules-S: 324 cases); CLI exit 2
+2026-12-02T19:15:25.2805316Z   PASS tutorial-S step count changed → layer refuses (tutorial-S: 56 steps); CLI exit 2
+2026-12-02T19:15:25.3072993Z   PASS rules-S journal lines without key → layer refuses (rules-S: journal events without a message key); CLI exit 2
+2026-12-02T19:15:25.3356444Z   PASS components out of the declared set (renamed) → layer refuses (components are not exactly novice, rules-S, tutorial-S, ui-S, progress, ai, balance); CLI exit 2
+2026-12-02T19:15:25.3619592Z   PASS array instead of object → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+2026-12-02T19:15:25.3872320Z   PASS code.commit removed → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+2026-12-02T19:15:25.4143875Z   PASS code.gameSha256 not hex → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+2026-12-02T19:15:25.4411624Z   PASS extra field in code → layer refuses (code: commit, gameSha256, tutorialSha256); CLI exit 2
+2026-12-02T19:15:25.4817075Z   PASS combinedSha256 missing → layer refuses (top-level fields are not exactly code, combinedSha256, components, issue, kind); CLI exit 2
+2026-12-02T19:15:25.5274772Z   PASS component hash in upper case → layer refuses (component ui-S sha256); CLI exit 2
+2026-12-02T19:15:25.5542076Z   PASS balance not equal to approved B0 → layer refuses (balance: not equal to the approved B0 value); CLI exit 2
+2026-12-02T19:15:25.5804968Z   PASS not JSON → CLI exit 2 (file pin first); schema layer alone: not JSON
+2026-12-02T19:15:25.5805863Z B. Approved mode on an isolated fixture (pins of a synthetic file, never of the real candidate)
+2026-12-02T19:15:25.5807331Z   PASS the fixture is not the real candidate (other file, other combined, other commit)
+2026-12-02T19:15:25.5807750Z   PASS the fixture is schema-valid
+2026-12-02T19:15:25.5808064Z   PASS byte-exact fixture accepted under its pins (approved mode)
+2026-12-02T19:15:25.5808637Z   PASS rules-S detail value changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5827211Z   PASS progress detail value list changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5828147Z   PASS rules-S data hash in detail changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5829100Z   PASS ui-S detail changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5830092Z   PASS novice detail b0 hash changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5831118Z   PASS code.gameSha256 changed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5832342Z   PASS component hash changed and combined recomputed (consistent forgery) → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5833212Z   PASS two component hashes swapped and combined recomputed → refused by the pin (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5833977Z   PASS (layers) schema layer alone accepts a nested detail substitution, so the file pin is required and checked first
+2026-12-02T19:15:25.5834531Z   PASS (layers) bound to another commit → refused by the commit pin
+2026-12-02T19:15:25.5834942Z   PASS (layers) consistent forgery → refused by the combined pin alone
+2026-12-02T19:15:25.5835330Z   PASS reformatted (same JSON value) → refused by the pin
+2026-12-02T19:15:25.5835690Z   PASS trailing newline removed → refused by the pin
+2026-12-02T19:15:25.5836163Z   PASS extra trailing space → refused by the pin
+2026-12-02T19:15:25.5836470Z   PASS CRLF line ends → refused by the pin
+2026-12-02T19:15:25.5836964Z   PASS another self-consistent file (the real candidate) under the fixture pins → refused by the file pin
+2026-12-02T19:15:25.5837770Z   PASS inspection case: ui-S replaced by a×64 and combined recomputed → refused (baseline file SHA-256 is not the approved B0-S file)
+2026-12-02T19:15:25.5838542Z   PASS same forgery with the file pin forged too → refused by the combined pin (combinedSha256 is not the approved B0-S)
+2026-12-02T19:15:25.5839149Z   PASS file and combined pins forged, provenance pin intact → refused by the base commit pin
+2026-12-02T19:15:25.5839578Z   PASS incomplete pins (only fileSha256 set) → refused
+2026-12-02T19:15:25.5839959Z   PASS incomplete pins (only combined and commit set) → refused
+2026-12-02T19:15:25.5840294Z B1. Committed APPROVED pins (P1 #91)
+2026-12-02T19:15:25.5840635Z   PASS the tool as committed is in APPROVED mode and accepts the approved file
+2026-12-02T19:15:25.5841369Z   PASS file pin = SHA-256 of the exact bytes of docs/ui-2.0/semantic-baseline.json (9278b4a60f2be6ca)
+2026-12-02T19:15:25.5841933Z   PASS combined pin = the file's recomputed combined = the independently reproduced 2713f7cb…
+2026-12-02T19:15:25.5842333Z   PASS provenance pin = 1a5e883 = code.commit of the file
+2026-12-02T19:15:25.5842822Z   PASS real file: ui-S replaced by a×64, combined recomputed → refused by the committed file pin
+2026-12-02T19:15:25.5843336Z   PASS same forgery with the file pin forged → refused by the committed combined pin
+2026-12-02T19:15:25.5843906Z   PASS forgery with file and combined pins forged, other provenance → refused by the committed commit pin
+2026-12-02T19:15:25.6105264Z   PASS CLI on the forged file → exit 2 before computing
+2026-12-02T19:15:25.6106074Z   PASS real file reformatted → refused by the committed file pin
+2026-12-02T19:15:25.6106717Z   PASS real file one trailing space → refused by the committed file pin
+2026-12-02T19:15:25.6107372Z   PASS real file CRLF → refused by the committed file pin
+2026-12-02T19:15:25.6108372Z   PASS with empty pins the same file is only a candidate (CANDIDATE mode)
+2026-12-02T19:15:25.6108821Z B2. Verdict of --check: a candidate match is never a gate pass
+2026-12-02T19:15:25.6110434Z   PASS empty APPROVED, all 7 identical → exit 3, CANDIDATE MATCH, no GATE PASS
+2026-12-02T19:15:25.6110943Z   PASS empty APPROVED, one component differs → exit 1
+2026-12-02T19:15:25.6111362Z   PASS partial run → exit 3
+2026-12-02T19:15:25.6111805Z   PASS fixture approved mode, all identical, combined = pin → exit 0 GATE PASS
+2026-12-02T19:15:25.6112346Z   PASS approved mode, components equal to the file but combined ≠ approved pin → exit 1
+2026-12-02T19:15:25.6116830Z   PASS incomplete pins at verdict → exit 2
+2026-12-02T19:15:25.6117283Z   PASS approved mode, ai differs → exit 1
+2026-12-02T19:15:25.6117889Z   PASS committed pins, all 7 identical to the approved file → exit 0 GATE PASS
+2026-12-02T19:15:25.6118482Z   PASS committed pins, ui-S differs → exit 1
+2026-12-02T19:15:25.6119022Z   PASS committed pins, partial run → exit 3, never GATE PASS
+2026-12-02T19:15:25.6119723Z   PASS the three pins are literal constants in the source (no environment, file or argument can supply them)
+2026-12-02T19:15:25.6120131Z   PASS no environment override near the pins
+2026-12-02T19:15:25.6120385Z   PASS the tool never writes its own source
+2026-12-02T19:15:25.6120656Z C. Partial runs, writes, usage
+2026-12-02T19:15:25.6881708Z   PASS --only=novice on intact code → exit 3: novice: 223aa4d10c46b4de (0 s)
+2026-12-02T19:15:26.5332202Z   PASS fast components on intact code → exit 3
+2026-12-02T19:15:26.5608229Z   PASS unknown component → exit 2
+2026-12-02T19:15:26.5869705Z   PASS B0 component name instead of B0-S → exit 2
+2026-12-02T19:15:26.6126671Z   PASS --write onto the candidate → refused, file unchanged (exit 2)
+2026-12-02T19:15:26.6380446Z   PASS --write onto a copy → refused (exit 2)
+2026-12-02T19:15:26.6641167Z   PASS --write onto any existing file → refused (exit 2)
+2026-12-02T19:15:26.6882142Z   PASS no mode → usage, exit 2
+2026-12-02T19:15:26.8214278Z   PASS missing file → error exit 2
+2026-12-02T19:15:26.8215215Z   PASS the CLI --check decides only through verdict() with the committed APPROVED (no other GATE PASS path in the CLI)
+2026-12-02T19:15:26.8215803Z   PASS GATE PASS appears once in the tool, after the CANDIDATE-mode return
+2026-12-02T19:15:27.6581988Z   PASS standard CLI, committed pins, fast components → exit 3, mode APPROVED, DIAGNOSTIC ONLY, no GATE PASS
+2026-12-02T19:15:27.6582514Z D. Projection, journal and naming guards
+2026-12-02T19:15:27.7033724Z   PASS unclassified field of G (added in newGame) → throws (unclassified field G.extraField); CLI exit 2
+2026-12-02T19:15:27.7467903Z   PASS unclassified field of a card → throws (unclassified card field glow); CLI exit 2
+2026-12-02T19:15:27.7850126Z   PASS two cards with one name (journal parameters ambiguous) → throws (ambiguous card name Шпион); CLI exit 2
+2026-12-02T19:15:28.4703529Z   PASS journal line with no message key → counted (677); a candidate with it is refused by the schema layer
+2026-12-02T19:15:29.0642505Z   PASS unchanged copy in another directory → rules-S identical, 0 lines without key
+2026-12-02T19:15:29.6341270Z   PASS (sanity) a rule change changes rules-S
+2026-12-02T19:15:29.6371457Z 
+2026-12-02T19:15:29.6371615Z 93 PASS, 0 FAIL
+2026-12-02T19:15:29.6525819Z ##[group]Run node scripts/check-semantic-controls.cjs
+2026-12-02T19:15:29.6526410Z [36;1mnode scripts/check-semantic-controls.cjs[0m
+2026-12-02T19:15:29.6555172Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:29.6555378Z ##[endgroup]
+2026-12-02T19:15:31.4339193Z PASS     positive
+2026-12-02T19:15:31.5187384Z DETECTED novice-constant (0 s)
+2026-12-02T19:15:31.6058302Z DETECTED novice-dispatch-comment (0 s)
+2026-12-02T19:15:31.7052905Z DETECTED novice-threshold (0 s)
+2026-12-02T19:15:32.4755864Z DETECTED match-rng-draw (1 s)
+2026-12-02T19:15:33.4077559Z DETECTED initiative-tie (1 s)
+2026-12-02T19:15:34.1701332Z DETECTED card-cost (1 s)
+2026-12-02T19:15:34.9391520Z DETECTED location-effect (1 s)
+2026-12-02T19:15:35.7151275Z DETECTED astro-target (1 s)
+2026-12-02T19:15:37.1346627Z DETECTED tutorial-text (1 s)
+2026-12-02T19:15:38.2302063Z DETECTED ui-render (1 s)
+2026-12-02T19:15:39.6456158Z DETECTED ui-library (1 s)
+2026-12-02T19:15:40.4664380Z DETECTED render-rng (1 s)
+2026-12-02T19:15:41.2678502Z DETECTED render-mutates-G (1 s)
+2026-12-02T19:15:42.3804501Z DETECTED selection-not-reset (1 s)
+2026-12-02T19:15:43.4673738Z DETECTED end-reentrancy (1 s)
+2026-12-02T19:15:43.7326574Z DETECTED hint-progression (0 s)
+2026-12-02T19:15:44.8390348Z DETECTED hidden-hand-leak (1 s)
+2026-12-02T19:15:45.7947583Z DETECTED progress-lang-clears (1 s)
+2026-12-02T19:15:46.6153887Z DETECTED progress-key (1 s)
+2026-12-02T19:15:47.4542981Z DETECTED stale-reveal (1 s)
+2026-12-02T19:15:48.2311983Z DETECTED journal-key (1 s)
+2026-12-02T19:15:49.0573610Z DETECTED journal-mask (1 s)
+2026-12-02T19:15:49.8528645Z DETECTED tutorial-error-key (1 s)
+2026-12-02T19:15:50.6884078Z DETECTED astro-auto (1 s)
+2026-12-02T19:15:50.6897542Z | Контроль | Область | Обязаны увидеть | Результат | с | Итог |
+2026-12-02T19:15:50.6897972Z |---|---|---|---|---|---|
+2026-12-02T19:15:50.6899662Z | positive | копия без изменений в другом каталоге | S identical, UI-C PASS, RU PASS | S exit 3 (progress: f5087b3238168f92 (0 s)); UI-C exit 0; RU exit 0 | 2 | PASS |
+2026-12-02T19:15:50.6900762Z | novice-constant | Новичок | S:novice | S novice DIFFERENT | 0 | PASS |
+2026-12-02T19:15:50.6901693Z | novice-dispatch-comment | Новичок (обход комментарием) | S:novice | S novice DIFFERENT | 0 | PASS |
+2026-12-02T19:15:50.6902555Z | novice-threshold | Новичок | S:novice | S novice DIFFERENT | 0 | PASS |
+2026-12-02T19:15:50.6903365Z | match-rng-draw | RNG матча (лишний вызов) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6904199Z | initiative-tie | Правило инициативы | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6905061Z | card-cost | Правило карты (стоимость k1) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6905857Z | location-effect | Правило локации (Кузня) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6906766Z | astro-target | Выбор цели (Астромантка) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6907520Z | tutorial-text | Текст урока | S= RU | S identical; RU FAIL | 1 | PASS |
+2026-12-02T19:15:50.6908463Z | ui-render | Разметка счёта линии | S= UIC:UIC-LEADER | S identical; UI-C UIC-LEADER FAIL | 1 | PASS |
+2026-12-02T19:15:50.6909267Z | ui-library | Текст библиотеки | S= RU | S identical; RU FAIL | 1 | PASS |
+2026-12-02T19:15:50.6909940Z | render-rng | Отрисовка расходует RNG матча | S:ui-S | S ui-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6910817Z | render-mutates-G | Отрисовка меняет состояние (порядок руки) | S:tutorial-S|ui-S | S tutorial-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6911904Z | selection-not-reset | Выбор не сбрасывается при раскрытии | S= UIC:UIC-SELECT | S identical; UI-C UIC-SELECT FAIL | 1 | PASS |
+2026-12-02T19:15:50.6913546Z | end-reentrancy | Повторное раскрытие не блокируется | S:tutorial-S|ui-S|progress UIC:UIC-END | S progress DIFFERENT; UI-C UIC-END FAIL | 1 | PASS |
+2026-12-02T19:15:50.6914666Z | hint-progression | Подсказки обучения (шаг после возврата) | UIC:UIC-HINTS | UI-C UIC-HINTS FAIL | 0 | PASS |
+2026-12-02T19:15:50.6916113Z | hidden-hand-leak | Утечка скрытой руки соперника | S= UIC:UIC-HIDDEN-HAND | S identical; UI-C UIC-HIDDEN-HAND FAIL | 1 | PASS |
+2026-12-02T19:15:50.6917132Z | progress-lang-clears | Смена языка стирает прогресс | S:progress | S progress DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6918064Z | progress-key | Ключ прогресса урока переименован | S:tutorial-S|progress | S tutorial-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6919014Z | stale-reveal | Старое раскрытие трогает новый матч | S:progress | S progress DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6919917Z | journal-key | Журнал: другой ключ, тот же русский текст | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6920985Z | journal-mask | Журнал: Шпион раскрывает скрытую карту | S:rules-S|tutorial-S|ui-S|progress | S progress DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6921989Z | tutorial-error-key | Ошибка урока: другой ключ | S:tutorial-S | S tutorial-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6922887Z | astro-auto | Выбор Астромантки решается без игрока | S:ui-S | S ui-S DIFFERENT | 1 | PASS |
+2026-12-02T19:15:50.6923689Z PASS: positive control + 24/24 changes as expected (4 ai-only controls not run: --with-ai)
+2026-12-02T19:15:50.6973870Z ##[group]Run node scripts/check-ui-contract.cjs
+2026-12-02T19:15:50.6974183Z [36;1mnode scripts/check-ui-contract.cjs[0m
+2026-12-02T19:15:50.7004138Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:50.7004355Z ##[endgroup]
+2026-12-02T19:15:50.9607530Z | Check | PASS | FAIL |
+2026-12-02T19:15:50.9607792Z |---|---|---|
+2026-12-02T19:15:50.9608834Z | UIC-HIDDEN-HAND | 42 | 0 |
+2026-12-02T19:15:50.9609225Z | UIC-NUMBERS | 36 | 0 |
+2026-12-02T19:15:50.9609516Z | UIC-LEADER | 36 | 0 |
+2026-12-02T19:15:50.9610147Z | UIC-END | 106 | 0 |
+2026-12-02T19:15:50.9610492Z | UIC-LANG | 42 | 0 |
+2026-12-02T19:15:50.9610800Z | UIC-HINTS | 26 | 0 |
+2026-12-02T19:15:50.9611112Z | UIC-SELECT | 166 | 0 |
+2026-12-02T19:15:50.9611416Z | UIC-UNDO | 6 | 0 |
+2026-12-02T19:15:50.9613248Z | UIC-RESULT | 6 | 0 |
+2026-12-02T19:15:50.9613588Z | UIC-CHOICE | 8 | 0 |
+2026-12-02T19:15:50.9614754Z KNOWN DEFECT HD-RU-PLURAL: RU aria of the deck/opponent hand has no plural forms: "Колода: 1 карт" (L1a, kept for B0)
+2026-12-02T19:15:50.9616472Z KNOWN DEFECT HD-LANDSCAPE-LIBRARY: library header outside the viewport in landscape (y=-431 at 844×390, #53 7313057172) — checked by the browser matrix
+2026-12-02T19:15:50.9617999Z KNOWN DEFECT HD-CAPTION-RULE: caption visibility rule disagrees with the pixel oracle in edge cases (MINOR-A/B, #53 7327825785) — checked by the browser matrix
+2026-12-02T19:15:50.9619921Z NOT IMPLEMENTED (#53, not counted): UI-02 skip-turn confirmation; UI-04 full journal history; UI-05 mentor in the lesson; UI-06 target choice with collapse; UI-07 animations; UI-08 adaptive splash, logo, battle summary; language switch during a match (not approved)
+2026-12-02T19:15:50.9621804Z PASS: UI-C level 1 — 474 checks, 10 contract items, RU and EN × 3 heroes; 3 known historical defect(s) reported, not counted as PASS
+2026-12-02T19:15:50.9715231Z ##[group]Run node scripts/check-ui-ledger.cjs
+2026-12-02T19:15:50.9715538Z [36;1mnode scripts/check-ui-ledger.cjs[0m
+2026-12-02T19:15:50.9715796Z [36;1mnode scripts/check-ui-ledger.cjs --controls[0m
+2026-12-02T19:15:50.9744589Z shell: /usr/bin/bash -e {0}
+2026-12-02T19:15:50.9744798Z ##[endgroup]
+2026-12-02T19:15:51.3191094Z ledger: 343 entries {"entries":343,"KEEP":222,"MOVE-S":101,"MOVE-UI":20,"REPLACE":0,"RETIRE":0,"risky":235,"byFile":{"check-ui":50,"check-first-battle-ui":16,"check-menu-remediation":11,"check-medallion-assets":20,"check-menu-assets-smoke":5,"check-medallion-upgrade-browser":18,"check-localization§5-6":6,"check-ru-preservation-L2":39,"check-ru-preservation-REACH":50,"B0-tutorial":56,"B0-ui":69,"B0-controls":3}}; risky for manual review: 235 (MOVE 121, KEEP 114)
+2026-12-02T19:15:51.3193970Z PASS: ledger complete and automatic, statuses by rule, KEEP targets present, MOVE-UI targets pass, MOVE-S on projected state only, 0 REPLACE/RETIRE
+2026-12-02T19:15:51.6586363Z   ACCEPTED positive: the committed ledger
+2026-12-02T19:15:51.6611129Z   REFUSED one entry removed — historical assertion without a ledger entry: check-ui#11:2d17c5970695
+2026-12-02T19:15:51.6630549Z   REFUSED extra entry — ledger entry for no historical assertion: check-ui#999:000000000000
+2026-12-02T19:15:51.6654117Z   REFUSED MOVE-UI forged into KEEP — check-ui#6:403331a26da0: status "KEEP" differs from the rule ("MOVE-UI") — statuses are set only by build-ui-ledger.cjs
+2026-12-02T19:15:51.6674072Z   REFUSED REPLACE without decision — check-ui#4:f3700fbdc45d: status "REPLACE" differs from the rule ("KEEP") — statuses are set only by build-ui-ledger.cjs
+2026-12-02T19:15:51.6697862Z   REFUSED RETIRE with a decision not by PO — check-ui#5:8fcecf3ab996: status "RETIRE" differs from the rule ("KEEP") — statuses are set only by build-ui-ledger.cjs
+2026-12-02T19:15:51.6717828Z   REFUSED MOVE-S on the excluded field G.sel — B0-tutorial#1:083ac996ce76: MOVE-S reads G.sel, which B0-S excludes
+2026-12-02T19:15:51.6737430Z   REFUSED MOVE-UI to a non-existent UI-C item — check-ui#6:403331a26da0: target "UIC-NEW" differs from the rule ("UIC-HIDDEN-HAND") — statuses are set only by build-ui-
+2026-12-02T19:15:51.6766291Z   REFUSED covers pointing nowhere — check-ui#5:8fcecf3ab996: covers "somewhere" differs from the rule ("scripts/check-ru-preservation.cjs") — statuses are s
+2026-12-02T19:15:51.6787922Z   REFUSED KEEP whose assertion was deleted from its test (HEAD) — check-ui#1:a0e432ca231b: KEEP — scripts/check-ui.cjs no longer contains the assertion
+2026-12-02T19:15:51.6810474Z   REFUSED uiHist changed — ledger kind/uiHist
+2026-12-02T19:15:51.6835265Z   REFUSED REPLACE without decision (decision layer) — check-ui#4:f3700fbdc45d: REPLACE without a #53 item, decision link and PR
+2026-12-02T19:15:51.6836593Z PASS: ledger controls — positive accepted, 11 corruptions refused
+2026-12-02T19:15:51.7179508Z Post job cleanup.
+2026-12-02T19:15:51.8205331Z (node:2916) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T19:15:51.8206255Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T19:15:51.8378367Z Post job cleanup.
+2026-12-02T19:15:51.9161548Z [command]/usr/bin/git version
+2026-12-02T19:15:51.9198684Z git version 2.56.1
+2026-12-02T19:15:51.9230778Z Temporarily overriding HOME='/home/runner/work/_temp/299c177c-ca6c-4a9f-b82b-ae921337c5f3' before making global git config changes
+2026-12-02T19:15:51.9231883Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:15:51.9235303Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-02T19:15:51.9273522Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:15:51.9306688Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T19:15:51.9583971Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:15:51.9618789Z http.https://github.com/.extraheader
+2026-12-02T19:15:51.9628138Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T19:15:51.9662140Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T19:15:51.9968270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:15:51.9994233Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T19:15:52.0373089Z Cleaning up orphan processes
+2026-12-02T19:15:52.0755586Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

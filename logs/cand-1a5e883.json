@@ -1,0 +1,74 @@
+{
+ "kind": "gifted-behaviour-semantic",
+ "issue": "#89",
+ "code": {
+  "commit": "1a5e883321465521cca3c506d35a21b496c5714b",
+  "gameSha256": "52e3320fca1dcfeb6f8d84cb8b0717282aea39f6274c7397eded3e364dc039d1",
+  "tutorialSha256": "eb083aaa6dbcdf69a3bf35af3ec93ce1802b35e3c6adce15e6280265ed087ac5"
+ },
+ "components": {
+  "novice": {
+   "sha256": "223aa4d10c46b4deeed3c735646af329bab30135374dd640274608126af094b4",
+   "detail": {
+    "b0": "223aa4d10c46b4deeed3c735646af329bab30135374dd640274608126af094b4",
+    "equalToB0": true
+   },
+   "seconds": 0
+  },
+  "rules-S": {
+   "sha256": "aa32cd5a7b44ec39380e37d01bc77547397b94bff9b688fbd29cafab52b0b75e",
+   "detail": {
+    "cases": 324,
+    "dataSha256": "ab41880b75464e808051fb2bb3b6be132af48c6f8abc82f8bcbc38740233f460",
+    "untrackedEvents": 0
+   },
+   "seconds": 1
+  },
+  "tutorial-S": {
+   "sha256": "738f975f3e913bc9e4ff71ca4788c810fc5e9eb90528659344ce11dbeb28da58",
+   "detail": {
+    "steps": 56,
+    "probes": 2
+   },
+   "seconds": 0
+  },
+  "ui-S": {
+   "sha256": "038cb7a37a7b963a771bddf771fdfe06fa779e785bfe82f8ad55b486d58a76a1",
+   "detail": {
+    "steps": 46
+   },
+   "seconds": 0
+  },
+  "progress": {
+   "sha256": "f5087b3238168f9214bb9bf4767d6c46e5ce939724f819c8344f8b50f90c354a",
+   "detail": {
+    "cases": 5,
+    "values": [
+     "lesson-done={\"tutorialCompleted\":\"true\"}",
+     "language={\"switched\":true,\"keep\":true,\"lang\":\"ru\"}",
+     "leave-during-reveal={\"revealing\":true,\"cleared\":true,\"untouched\":true}",
+     "end-reentrancy={\"during\":true,\"turn\":2,\"phase\":\"plan\",\"firstLines\":\"[\\\"log.first.e\\\"]\"}",
+     "journal-mask=[{\"key\":\"log.spy\",\"params\":{\"card\":\"?\"}}]"
+    ]
+   },
+   "seconds": 0
+  },
+  "ai": {
+   "sha256": "1143d13662ae7e0b935782cfa1924f747a9861d59ea366cb3a6ce820093b90c2",
+   "detail": {
+    "b0": "1143d13662ae7e0b935782cfa1924f747a9861d59ea366cb3a6ce820093b90c2",
+    "equalToB0": true
+   },
+   "seconds": 2311
+  },
+  "balance": {
+   "sha256": "95983fc41e329ea1e13dfc10fa87954485331b5633b77102d64d4fab1c85dc64",
+   "detail": {
+    "b0": "95983fc41e329ea1e13dfc10fa87954485331b5633b77102d64d4fab1c85dc64",
+    "equalToB0": true
+   },
+   "seconds": 1
+  }
+ },
+ "combinedSha256": "2713f7cb5e1fd53b1864449284f8c5f5d134132079e93b96c6033bffe752f778"
+}
