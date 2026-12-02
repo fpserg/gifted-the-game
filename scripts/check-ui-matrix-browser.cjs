@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// UI 2.0 P0 (#89): UI-C level 2 — the UI in real headless Chrome, RU and EN, over the size and orientation matrix of
-// UI-00 §6.3, classified against the FROZEN measurements of UI_HIST, plus the independent caption pixel oracle.
-// Read-only for the repository; not in CI.
+// UI 2.0 P0 (#89) / P1 (#91): UI-C level 2 — the UI in real headless Chrome, RU and EN, over the size and
+// orientation matrix of UI-00 §6.3, classified against FROZEN measurements of UI_HIST, plus the independent caption
+// pixel oracle. Read-only for the repository; not in CI.
 //
 // Viewports (emulated phone screens): 390×844, 375×667, 360×740, 320×568, 430×932 portrait; 844×390, 667×375 landscape.
 // Every scenario runs with a seeded Math.random (harness only, injected before any page script; seed from language
@@ -11,31 +11,45 @@
 //               mobile emulation widens the layout viewport to fit wide content, so `innerWidth > w` is itself the
 //               defect; every visible element is checked against [0,w], also when an ancestor with overflow:hidden
 //               clips it (content lost), except inside a horizontally scrollable container that is itself on screen.
-//               Metrics: layout widening px, number of elements past the edge, worst px past the edge.
 //   M-NOSCROLL  (match) the document is not taller than the layout viewport (px).
-//   M-HIT       (match) every visible control (#end, #menuBtn, hand cards, lanes): ≥ 44×44 CSS px, entirely inside the
-//               emulated screen, and the element hit at its centre is the control (per control: size, inside, hit).
+//   M-HIT       (match) every control of the scenario (#end, #menuBtn, hand cards, lanes): ≥ 44×44 CSS px, entirely
+//               inside the emulated screen, the element hit at its centre is the control. P1 (MINOR-A): a control of
+//               UI_HIST that is missing or no longer visible is WORSE unless replaced under an approved decision.
 //   M-LIBHEAD   (library) header inside the screen and the close button is the element hit at its centre (y, bottom).
 //   M-TEXT      (match) visible on-screen text ≥ 13 px: number of smaller text nodes, smallest size, Σ(13 − size).
+//   P1 additions (#91, recorded in a separate frozen file, the P0 record is not changed):
+//   M-REQUIRED  (splash, library, match) the required inventory of the scenario — splash: #splashPlay, #firstBattle;
+//               library: .lhead, #libx, the first entry (the list itself scrolls); match: #end, #menuBtn, #libBtn, #helpBtn, #turn, #energy,
+//               #opponentReserve, #playerDeck, each lane, each hand card — present, visible, inside the screen and
+//               NOT VISUALLY COVERED (MINOR-B): the stack at the centre is taken with pointer-events forced on for the
+//               measurement only, so a layer with pointer-events:none counts; the first element above the item that
+//               paints (opacity > 0.05 and a background, an image or text, also an ancestor's ::before/::after) covers it.
+//   M-CLIP      (splash, library, match) visible text cut by its box (overflow ≠ visible with content larger than the
+//               box, text-overflow:ellipsis, or the text extending past a clipping ancestor); scrollable boxes excluded.
 //   M-SAFEAREA  env(safe-area-inset-*) cannot be emulated in headless Chrome: NOT RUN.
-// Classification against docs/ui-2.0/ui-matrix-hist.json (measured by this tool, --record, on a tree of UI_HIST
-// 81e3413; SHA-256 pinned below, provenance checked), row by row:
+// Classification against the frozen records (SHA-256 pinned below, provenance checked): P0 docs/ui-2.0/ui-matrix-
+// hist.json (98 rows) and P1 docs/ui-2.0/ui-matrix-hist-p1.json (all rows, its P0 rows must equal the P0 record):
 //   PASS        passes                       IMPROVED  passes now, failed on UI_HIST
 //   HISTORICAL  fails as on UI_HIST and is not worse by any metric
-//   WORSE       fails as on UI_HIST but is worse by at least one metric      → exit 1
-//   NEW         fails, passed on UI_HIST                                    → exit 1
-// A run that did not measure every row of UI_HIST (tool error, missing scenario, oracle error) is INCOMPLETE → exit 1.
+//   WORSE       fails as on UI_HIST but is worse by at least one metric (incl. a missing required element) → exit 1
+//   NEW         fails, passed on UI_HIST                                                                   → exit 1
+// Legitimate replacements of required elements: docs/ui-2.0/ui-replacements.json — each entry names the element
+// replaced, its replacement, the #53 item, the decision link (DESIGN APPROVED / READY comment) and the PR; any
+// malformed entry fails the run. A run that did not measure every row (tool error, a page that did not finish
+// within --page-timeout, oracle error) is INCOMPLETE → exit 1.
 // Exit: 0 complete, no NEW/WORSE (historical defects listed, never counted as PASS); 1 NEW/WORSE/INCOMPLETE/tool
-// failure (any defect with --strict); 2 NOT RUN — no working Chrome: missing binary, a wrapper that exits, a process
-// that never answers or closes its DevTools pipe, the run bound exceeded; always bounded, browser process group killed.
+// failure (any defect with --strict); 2 NOT RUN — no working browser (missing binary, a wrapper that exits, a process
+// that never answers, closes its DevTools pipe or stops answering, the run bound exceeded). Always bounded; only this
+// run's own browser process group is ever killed (NIT-1); a hung page is closed and the run goes on (NIT-2).
 // Caption visibility: the pixel oracle tools/ui-2.0/label-pixel-oracle.cjs is a verbatim copy of evidence commit
-// 8c5e0da9731441cb08154d862788b5deb897caba:tools/matrix.cjs; its SHA-256 is verified before anything runs. The
-// rule-vs-pixel mismatches recorded in that evidence are HISTORICAL (HD-CAPTION-RULE); any other mismatch is NEW.
+// 8c5e0da9731441cb08154d862788b5deb897caba:tools/matrix.cjs; its SHA-256 is verified before anything runs.
 // Usage:
 //   node scripts/check-ui-matrix-browser.cjs [--root=<dir>] [--out=<dir>] [--strict] [--no-oracle] [--bound=<ms>]
-//   node scripts/check-ui-matrix-browser.cjs --record=<new file> --root=<UI_HIST tree>  (never over an existing file)
+//                                            [--page-timeout=<ms>]
+//   node scripts/check-ui-matrix-browser.cjs --record=<new file> --root=<UI_HIST tree>  (never over an existing file;
+//                                            the P0 rows must reproduce the P0 record exactly)
 //   node scripts/check-ui-matrix-browser.cjs --controls         positive/negative controls of the measurements
-//   node scripts/check-ui-matrix-browser.cjs --launch-controls  broken-browser controls (bounded NOT RUN, no orphans)
+//   node scripts/check-ui-matrix-browser.cjs --launch-controls  broken-browser controls (bounded, own processes only)
 'use strict';
 const {spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const arg=(k,d)=>{const a=process.argv.find(x=>x.startsWith(`--${k}=`));return a?a.slice(k.length+3):d;};
@@ -50,26 +64,32 @@ const EVIDENCE_MISMATCHES='P03,V01,V02,V03,V04,V06,V07,H01,H02,H03,H04,H08,H07';
 const UI_HIST='81e3413110d6fe7ba5def69cf3ea8c97e549d89f';
 const HIST=path.join(REPO,'docs','ui-2.0','ui-matrix-hist.json');
 const HIST_SHA='b797cdaf1cb2f9c5690c942518405166aa2a47de3af111403ddef49dfc57f341';
+const HIST_P1=path.join(REPO,'docs','ui-2.0','ui-matrix-hist-p1.json');
+const HIST_P1_SHA='6b4c37b10ae9c667d3c346060876391562bc2a4d300d67cd013db439bc848d52';
+const REPL=path.join(REPO,'docs','ui-2.0','ui-replacements.json');
 const VIEWPORTS=[[390,844],[375,667],[360,740],[320,568],[430,932],[844,390],[667,375]];
 const LANGS=['ru','en'];
-const BOUND=Number(arg('bound','240000'));
+const BOUND=Number(arg('bound','300000')),PAGE_TIMEOUT=Number(arg('page-timeout','45000'));
+const INVENTORY={splash:['#splashPlay','#firstBattle'],library:['.lhead','#libx','#ovbox .lc:first'],
+ match:['#end','#menuBtn','#libBtn','#helpBtn','#turn','#energy','#opponentReserve','#playerDeck','#board .lane','#hand .hc']};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const seedOf=(lang,w,h)=>parseInt(sha(`gifted-ui-matrix:${lang}:${w}x${h}`).slice(0,8),16)>>>0;
 
-// ---------- browser (bounded, own process group, every failure → NOT RUN) ----------
-class NotRun extends Error{}
+// ---------- browser (bounded, own process group) ----------
+class NotRun extends Error{}            // the browser is not usable → NOT RUN
+class CdpTimeout extends Error{}        // one call did not answer → the page or the browser; decided by a probe
 function launch(ud){
  return new Promise(resolve=>{
   let settled=false,child;const done=v=>{if(!settled){settled=true;resolve(v);}};
   try{child=spawn(CHROME,['--headless=new','--disable-gpu','--no-first-run','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
    `--user-data-dir=${ud}`,'--remote-debugging-pipe','about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe'],detached:true});}
   catch(e){return done({error:'cannot start the browser: '+e.message,kill(){}});}
+  // only this run's own process group (the browser and its children) is ever killed
   const kill=()=>{try{process.kill(-child.pid,'SIGKILL');}catch{}try{child.kill('SIGKILL');}catch{}};
   const state={exited:null,pipeError:null};let stderr='';
   child.stdio[2].on('data',d=>{if(stderr.length<4000)stderr+=d;});child.stdio[2].on('error',()=>{});
   child.on('error',e=>{state.exited='could not start ('+(e.code||e.message)+')';done({error:'cannot start the browser: '+(e.code||e.message),kill});});
-  // CDP over the pipe: a write into a closed pipe, a closed pipe or a browser exit reject every pending call
   let id=0,buf='';const pending=new Map();
   const failAll=why=>{for(const [,p] of pending)p.rej(new NotRun(why));pending.clear();};
   child.on('exit',(code,sig)=>{state.exited=`exited with ${code===null?sig:'code '+code}`;failAll('the browser '+state.exited+(stderr.trim()?': '+stderr.trim().split('\n').pop().slice(0,120):''));});
@@ -77,9 +97,9 @@ function launch(ud){
   child.stdio[4].on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\0'))>=0){let m;try{m=JSON.parse(buf.slice(0,i));}catch{m={};}buf=buf.slice(i+1);
    if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.rej(Error(m.error.message)):p.res(m.result);}}});
   child.stdio[4].on('close',()=>{state.pipeError=state.pipeError||'closed';failAll('the browser closed its DevTools pipe'+(state.exited?' ('+state.exited+')':''));});
-  const send=(method,params={},sessionId,ms=30000)=>new Promise((res,rej)=>{
+  const send=(method,params={},sessionId,ms=15000)=>new Promise((res,rej)=>{
    if(state.exited||state.pipeError)return rej(new NotRun('the browser is not usable: '+(state.exited||'DevTools pipe '+state.pipeError)));
-   const i=++id;const t=setTimeout(()=>{pending.delete(i);rej(new NotRun(`the browser did not answer ${method} within ${ms} ms`));},ms);
+   const i=++id;const t=setTimeout(()=>{pending.delete(i);rej(new CdpTimeout(`no answer to ${method} within ${ms} ms`));},ms);
    pending.set(i,{res:v=>{clearTimeout(t);res(v);},rej:e=>{clearTimeout(t);rej(e);}});
    try{child.stdio[3].write(JSON.stringify({id:i,method,params,...(sessionId?{sessionId}:{})})+'\0',e=>{if(e&&pending.has(i)){pending.delete(i);clearTimeout(t);rej(new NotRun('the browser DevTools pipe: '+(e.code||e.message)));}});}
    catch(e){pending.delete(i);clearTimeout(t);rej(new NotRun('the browser DevTools pipe: '+(e.code||e.message)));}});
@@ -91,11 +111,12 @@ function launch(ud){
 const READY=String.raw`(async()=>{try{await document.fonts.ready;}catch{}
  await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000);})));
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return true;})()`;
-const MEASURE=([W,H])=>String.raw`(()=>{
- const W=${W},H=${H},de=document.scrollingElement||document.documentElement;
+const COMMON=String.raw`
+ const de=document.scrollingElement||document.documentElement;
  const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/)[0]:''));
  const shown=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0;};
- const vis=e=>{if(!e||!e.isConnected)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement)if(!shown(a))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+ const vis=e=>{if(!e||!e.isConnected)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement)if(!shown(a))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};`;
+const MEASURE=([W,H])=>String.raw`(()=>{const W=${W},H=${H};${COMMON}
  const scroller=e=>{for(let a=e.parentElement;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if((s.overflowX==='auto'||s.overflowX==='scroll')&&a.scrollWidth>a.clientWidth+1)return a;}return null;};
  const past=[];let worst=0;
  for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;const r=e.getBoundingClientRect();
@@ -116,54 +137,108 @@ const MEASURE=([W,H])=>String.raw`(()=>{
  const text={count:sizes.length,min:sizes.length?Math.min(...sizes):null,deficit:Math.round(sizes.reduce((a,f)=>a+13-f,0)*10)/10,
   hist:Object.entries(sizes.reduce((m,f)=>(m[f]=(m[f]||0)+1,m),{})).sort((a,b)=>a[0]-b[0]).map(([f,c])=>f+'px×'+c).join(' ')};
  return {innerWidth,innerHeight,overflow,scrollY,hit,text};})()`;
-const LIBHEAD=([W,H])=>String.raw`(()=>{const W=${W},H=${H},h=document.querySelector('.lhead'),x=document.getElementById('libx');if(!h||!x)return {missing:true};
+const LIBHEAD=([W,H])=>String.raw`(()=>{const H=${H},W=${W},h=document.querySelector('.lhead'),x=document.getElementById('libx');if(!h||!x)return {missing:true};
  const r=h.getBoundingClientRect(),c=x.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2;
  const top=cx>=0&&cy>=0&&cx<=W&&cy<=H?document.elementFromPoint(cx,cy):null;
  return {y:Math.round(r.top),bottom:Math.round(r.bottom),inside:r.top>=-0.5&&r.bottom<=H+0.5&&r.left>=-0.5&&r.right<=W+0.5,closeHit:!!top&&(top===x||x.contains(top))};})()`;
+// P1: required inventory with visual occlusion (MINOR-B) and clipped text.
+const REQUIRED=(inv,[W,H])=>String.raw`(()=>{const W=${W},H=${H},INV=${JSON.stringify(inv)};${COMMON}
+ const force=document.createElement('style');force.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(force);
+ try{
+ const effOp=e=>{let o=1;for(let a=e;a&&a.nodeType===1;a=a.parentElement)o*=+getComputedStyle(a).opacity;return o;};
+ const paints=(e,pseudo)=>{const s=getComputedStyle(e,pseudo||null);
+  if(pseudo&&(s.content==='none'||s.content==='normal'))return false;if(s.display==='none'||s.visibility==='hidden'||+s.opacity<=0.05)return false;
+  const c=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number),a=c.length===4?c[3]:c.length===3?1:0;
+  if(a>0.05||s.backgroundImage!=='none')return true;
+  if(!pseudo&&/^(img|video|canvas|svg|iframe|object|embed)$/i.test(e.tagName))return true;
+  if(!pseudo&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return true;
+  if(pseudo&&s.content&&!/^["']{2}$/.test(s.content)&&s.content!=='""')return true;return false;};
+ const cover=t=>{const r=t.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>W||y>H)return null;
+  for(const e of document.elementsFromPoint(x,y)){if(e===t||t.contains(e))return null;
+   if(e.contains(t)){if(effOp(e)>0.05&&(paints(e,'::before')||paints(e,'::after')))return name(e)+'::pseudo';continue;}
+   if(effOp(e)>0.05&&(paints(e)||paints(e,'::before')||paints(e,'::after')))return name(e);}
+  return null;};
+ const items=[];
+ for(const sel0 of INV){const first=/:first$/.test(sel0),sel=sel0.replace(/:first$/,'');const els=[...document.querySelectorAll(sel)].slice(0,first?1:undefined);
+  if(!els.length){items.push({c:sel,present:false,ok:false});continue;}
+  els.forEach((e,i)=>{const r=e.getBoundingClientRect(),v=vis(e),inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5,cv=v&&inside?cover(e):null;
+   items.push({c:els.length>1||first||/ \./.test(sel)?sel+'['+i+']':sel,present:true,visible:v,inside,cover:cv,ok:v&&inside&&!cv});});}
+ // clipped text
+ const clipped=[];
+ const scrollable=e=>{for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(/auto|scroll/.test(s.overflowX+s.overflowY)&&(a.scrollHeight>a.clientHeight+1||a.scrollWidth>a.clientWidth+1))return true;}return false;};
+ for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;
+  const own=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(!own.length)continue;
+  const r=e.getBoundingClientRect();if(r.bottom<=0||r.top>=H||r.right<=0||r.left>=W)continue;if(scrollable(e))continue;
+  const s=getComputedStyle(e);let why=null;
+  if(s.textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1)why='ellipsis';
+  else if((s.overflowX!=='visible'&&e.scrollWidth>e.clientWidth+1)||(s.overflowY!=='visible'&&e.scrollHeight>e.clientHeight+1))why='box';
+  else{const rg=document.createRange();rg.selectNodeContents(own[0]);const tr=rg.getBoundingClientRect();
+   for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){const q=getComputedStyle(a);if(q.overflowX==='visible'&&q.overflowY==='visible')continue;
+    const b=a.getBoundingClientRect();if(tr.left<b.left-1||tr.right>b.right+1||tr.top<b.top-1||tr.bottom>b.bottom+1){why='ancestor '+name(a);}break;}}
+  if(why)clipped.push(name(e)+' «'+own.map(n=>n.textContent.trim()).join(' ').slice(0,24)+'» '+why);}
+ return {items,clip:{count:clipped.length,list:clipped.slice(0,40)}};
+ }finally{force.remove();}})()`;
 
 // ---------- one full run → rows of measurements ----------
-async function measureAll(root,bound){
+async function measureAll(root,bound,runDir){
  const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);
   if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return;}
   const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.json':'application/json','.svg':'image/svg+xml'};
   res.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/index.html`;
- const ud=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-chrome-'));
+ const ud=fs.mkdtempSync(path.join(runDir,'ui-matrix-chrome-'));
  const B=await launch(ud);
  let killer;const bounded=new Promise((_,rej)=>{killer=setTimeout(()=>rej(new NotRun('browser run exceeded '+bound+' ms')),bound);});
  const stop=()=>{try{B.kill();}catch{}try{server.close();}catch{}try{fs.rmSync(ud,{recursive:true,force:true});}catch{}};
  process.once('exit',stop);
+ const alive=async why=>{try{await B.send('Browser.getVersion',{},undefined,5000);}catch(e){throw new NotRun('the browser stopped answering ('+why+')');}};
  try{
   if(B.error)throw new NotRun(B.error);
   const work=(async()=>{
-   const ver=(await B.send('Browser.getVersion',{},undefined,15000)).product;
+   let ver;try{ver=(await B.send('Browser.getVersion',{},undefined,15000)).product;}catch(e){throw e instanceof NotRun?e:new NotRun('the browser did not answer Browser.getVersion within 15000 ms');}
    const rows={},tool=[];
-   for(const lang of LANGS)for(const [w,h] of VIEWPORTS){const key=`${lang} ${w}x${h}`;
-    try{
-     const {targetId}=await B.send('Target.createTarget',{url:'about:blank'});const {sessionId:s}=await B.send('Target.attachToTarget',{targetId,flatten:true});
+   for(const lang of LANGS)for(const [w,h] of VIEWPORTS){const key=`${lang} ${w}x${h}`;let targetId=null,ctxId=null,timer;
+    const close=async()=>{if(targetId)await B.send('Target.closeTarget',{targetId},undefined,5000).catch(()=>{});if(ctxId)await B.send('Target.disposeBrowserContext',{browserContextId:ctxId},undefined,5000).catch(()=>{});targetId=ctxId=null;};
+    const scen=(async()=>{
+     // each scenario in its own browser context: its own renderer and storage, so a hung or crashed page cannot
+     // take later scenarios with it (NIT-2)
+     ({browserContextId:ctxId}=await B.send('Target.createBrowserContext',{disposeOnDetach:false}));
+     ({targetId}=await B.send('Target.createTarget',{url:'about:blank',browserContextId:ctxId}));const {sessionId:s}=await B.send('Target.attachToTarget',{targetId,flatten:true});
      await B.send('Page.enable',{},s);await B.send('Runtime.enable',{},s);
      await B.send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:2,mobile:true},s);
      await B.send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',acceptLanguage:lang==='en'?'en-US,en':'ru-RU,ru'},s);
-     await B.send('Emulation.setLocaleOverride',{locale:lang==='en'?'en-US':'ru-RU'},s).catch(()=>{});
-     // harness-only determinism: the same seeded Math.random in every document of this scenario
+     await B.send('Emulation.setLocaleOverride',{locale:lang==='en'?'en-US':'ru-RU'},s).catch(e=>{if(!(e instanceof Error)||e instanceof NotRun||e instanceof CdpTimeout)throw e;});
      await B.send('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{let x=${seedOf(lang,w,h)};Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);})();`},s);
-     const ev=async e=>{const r=await B.send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},s);if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').split('\n')[0]);return r.result.value;};
-     const loaded=async()=>{for(let i=0;i<150&&!(await ev("!!document.getElementById('splashPlay')").catch(()=>false));i++)await sleep(100);await ev(READY);};
+     const ev=async e=>{const r=await B.send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},s,15000);if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').split('\n')[0]);return r.result.value;};
+     // a timeout or a dead browser is never swallowed here (NIT-2); only "not there yet" is retried
+     const loaded=async()=>{for(let i=0;i<150;i++){let ok=false;try{ok=await ev("!!document.getElementById('splashPlay')");}catch(e){if(e instanceof NotRun||e instanceof CdpTimeout)throw e;}if(ok)break;await sleep(100);}await ev(READY);};
      await B.send('Page.navigate',{url:base},s);await loaded();
      await ev(`(()=>{try{localStorage.setItem('gifted-lang',${JSON.stringify(lang)})}catch{}})()`);await B.send('Page.reload',{},s);await sleep(200);await loaded();
      const langNow=await ev('typeof LANG==="string"?LANG:null');if(langNow!==lang)throw Error('language '+langNow+' instead of '+lang);
-     const sp=await ev(MEASURE([w,h]));
-     await ev("library('loc','pick')");await ev(READY);const lib=await ev(LIBHEAD([w,h])),lm=await ev(MEASURE([w,h]));
-     await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render()");await ev(READY);const m=await ev(MEASURE([w,h]));
-     rows[`${key} M-OVERFLOW splash`]={ok:sp.overflow.ok,m:{...sp.overflow,innerWidth:sp.innerWidth}};
-     rows[`${key} M-LIBHEAD library`]={ok:!lib.missing&&lib.inside&&lib.closeHit,m:lib};
-     rows[`${key} M-OVERFLOW library`]={ok:lm.overflow.ok,m:{...lm.overflow,innerWidth:lm.innerWidth}};
-     rows[`${key} M-OVERFLOW match`]={ok:m.overflow.ok,m:{...m.overflow,innerWidth:m.innerWidth}};
-     rows[`${key} M-NOSCROLL match`]={ok:m.scrollY===0,m:{scrollY:m.scrollY}};
-     rows[`${key} M-HIT match`]={ok:m.hit.length>0&&m.hit.every(c=>c.ok),m:{controls:m.hit}};
-     rows[`${key} M-TEXT match`]={ok:m.text.count===0,m:m.text};
-     await B.send('Target.closeTarget',{targetId});
-    }catch(e){if(e instanceof NotRun)throw e;tool.push(key+': '+e.message);}
+     const sp=await ev(MEASURE([w,h])),sr=await ev(REQUIRED(INVENTORY.splash,[w,h]));
+     await ev("library('loc','pick')");await ev(READY);const lib=await ev(LIBHEAD([w,h])),lm=await ev(MEASURE([w,h])),lr=await ev(REQUIRED(INVENTORY.library,[w,h]));
+     await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render()");await ev(READY);const m=await ev(MEASURE([w,h])),mr=await ev(REQUIRED(INVENTORY.match,[w,h]));
+     const out={};
+     out[`${key} M-OVERFLOW splash`]={ok:sp.overflow.ok,m:{...sp.overflow,innerWidth:sp.innerWidth}};
+     out[`${key} M-LIBHEAD library`]={ok:!lib.missing&&lib.inside&&lib.closeHit,m:lib};
+     out[`${key} M-OVERFLOW library`]={ok:lm.overflow.ok,m:{...lm.overflow,innerWidth:lm.innerWidth}};
+     out[`${key} M-OVERFLOW match`]={ok:m.overflow.ok,m:{...m.overflow,innerWidth:m.innerWidth}};
+     out[`${key} M-NOSCROLL match`]={ok:m.scrollY===0,m:{scrollY:m.scrollY}};
+     out[`${key} M-HIT match`]={ok:m.hit.length>0&&m.hit.every(c=>c.ok),m:{controls:m.hit}};
+     out[`${key} M-TEXT match`]={ok:m.text.count===0,m:m.text};
+     for(const [scr,r] of [['splash',sr],['library',lr],['match',mr]]){
+      out[`${key} M-REQUIRED ${scr}`]={ok:r.items.every(x=>x.ok),m:{items:r.items}};
+      out[`${key} M-CLIP ${scr}`]={ok:r.clip.count===0,m:r.clip};}
+     await close();return out;})();
+    scen.catch(()=>{});
+    try{Object.assign(rows,await Promise.race([scen,new Promise((_,rej)=>{timer=setTimeout(()=>rej(new CdpTimeout(`the page did not finish within ${PAGE_TIMEOUT} ms`)),PAGE_TIMEOUT);})]));}
+    catch(e){
+     if(e instanceof NotRun)throw e;
+     if(e instanceof CdpTimeout){await alive(e.message);           // browser dead → NOT RUN; browser fine → the page failed
+      await close();
+      tool.push(key+': '+e.message+' (page closed, run continues)');}
+     else{tool.push(key+': '+e.message);await close();}}
+    finally{clearTimeout(timer);}
    }
    return {ver,rows,tool};})();
   work.catch(()=>{});
@@ -172,20 +247,50 @@ async function measureAll(root,bound){
 }
 
 // ---------- classification against UI_HIST ----------
+function loadReplacements(){
+ if(!fs.existsSync(REPL))return {list:[],errors:['missing '+path.relative(REPO,REPL)]};
+ let j;try{j=JSON.parse(fs.readFileSync(REPL,'utf8'));}catch{return {list:[],errors:['ui-replacements.json is not JSON']};}
+ const e=[];if(!j||j.kind!=='gifted-ui-replacements'||!Array.isArray(j.replacements))e.push('ui-replacements.json: kind/replacements');
+ for(const [i,r] of ((j&&j.replacements)||[]).entries()){const at=`replacement ${i}`;
+  if(!r||typeof r.from!=='string'||typeof r.to!=='string'||!r.from||!r.to)e.push(at+': from/to');
+  if(!/^UI-0[1-8]$/.test(r&&r.issue53Item||''))e.push(at+': issue53Item must be UI-01…UI-08');
+  if(!/^https:\/\/github\.com\/fpserg\/gifted-the-game\/(issues|pull)\/\d+#issuecomment-\d+$/.test(r&&r.decision||''))e.push(at+': decision must link the DESIGN APPROVED/READY comment');
+  if(!/^#\d+$/.test(r&&r.pr||''))e.push(at+': pr');
+  if(!/^(DESIGN APPROVED|READY)$/.test(r&&r.status||''))e.push(at+': status must be DESIGN APPROVED or READY');}
+ return {list:e.length?[]:(j.replacements||[]),errors:e};
+}
+const base=c=>c.replace(/\[\d+\]$/,'');
+// A replacement lets `from` be absent when its `to` is present and passes in the same scenario (looked up in the
+// scenario's M-REQUIRED rows): `from` is then left out of both the current and the UI_HIST measurement of the row.
+const scenarioOf=k=>k.split(' ').slice(0,2).join(' ');
+function applyReplacements(rows,k,m,L){const id=k.split(' ')[2];if(!L.length||(id!=='M-HIT'&&id!=='M-REQUIRED'))return m;
+ const sc=scenarioOf(k),req=Object.entries(rows).filter(([q])=>q.startsWith(sc+' M-REQUIRED ')).flatMap(([,r])=>r.m.items);
+ const drop=L.filter(r=>req.some(x=>base(x.c)===r.to&&x.ok)).map(r=>r.from);if(!drop.length)return m;
+ return id==='M-HIT'?{...m,controls:m.controls.filter(c=>!drop.includes(base(c.c)))}:{...m,items:m.items.filter(x=>!drop.includes(base(x.c)))};}
+const rowOk=(id,m,ok)=>id==='M-HIT'?m.controls.length>0&&m.controls.every(c=>c.ok):id==='M-REQUIRED'?m.items.every(x=>x.ok):ok;
+const missingFrom=(old,cur)=>{const now=new Set(cur.map(x=>x.c));return old.filter(o=>!now.has(o.c)).map(o=>o.c);};
 const worseBy={
  'M-OVERFLOW':(a,b)=>a.widen>b.widen||a.past>b.past||a.worst>b.worst+1,
  'M-NOSCROLL':(a,b)=>a.scrollY>b.scrollY+1,
  'M-LIBHEAD':(a,b)=>!!a.missing||(b.closeHit&&!a.closeHit)||(b.inside&&!a.inside)||a.y<b.y-1,
  'M-TEXT':(a,b)=>a.count>b.count||(a.min!==null&&(b.min===null||a.min<b.min))||a.deficit>b.deficit+0.05,
- 'M-HIT':(a,b)=>{const old=new Map(b.controls.map(c=>[c.c,c]));
+ 'M-HIT':(a,b)=>{if(missingFrom(b.controls,a.controls).length)return true;   // MINOR-A: a control of UI_HIST is gone
+  const old=new Map(b.controls.map(c=>[c.c,c]));
   return a.controls.some(c=>{const o=old.get(c.c);if(!o||o.ok)return !c.ok;return Math.min(c.w,c.h)<Math.min(o.w,o.h)-0.5||(o.inside&&!c.inside)||(o.hit&&!c.hit);});},
+ 'M-REQUIRED':(a,b)=>{const cur=new Map(a.items.map(x=>[x.c,x]));
+  return b.items.some(o=>{const x=cur.get(o.c);if(!x||!x.present)return o.present;if(o.ok)return !x.ok;return (o.visible&&!x.visible)||(o.inside&&!x.inside)||(!o.cover&&!!x.cover);})||
+   a.items.some(x=>!x.ok&&!b.items.some(o=>o.c===x.c));},
+ 'M-CLIP':(a,b)=>a.count>b.count||a.list.some(x=>!b.list.includes(x)),
 };
-function classify(rows,hist){
+function classify(rows,hist,L){
  const out=[];
- for(const [k,h] of Object.entries(hist.rows)){const r=rows[k],id=k.split(' ')[2];
-  if(!r){out.push({k,status:'MISSING'});continue;}
-  const st=r.ok?(h.ok?'PASS':'IMPROVED'):h.ok?'NEW':worseBy[id](r.m,h.m)?'WORSE':'HISTORICAL';
-  out.push({k,status:st,same:JSON.stringify(r.m)===JSON.stringify(h.m),m:r.m,h:h.m});}
+ for(const [k,h0] of Object.entries(hist.rows)){const r0=rows[k],id=k.split(' ')[2];
+  if(!r0){out.push({k,status:'MISSING'});continue;}
+  const rm=applyReplacements(rows,k,r0.m,L),hm=applyReplacements(rows,k,h0.m,L),r={ok:rowOk(id,rm,r0.ok),m:rm},h={ok:rowOk(id,hm,h0.ok),m:hm};
+  // MINOR-A: in M-HIT a control of UI_HIST that is missing now is WORSE even when the remaining controls all pass
+  const gone=id==='M-HIT'?missingFrom(h.m.controls,r.m.controls):[];
+  const st=gone.length?'WORSE':r.ok?(h.ok?'PASS':'IMPROVED'):h.ok?'NEW':worseBy[id](r.m,h.m)?'WORSE':'HISTORICAL';
+  out.push({k,status:st,same:JSON.stringify(r0.m)===JSON.stringify(h0.m),m:r0.m,h:h0.m,...(gone.length?{gone}:{}),...(rm!==r0.m?{replaced:true}:{})});}
  for(const k of Object.keys(rows))if(!hist.rows[k])out.push({k,status:'UNEXPECTED',m:rows[k].m});
  return out;
 }
@@ -195,12 +300,22 @@ const brief=(id,m)=>{if(!m)return '';switch(id){
  case 'M-LIBHEAD':return m.missing?'header missing':`header y=${m.y}..${m.bottom}, close hit ${m.closeHit}`;
  case 'M-HIT':{const bad=m.controls.filter(c=>!c.ok);return bad.length?`${bad.length}/${m.controls.length}: `+bad.slice(0,3).map(c=>`${c.c} ${c.w}×${c.h}${c.inside?'':' off-screen'}${c.hit?'':' not hit'}`).join('; '):`${m.controls.length} controls ok`;}
  case 'M-TEXT':return m.count?`${m.count} nodes < 13 px, min ${m.min}px, deficit ${m.deficit} (${m.hist})`:'no text < 13 px';
+ case 'M-REQUIRED':{const bad=m.items.filter(x=>!x.ok);return bad.length?`${bad.length}/${m.items.length}: `+bad.slice(0,3).map(x=>x.c+(!x.present?' missing':!x.visible?' hidden':!x.inside?' off-screen':' covered by '+x.cover)).join('; '):`${m.items.length} items present, visible, on screen, not covered`;}
+ case 'M-CLIP':return m.count?`${m.count} clipped: ${m.list.slice(0,2).join('; ')}`:'no clipped text';
  default:return '';}};
 function oracleRun(root,out,timeout){
  const r=spawnSync(process.execPath,[ORACLE,`--root=${root}`,`--out=${out}`],{encoding:'utf8',timeout,env:{...process.env,HTTPS_PROXY:'',HTTP_PROXY:'',https_proxy:'',http_proxy:''}});
  const line=(r.stdout||'').trim().split('\n').pop()||'';const mm=/(\d+)\/(\d+) cases agree; mismatches: (.*)$/.exec(line);
  return mm?{agree:+mm[1],total:+mm[2],mismatches:mm[3]==='none'?[]:mm[3].split(', ')}:{error:(r.error?r.error.message:'exit '+r.status)+' '+((r.stderr||'').trim().split('\n').pop()||'').slice(0,160)};}
 const filesOf=root=>Object.fromEntries(['index.html','styles.css','game.js','tutorial.js','locales/en.js'].map(f=>[f,fs.existsSync(path.join(root,f))?sha(fs.readFileSync(path.join(root,f))):null]));
+function loadHist(){
+ const e=[];const rd=(f,pin)=>{if(!fs.existsSync(f)){e.push('no UI_HIST measurements at '+path.relative(REPO,f));return null;}const t=fs.readFileSync(f);
+  if(sha(t)!==pin){e.push(`${path.relative(REPO,f)} SHA-256 ${sha(t)} is not the pinned ${pin}`);return null;}const j=JSON.parse(t);if(j.uiHist!==UI_HIST)e.push(path.relative(REPO,f)+': measurements of another commit');return j;};
+ const p0=rd(HIST,HIST_SHA),p1=rd(HIST_P1,HIST_P1_SHA);
+ if(p0&&p1){for(const [k,v] of Object.entries(p0.rows))if(JSON.stringify(p1.rows[k])!==JSON.stringify(v))e.push('P1 record differs from the P0 record in '+k);
+  if(JSON.stringify(p0.files)!==JSON.stringify(p1.files))e.push('P1 record made on other files than the P0 record');}
+ return {hist:p1,p0,errors:e};
+}
 
 // ---------- controls ----------
 // A UI copy of ROOT: index.html, styles.css, game.js, tutorial.js, manifest.json, locales are copied (mutable);
@@ -210,76 +325,106 @@ function uiCopy(css,mut){const d=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix
   if(['index.html','styles.css','game.js','tutorial.js','manifest.json'].includes(e))fs.copyFileSync(s,t);else if(e==='locales')fs.cpSync(s,t,{recursive:true});else fs.symlinkSync(s,t);}
  if(css)fs.appendFileSync(path.join(d,'styles.css'),'\n/* control */\n'+css+'\n');if(mut)mut(d);return d;}
 const once=(f,a,b)=>{const s=fs.readFileSync(f,'utf8'),n=s.split(a).length-1;if(n!==1)throw Error(`anchor found ${n} times`);fs.writeFileSync(f,s.replace(a,b));};
-const self=(args,env={},timeout=400000)=>spawnSync(process.execPath,[__filename,...args],{encoding:'utf8',maxBuffer:1<<26,timeout,env:{...process.env,...env}});
+const self=(args,env={},timeout=500000)=>spawnSync(process.execPath,[__filename,...args],{encoding:'utf8',maxBuffer:1<<26,timeout,env:{...process.env,...env}});
 const report=o=>{try{return JSON.parse(fs.readFileSync(path.join(o,'ui-matrix.json'),'utf8'));}catch{return null;}};
 const hc=(j,id,...st)=>st.reduce((a,s)=>a+((j.byCheck[id]||{})[s]||0),0);
+const quiet=j=>!j.counts.NEW&&!j.counts.WORSE&&!j.incomplete;
+// a copy of the tool layout (script, records, replacements, oracle) for controls that change those files
+function toolCopy(mut){const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
+ for(const [f,src] of [['scripts/check-ui-matrix-browser.cjs',__filename],['docs/ui-2.0/ui-matrix-hist.json',HIST],['docs/ui-2.0/ui-matrix-hist-p1.json',HIST_P1],['docs/ui-2.0/ui-replacements.json',REPL],['tools/ui-2.0/label-pixel-oracle.cjs',ORACLE]]){
+  fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.copyFileSync(src,path.join(t,f));}
+ if(mut)mut(t);return t;}
+const DECISION={from:'#menuBtn',to:'#libBtn',issue53Item:'UI-08',status:'DESIGN APPROVED',decision:'https://github.com/fpserg/gifted-the-game/issues/53#issuecomment-7351466849',pr:'#999'};
 function controls(){
  const C=[
-  ['P0 unchanged UI','',null,0,j=>!j.counts.NEW&&!j.counts.WORSE&&j.identical===j.total,'measurements identical to UI_HIST'],
-  ['P1 library header fixed in landscape','@media(max-height:520px){#ov{align-items:flex-start!important}}',null,0,j=>hc(j,'M-LIBHEAD','IMPROVED')===4&&!j.counts.NEW&&!j.counts.WORSE,'M-LIBHEAD IMPROVED ×4'],
+  ['P0 unchanged UI','',null,0,j=>quiet(j)&&j.identical===j.total,'measurements identical to UI_HIST'],
+  ['P1 library header fixed in landscape','@media(max-height:520px){#ov{align-items:flex-start!important}}',null,0,j=>quiet(j)&&hc(j,'M-LIBHEAD','IMPROVED')===4,'M-LIBHEAD IMPROVED ×4'],
   ['P2 menu button 44 px in landscape (no layout shift)','@media(orientation:landscape){#menuBtn{min-width:44px!important;min-height:44px!important}}',null,0,
-   j=>!j.counts.NEW&&!j.counts.WORSE&&j.classified.filter(c=>c.k.includes('M-HIT')&&c.status==='HISTORICAL'&&!c.same).length===4,'M-HIT: 4 landscape rows a smaller historical defect, nothing worse'],
+   j=>quiet(j)&&j.classified.filter(c=>c.k.includes('M-HIT')&&c.status==='HISTORICAL'&&!c.same).length===4,'M-HIT: 4 landscape rows a smaller historical defect'],
   ['P3 hand card names 9 → 11 px','#hand .hc .nm{font-size:11px!important}',null,0,
-   j=>!j.counts.NEW&&!j.counts.WORSE&&j.classified.filter(c=>c.k.includes('M-TEXT')&&c.m&&c.h&&c.m.deficit<c.h.deficit).length>=12,'M-TEXT: smaller deficit, nothing worse'],
+   j=>quiet(j)&&j.classified.filter(c=>c.k.includes('M-TEXT')&&c.m&&c.h&&c.m.deficit<c.h.deficit).length>=12,'M-TEXT: smaller deficit'],
+  ['P4 transparent full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:transparent}',null,0,j=>quiet(j)&&j.identical===j.total,'nothing covered (MINOR-B positive)'],
+  ['P5 replaced control with an approved decision (#menuBtn → #libBtn)','#menuBtn{display:none!important}',null,0,j=>quiet(j),'no WORSE: replacement traced (MINOR-A positive)',{repl:[DECISION]}],
   ['N1 body min-width 520 px','body{min-width:520px!important}',null,1,j=>hc(j,'M-OVERFLOW','NEW')>=28,'M-OVERFLOW NEW'],
-  ['N1b board min-width 640 px','#board{min-width:640px!important}',null,1,j=>hc(j,'M-OVERFLOW','NEW')===10&&j.classified.filter(c=>c.k.includes('M-OVERFLOW match')&&c.status==='NEW').length===10,'M-OVERFLOW NEW in the 10 portrait matches'],
-  ['N1c end button pushed past the right edge','#end{position:relative!important;left:100vw!important}',null,1,j=>hc(j,'M-HIT','WORSE')>=12&&hc(j,'M-OVERFLOW','NEW')>=14,'M-HIT WORSE (off-screen), M-OVERFLOW NEW'],
+  ['N1b board min-width 640 px','#board{min-width:640px!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-OVERFLOW match')&&c.status==='NEW').length===10,'M-OVERFLOW NEW in the 10 portrait matches'],
+  ['N1c end button pushed past the right edge','#end{position:relative!important;left:100vw!important}',null,1,j=>hc(j,'M-HIT','WORSE')>=12&&hc(j,'M-OVERFLOW','NEW')>=14,'M-HIT WORSE, M-OVERFLOW NEW'],
   ['N1d end button covered by another layer','#bottom::after{content:"";position:fixed;inset:0;z-index:2147483647}',null,1,j=>hc(j,'M-HIT','WORSE','NEW')===14,'M-HIT WORSE (not hit)'],
-  ['N2 hand card text 12 → 6 px','#hand .hc .nm,#hand .hc *{font-size:6px!important}',null,1,j=>hc(j,'M-TEXT','WORSE')>=12&&!hc(j,'M-TEXT','PASS','IMPROVED'),'M-TEXT WORSE (min 6 px, deficit up)'],
-  ['N4 end/menu 44 px in portrait push the hand down','#end,#menuBtn{min-width:44px!important;min-height:44px!important}',null,1,j=>hc(j,'M-NOSCROLL','WORSE','NEW')>=4,'M-NOSCROLL WORSE/NEW (a fix that regresses layout)'],
+  ['N2 hand card text 12 → 6 px','#hand .hc .nm,#hand .hc *{font-size:6px!important}',null,1,j=>hc(j,'M-TEXT','WORSE')>=12&&!hc(j,'M-TEXT','PASS','IMPROVED'),'M-TEXT WORSE'],
+  ['N4 end/menu 44 px in portrait push the hand down','#end,#menuBtn{min-width:44px!important;min-height:44px!important}',null,1,j=>hc(j,'M-NOSCROLL','WORSE','NEW')>=4,'M-NOSCROLL WORSE/NEW'],
+  ['N5 menu button hidden (visibility:hidden)','#menuBtn{visibility:hidden!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&c.status==='WORSE'&&(c.gone||[]).includes('#menuBtn')).length===14&&hc(j,'M-REQUIRED','WORSE','NEW')>=14,'M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A)'],
+  ['N5b end button removed (display:none)','#end{display:none!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (control gone) ×14'],
+  ['N5c library close button hidden','#libx{visibility:hidden!important}',null,1,j=>hc(j,'M-REQUIRED','WORSE','NEW')>=14,'M-REQUIRED library WORSE/NEW'],
+  ['N5d replacement without an approved decision','#menuBtn{display:none!important}',null,1,j=>j.incomplete>0&&/ui-replacements/.test(JSON.stringify(j.tool)),'malformed replacement → FAIL',{repl:[{...DECISION,decision:'trust me'}]}],
+  ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')===38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered on every screen with a measurable item (MINOR-B)'],
+  ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
+  ['N7 card names clipped by ellipsis','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:20px!important;display:block!important}',null,1,j=>hc(j,'M-CLIP','NEW','WORSE')>=10,'M-CLIP NEW/WORSE'],
   ['N3 one viewport throws (incomplete)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===320)throw Error('control: startMatch at 320');return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.incomplete>0,'INCOMPLETE'],
+  ['N11 page hangs at one viewport (NIT-2)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===360){for(;;){}}return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.tool.length===2&&j.counts.MISSING===26&&j.tool.every(t=>/360x740: .*(did not finish|no answer)/.test(t))&&j.counts.PASS+j.counts.HISTORICAL===156,'INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured',{args:['--page-timeout=20000']}],
  ];
  let fail=0;const rows=[];
- for(const [name,css,mut,exp,test,what] of C){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
-  const t=Date.now(),r=self([`--root=${d}`,`--out=${o}`,'--no-oracle']),j=report(o);
-  const ok=r.status===exp&&!!j&&test(j);if(!ok)fail++;
+ for(const [name,css,mut,exp,test,what,opt={}] of C){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
+  const tool=opt.repl?toolCopy(t=>fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-replacements.json'),JSON.stringify({kind:'gifted-ui-replacements',replacements:opt.repl},null,1))):null;
+  const t=Date.now(),r=tool?spawnSync(process.execPath,[path.join(tool,'scripts/check-ui-matrix-browser.cjs'),`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],{encoding:'utf8',maxBuffer:1<<26,timeout:500000})
+   :self([`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])]),j=report(o);
+  let ok=false;try{ok=r.status===exp&&!!j&&!!test(j);}catch{}if(!ok)fail++;
   rows.push(`| ${name} | exit ${exp}, ${what} | ${r.status} | ${j?Object.entries(j.counts).filter(([,v])=>v).map(([k,v])=>k+' '+v).join(', ')+(j.incomplete?', INCOMPLETE '+j.incomplete:''):((r.stdout||'')+(r.stderr||'')).trim().split('\n').pop().slice(0,100)} | ${Math.round((Date.now()-t)/1000)} s | ${ok?'PASS':'FAIL'} |`);
   process.stderr.write(rows[rows.length-1]+'\n');
-  fs.rmSync(d,{recursive:true,force:true});fs.rmSync(o,{recursive:true,force:true});}
- // tool integrity: a copy of the tool with a tampered UI_HIST record or oracle stops before any browser; --record
- // never writes over an existing file
- {const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
-  const lay=(hist,orc)=>{for(const [f,src] of [['scripts/check-ui-matrix-browser.cjs',__filename],['docs/ui-2.0/ui-matrix-hist.json',HIST],['tools/ui-2.0/label-pixel-oracle.cjs',ORACLE]]){fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.copyFileSync(src,path.join(t,f));}
-   if(hist)fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-matrix-hist.json'),hist(fs.readFileSync(HIST,'utf8')));if(orc)fs.appendFileSync(path.join(t,'tools/ui-2.0/label-pixel-oracle.cjs'),'\n');};
-  const run=a=>{const q=Date.now(),r=spawnSync(process.execPath,[path.join(t,'scripts/check-ui-matrix-browser.cjs'),`--root=${ROOT}`,...a],{encoding:'utf8',timeout:60000});return {r,ms:Date.now()-q,last:((r.stdout||'')+(r.stderr||'')).trim().split('\n').pop()};};
-  for(const [name,h,o,a,exp,re] of [
-   ['T1 UI_HIST record edited (one measurement)',x=>x.replace('"scrollY": 77','"scrollY": 177'),false,[],1,/ui-matrix-hist\.json SHA-256/],
-   ['T2 oracle changed by one byte',null,true,[],1,/label-pixel-oracle\.cjs SHA-256/],
-   ['T3 --record over an existing file',null,false,[`--record=${path.join(t,'docs/ui-2.0/ui-matrix-hist.json')}`],2,/refusing to write over an existing file/]]){
-   lay(h,o);const {r,ms,last}=run(a);const ok=r.status===exp&&re.test(last)&&ms<5000;if(!ok)fail++;
-   rows.push(`| ${name} | exit ${exp} before any browser | ${r.status} | ${last.slice(0,70)} | ${ms} ms | ${ok?'PASS':'FAIL'} |`);}
-  fs.rmSync(t,{recursive:true,force:true});}
+  fs.rmSync(d,{recursive:true,force:true});fs.rmSync(o,{recursive:true,force:true});if(tool)fs.rmSync(tool,{recursive:true,force:true});}
+ // tool integrity: tampered records/oracle stop before any browser; --record never writes over an existing file
+ {const run=(t,a)=>{const q=Date.now(),r=spawnSync(process.execPath,[path.join(t,'scripts/check-ui-matrix-browser.cjs'),`--root=${ROOT}`,...a],{encoding:'utf8',timeout:60000});return {r,ms:Date.now()-q,last:((r.stdout||'')+(r.stderr||'')).trim().split('\n').pop()};};
+  for(const [name,mut,a,exp,re] of [
+   ['T1 P0 UI_HIST record edited (one measurement)',t=>{const f=path.join(t,'docs/ui-2.0/ui-matrix-hist.json');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('"scrollY": 77','"scrollY": 177'));},[],1,/ui-matrix-hist\.json SHA-256/],
+   ['T1b P1 UI_HIST record edited',t=>{const f=path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('"scrollY": 77','"scrollY": 177'));},[],1,/ui-matrix-hist-p1\.json SHA-256/],
+   ['T2 oracle changed by one byte',t=>fs.appendFileSync(path.join(t,'tools/ui-2.0/label-pixel-oracle.cjs'),'\n'),[],1,/label-pixel-oracle\.cjs SHA-256/],
+   ['T3 --record over an existing file',null,['--record=EXISTING'],2,/refusing to write over an existing file/],
+   ['T4 replacements file not JSON',t=>fs.writeFileSync(path.join(t,'docs/ui-2.0/ui-replacements.json'),'{'),[],1,/ui-replacements\.json is not JSON/]]){
+   const t=toolCopy(mut);const args=a.map(x=>x==='--record=EXISTING'?`--record=${path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json')}`:x);
+   const {r,ms,last}=run(t,args);const ok=r.status===exp&&re.test(last)&&ms<5000;if(!ok)fail++;
+   rows.push(`| ${name} | exit ${exp} before any browser | ${r.status} | ${last.slice(0,70)} | ${ms} ms | ${ok?'PASS':'FAIL'} |`);fs.rmSync(t,{recursive:true,force:true});}}
  {const o1=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r1-')),o2=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r2-'));
   self([`--out=${o1}`,'--no-oracle']);self([`--out=${o2}`,'--no-oracle']);const a=report(o1),b=report(o2);
-  const ok=!!a&&!!b&&JSON.stringify(a.rows)===JSON.stringify(b.rows)&&Object.keys(a.rows).length===98;if(!ok)fail++;
-  rows.push(`| R reproducibility | two runs: identical measurements in all 98 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+Object.keys(a.rows).length+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
+  const n=a?Object.keys(a.rows).length:0,ok=!!a&&!!b&&JSON.stringify(a.rows)===JSON.stringify(b.rows)&&n===182;if(!ok)fail++;
+  rows.push(`| R reproducibility | two runs: identical measurements in all 182 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+n+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
   fs.rmSync(o1,{recursive:true,force:true});fs.rmSync(o2,{recursive:true,force:true});}
  console.log('| Control | Expected | Exit | Classification | Time | Result |\n|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 3/3, reproducibility`);process.exit(fail?1:0);
+ console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 5/5, reproducibility`);process.exit(fail?1:0);
 }
+// NIT-1: every child of a launch control runs with TMPDIR inside this control's own directory, so its browser
+// profile path carries that directory; leftovers are looked for, and killed, ONLY among processes naming it.
 async function launchControls(){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-launch-'));
  const wrap=(n,body)=>{const f=path.join(dir,n);fs.writeFileSync(f,'#!/bin/sh\n'+body+'\n');fs.chmodSync(f,0o755);return f;};
+ const own=()=>spawnSync('pgrep',['-af','--',dir],{encoding:'utf8'}).stdout.trim().split('\n').filter(l=>l&&!/pgrep/.test(l)&&!l.includes(process.pid+' '));
  const C=[
-  ['N7 missing browser binary',path.join(dir,'no-such-chrome'),[],20000],
-  ['N8 wrapper whose target is missing (exit 127)',wrap('chromium-wrapper','exec /usr/lib/chromium/no-such-chromium "$@"'),[],20000],
-  ['N8b wrapper that prints an error and exits 1',wrap('exit1','echo broken >&2; exit 1'),[],20000],
-  ['N9 process without DevTools (never answers)',wrap('silent','exec sleep 600'),[],30000],
-  ['N9b process that closes the DevTools pipe and keeps running',wrap('closer','exec 3>&- 4>&-; exec sleep 600'),[],30000],
-  ['N10 run bound exceeded (working Chrome)',null,['--bound=4000'],20000],
+  ['N7 missing browser binary',path.join(dir,'no-such-chrome'),[],20000,2],
+  ['N8 wrapper whose target is missing (exit 127)',wrap('chromium-wrapper','exec /usr/lib/chromium/no-such-chromium "$@"'),[],20000,2],
+  ['N8b wrapper that prints an error and exits 1',wrap('exit1','echo broken >&2; exit 1'),[],20000,2],
+  ['N9 process without DevTools (never answers)',wrap('silent','while :; do sleep 1; done'),[],30000,2],
+  ['N9b process that closes the DevTools pipe and keeps running',wrap('closer','exec 3>&- 4>&-; while :; do sleep 1; done'),[],30000,2],
+  ['N10 run bound exceeded (working Chrome)',null,['--bound=4000'],20000,2],
+  ['N12 browser frozen mid-run (SIGSTOP)',null,[],60000,2,'stop'],
+  ['N13 renderer processes killed mid-run',null,['--page-timeout=15000'],120000,1,'renderers'],
  ];
  let fail=0;const rows=[];
- for(const [name,bin,extra,limit] of C){const t=Date.now();
-  const r=spawnSync(process.execPath,[__filename,'--no-oracle',`--out=${dir}/out`,...extra],{encoding:'utf8',timeout:limit+15000,env:{...process.env,...(bin?{CHROME_BIN:bin}:{})}});
+ for(const [name,bin,extra,limit,exp,act] of C){const t=Date.now();const tmp=fs.mkdtempSync(path.join(dir,'run-'));
+  const child=spawn(process.execPath,[__filename,'--no-oracle',`--out=${tmp}/out`,...extra],{env:{...process.env,TMPDIR:tmp,...(bin?{CHROME_BIN:bin}:{})},stdio:['ignore','pipe','pipe']});
+  let out='',err='';child.stdout.on('data',d=>out+=d);child.stderr.on('data',d=>err+=d);
+  const ended=new Promise(r=>child.on('exit',c=>r(c)));
+  if(act){const q=Date.now();let browser=null;
+   while(Date.now()-q<20000&&!browser){await sleep(300);const l=own().find(x=>/--remote-debugging-pipe/.test(x)&&!/--type=/.test(x));if(l)browser=+l.split(' ')[0];}
+   await sleep(2500);
+   if(browser&&act==='stop')try{process.kill(browser,'SIGSTOP');}catch{}
+   if(browser&&act==='renderers')for(const l of own().filter(x=>/--type=renderer/.test(x)))try{process.kill(+l.split(' ')[0],'SIGKILL');}catch{}}
+  const code=await Promise.race([ended,sleep(limit+15000).then(()=>{try{child.kill('SIGKILL');}catch{}return 'killed';})]);
   const ms=Date.now()-t;await sleep(500);
-  const left=spawnSync('pgrep',['-af',`${dir}|ui-matrix-chrome-`],{encoding:'utf8'}).stdout.trim().split('\n').filter(l=>l&&!/pgrep/.test(l));
-  const last=((r.stdout||'')+(r.stderr||'')).trim().split('\n').pop()||'';
-  const ok=r.status===2&&/^NOT RUN/.test(last)&&ms<limit&&!left.length&&!/EPIPE|Error: write|\n\s+at /.test(r.stderr||'');if(!ok)fail++;
-  rows.push(`| ${name} | NOT RUN, exit 2, < ${limit/1000} s, no leftovers | ${r.status} | ${ms} ms | ${left.length?left.join('; ').slice(0,80):'none'} | ${last.slice(0,100)} | ${ok?'PASS':'FAIL'} |`);
-  for(const l of left){try{process.kill(+l.split(' ')[0],'SIGKILL');}catch{}}}
+  const left=own();const last=(out+err).trim().split('\n').pop()||'';
+  const verdictOk=exp===2?/^NOT RUN/.test(last):/INCOMPLETE/.test(last);
+  const ok=code===exp&&verdictOk&&ms<limit&&!left.length&&!/EPIPE|Error: write|\n\s+at /.test(err);if(!ok)fail++;
+  rows.push(`| ${name} | ${exp===2?'NOT RUN, exit 2':'FAIL INCOMPLETE, exit 1'}, < ${limit/1000} s, no own leftovers | ${code} | ${ms} ms | ${left.length?left.join('; ').slice(0,80):'none'} | ${last.slice(0,100)} | ${ok?'PASS':'FAIL'} |`);
+  for(const l of left){const pid=+l.split(' ')[0];try{process.kill(pid,'SIGCONT');process.kill(pid,'SIGKILL');}catch{}}}
  fs.rmSync(dir,{recursive:true,force:true});
- console.log('| Control | Expected | Exit | Time | Leftover processes | Last line | Result |\n|---|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} launch control(s) not as expected`:`PASS: launch controls ${C.length}/${C.length} — bounded NOT RUN (exit 2), no leftover processes`);process.exit(fail?1:0);
+ console.log('| Control | Expected | Exit | Time | Own leftover processes | Last line | Result |\n|---|---|---|---|---|---|---|');for(const r of rows)console.log(r);
+ console.log(fail?`FAIL: ${fail} launch control(s) not as expected`:`PASS: launch controls ${C.length}/${C.length} — bounded, own processes only, no leftovers`);process.exit(fail?1:0);
 }
 
 // ---------- main ----------
@@ -288,21 +433,25 @@ async function launchControls(){
  if(oracleSha!==ORACLE_SHA){console.error(`FAIL: ${path.relative(process.cwd(),ORACLE)} SHA-256 ${oracleSha} is not the pinned ${ORACLE_SHA} (${ORACLE_FROM})`);process.exit(1);}
  if(flag('controls'))return controls();
  if(flag('launch-controls'))return launchControls();
- const record=arg('record',null);let hist=null;
- if(!record){
-  if(!fs.existsSync(HIST)){console.error('FAIL: no UI_HIST measurements at '+HIST);process.exit(1);}
-  const t=fs.readFileSync(HIST);if(sha(t)!==HIST_SHA){console.error(`FAIL: ${path.relative(REPO,HIST)} SHA-256 ${sha(t)} is not the pinned ${HIST_SHA}`);process.exit(1);}
-  hist=JSON.parse(t);if(hist.uiHist!==UI_HIST){console.error('FAIL: UI_HIST measurements of another commit');process.exit(1);}
- }else if(fs.existsSync(path.resolve(record))){console.error('refusing to write over an existing file: '+record);process.exit(2);}
+ const record=arg('record',null);let H=null,L=null;
+ if(record&&fs.existsSync(path.resolve(record))){console.error('refusing to write over an existing file: '+record);process.exit(2);}
+ if(!record){H=loadHist();if(H.errors.length){console.error('FAIL: '+H.errors.join('; '));process.exit(1);}
+  L=loadReplacements();if(L.errors.length&&/not JSON|missing/.test(L.errors[0])){console.error('FAIL: '+L.errors.join('; '));process.exit(1);}}
  const OUT=path.resolve(arg('out',fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-'))));fs.mkdirSync(OUT,{recursive:true});
+ const runDir=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-run-'));process.once('exit',()=>{try{fs.rmSync(runDir,{recursive:true,force:true});}catch{}});
  const t0=Date.now();let run;
- try{run=await measureAll(ROOT,BOUND);}
+ try{run=await measureAll(ROOT,BOUND,runDir);}
  catch(e){if(e instanceof NotRun){console.log('NOT RUN: '+e.message);process.exit(2);}console.error('FAIL: '+(e&&e.message||e));process.exit(1);}
  if(record){
   if(run.tool.length){for(const t of run.tool)console.error('  ✗ '+t);console.error('FAIL: incomplete run, nothing recorded');process.exit(1);}
-  const rec={kind:'gifted-ui-matrix-hist',issue:'#89',uiHist:UI_HIST,browser:run.ver,files:filesOf(ROOT),viewports:VIEWPORTS,langs:LANGS,rng:'seeded Math.random per scenario (sha256 of language and viewport), harness only',rows:run.rows};
-  fs.writeFileSync(path.resolve(record),JSON.stringify(rec,null,1)+'\n');console.log(`recorded ${Object.keys(run.rows).length} rows of ${ROOT} (${run.ver}) to ${record}`);process.exit(0);}
- const cls=classify(run.rows,hist);let oracle=null;
+  // the P0 rows of a new record must reproduce the frozen P0 record exactly
+  const p0=JSON.parse(fs.readFileSync(HIST,'utf8'));const diff=Object.keys(p0.rows).filter(k=>JSON.stringify(run.rows[k])!==JSON.stringify(p0.rows[k]));
+  if(sha(fs.readFileSync(HIST))!==HIST_SHA||diff.length){console.error('FAIL: the P0 rows do not reproduce the frozen P0 record: '+diff.slice(0,5).join(', '));process.exit(1);}
+  const rec={kind:'gifted-ui-matrix-hist',issue:'#91',uiHist:UI_HIST,browser:run.ver,files:filesOf(ROOT),viewports:VIEWPORTS,langs:LANGS,inventory:INVENTORY,
+   rng:'seeded Math.random per scenario (sha256 of language and viewport), harness only',p0:{file:'docs/ui-2.0/ui-matrix-hist.json',sha256:HIST_SHA},rows:run.rows};
+  fs.writeFileSync(path.resolve(record),JSON.stringify(rec,null,1)+'\n');console.log(`recorded ${Object.keys(run.rows).length} rows of ${ROOT} (${run.ver}) to ${record}; the ${Object.keys(p0.rows).length} P0 rows equal the P0 record`);process.exit(0);}
+ const cls=classify(run.rows,H.hist,L.list);let oracle=null;
+ if(L.errors.length)run.tool.push('ui-replacements.json: '+L.errors.join('; '));
  if(!flag('no-oracle')){oracle=oracleRun(ROOT,path.join(OUT,'oracle'),Math.max(30000,BOUND-(Date.now()-t0)));
   if(!oracle.error){for(const id of oracle.mismatches)cls.push({k:`ru 390x844 M-CAPTION ${id}`,status:EVIDENCE_MISMATCHES.split(',').includes(id)?'HISTORICAL':'NEW'});
    for(const id of EVIDENCE_MISMATCHES.split(','))if(!oracle.mismatches.includes(id))cls.push({k:`ru 390x844 M-CAPTION ${id}`,status:'IMPROVED'});}}
@@ -310,9 +459,9 @@ async function launchControls(){
  const counts=Object.fromEntries(ST.map(s=>[s,0]));for(const c of cls)counts[c.status]++;
  const byCheck={};for(const c of cls){const id=c.k.split(' ')[2];byCheck[id]=byCheck[id]||Object.fromEntries(ST.map(s=>[s,0]));byCheck[id][c.status]++;}
  const measured=cls.filter(c=>c.h),identical=measured.filter(c=>c.same).length;
- console.log(`${run.ver}; root ${ROOT}; ${Math.round((Date.now()-t0)/1000)} s; RNG seeded per scenario; compared with UI_HIST ${UI_HIST.slice(0,7)} (${path.relative(REPO,HIST)}, SHA-256 verified)`);
+ console.log(`${run.ver}; root ${ROOT}; ${Math.round((Date.now()-t0)/1000)} s; RNG seeded per scenario; compared with UI_HIST ${UI_HIST.slice(0,7)} (P0 + P1 records, SHA-256 verified); replacements: ${L.list.length}`);
  console.log('| Где | Проверка | Экран | Статус | Измерение | UI_HIST |\n|---|---|---|---|---|---|');
- for(const c of cls){const [lang,vp,id,scr]=c.k.split(' ');console.log(`| ${lang} ${vp} | ${id} | ${scr} | ${c.status} | ${id==='M-CAPTION'?'rule ≠ pixels':brief(id,c.m)} | ${c.h?(c.same?'identical':brief(id,c.h)):''} |`);}
+ for(const c of cls){const [lang,vp,id,scr]=c.k.split(' ');console.log(`| ${lang} ${vp} | ${id} | ${scr} | ${c.status}${c.gone?' (gone: '+c.gone.join(', ')+')':''} | ${id==='M-CAPTION'?'rule ≠ pixels':brief(id,c.m)} | ${c.h?(c.same?'identical':brief(id,c.h)):''} |`);}
  console.log('| all | M-SAFEAREA | — | NOT RUN | env(safe-area-inset-*) cannot be emulated in headless Chrome (physical iPhone: PO) | |');
  if(oracle)console.log(oracle.error?`caption pixel oracle: ERROR ${oracle.error}`:`caption pixel oracle (${ORACLE_FROM}, SHA-256 verified): ${oracle.agree}/${oracle.total} agree; mismatch set ${oracle.mismatches.join(',')===EVIDENCE_MISMATCHES?'identical to':'DIFFERENT from'} the evidence of 8c5e0da`);
  const incomplete=run.tool.length+counts.MISSING+counts.UNEXPECTED+(oracle&&oracle.error?1:0);

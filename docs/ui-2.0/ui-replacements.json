@@ -1,0 +1,5 @@
+{
+ "kind": "gifted-ui-replacements",
+ "note": "Legitimate replacements of required UI elements (UI-C level 2, #91 MINOR-A). Each entry: from, to, issue53Item (UI-01..UI-08), status (DESIGN APPROVED or READY), decision (link to that comment), pr. Changed only in the PR of the package that makes the replacement.",
+ "replacements": []
+}
