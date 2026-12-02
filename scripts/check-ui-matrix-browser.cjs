@@ -414,7 +414,9 @@ async function launchControls(){
    while(Date.now()-q<20000&&!browser){await sleep(300);const l=own().find(x=>/--remote-debugging-pipe/.test(x)&&!/--type=/.test(x));if(l)browser=+l.split(' ')[0];}
    await sleep(2500);
    if(browser&&act==='stop')try{process.kill(browser,'SIGSTOP');}catch{}
-   if(browser&&act==='renderers')for(const l of own().filter(x=>/--type=renderer/.test(x)))try{process.kill(+l.split(' ')[0],'SIGKILL');}catch{}}
+   // renderers live per scenario (about 1.5 s each): keep killing this run's renderers for 4 s so that at least one
+   // scenario certainly loses its page mid-measurement (deterministic, not a single lucky moment)
+   if(browser&&act==='renderers')for(let i=0;i<20;i++){for(const l of own().filter(x=>/--type=renderer/.test(x)))try{process.kill(+l.split(' ')[0],'SIGKILL');}catch{}await sleep(200);}}
   const code=await Promise.race([ended,sleep(limit+15000).then(()=>{try{child.kill('SIGKILL');}catch{}return 'killed';})]);
   const ms=Date.now()-t;await sleep(500);
   const left=own();const last=(out+err).trim().split('\n').pop()||'';
