@@ -35,8 +35,9 @@
 //   node scripts/behaviour-semantic.cjs --dual [--root=<dir>]                 dual run on UI_HIST (also checks the bridge)
 //   node scripts/behaviour-semantic.cjs --write=<new file> [--root=<dir>]     write a candidate baseline (never over the approved one)
 //   node scripts/behaviour-semantic.cjs --check=<file> [--only=...] [--root=<dir>]
-// Exit codes as B0: 0 GATE PASS (all seven components identical), 1 DIFFERENT, 2 integrity/usage error,
-// 3 DIAGNOSTIC ONLY (partial run — never a pass of the gate).
+// Exit codes: 0 GATE PASS — ONLY in approved mode (all three APPROVED pins set after the Architect decision) with all
+// seven components identical; 1 DIFFERENT; 2 integrity/usage error; 3 DIAGNOSTIC ONLY — a partial run, or, in
+// CANDIDATE mode (APPROVED empty, as in P0), a full match with a candidate ("CANDIDATE MATCH"), never a gate pass.
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
 const REPO=path.join(__dirname,'..');
@@ -289,12 +290,32 @@ function validate(ref,approved=APPROVED){
 }
 // Two layers, checked before anything is computed: (1) the whole-file SHA-256 pin of the approved B0-S (catches any
 // byte change, including nested detail values that the schema does not cover); (2) schema and internal consistency.
+// Approved mode exists only when ALL three external pins are set in this source (file SHA-256, combined SHA-256 and
+// the commit the approved B0-S was made on). With no pins the tool is in CANDIDATE mode: --check is a diagnostic
+// comparison with a candidate and can never report a gate pass (exit 3). Partly set pins are refused.
+const approvedMode=(a=APPROVED)=>{const n=['fileSha256','combinedSha256','baseCommit'].filter(k=>a[k]).length;return n===3?'approved':n===0?'candidate':'incomplete';};
 function integrity(text,approved=APPROVED){
- if(approved.fileSha256&&sha(text)!==approved.fileSha256)return {errors:['baseline file SHA-256 is not the approved B0-S file']};
+ const mode=approvedMode(approved);
+ if(mode==='incomplete')return {errors:['incomplete approval pins: fileSha256, combinedSha256 and baseCommit must all be set or all be empty']};
+ if(mode==='approved'&&sha(text)!==approved.fileSha256)return {errors:['baseline file SHA-256 is not the approved B0-S file']};
  let ref;try{ref=JSON.parse(text);}catch{return {errors:['not JSON']};}
- return {ref,errors:validate(ref,approved)};
+ return {ref,mode,errors:validate(ref,mode==='approved'?approved:{})};
 }
-module.exports={integrity,ORDER,INSTRUMENT,b0Factory,rulesComponent,tutorialComponent,uiComponent,progressComponent,bridge,computeS,combined,validate,APPROVED,sha};
+// The outcome of --check from the computed components. Exit codes: 0 GATE PASS (approved mode, every component
+// identical, combined = the approved pin); 1 DIFFERENT; 2 integrity/error; 3 DIAGNOSTIC ONLY (partial run, or a
+// full match with a candidate while no B0-S is approved).
+function verdict({only,computed,ref,approved=APPROVED}){
+ const mode=approvedMode(approved);
+ if(mode==='incomplete')return {code:2,line:'INTEGRITY FAIL: incomplete approval pins'};
+ const done=only.filter(k=>computed[k]),diff=done.filter(k=>computed[k].sha256!==ref.components[k].sha256);
+ if(diff.length)return {code:1,line:'DIFFERENT: '+diff.join(', ')};
+ if(only.length<ORDER.length||done.length<only.length)return {code:3,line:'DIAGNOSTIC ONLY: partial run identical — not a pass of the gate'};
+ const c=combined(computed);
+ if(mode==='candidate')return {code:3,line:`CANDIDATE MATCH — DIAGNOSTIC ONLY: all ${ORDER.length} components identical to the candidate (combined ${c.slice(0,16)}); no B0-S is approved (APPROVED pins empty), so this is NOT a pass of the B0-S gate`};
+ if(c!==approved.combinedSha256)return {code:1,line:'DIFFERENT: combined '+c.slice(0,16)+' is not the approved '+approved.combinedSha256.slice(0,16)};
+ return {code:0,line:`GATE PASS: all ${ORDER.length} B0-S components identical to the approved B0-S (combined ${c.slice(0,16)}, base ${approved.baseCommit.slice(0,7)})`};
+}
+module.exports={approvedMode,verdict,integrity,ORDER,INSTRUMENT,b0Factory,rulesComponent,tutorialComponent,uiComponent,progressComponent,bridge,computeS,combined,validate,APPROVED,sha};
 
 if(require.main===module)(async()=>{
  const root=path.resolve(arg('root',REPO));
@@ -334,11 +355,9 @@ if(require.main===module)(async()=>{
   const unknown=only.filter(k=>!ORDER.includes(k));if(unknown.length){console.error('unknown component(s): '+unknown.join(', '));process.exit(2);}
   // --fail-fast (negative controls): stop at the first component that differs; a pass still needs every component.
   const ff=flag('fail-fast')?Object.fromEntries(ORDER.map(k=>[k,ref.components[k].sha256])):false;
-  const c=await computeS(root,only,ff);const done=only.filter(k=>c[k]);const diff=done.filter(k=>c[k].sha256!==ref.components[k].sha256);
+  const c=await computeS(root,only,ff);const done=only.filter(k=>c[k]);
   for(const k of done)console.log(`${k}: ${c[k].sha256===ref.components[k].sha256?'identical':'DIFFERENT'} ${c[k].sha256.slice(0,16)}`);
-  if(diff.length){console.log('DIFFERENT: '+diff.join(', '));process.exit(1);}
-  if(only.length<ORDER.length){console.log('DIAGNOSTIC ONLY: partial run identical — not a pass of the gate');process.exit(3);}
-  console.log(`GATE PASS: all ${ORDER.length} B0-S components identical (combined ${combined(c).slice(0,16)}${APPROVED.combinedSha256?'':'; NOTE: no approved B0-S yet — compared with a candidate'})`);process.exit(0);
+  const v=verdict({only,computed:c,ref});console.log(`mode: ${it.mode.toUpperCase()}`);(v.code===2?console.error:console.log)(v.line);process.exit(v.code);
  }
  console.error('usage: --dual | --write=<new file> | --check=<file> [--only=...]');process.exit(2);
 })().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(2);});
