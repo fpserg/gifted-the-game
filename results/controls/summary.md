@@ -1,0 +1,17 @@
+| Control | Expected | Exit | Counts | Last line |
+|---|---|---|---|---|
+| P0-head | COMPLETE, same verdicts as UI_HIST | exit 0, 15779 ms | PASS 62; HISTORICAL DEFECT 36 (known 4, new findings 32); NOT RUN 1; report /tmp/ui-matrix-rxo01d/ui-matrix.js | COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS |
+| P1-library-header-fixed | M-LIBHEAD PASS in landscape (improvement measured) | exit 0, 15347 ms | PASS 66; HISTORICAL DEFECT 32 (known 0, new findings 32); NOT RUN 1; report /tmp/ui-matrix-KnYkVu/ui-matrix.js | COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS |
+| P2-hit-44 | fewer M-HIT defects (end/menu fixed) | exit 0, 15723 ms | PASS 74; HISTORICAL DEFECT 24 (known 4, new findings 20); NOT RUN 1; report /tmp/ui-matrix-IG4wvy/ui-matrix.js | COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS |
+| N1-new-overflow | new defect: must not be classified as historical | exit 0, 15891 ms | PASS 66; HISTORICAL DEFECT 32 (known 4, new findings 28); NOT RUN 1; report /tmp/ui-matrix-Nk7UIW/ui-matrix.js | COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS |
+| N2-worse-text | worsened existing defect: must be visible | exit 0, 15744 ms | PASS 62; HISTORICAL DEFECT 36 (known 4, new findings 32); NOT RUN 1; report /tmp/ui-matrix-PMO3tX/ui-matrix.js | COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS |
+| N3-one-viewport-throws | FAIL exit 1 (incomplete), not COMPLETE | exit 1, 14954 ms | PASS 60; HISTORICAL DEFECT 30 (known 4, new findings 26); NOT RUN 1; report /tmp/ui-matrix-3HWllr/ui-matrix.js | FAIL: 2 measurement(s) could not run |
+| N4-library-throws | FAIL exit 1 | exit 1, 9377 ms | PASS 14; HISTORICAL DEFECT 0 (known 0, new findings 0); NOT RUN 1; report /tmp/ui-matrix-Mm10nV/ui-matrix.json | FAIL: 14 measurement(s) could not run |
+| N5-no-en-locale | FAIL exit 1 (EN not reached) | exit 1, 12588 ms | PASS 31; HISTORICAL DEFECT 18 (known 2, new findings 16); NOT RUN 1; report /tmp/ui-matrix-68M62L/ui-matrix.js | FAIL: 7 measurement(s) could not run |
+| N6-oracle-modified | FAIL exit 1 before any browser | exit 1, 30 ms |  | FAIL: ctl/N6-oracle-modified/tools/ui-2.0/label-pixel-oracle.cjs SHA-256 fc0eab16e24c4d40ef4382a4bdd59d555d282e6471a2924 |
+| N7-no-chrome | NOT RUN exit 2 | exit 2, 83 ms |  | NOT RUN: no Chrome at /nonexistent/chrome |
+| N8-broken-wrapper | NOT RUN exit 2, bounded | exit 1, 68 ms |  |  |
+| N9-silent-browser | NOT RUN exit 2 within ~15 s | exit 2, 15067 ms |  | NOT RUN: Chrome did not answer: timeout Browser.getVersion |
+| N10-bound-exceeded | not COMPLETE, not exit 0 | exit 2, 6060 ms |  | NOT RUN: browser run exceeded 6000 ms |
+| N11-caption-rule-always-visible | oracle mismatch set DIFFERENT, reported | exit 1, 17307 ms | PASS 62; HISTORICAL DEFECT 36 (known 4, new findings 32); NOT RUN 1; report /tmp/ui-matrix-ite9zY/ui-matrix.js | FAIL: 1 measurement(s) could not run |
+| N12-strict-head | FAIL exit 1 (--strict, historical defects) | exit 1, 16151 ms | PASS 62; HISTORICAL DEFECT 36 (known 4, new findings 32); NOT RUN 1; report /tmp/ui-matrix-Hf7WfO/ui-matrix.js | FAIL (--strict): historical defects present |

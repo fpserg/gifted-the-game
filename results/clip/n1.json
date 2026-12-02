@@ -1,0 +1,18 @@
+{
+ "splash": {
+  "innerWidth": 520,
+  "docScrollWidth": 520,
+  "bodyScrollWidth": 520,
+  "bodyOverflowX": "hidden",
+  "beyondRight": 0,
+  "examples": []
+ },
+ "match": {
+  "innerWidth": 520,
+  "docScrollWidth": 520,
+  "bodyScrollWidth": 520,
+  "bodyOverflowX": "hidden",
+  "beyondRight": 0,
+  "examples": []
+ }
+}

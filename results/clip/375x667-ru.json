@@ -1,0 +1,26 @@
+{
+ "splash": {
+  "innerWidth": 375,
+  "docScrollWidth": 375,
+  "bodyScrollWidth": 375,
+  "bodyOverflowX": "hidden",
+  "beyondRight": 0,
+  "examples": []
+ },
+ "library": {
+  "innerWidth": 375,
+  "docScrollWidth": 375,
+  "bodyScrollWidth": 375,
+  "bodyOverflowX": "hidden",
+  "beyondRight": 0,
+  "examples": []
+ },
+ "match": {
+  "innerWidth": 375,
+  "docScrollWidth": 375,
+  "bodyScrollWidth": 375,
+  "bodyOverflowX": "hidden",
+  "beyondRight": 0,
+  "examples": []
+ }
+}

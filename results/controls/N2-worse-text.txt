@@ -1,0 +1,104 @@
+Chrome/153.0.8010.12; root /home/claude/insp90/ctl/N2-worse-text; 16 s
+| Где | Проверка | Экран | Итог | Измерение |
+|---|---|---|---|---|
+| ru 390×844 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 390×844 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| ru 390×844 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 390×844 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 390×844 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| ru 390×844 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 143×39; #menuBtn 52×31 |
+| ru 390×844 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Хранитель; 12px Меню; 12px Карты) |
+| ru 375×667 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 375×667 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| ru 375×667 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 375×667 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 375×667 | M-NOSCROLL | match | HISTORICAL DEFECT | document taller than viewport by 77px |
+| ru 375×667 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 143×39; #menuBtn 52×31 |
+| ru 375×667 | M-TEXT | match | HISTORICAL DEFECT | 19 text nodes < 13 px (12px Хранитель; 12px Меню; 12px Карты) |
+| ru 360×740 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 360×740 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| ru 360×740 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 360×740 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 360×740 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| ru 360×740 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 124×36; #menuBtn 52×31 |
+| ru 360×740 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Астромантка; 12px Меню; 12px Карты) |
+| ru 320×568 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 320×568 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| ru 320×568 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 320×568 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 320×568 | M-NOSCROLL | match | HISTORICAL DEFECT | document taller than viewport by 221px |
+| ru 320×568 | M-HIT | match | HISTORICAL DEFECT | 1/9 below 44 px: #menuBtn 52×31 |
+| ru 320×568 | M-TEXT | match | HISTORICAL DEFECT | 13 text nodes < 13 px (12px Хранитель; 12px Меню; 12px Карты) |
+| ru 430×932 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 430×932 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| ru 430×932 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 430×932 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 430×932 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| ru 430×932 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 143×39; #menuBtn 52×31 |
+| ru 430×932 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Хранитель; 12px Меню; 12px Карты) |
+| ru 844×390 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 844×390 | M-LIBHEAD | library | HISTORICAL DEFECT (HD-LANDSCAPE-LIBRARY, confirmed) | header y=-213..-177, close button hit false |
+| ru 844×390 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 844×390 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 844×390 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| ru 844×390 | M-HIT | match | HISTORICAL DEFECT | 1/9 below 44 px: #menuBtn 59×26 |
+| ru 844×390 | M-TEXT | match | HISTORICAL DEFECT | 21 text nodes < 13 px (12px Астромантка; 10px 8; 11px Пустошь) |
+| ru 667×375 | M-OVERFLOW | splash | PASS | overflow 0px |
+| ru 667×375 | M-LIBHEAD | library | HISTORICAL DEFECT (HD-LANDSCAPE-LIBRARY, confirmed) | header y=-220..-184, close button hit false |
+| ru 667×375 | M-OVERFLOW | library | PASS | overflow 0px |
+| ru 667×375 | M-OVERFLOW | match | PASS | overflow 0px |
+| ru 667×375 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| ru 667×375 | M-HIT | match | HISTORICAL DEFECT | 1/9 below 44 px: #menuBtn 59×26 |
+| ru 667×375 | M-TEXT | match | HISTORICAL DEFECT | 21 text nodes < 13 px (12px Астромантка; 10px 8; 11px Библиотека) |
+| en 390×844 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 390×844 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| en 390×844 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 390×844 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 390×844 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| en 390×844 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 93×39; #menuBtn 49×31 |
+| en 390×844 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Keeper; 12px Menu; 12px Cards) |
+| en 375×667 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 375×667 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| en 375×667 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 375×667 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 375×667 | M-NOSCROLL | match | HISTORICAL DEFECT | document taller than viewport by 63px |
+| en 375×667 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 93×39; #menuBtn 49×31 |
+| en 375×667 | M-TEXT | match | HISTORICAL DEFECT | 23 text nodes < 13 px (12px Keeper; 12px Menu; 12px Cards) |
+| en 360×740 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 360×740 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| en 360×740 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 360×740 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 360×740 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| en 360×740 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 76×36; #menuBtn 49×31 |
+| en 360×740 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Keeper; 12px Menu; 12px Cards) |
+| en 320×568 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 320×568 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| en 320×568 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 320×568 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 320×568 | M-NOSCROLL | match | HISTORICAL DEFECT | document taller than viewport by 205px |
+| en 320×568 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 76×36; #menuBtn 49×31 |
+| en 320×568 | M-TEXT | match | HISTORICAL DEFECT | 13 text nodes < 13 px (12px Astromancer; 12px Menu; 12px Cards) |
+| en 430×932 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 430×932 | M-LIBHEAD | library | PASS | header y=33..69, close button hit true |
+| en 430×932 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 430×932 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 430×932 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| en 430×932 | M-HIT | match | HISTORICAL DEFECT | 2/9 below 44 px: #end 93×39; #menuBtn 49×31 |
+| en 430×932 | M-TEXT | match | HISTORICAL DEFECT | 28 text nodes < 13 px (12px Astromancer; 12px Menu; 12px Cards) |
+| en 844×390 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 844×390 | M-LIBHEAD | library | HISTORICAL DEFECT (HD-LANDSCAPE-LIBRARY, confirmed) | header y=-195..-159, close button hit false |
+| en 844×390 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 844×390 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 844×390 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| en 844×390 | M-HIT | match | HISTORICAL DEFECT | 1/9 below 44 px: #menuBtn 56×26 |
+| en 844×390 | M-TEXT | match | HISTORICAL DEFECT | 21 text nodes < 13 px (12px Astromancer; 10px 8; 11px Crooked Arena) |
+| en 667×375 | M-OVERFLOW | splash | PASS | overflow 0px |
+| en 667×375 | M-LIBHEAD | library | HISTORICAL DEFECT (HD-LANDSCAPE-LIBRARY, confirmed) | header y=-202..-166, close button hit false |
+| en 667×375 | M-OVERFLOW | library | PASS | overflow 0px |
+| en 667×375 | M-OVERFLOW | match | PASS | overflow 0px |
+| en 667×375 | M-NOSCROLL | match | PASS | document taller than viewport by 0px |
+| en 667×375 | M-HIT | match | HISTORICAL DEFECT | 1/9 below 44 px: #menuBtn 56×26 |
+| en 667×375 | M-TEXT | match | HISTORICAL DEFECT | 21 text nodes < 13 px (12px Keeper; 10px 8; 11px Forge) |
+| all | M-SAFEAREA | — | NOT RUN | env(safe-area-inset-*) cannot be emulated in headless Chrome — NOT RUN (physical iPhone: PO) |
+PASS 62; HISTORICAL DEFECT 36 (known 4, new findings 32); NOT RUN 1; report /tmp/ui-matrix-PMO3tX/ui-matrix.json
+COMPLETE: the current UI measured on the whole matrix in RU and EN; defects are listed above, none counted as PASS

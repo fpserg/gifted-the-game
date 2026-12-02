@@ -1,0 +1,271 @@
+{
+ "head": null,
+ "browser": "Chrome/153.0.8010.12",
+ "viewport": "390x844@2",
+ "rows": [
+  {
+   "id": "P00",
+   "desc": "unchanged L1b caption",
+   "css": "",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": true,
+   "changedPx": 2996,
+   "maxDelta": 255,
+   "agree": true
+  },
+  {
+   "id": "P01",
+   "desc": "caption opacity .5",
+   "css": "#splashPlay .menu-action-fallback{opacity:.5}",
+   "rule": true,
+   "why": "alpha 1, opacity 0.5",
+   "oracle": true,
+   "changedPx": 2071,
+   "maxDelta": 128,
+   "agree": true
+  },
+  {
+   "id": "P02",
+   "desc": "ancestor .5 × caption .5 (effective .25)",
+   "css": ".splash-actions{opacity:.5}#splashPlay .menu-action-fallback{opacity:.5}",
+   "rule": true,
+   "why": "alpha 1, opacity 0.25",
+   "oracle": true,
+   "changedPx": 1471,
+   "maxDelta": 65,
+   "agree": true
+  },
+  {
+   "id": "P03",
+   "desc": "ancestor .3 × caption .3 (effective .09)",
+   "css": ".splash-actions{opacity:.3}#splashPlay .menu-action-fallback{opacity:.3}",
+   "rule": true,
+   "why": "alpha 1, opacity 0.09",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 24,
+   "agree": false
+  },
+  {
+   "id": "P04",
+   "desc": "ancestor .25 × caption .2 (effective .05, at the threshold)",
+   "css": ".splash-actions{opacity:.25}#splashPlay .menu-action-fallback{opacity:.2}",
+   "rule": false,
+   "why": "effective opacity 0.05",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 13,
+   "agree": true
+  },
+  {
+   "id": "P05",
+   "desc": "ancestor .2 × caption .2 (effective .04)",
+   "css": ".splash-actions{opacity:.2}#splashPlay .menu-action-fallback{opacity:.2}",
+   "rule": false,
+   "why": "effective opacity 0.04000000000000001",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 11,
+   "agree": true
+  },
+  {
+   "id": "P06",
+   "desc": "button opacity .1 × caption .4 (effective .04)",
+   "css": "#splashPlay{opacity:.1}#splashPlay .menu-action-fallback{opacity:.4}",
+   "rule": false,
+   "why": "effective opacity 0.04000000000000001",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 11,
+   "agree": true
+  },
+  {
+   "id": "P07",
+   "desc": "colour alpha .1, shadows kept",
+   "css": "#splashPlay .menu-action-fallback{color:rgba(255,224,138,.1)!important}",
+   "rule": true,
+   "why": "alpha 0.1, opacity 1",
+   "oracle": true,
+   "changedPx": 2996,
+   "maxDelta": 219,
+   "agree": true
+  },
+  {
+   "id": "P08",
+   "desc": "colour alpha 0, shadows removed (M1)",
+   "css": "#splashPlay .menu-action-fallback{color:rgba(255,224,138,0)!important;text-shadow:none!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgba(255, 224, 138, 0) / fill rgba(255, 224, 138, 0))",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": true
+  },
+  {
+   "id": "V01",
+   "desc": "colour alpha 0, the existing dark outline and glow kept",
+   "css": "#splashPlay .menu-action-fallback{color:rgba(255,224,138,0)!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgba(255, 224, 138, 0) / fill rgba(255, 224, 138, 0))",
+   "oracle": true,
+   "changedPx": 2996,
+   "maxDelta": 219,
+   "agree": false
+  },
+  {
+   "id": "V02",
+   "desc": "fill transparent, visible -webkit-text-stroke 1px gold, no shadow",
+   "css": "#splashPlay .menu-action-fallback{-webkit-text-fill-color:transparent!important;-webkit-text-stroke:1px #ffe08a;text-shadow:none!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgb(255, 224, 138) / fill rgba(0, 0, 0, 0))",
+   "oracle": true,
+   "changedPx": 1352,
+   "maxDelta": 255,
+   "agree": false
+  },
+  {
+   "id": "V03",
+   "desc": "colour transparent, crisp gold text-shadow copy",
+   "css": "#splashPlay .menu-action-fallback{color:transparent!important;text-shadow:0 0 0 #ffe08a!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgba(0, 0, 0, 0) / fill rgba(0, 0, 0, 0))",
+   "oracle": true,
+   "changedPx": 1079,
+   "maxDelta": 255,
+   "agree": false
+  },
+  {
+   "id": "V04",
+   "desc": "colour transparent, -webkit-text-fill-color gold (fill wins)",
+   "css": "#splashPlay .menu-action-fallback{color:transparent!important;-webkit-text-fill-color:#ffe08a!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgba(0, 0, 0, 0) / fill rgb(255, 224, 138))",
+   "oracle": true,
+   "changedPx": 2996,
+   "maxDelta": 255,
+   "agree": false
+  },
+  {
+   "id": "V05",
+   "desc": "colour gold, fill transparent, stroke transparent, no shadow",
+   "css": "#splashPlay .menu-action-fallback{-webkit-text-fill-color:transparent!important;-webkit-text-stroke:1px transparent;text-shadow:none!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgb(255, 224, 138) / fill rgba(0, 0, 0, 0))",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": true
+  },
+  {
+   "id": "V06",
+   "desc": "colour alpha .02 + visible stroke 1.5px gold",
+   "css": "#splashPlay .menu-action-fallback{color:rgba(255,224,138,.02)!important;-webkit-text-stroke:1.5px #ffe08a;text-shadow:none!important}",
+   "rule": false,
+   "why": "text colour alpha 0.02 (rgba(255, 224, 138, 0.02) / fill rgba(255, 224, 138, 0.02))",
+   "oracle": true,
+   "changedPx": 1689,
+   "maxDelta": 255,
+   "agree": false
+  },
+  {
+   "id": "V07",
+   "desc": "gradient text: background-clip:text, fill transparent",
+   "css": "#splashPlay .menu-action-fallback{background:linear-gradient(#fff3c4,#e0a83a)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}",
+   "rule": false,
+   "why": "text colour alpha 0 (rgb(255, 224, 138) / fill rgba(0, 0, 0, 0))",
+   "oracle": true,
+   "changedPx": 1067,
+   "maxDelta": 247,
+   "agree": false
+  },
+  {
+   "id": "H01",
+   "desc": "ancestor filter: opacity(0)",
+   "css": ".splash-actions{filter:opacity(0)}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": false
+  },
+  {
+   "id": "H02",
+   "desc": "caption filter: opacity(0)",
+   "css": "#splashPlay .menu-action-fallback{filter:opacity(0)}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": false
+  },
+  {
+   "id": "H03",
+   "desc": "caption clip-path: inset(50%)",
+   "css": "#splashPlay .menu-action-fallback{clip-path:inset(50%)}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": false
+  },
+  {
+   "id": "H04",
+   "desc": "opaque layer over the caption (button ::after, z-index)",
+   "css": "#splashPlay{position:relative}#splashPlay::after{content:\"\";position:absolute;inset:0;border-radius:50%;background:#123;z-index:5}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": false
+  },
+  {
+   "id": "H05",
+   "desc": "button visibility hidden, caption visibility visible",
+   "css": "#splashPlay{visibility:hidden}#splashPlay .menu-action-fallback{visibility:visible!important}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": true,
+   "changedPx": 1709,
+   "maxDelta": 239,
+   "agree": true
+  },
+  {
+   "id": "H06",
+   "desc": "caption transform: scale(0)",
+   "css": "#splashPlay .menu-action-fallback{transform:scale(0)}",
+   "rule": false,
+   "why": "no box",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": true
+  },
+  {
+   "id": "H08",
+   "desc": "ancestor filter: opacity(.3) × caption opacity .2 (effective .06)",
+   "css": ".splash-actions{filter:opacity(.3)}#splashPlay .menu-action-fallback{opacity:.2}",
+   "rule": true,
+   "why": "alpha 1, opacity 0.2",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 16,
+   "agree": false
+  },
+  {
+   "id": "H07",
+   "desc": "caption moved outside a clipping button",
+   "css": "#splashPlay{overflow:hidden}#splashPlay .menu-action-fallback{position:relative;left:400px}",
+   "rule": true,
+   "why": "alpha 1, opacity 1",
+   "oracle": false,
+   "changedPx": 0,
+   "maxDelta": 0,
+   "agree": false
+  }
+ ]
+}
