@@ -18,7 +18,7 @@
 | `docs/ui-2.0/assertion-ledger.json` | Реестр: 343 записи. |
 | `scripts/check-ui-ledger.cjs` | Машинная проверка реестра, `--controls` (искажения реестра), `--risky` (список для ручной сверки). |
 | `scripts/check-semantic-controls.cjs` | Позитивный и отрицательные контроли B0-S и UI-C (28 изменений и позитивный контроль). |
-| `scripts/check-semantic-gate-integrity.cjs` | Целостность шлюза B0-S (58 проверок). |
+| `scripts/check-semantic-gate-integrity.cjs` | Целостность шлюза B0-S (59 проверок). |
 | `scripts/check-semantic-reproducibility.cjs` | Воспроизводимость: две копии, разные пути, TZ и локали. |
 
 ## 2. B0-S: что фиксируется
@@ -162,7 +162,7 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 | 3 контроля представления B0 | `tutorial-text`, `ui-library` (B0-S идентичен, ловит RU-сохранение), `ui-render` (B0-S идентичен, ловит `UIC-LEADER`) | 3/3 как ожидалось |
 | новые | отрисовка тратит RNG (`ui-S`); отрисовка меняет состояние (`tutorial-S`); выбор не сбрасывается при раскрытии (B0-S идентичен, `UIC-SELECT`); нет блокировки повторного раскрытия (`progress` + `UIC-END`); прогресс подсказок (`UIC-HINTS`); утечка скрытой руки (B0-S идентичен, `UIC-HIDDEN-HAND`); смена языка стирает прогресс; переименован ключ прогресса; старое раскрытие трогает новый матч; ключ журнала с тем же русским текстом; Шпион раскрывает скрытую карту; другой ключ ошибки урока; выбор Астромантки без игрока | 13/13 как ожидалось |
 
-Целостность (`check-semantic-gate-integrity`, 58 PASS):
+Целостность (`check-semantic-gate-integrity`, 59 PASS):
 - схема отклоняет 24 повреждения;
 - закреплённый файл при имитации пинов отклоняет вложенные подмены, согласованный пересчёт, переформатирование, CRLF и лишний пробел;
 - частичные прогоны — DIAGNOSTIC ONLY (выход 3);
@@ -174,7 +174,24 @@ B0 v1 (`docs/refactor-baseline/behaviour-baseline.json`) остаётся неи
 
 ## 6. Команды и фактические результаты
 
-Фактические результаты прогонов на точном HEAD PR — в комментарии Handoff к PR (команды, PASS/FAIL/NOT RUN, время).
+Прогоны на коммите `53c0f2e` (Chrome 153, Node v22, Linux, 2 ядра). Отличие следующего коммита — только `scripts/check-semantic-gate-integrity.cjs` и этот отчёт; результаты на точном HEAD — в Handoff к PR.
+
+| Команда | Результат | Время |
+|---|---|---|
+| `node scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json` (полный B0-S) | **GATE PASS**, 7/7 компонентов (combined `2713f7cb5e1fd53b`, сравнение с кандидатом) | 1201 с |
+| `node scripts/behaviour-semantic.cjs --dual` | PASS | 1 с |
+| `node scripts/behaviour-baseline.cjs --check=docs/refactor-baseline/behaviour-baseline.json` (полный исторический B0) | **GATE PASS**, 6/6 = `a659fc5e…` | 1242 с |
+| `node scripts/check-behaviour-controls.cjs` | PASS: позитивный (полный, 6/6) + 15/15 | 1762 с |
+| `node scripts/check-behaviour-gate-integrity.cjs` | 56 PASS, 0 FAIL | 5 с |
+| `node scripts/check-behaviour-reproducibility.cjs` | PASS | 372 с |
+| `node scripts/check-semantic-controls.cjs` + `--with-ai` | PASS: позитивный + 24/24; ai 4/4 | 25 с + 279 с |
+| `node scripts/check-semantic-gate-integrity.cjs` | 59 PASS, 0 FAIL | 5 с |
+| `node scripts/check-semantic-reproducibility.cjs` | 4 PASS, 0 FAIL | 5 с |
+| `node scripts/check-ui-contract.cjs` | PASS, 474 проверки | <1 с |
+| `node scripts/check-ui-ledger.cjs` / `--controls` | PASS / PASS (11 искажений отклонены) | 1 с |
+| `node scripts/check-ui-matrix-browser.cjs` | COMPLETE: 62 PASS, 49 HISTORICAL DEFECT, 1 NOT RUN; эталон 11/24, как в evidence | 22 с |
+| существующие проверки (`check-ui`, `check-first-battle(-ui)`, `check-menu-*`, `check-medallion-*`, `check-localization`, `check-ru-preservation`, `check-pwa-navigation-cache`, `check-tactician`, `check-ai-mutations`, `check-ai-architecture 2923eaf`, `check-simulate-balance`, `check-novice-contract`, `check-strategist*`, `check-*-boundary`, `check-*-isolation`, `check-gadalka*`, `check-initiative`, `check-normal-regression`, `check-phone-page`) | PASS | — |
+| `node scripts/check-initiative-regression.cjs` | **FAIL, существующий**: так же падает на main `1a5e883` (нужна база `ba06a99`, её нет в origin) | — |
 
 ## 7. Ограничения
 

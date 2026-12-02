@@ -67,6 +67,7 @@ const once=(src,a,b)=>{const n=src.split(a).length-1;if(n!==1)throw Error(`ancho
  const nested=[
   ['rules-S detail value changed',b=>{b.components['rules-S'].detail.untrackedEvents=0;b.components['rules-S'].detail.cases=324;b.components['rules-S'].seconds=(b.components['rules-S'].seconds||0)+1;}],
   ['progress detail value list changed',b=>{b.components.progress.detail.values[0]='x';}],
+  ['rules-S data hash in detail changed',b=>{b.components['rules-S'].detail.dataSha256='9'.repeat(64);}],
   ['ui-S detail changed',b=>{b.components['ui-S'].detail={...b.components['ui-S'].detail,note:'x'};}],
   ['novice detail b0 hash changed',b=>{b.components.novice.detail.b0='0'.repeat(64);}],
   ['code.gameSha256 changed',b=>{b.code.gameSha256='3'.repeat(64);}],
@@ -75,7 +76,7 @@ const once=(src,a,b)=>{const n=src.split(a).length-1;if(n!==1)throw Error(`ancho
  ];
  for(const [name,f] of nested){const b=cp();f(b);const t=JSON.stringify(b,null,1)+'\n';
   ok(S.integrity(t,PIN).errors.length>0,`${name} → refused by the pin (${S.integrity(t,PIN).errors[0]||'ACCEPTED'})`);}
- {const b=cp();b.components['rules-S'].detail.untrackedEvents=0;b.components['progress'].detail.values[0]='x';
+ {const b=cp();b.components['rules-S'].detail.dataSha256='9'.repeat(64);b.components['tutorial-S'].detail.probes=3;
   ok(S.validate(b,{}).length===0,'(layers) schema layer alone accepts a nested detail substitution, so the file pin is required and checked first');}
  {const b=cp();b.code.commit='7d3891a8cef879a0ba3fb1aa80a69abe92fa9633';ok(S.validate(b,{baseCommit:PIN.baseCommit}).length>0,'(layers) bound to another commit → refused by the commit pin');}
  {const b=cp();b.components['ui-S'].sha256='2'.repeat(64);recombine(b);ok(S.validate(b,{combinedSha256:PIN.combinedSha256}).length>0,'(layers) consistent forgery → refused by the combined pin alone');}
