@@ -28,8 +28,8 @@
 //               Rendering is ONE class (MINOR-C, Architect 7369096802): actual alpha of every colour (parsed by the
 //               browser), gradients, shadows (alpha and extent), text fill/stroke/shadow; bounded pixel evidence
 //               (capture, hide, capture) for every on-screen element decides what style cannot and confirms the rest.
-//               MINOR-D: the evidence counts only when STABLE (two captures before hiding equal, two while hidden
-//               equal, the capture after restoring equals the first; up to 3 attempts); unstable regions, candidates
+//               MINOR-D: the evidence is CAUSAL — taken on a frozen page (page scripts off, proven by probe timers)
+//               with two hide/restore cycles and a no-op cycle that must agree; any disagreement, candidates
 //               that vanish or cannot be restored, and more candidates than the limit (80 per screen; --pixel-limit
 //               can only lower it) make the scenario INCOMPLETE (exit 1) — never a pass.
 //               Known limits (Architect 7369096802, mandatory criteria before visual packages A/B/C): M11 — a required
@@ -64,7 +64,7 @@
 //                                            ONLY (exit 3 when as expected, 1 otherwise, 2 for a bad selection)
 //   node scripts/check-ui-matrix-browser.cjs --launch-controls  broken-browser controls (bounded, own processes only)
 'use strict';
-const {spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
+const {spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const arg=(k,d)=>{const a=process.argv.find(x=>x.startsWith(`--${k}=`));return a?a.slice(k.length+3):d;};
 const flag=k=>process.argv.includes('--'+k);
 const REPO=path.join(__dirname,'..');
@@ -85,8 +85,23 @@ const LANGS=['ru','en'];
 const BOUND=Number(arg('bound','300000')),PAGE_TIMEOUT=Number(arg('page-timeout','45000'));
 // pixel evidence limit per screen: 80; --pixel-limit may only LOWER it (a control of the fail-closed limit)
 const PIXEL_LIMIT=(()=>{const v=arg('pixel-limit',null);if(v===null)return 80;const n=Number(v);if(!Number.isInteger(n)||n<1||n>80){console.error('usage: --pixel-limit must be an integer 1…80');process.exit(2);}return n;})();
+// fault injection for the controls only (N10f–N10h); every fault can only make the run fail (INCOMPLETE), never pass
+const FAULT=process.env.UIC_FAULT||'';if(!['','restore','throw','nofreeze'].includes(FAULT)){console.error('UIC_FAULT must be restore, throw or nofreeze');process.exit(2);}
 const INVENTORY={splash:['#splashPlay','#firstBattle'],library:['.lhead','#libx','#ovbox .lc:first'],
  match:['#end','#menuBtn','#libBtn','#helpBtn','#turn','#energy','#opponentReserve','#playerDeck','#board .lane','#hand .hc']};
+// PNG pixels (8-bit RGB/RGBA, as captured) — captures are compared by pixels, not by PNG bytes: re-raster after the
+// tool's own hide/restore re-encodes identical pictures differently and adds ±1 channel noise at layer edges
+function pngPixels(b64){const d=Buffer.from(b64,'base64');let i=8,w=0,h=0,ct=0,bd=0;const id=[];
+ while(i<d.length){const n=d.readUInt32BE(i),t=d.toString('latin1',i+4,i+8);if(t==='IHDR'){w=d.readUInt32BE(i+8);h=d.readUInt32BE(i+12);bd=d[i+16];ct=d[i+17];}else if(t==='IDAT')id.push(d.subarray(i+8,i+8+n));i+=12+n;}
+ const bpp=ct===6?4:ct===2?3:0;if(bd!==8||!bpp||d[0]!==0x89)throw Error('pixel evidence INCOMPLETE: unexpected PNG format');
+ const raw=zlib.inflateSync(Buffer.concat(id)),st=w*bpp,out=Buffer.alloc(st*h);
+ for(let y=0;y<h;y++){const f=raw[y*(st+1)],r=y*(st+1)+1,o=y*st;for(let x=0;x<st;x++){const a=x>=bpp?out[o+x-bpp]:0,b=y?out[o-st+x]:0,c=x>=bpp&&y?out[o-st+x-bpp]:0,v=raw[r+x];
+  out[o+x]=(f===0?v:f===1?v+a:f===2?v+b:f===3?v+((a+b)>>1):(()=>{const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);return v+(pa<=pb&&pa<=pc?a:pb<=pc?b:c);})())&255;}}
+ return {w,h,bpp,px:out};}
+// same picture: equal size and every channel within PIX_TOL (2 of 255: below what can be seen)
+const PIX_TOL=2;
+function samePixels(a,b){if(a===b)return true;const p=pngPixels(a),q=pngPixels(b);if(p.w!==q.w||p.h!==q.h||p.bpp!==q.bpp)return false;
+ for(let k=0;k<p.px.length;k++)if(Math.abs(p.px[k]-q.px[k])>PIX_TOL)return false;return true;}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const seedOf=(lang,w,h)=>parseInt(sha(`gifted-ui-matrix:${lang}:${w}x${h}`).slice(0,8),16)>>>0;
@@ -299,40 +314,61 @@ async function measureAll(root,bound,runDir){
      const langNow=await ev('typeof LANG==="string"?LANG:null');if(langNow!==lang)throw Error('language '+langNow+' instead of '+lang);
      // MINOR-C pixel evidence (bounded): capture each on-screen required element, hide it, capture again
      const frame="new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))";
-     // MINOR-D (#91, Architect 7373461820): the evidence must be stable. Per candidate, up to 3 attempts of
-     //   A1, frame, A2 (before) — hide — B1, frame, B2 (hidden) — restore — C (after);
-     // the attempt counts only if A1=A2, B1=B2 and C=A1 (the region does not change by itself and is restored);
-     // then pixels equal (A1=B1) → renders nothing visible, else → renders. No stable attempt, a candidate that
-     // cannot be captured, hidden or restored, or more candidates than the limit → the scenario is INCOMPLETE (a
-     // tool error, exit 1), never a decision. Hiding is always undone (finally + a final sweep).
+     // MINOR-D (#91, Architect 7385572817): the evidence is causal. The page is frozen for the pass (DevTools
+     // Emulation.setScriptExecutionDisabled: no page timer, rAF or observer runs; CSS animations at rate 0, transitions
+     // off); probe timers prove the freeze. Per candidate: A, hide→B1, restore→C1, no-op→S, hide→B2, restore→C2; a
+     // decision needs A=C1=S=C2 and B1=B2, then A=B1 → renders nothing visible, else → renders. Anything else, a
+     // candidate that cannot be hidden or restored, or more candidates than the limit → INCOMPLETE (a tool error,
+     // exit 1), never a decision. The page is unfrozen and hiding undone in finally (+ a final sweep).
      const pixel=async sels=>{const cands=await ev(PIXPREP(sels,[w,h]));if(!cands.length)return;
       if(cands.length>PIXEL_LIMIT){await ev(PIXCLEAN);throw Error(`pixel evidence: ${cands.length} candidates exceed the limit ${PIXEL_LIMIT} (INCOMPLETE, no element left to style alone)`);}
       const pass=e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;};
       await B.send('Animation.enable',{},s).catch(pass);
       await B.send('Animation.setPlaybackRate',{playbackRate:0},s).catch(pass);
       await ev(`(async()=>{const st=document.createElement('style');st.id='__uic_notrans';st.textContent='*,*::before,*::after{transition:none!important}';document.head.appendChild(st);await ${frame};return true;})()`);
-      const bad=[];
-      try{for(const c of cands){const clip={x:c.x,y:c.y,width:c.w,height:c.h,scale:1};
+      const bad=[];let frozen=false;
+      // isolation is shown, not assumed: probe timers (setInterval 1 ms, rAF) must tick before the freeze and must not
+      // tick at all while the page is frozen; otherwise no decision is made (INCOMPLETE)
+      const probe=()=>ev('window.__uicProbe?window.__uicProbe.slice():null');
+      await ev(`(()=>{window.__uicProbe=[0,0];window.__uicProbeT=setInterval(()=>window.__uicProbe[0]++,1);const f=()=>{window.__uicProbe[1]++;window.__uicProbeR=requestAnimationFrame(f);};window.__uicProbeR=requestAnimationFrame(f);return true;})()`);
+      await sleep(60);
+      try{const p0=await probe();
+        if(FAULT!=='nofreeze'){await B.send('Emulation.setScriptExecutionDisabled',{value:true},s);frozen=true;}
+        const p1=await probe();
+        if(!p0||!(p0[0]>0&&p0[1]>0))throw Error('pixel evidence INCOMPLETE: probe timers did not run before the freeze (isolation not shown)');
+        for(const c of cands){const clip={x:c.x,y:c.y,width:c.w,height:c.h,scale:1};
         const shot=async()=>(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
+        // with the page frozen only the browser's own asynchronous raster/decode of the tool's change can still alter
+        // the region: a capture is taken once it matches what is expected, or once two captures 30 ms apart agree
+        // (at most 10); a region that does not settle → INCOMPLETE
+        const cap=async expect=>{let p=await shot();if(expect&&samePixels(p,expect))return p;
+          for(let k=0;k<10;k++){await sleep(30);const q=await shot();if(samePixels(p,q))return q;p=q;}throw Error(`pixel evidence INCOMPLETE: ${c.sel} (region does not settle on the frozen page)`);};
         const q=`document.querySelector('[data-uic-px="${c.n}"]')`;
-        const hide=()=>ev(`(async()=>{const e=${q};if(!e)return false;e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');await ${frame};return true;})()`);
-        const restore=()=>ev(`(async()=>{const e=${q};if(!e||!e.__uicv)return false;const v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');delete e.__uicv;await ${frame};return true;})()`);
-        let decided=null,why='unstable';
-        for(let attempt=0;attempt<3&&decided===null;attempt++){if(attempt)await sleep(attempt===1?250:1000); // bounded settling between attempts
-         const a1=await shot();await ev(frame);const a2=await shot();if(a1!==a2){why='region changes by itself before hiding';continue;}
-         let b1,b2,hid=false,back=false;
-         try{hid=await hide();if(!hid){why='element vanished before hiding';break;}b1=await shot();await ev(frame);b2=await shot();}
-         finally{if(hid)back=await restore();}
-         if(!back){why='element could not be restored';break;}
-         const c1=await shot();
-         if(b1!==b2){why='region changes by itself while hidden';continue;}
-         if(c1!==a1){why='region not the same after restoring';continue;}
-         decided=a1===b1?'invisible':'visible';}
-        if(decided===null){bad.push(`${c.sel} (${why})`);continue;}
-        if(decided==='invisible')await ev(`(()=>{const e=${q};if(e)e.setAttribute('data-uic-invisible','1');return true;})()`);}}
-      finally{const left=await ev(PIXCLEAN.replace("e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');","e.removeAttribute('data-uic-px');")).catch(()=>0);
+        // MINOR-D (Architect 7385572817): the page is frozen for the whole pass (scripts off: no page timer, rAF or
+        // observer runs; CSS animations at playback rate 0, transitions off). Only this tool changes the page, and the
+        // change is checked causally: A, hide→B1, restore→C1, no-op→S, hide→B2, restore→C2 must give A=C1=S=C2 and B1=B2.
+        const hide=()=>ev(`(()=>{const e=${q};if(!e)return false;e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');return true;})()`);
+        const restore=()=>FAULT==='restore'?Promise.resolve(false):ev(`(()=>{const e=${q};if(!e||!e.__uicv)return false;const v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');delete e.__uicv;return true;})()`);
+        const noop=()=>ev(`(()=>{const e=${q};return !!e;})()`);
+        let decided=null,why='';
+        const A=await cap(null);if(FAULT==='throw')throw Error('injected fault (UIC_FAULT=throw)');
+        const cyc=async eb=>{let hid=false,back=false,B;try{hid=await hide();if(!hid){why='element vanished before hiding';return null;}B=await cap(eb);}
+          finally{if(hid)back=await restore();}if(!back){why='element could not be restored';return null;}return [B,await cap(A)];};
+        const one=await cyc(null);
+        if(one){if(!(await noop())){why='element vanished';}else{const S=await cap(A);const two=await cyc(one[0]);
+          if(two){if(!samePixels(one[1],A)||!samePixels(S,A)||!samePixels(two[1],A))why='region not the same after restoring (not caused by hiding)';
+           else if(!samePixels(one[0],two[0]))why='hidden region differs between two hidings (not caused by hiding)';
+           else decided=samePixels(A,one[0])?'invisible':'visible';}}}
+        if(decided===null){bad.push(`${c.sel} (${why||'unstable'})`);continue;}
+        if(decided==='invisible')await ev(`(()=>{const e=${q};if(e)e.setAttribute('data-uic-invisible','1');return true;})()`);}
+        await sleep(40);const p2=await probe();
+        if(!p1||!p2||p2[0]!==p1[0]||p2[1]!==p1[1])bad.push(`page scripts ran while frozen (probe ${JSON.stringify(p1)} → ${JSON.stringify(p2)}; isolation not established)`);}
+      finally{if(frozen)await B.send('Emulation.setScriptExecutionDisabled',{value:false},s);
+       const pa=await probe().catch(pass);await sleep(60);const pb=await probe().catch(pass);
+       await ev('(()=>{clearInterval(window.__uicProbeT);cancelAnimationFrame(window.__uicProbeR);delete window.__uicProbe;delete window.__uicProbeT;delete window.__uicProbeR;return true;})()').catch(pass);const left=await ev(PIXCLEAN.replace("e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');","e.removeAttribute('data-uic-px');")).catch(()=>0);
        await ev(`(async()=>{const st=document.getElementById('__uic_notrans');if(st)st.remove();await ${frame};return true;})()`);
        await B.send('Animation.setPlaybackRate',{playbackRate:1},s).catch(pass);
+       if(!pa||!pb||!(pb[0]>pa[0]))throw Error('pixel evidence INCOMPLETE: page scripts did not resume after the pass');
        if(left)bad.push(`${left} element(s) still hidden after the pass were restored by the sweep`);}
       if(bad.length)throw Error('pixel evidence INCOMPLETE: '+bad.slice(0,4).join('; ')+(bad.length>4?` (+${bad.length-4})`:''));};
      await pixel(INVENTORY.splash);const sp=await ev(MEASURE([w,h])),sr=await ev(REQUIRED(INVENTORY.splash,[w,h]));await ev(PIXCLEAN);
@@ -459,7 +495,10 @@ const endGone=j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).incl
 const endGone12=j=>{const g=j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end'));return g.length===12&&g.every(c=>!c.k.includes('320x568'));};
 const RASTER='#end{background:transparent!important;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==)!important;color:transparent!important;border-color:transparent!important;outline:none!important;box-shadow:none!important;text-shadow:none!important}';
 const JS_ANIM="setInterval(()=>{const b=document.getElementById('bottom');if(b)b.style.backgroundColor='hsl('+(Math.floor(performance.now())%360)+',80%,50%)';},3);function render(";
-const pixIncomplete=j=>j.incomplete>0&&j.tool.length>0&&j.tool.every(t=>/pixel evidence INCOMPLETE: .*(changes by itself|not the same after restoring)/.test(t));
+// periodic change behind the end button (Secondary 7385500692: 130/150/170 ms gave false VISIBLE before the freeze)
+const TOGGLE=P=>`setInterval(()=>{const b=document.getElementById('bottom');if(b)b.style.backgroundColor=(Math.floor(performance.now()/${P})%2)?'#0a3':'#c21';},${P});function render(`;
+const endGoneClean=j=>!j.incomplete&&!j.tool.length&&endGone12(j);
+const allTool=re=>j=>j.incomplete>0&&j.tool.length===14&&j.tool.every(t=>re.test(t));
 const quiet=j=>!j.counts.NEW&&!j.counts.WORSE&&!j.incomplete;
 // a copy of the tool layout (script, records, replacements, oracle) for controls that change those files
 function toolCopy(mut){const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
@@ -515,13 +554,29 @@ function controls(){
   ['P11 visible equivalent of M8: transparent end + text shadow with alpha',M2+'#end{text-shadow:0 0 1px #fff!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['P12 transparent end + opaque raster image (pixel evidence)',M2+'#end{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGO4o6HxHwAFPAIsDsQvxQAAAABJRU5ErkJggg==)!important;background-size:cover!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   // MINOR-D (#91, Architect 7373461820): unstable rendering, skipped candidates and the limit are INCOMPLETE, never PASS
-  ['N10 = X12: JS animation behind an end button drawn by a transparent raster',RASTER,d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,pixIncomplete,'INCOMPLETE: pixel evidence unstable (Secondary X12)'],
-  ['N10b = X10: JS animation behind an end button cut by clip-path','#end{clip-path:inset(50%)!important}',d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,pixIncomplete,'INCOMPLETE: pixel evidence unstable (Secondary X10)'],
+  ['N10 = X12: JS animation behind an end button drawn by a transparent raster',RASTER,d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,endGoneClean,'#end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X12)'],
+  ['N10b = X10: JS animation behind an end button cut by clip-path','#end{clip-path:inset(50%)!important}',d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,endGoneClean,'#end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X10)'],
   ['N10c candidates over the pixel limit (--pixel-limit=3)','',null,1,j=>j.incomplete>0&&j.tool.length===14&&j.tool.every(t=>/exceed the limit 3/.test(t)),'INCOMPLETE in all 14 scenarios',{args:['--pixel-limit=3']}],
-  ['N10d candidate removed by the page when hidden','',d=>once(path.join(d,'game.js'),'function render(',"new MutationObserver(()=>{const e=document.getElementById('end');if(e&&e.style.visibility==='hidden')e.remove();}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['style']});function render("),1,j=>j.incomplete>0&&j.tool.some(t=>/could not be restored|vanished/.test(t)),'INCOMPLETE: candidate could not be restored'],
+  ['N10d page that removes a candidate when it is hidden','',d=>once(path.join(d,'game.js'),'function render(',"new MutationObserver(()=>{const e=document.getElementById('end');if(e&&e.style.visibility==='hidden')e.remove();}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['style']});function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: the frozen page cannot react to the hiding (its observer never removes #end); restoration failure → N10f'],
+  ['N10p40 periodic background change every 40 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(40)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p100 periodic background change every 100 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(100)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p130 periodic background change every 130 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(130)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p150 periodic background change every 150 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(150)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p170 periodic background change every 170 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(170)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p190 periodic background change every 190 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(190)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p210 periodic background change every 210 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(210)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p230 periodic background change every 230 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(230)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p250 periodic background change every 250 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(250)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p400 periodic background change every 400 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(400)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10p1000 periodic background change every 1000 ms behind a transparent-raster end button',RASTER,d=>once(path.join(d,'game.js'),'function render(',TOGGLE(1000)),1,endGoneClean,'#end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE'],
+  ['N10f restoration fails (UIC_FAULT=restore)','',null,1,allTool(/pixel evidence INCOMPLETE: .*could not be restored/),'INCOMPLETE in all 14 scenarios, swept',{env:{UIC_FAULT:'restore'}}],
+  ['N10g error in the middle of the pass (UIC_FAULT=throw)','',null,1,allTool(/injected fault/),'INCOMPLETE in all 14 scenarios; page unfrozen (else: did not resume)',{env:{UIC_FAULT:'throw'}}],
+  ['N10h no freeze (UIC_FAULT=nofreeze) with a 150 ms change','',d=>once(path.join(d,'game.js'),'function render(',TOGGLE(150)),1,allTool(/isolation not established/),'INCOMPLETE in all 14 scenarios: the probe proves isolation missing',{env:{UIC_FAULT:'nofreeze'}}],
   ['N10e = X13: X12 without the animation',RASTER,null,1,endGone12,'#end gone in the 12 on-screen rows (control for N10)'],
   ['P13 JS timer that paints nothing (title every 3 ms)','',d=>once(path.join(d,'game.js'),'function render(',"setInterval(()=>{document.title='t'+performance.now();},3);function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: timers alone are not instability'],
   ['P14 CSS animation behind the end button (paused for the evidence)','@keyframes uicp{from{background-color:#123}to{background-color:#c90}}#bottom{animation:uicp .2s infinite alternate!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical: stable visible'],
+  ['P16 visible end button over a 150 ms background change','',d=>once(path.join(d,'game.js'),'function render(',TOGGLE(150)),0,j=>quiet(j)&&j.identical===j.total,'identical: stable visible'],
+  ['P17 JS animation outside the candidates (#info, 3 ms)','',d=>once(path.join(d,'game.js'),'function render(',"setInterval(()=>{const b=document.getElementById('info');if(b)b.style.backgroundColor='hsl('+(Math.floor(performance.now())%360)+',80%,50%)';},3);function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: unrelated animation does not count'],
   ['P15 = X9: end button with inline visibility:visible !important','',d=>once(path.join(d,'game.js'),'function render(',"setTimeout(function f(){const e=document.getElementById('end');if(e)e.style.setProperty('visibility','visible','important');else setTimeout(f,50);},0);function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: hiding restored exactly'],
   ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')>=41&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'≥ 41 M-REQUIRED rows NEW/WORSE (independently observed 41 = NEW 30 + WORSE 11: 38 screens with a covered item, plus 3 historical rows whose on-screen items become invisible by pixel evidence), none PASS (MINOR-B)'],
   ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
@@ -543,7 +598,7 @@ function controls(){
  for(const [name,css,mut,exp,test,what,opt={}] of CC){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
   const tool=null;
   const t=Date.now(),r=tool?spawnSync(process.execPath,[path.join(tool,'scripts/check-ui-matrix-browser.cjs'),`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],{encoding:'utf8',maxBuffer:1<<26,timeout:500000})
-   :self([`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])]),j=report(o);
+   :self([`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],opt.env||{}),j=report(o);
   let ok=false;try{ok=r.status===exp&&!!j&&!!test(j);}catch{}if(!ok)fail++;
   rows.push(`| ${name} | exit ${exp}, ${what} | ${r.status} | ${j?Object.entries(j.counts).filter(([,v])=>v).map(([k,v])=>k+' '+v).join(', ')+(j.incomplete?', INCOMPLETE '+j.incomplete:''):((r.stdout||'')+(r.stderr||'')).trim().split('\n').pop().slice(0,100)} | ${Math.round((Date.now()-t)/1000)} s | ${ok?'PASS':'FAIL'} |`);
   process.stderr.write(rows[rows.length-1]+'\n');
