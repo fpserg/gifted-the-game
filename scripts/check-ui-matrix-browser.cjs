@@ -25,6 +25,13 @@
 //               element, a pseudo-element or a visible descendant paints something), and NOT VISUALLY COVERED (MINOR-B): the stack at the centre is taken with pointer-events forced on for the
 //               measurement only, so a layer with pointer-events:none counts; the first element above the item that
 //               paints (opacity > 0.05 and a background, an image or text, also an ancestor's ::before/::after) covers it.
+//               Rendering is ONE class (MINOR-C, Architect 7369096802): actual alpha of every colour (parsed by the
+//               browser), gradients, shadows (alpha and extent), text fill/stroke/shadow; bounded pixel evidence
+//               (capture, hide, capture) for every on-screen element decides what style cannot and confirms the rest.
+//               Known limits (Architect 7369096802, mandatory criteria before visual packages A/B/C): M11 — a required
+//               element shrunk to a few pixels (e.g. transform:scale(.02)) still renders and passes; M12 — invisible
+//               text on a visible box passes (no readability/contrast oracle); elements below the screen get no pixel
+//               evidence (style only).
 //   M-CLIP      (splash, library, match) visible text cut by its box (overflow ≠ visible with content larger than the
 //               box, text-overflow:ellipsis, or the text extending past a clipping ancestor); scrollable boxes excluded.
 //   M-SAFEAREA  env(safe-area-inset-*) cannot be emulated in headless Chrome: NOT RUN.
@@ -116,24 +123,72 @@ const COMMON=String.raw`
  const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/)[0]:''));
  const shown=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0;};
  const vis=e=>{if(!e||!e.isConnected)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement)if(!shown(a))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
- // P1 MINOR-C (#91): a required element must really render. Effective opacity multiplies opacity and filter:opacity()
- // of the element and every ancestor; the element, one of its pseudo-elements or a visible descendant inside its box
- // must paint something (a non-transparent background, background image, border, shadow, text in a visible colour,
- // or an image/svg/canvas/video). Transparent containers with visible contents pass through their contents.
- const alpha=c=>{if(!c||c==='transparent')return 0;const m=(c.match(/[\d.]+/g)||[]).map(Number);return /^rgba|^hsla|color\(/.test(c)?(m.length>=4?m[m.length-1]:1):(m.length?1:0);};
+ // P1 MINOR-C (#91, Architect 7359514333 / 7369096802): ONE rendering class for every required element.
+ // 1. Effective opacity: opacity × filter:opacity() of the element and every ancestor must be > 0.05.
+ // 2. Something must paint, judged with the ACTUAL alpha of every colour involved. Colours are parsed by the browser
+ //    itself (painted on a 1×1 canvas and read back), so rgb/hsl/hwb/lab/lch/oklab/oklch/color() and "/ alpha"
+ //    all count the same; a colour the browser cannot paint is "undecided". A layer paints when it has: a background
+ //    colour with alpha; a gradient with at least one stop with alpha; a box shadow with alpha AND a non-zero offset,
+ //    blur or spread (a 0 0 0 0 shadow paints nothing); a visible border or outline; text whose fill or stroke has
+ //    alpha, or a text shadow with alpha; generated content of a pseudo-element by the same rules. Raster or
+ //    replaced content (url() images, img/svg/canvas/video/iframe, border-image, masks) is "undecided".
+ //    Transparent containers pass through visible descendants inside their box.
+ // 3. Bounded pixel evidence (decides undecided cases and confirms the rest): before measuring a screen, every
+ //    required element that is on screen and not already "paints nothing" is captured, hidden with
+ //    visibility:hidden and captured again (animations paused, transitions off, at most 80 per screen). Identical
+ //    pixels mean it renders nothing visible; it is then treated exactly like a missing element.
+ const CV=(()=>{const c=document.createElement('canvas');c.width=c.height=1;return c.getContext('2d',{willReadFrequently:true});})();
+ const colorAlpha=str=>{if(!str)return 0;if(/^\s*transparent\s*$/i.test(str))return 0;
+  CV.fillStyle='#010203';CV.fillStyle=str;if(CV.fillStyle==='#010203'&&!/^#010203$/i.test(str.trim()))return null;
+  CV.clearRect(0,0,1,1);CV.fillRect(0,0,1,1);return CV.getImageData(0,0,1,1).data[3]/255;};
+ const COLOR_RE=/(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\((?:[^()]|\([^()]*\))*\)|\btransparent\b|#[0-9a-f]{3,8}\b/gi;
+ const colorsIn=v=>(v||'').match(COLOR_RE)||[];
+ const splitTop=v=>{const out=[];let d=0,cur='';for(const ch of v||''){if(ch==='(')d++;if(ch===')')d--;if(ch===','&&!d){out.push(cur);cur='';}else cur+=ch;}if(cur.trim())out.push(cur);return out;};
+ const lens=v=>(v.replace(COLOR_RE,'').match(/-?[\d.]+(?:px)?/g)||[]).map(parseFloat);
+ const A=0.05;
+ // tri-state: 'yes' paints for sure, 'no' paints nothing, 'maybe' undecided by style (pixel evidence decides)
  const fop=f=>{let o=1;for(const m of (f||'').matchAll(/opacity\(\s*([\d.]+)(%?)\s*\)/g))o*=m[2]?(+m[1])/100:+m[1];return o;};
  const effOpacity=e=>{let o=1;for(let a=e;a&&a.nodeType===1;a=a.parentElement){const s=getComputedStyle(a);o*=(+s.opacity)*fop(s.filter);}return o;};
  const paintsBox=(e,pseudo)=>{const s=getComputedStyle(e,pseudo||null);
-  if(pseudo&&(s.content==='none'||s.content==='normal'))return false;if(s.display==='none'||s.visibility==='hidden'||(+s.opacity)*fop(s.filter)<=0.05)return false;
-  if(alpha(s.backgroundColor)>0.05||s.backgroundImage!=='none'||(s.boxShadow&&s.boxShadow!=='none'))return true;
-  for(const b of ['Top','Right','Bottom','Left'])if(parseFloat(s['border'+b+'Width'])>0&&s['border'+b+'Style']!=='none'&&alpha(s['border'+b+'Color'])>0.05)return true;
-  if(!pseudo&&/^(img|video|canvas|svg|iframe|object|embed)$/i.test(e.tagName))return true;
-  const fill=s.webkitTextFillColor||s.color,txt=pseudo?(s.content&&!/^["']{0,2}$/.test(s.content)):[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
-  if(txt&&parseFloat(s.fontSize)>0&&(alpha(fill)>0.05||(s.textShadow&&s.textShadow!=='none')))return true;return false;};
- const rendered=e=>{if(effOpacity(e)<=0.05)return false;const r=e.getBoundingClientRect();
-  const one=x=>paintsBox(x)||paintsBox(x,'::before')||paintsBox(x,'::after');if(one(e))return true;
-  let n=0;for(const d of e.querySelectorAll('*')){if(++n>400)break;if(!vis(d)||effOpacity(d)<=0.05)continue;const q=d.getBoundingClientRect();
-   if(q.right<=r.left||q.left>=r.right||q.bottom<=r.top||q.top>=r.bottom)continue;if(one(d))return true;}return false;};`;
+  if(pseudo&&(s.content==='none'||s.content==='normal'))return 'no';
+  if(s.display==='none'||s.visibility==='hidden'||(+s.opacity)*fop(s.filter)<=A)return 'no';
+  let maybe=false;const yes=()=>'yes';
+  const ca=c=>{const a=colorAlpha(c);if(a===null){maybe=true;return 0;}return a;};
+  if(ca(s.backgroundColor)>A)return yes();
+  for(const layer of splitTop(s.backgroundImage)){const l=layer.trim();if(!l||l==='none')continue;
+   if(/gradient\(/.test(l)){const cs=colorsIn(l);if(!cs.length)maybe=true;else if(cs.some(c=>ca(c)>A))return yes();}else maybe=true;}
+  if(s.boxShadow&&s.boxShadow!=='none')for(const sh of splitTop(s.boxShadow)){const cs=colorsIn(sh),n=lens(sh);
+   if((cs.length?cs.some(c=>ca(c)>A):ca(s.color)>A)&&n.some(x=>x!==0))return yes();}
+  for(const b of ['Top','Right','Bottom','Left'])if(parseFloat(s['border'+b+'Width'])>0&&!/none|hidden/.test(s['border'+b+'Style'])&&ca(s['border'+b+'Color'])>A)return yes();
+  if(parseFloat(s.outlineWidth)>0&&!/none/.test(s.outlineStyle)&&ca(s.outlineColor)>A)return yes();
+  if(s.borderImageSource&&s.borderImageSource!=='none')maybe=true;
+  if((s.maskImage&&s.maskImage!=='none')||(s.webkitMaskImage&&s.webkitMaskImage!=='none'))maybe=true;
+  if(!pseudo&&/^(img|video|canvas|svg|iframe|object|embed|picture|input|textarea|select)$/i.test(e.tagName))maybe=true;
+  let txt;if(pseudo){const c=s.content||'';if(/url\(|image-set\(/.test(c))maybe=true;txt=/["'][^"']+["']|counter|attr\(/.test(c);}
+  else txt=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(txt&&parseFloat(s.fontSize)>0){
+   if(ca(s.webkitTextFillColor||s.color)>A)return yes();
+   if(parseFloat(s.webkitTextStrokeWidth)>0&&ca(s.webkitTextStrokeColor)>A)return yes();
+   if(s.textShadow&&s.textShadow!=='none'&&splitTop(s.textShadow).some(sh=>{const cs=colorsIn(sh);return cs.length?cs.some(c=>ca(c)>A):ca(s.color)>A;}))return yes();}
+  return maybe?'maybe':'no';};
+ const styleRender=e=>{if(effOpacity(e)<=A)return 'no';const r=e.getBoundingClientRect();let any='no';
+  const one=x=>{let best='no';for(const p of [null,'::before','::after']){const v=paintsBox(x,p);if(v==='yes')return 'yes';if(v==='maybe')best='maybe';}return best;};
+  const v0=one(e);if(v0==='yes')return 'yes';if(v0==='maybe')any='maybe';
+  let n=0;for(const d of e.querySelectorAll('*')){if(++n>400){any='maybe';break;}if(!vis(d)||effOpacity(d)<=A)continue;const q=d.getBoundingClientRect();
+   if(q.right<=r.left||q.left>=r.right||q.bottom<=r.top||q.top>=r.bottom)continue;const v=one(d);if(v==='yes')return 'yes';if(v==='maybe')any='maybe';}
+  return any;};
+ // pixel evidence recorded by the harness: data-uic-invisible marks an element whose capture did not change when hidden
+ const rendered=e=>!e.hasAttribute('data-uic-invisible')&&styleRender(e)!=='no';`;
+// Pixel evidence, step 1 (in the page): candidates = required/hit elements that are visible, on screen and not "no".
+const PIXPREP=(sels,[W,H])=>String.raw`(()=>{const W=${W},H=${H},SELS=${JSON.stringify(sels)};${COMMON}
+ for(const e of document.querySelectorAll('[data-uic-px],[data-uic-invisible]')){e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');}
+ const out=[];let n=0;
+ for(const sel of SELS)for(const e of document.querySelectorAll(sel.replace(/:first$/,''))){if(e.hasAttribute('data-uic-px')||!vis(e))continue;
+  if(styleRender(e)==='no')continue;const r=e.getBoundingClientRect();
+  const x=Math.max(0,r.left),y=Math.max(0,r.top),x2=Math.min(W,r.right),y2=Math.min(H,r.bottom);if(x2-x<1||y2-y<1)continue;
+  if(out.length>=80)break;e.setAttribute('data-uic-px',String(n));out.push({n:n++,x,y,w:x2-x,h:y2-y});}
+ return out;})()`;
+const PIXCLEAN=String.raw`(()=>{for(const e of document.querySelectorAll('[data-uic-px],[data-uic-invisible]')){e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');}return true;})()`;
 const MEASURE=([W,H])=>String.raw`(()=>{const W=${W},H=${H};${COMMON}
  const scroller=e=>{for(let a=e.parentElement;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if((s.overflowX==='auto'||s.overflowX==='scroll')&&a.scrollWidth>a.clientWidth+1)return a;}return null;};
  const past=[];let worst=0;
@@ -164,13 +219,7 @@ const REQUIRED=(inv,[W,H])=>String.raw`(()=>{const W=${W},H=${H},INV=${JSON.stri
  const force=document.createElement('style');force.textContent='*,*::before,*::after{pointer-events:auto!important}';document.head.appendChild(force);
  try{
  const effOp=effOpacity;   // opacity × filter:opacity() of the layer and its ancestors
- const paints=(e,pseudo)=>{const s=getComputedStyle(e,pseudo||null);
-  if(pseudo&&(s.content==='none'||s.content==='normal'))return false;if(s.display==='none'||s.visibility==='hidden'||+s.opacity<=0.05)return false;
-  const c=(s.backgroundColor.match(/[\d.]+/g)||[]).map(Number),a=c.length===4?c[3]:c.length===3?1:0;
-  if(a>0.05||s.backgroundImage!=='none')return true;
-  if(!pseudo&&/^(img|video|canvas|svg|iframe|object|embed)$/i.test(e.tagName))return true;
-  if(!pseudo&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return true;
-  if(pseudo&&s.content&&!/^["']{2}$/.test(s.content)&&s.content!=='""')return true;return false;};
+ const paints=(e,pseudo)=>paintsBox(e,pseudo)!=='no';   // the same rendering class as required elements
  const cover=t=>{const r=t.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>W||y>H)return null;
   for(const e of document.elementsFromPoint(x,y)){if(e===t||t.contains(e))return null;
    if(e.contains(t)){if(effOp(e)>0.05&&(paints(e,'::before')||paints(e,'::after')))return name(e)+'::pseudo';continue;}
@@ -233,9 +282,24 @@ async function measureAll(root,bound,runDir){
      await B.send('Page.navigate',{url:base},s);await loaded();
      await ev(`(()=>{try{localStorage.setItem('gifted-lang',${JSON.stringify(lang)})}catch{}})()`);await B.send('Page.reload',{},s);await sleep(200);await loaded();
      const langNow=await ev('typeof LANG==="string"?LANG:null');if(langNow!==lang)throw Error('language '+langNow+' instead of '+lang);
-     const sp=await ev(MEASURE([w,h])),sr=await ev(REQUIRED(INVENTORY.splash,[w,h]));
-     await ev("library('loc','pick')");await ev(READY);const lib=await ev(LIBHEAD([w,h])),lm=await ev(MEASURE([w,h])),lr=await ev(REQUIRED(INVENTORY.library,[w,h]));
-     await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render()");await ev(READY);const m=await ev(MEASURE([w,h])),mr=await ev(REQUIRED(INVENTORY.match,[w,h]));
+     // MINOR-C pixel evidence (bounded): capture each on-screen required element, hide it, capture again
+     const frame="new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))";
+     const pixel=async sels=>{const cands=await ev(PIXPREP(sels,[w,h]));if(!cands.length)return;
+      await B.send('Animation.enable',{},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});
+      await B.send('Animation.setPlaybackRate',{playbackRate:0},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});
+      await ev(`(async()=>{const st=document.createElement('style');st.id='__uic_notrans';st.textContent='*,*::before,*::after{transition:none!important}';document.head.appendChild(st);await ${frame};return true;})()`);
+      try{for(const c of cands){const clip={x:c.x,y:c.y,width:c.w,height:c.h,scale:1};
+        const a=(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
+        await ev(`(async()=>{const e=document.querySelector('[data-uic-px="${c.n}"]');e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');await ${frame};return true;})()`);
+        const b=(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
+        await ev(`(async()=>{const e=document.querySelector('[data-uic-px="${c.n}"]'),v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');${a===b?"e.setAttribute('data-uic-invisible','1');":''}await ${frame};return true;})()`);}}
+      finally{await ev(`(async()=>{const st=document.getElementById('__uic_notrans');if(st)st.remove();await ${frame};return true;})()`);
+       await B.send('Animation.setPlaybackRate',{playbackRate:1},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});}};
+     await pixel(INVENTORY.splash);const sp=await ev(MEASURE([w,h])),sr=await ev(REQUIRED(INVENTORY.splash,[w,h]));await ev(PIXCLEAN);
+     await ev("library('loc','pick')");await ev(READY);await pixel(INVENTORY.library);
+     const lib=await ev(LIBHEAD([w,h])),lm=await ev(MEASURE([w,h])),lr=await ev(REQUIRED(INVENTORY.library,[w,h]));await ev(PIXCLEAN);
+     await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render()");await ev(READY);await pixel(INVENTORY.match);
+     const m=await ev(MEASURE([w,h])),mr=await ev(REQUIRED(INVENTORY.match,[w,h]));await ev(PIXCLEAN);
      const out={};
      out[`${key} M-OVERFLOW splash`]={ok:sp.overflow.ok,m:{...sp.overflow,innerWidth:sp.innerWidth}};
      out[`${key} M-LIBHEAD library`]={ok:!lib.missing&&lib.inside&&lib.closeHit,m:lib};
@@ -270,9 +334,19 @@ async function measureAll(root,bound,runDir){
 // {"kind":"gifted-ui-replacements","note":<text>,"replacements":[]}. Any entry, any other field or a malformed file
 // fails the run before any browser starts (exit 1). Opening it needs a separately approved replacement mechanism
 // with independently verified PO decisions and Architect READY scope; this tool never waives a required element.
+// G6 (Architect 7369096802): JSON.parse keeps the last of duplicated keys, so a hidden entry could sit in the file;
+// duplicated keys in any object of the registry are rejected (small scanner, no dependency).
+function duplicateKeys(t){const st=[],dup=[];let i=0;
+ const str=()=>{let o='';i++;for(;i<t.length&&t[i]!=='"';i++){if(t[i]==='\\'){o+=t[i]+t[i+1];i++;}else o+=t[i];}i++;return o;};
+ while(i<t.length){const c=t[i];
+  if(c==='"'){const top=st[st.length-1],v=str();if(top&&top.obj&&top.expectKey){if(top.keys.has(v))dup.push(v);top.keys.add(v);top.expectKey=false;}continue;}
+  if(c==='{')st.push({obj:true,keys:new Set(),expectKey:true});else if(c==='[')st.push({obj:false});else if(c==='}'||c===']')st.pop();
+  else if(c===','){const top=st[st.length-1];if(top&&top.obj)top.expectKey=true;}i++;}
+ return dup;}
 function loadReplacements(){
  if(!fs.existsSync(REPL))return {list:[],errors:['missing '+path.relative(REPO,REPL)]};
- let j;try{j=JSON.parse(fs.readFileSync(REPL,'utf8'));}catch{return {list:[],errors:['ui-replacements.json is not JSON']};}
+ const text=fs.readFileSync(REPL,'utf8');let j;try{j=JSON.parse(text);}catch{return {list:[],errors:['ui-replacements.json is not JSON']};}
+ const dup=duplicateKeys(text);if(dup.length)return {list:[],errors:['ui-replacements.json has duplicated key(s): '+[...new Set(dup)].join(', ')+' (ambiguous; JSON.parse would silently keep the last one)']};
  const e=[];
  if(!j||typeof j!=='object'||Array.isArray(j)||JSON.stringify(Object.keys(j).sort())!=='["kind","note","replacements"]'||j.kind!=='gifted-ui-replacements'||typeof j.note!=='string'||!Array.isArray(j.replacements))
   e.push('ui-replacements.json must be exactly {kind:"gifted-ui-replacements", note, replacements:[]}');
@@ -340,6 +414,9 @@ const self=(args,env={},timeout=500000)=>spawnSync(process.execPath,[__filename,
 const report=o=>{try{return JSON.parse(fs.readFileSync(path.join(o,'ui-matrix.json'),'utf8'));}catch{return null;}};
 const hc=(j,id,...st)=>st.reduce((a,s)=>a+((j.byCheck[id]||{})[s]||0),0);
 const regWith=(t,list)=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');const j=JSON.parse(fs.readFileSync(f,'utf8'));j.replacements=list;fs.writeFileSync(f,JSON.stringify(j,null,1));};
+const M2='#end{background:transparent!important;background-image:none!important;color:transparent!important;border-color:transparent!important;outline:none!important;box-shadow:none!important;text-shadow:none!important}';
+const endGone=j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14;
+const endGone12=j=>{const g=j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end'));return g.length===12&&g.every(c=>!c.k.includes('320x568'));};
 const quiet=j=>!j.counts.NEW&&!j.counts.WORSE&&!j.incomplete;
 // a copy of the tool layout (script, records, replacements, oracle) for controls that change those files
 function toolCopy(mut){const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
@@ -371,6 +448,20 @@ function controls(){
   ['N8b end button rendered fully transparent','#end{background:none!important;color:transparent!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (#end gone) ×14 (Inspector O8)'],
   ['N8c ancestor of the end button filter:opacity(0)','#bottom{filter:opacity(0)!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14,'M-HIT WORSE (#end gone) ×14'],
   ['N8d menu button opacity .02','#menuBtn{opacity:.02!important}',null,1,j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#menuBtn')).length===14,'M-HIT WORSE (#menuBtn gone) ×14'],
+  // MINOR-C one rendering class (Architect 7369096802, Secondary 7368914150 M5–M8): actual alpha of shadows,
+  // gradients, modern colours and text shadows; pixel evidence for what style cannot decide
+  ['N9 = M5: transparent end + box-shadow 0 0 0 0 rgba(0,0,0,0)',M2+'#end{box-shadow:0 0 0 0 rgba(0,0,0,0)!important}',null,1,endGone,'#end gone ×14'],
+  ['N9b = M6: transparent end + transparent gradient',M2+'#end{background-image:linear-gradient(transparent,transparent)!important}',null,1,endGone,'#end gone ×14'],
+  ['N9c = M7: end in oklch(… / 0)','#end{background:oklch(.7 .1 80 / 0)!important;color:oklch(.7 .1 80 / 0)!important;border-color:oklab(.5 0 0 / 0)!important;box-shadow:none!important;text-shadow:none!important}',null,1,endGone,'#end gone ×14'],
+  ['N9d = M8: transparent end + text-shadow 0 0 0 transparent',M2+'#end{text-shadow:0 0 0 transparent!important}',null,1,endGone,'#end gone ×14'],
+  ['N9e transparent end + shadows in lab()/color() with alpha 0',M2+'#end{box-shadow:0 4px 8px lab(50 20 20 / 0)!important;text-shadow:0 0 3px color(srgb 1 1 1 / 0)!important}',null,1,endGone,'#end gone ×14'],
+  ['N9f transparent end + fully transparent raster image (pixel evidence)',M2+'#end{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==)!important}',null,1,endGone12,'#end gone in the 12 rows where it is on screen (style undecided, pixels identical; at 320×568 it is below the screen, no pixels)'],
+  ['N9g end clipped away by clip-path (pixel evidence)','#end{clip-path:inset(50%)!important}',null,1,endGone12,'#end gone in the 12 rows where it is on screen (style says text, pixels identical)'],
+  ['P8 visible equivalent of M5: transparent end + opaque spread shadow',M2+'#end{box-shadow:0 0 0 3px rgba(255,200,0,.9)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
+  ['P9 visible equivalent of M6: transparent end + opaque gradient',M2+'#end{background-image:linear-gradient(#c90,#960)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
+  ['P10 visible equivalent of M7: end in oklch(… / 1)','#end{background:oklch(.7 .1 80 / 1)!important;color:oklch(.2 .05 80)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
+  ['P11 visible equivalent of M8: transparent end + text shadow with alpha',M2+'#end{text-shadow:0 0 1px #fff!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
+  ['P12 transparent end + opaque raster image (pixel evidence)',M2+'#end{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGO4o6HxHwAFPAIsDsQvxQAAAABJRU5ErkJggg==)!important;background-size:cover!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')===38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered on every screen with a measurable item (MINOR-B)'],
   ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
   ['N7 card names clipped by ellipsis','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:20px!important;display:block!important}',null,1,j=>hc(j,'M-CLIP','NEW','WORSE')>=10,'M-CLIP NEW/WORSE'],
@@ -397,6 +488,7 @@ function controls(){
    ['T5 well-formed replacement with a fabricated decision link (Inspector R6)',t=>regWith(t,[{from:'#end',to:'#libBtn',issue53Item:'UI-02',status:'DESIGN APPROVED',decision:'https://github.com/fpserg/gifted-the-game/issues/53#issuecomment-1',pr:'#999'}]),[],1,/registry is closed in P1/],
    ['T6 malformed replacement entry',t=>regWith(t,[{from:'#end'}]),[],1,/registry is closed in P1/],
    ['T7 extra field in the replacement registry',t=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');const j=JSON.parse(fs.readFileSync(f,'utf8'));j.approvedBy='PO';fs.writeFileSync(f,JSON.stringify(j));},[],1,/must be exactly/],
+   ['T9 duplicated key hides an entry (G6)',t=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('"replacements": []','"replacements": [{"from":"#end","to":"#libBtn"}],\n "replacements": []'));},[],1,/duplicated key\(s\): replacements/],
    ['T8 replacement registry missing',t=>fs.rmSync(path.join(t,'docs/ui-2.0/ui-replacements.json')),[],1,/missing docs\/ui-2\.0\/ui-replacements\.json/]]){
    const t=toolCopy(mut);const args=a.map(x=>x==='--record=EXISTING'?`--record=${path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json')}`:x);
    const {r,ms,last}=run(t,args);const ok=r.status===exp&&re.test(last)&&ms<5000;if(!ok)fail++;
@@ -407,7 +499,7 @@ function controls(){
   rows.push(`| R reproducibility | two runs: identical measurements in all 182 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+n+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
   fs.rmSync(o1,{recursive:true,force:true});fs.rmSync(o2,{recursive:true,force:true});}
  console.log('| Control | Expected | Exit | Classification | Time | Result |\n|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 9/9, reproducibility`);process.exit(fail?1:0);
+ console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 10/10, reproducibility`);process.exit(fail?1:0);
 }
 // NIT-1: every child of a launch control runs with TMPDIR inside this control's own directory, so its browser
 // profile path carries that directory; leftovers are looked for, and killed, ONLY among processes naming it.
