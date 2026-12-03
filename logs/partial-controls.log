@@ -1,0 +1,18 @@
+| N6 opaque full-screen layer, pointer-events:none | exit 1, M-REQUIRED covered (or, with pixel evidence, invisible) on every screen with a measurable item (MINOR-B) | 1 | PASS 104, HISTORICAL 23, WORSE 25, NEW 30 | 65 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 70 s | PASS |
+| Control | Expected | Exit | Classification | Time | Result |
+|---|---|---|---|---|---|
+| N6 opaque full-screen layer, pointer-events:none | exit 1, M-REQUIRED covered (or, with pixel evidence, invisible) on every screen with a measurable item (MINOR-B) | 1 | PASS 104, HISTORICAL 23, WORSE 25, NEW 30 | 65 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 70 s | PASS |
+| T1 P0 UI_HIST record edited (one measurement) | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist.json SHA-256 ee2e0909b83a2ab03e816c2a | 29 ms | PASS |
+| T1b P1 UI_HIST record edited | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist-p1.json SHA-256 679398fa8c128cf467891 | 27 ms | PASS |
+| T2 oracle changed by one byte | exit 1 before any browser | 1 | FAIL: ../../../tmp/ui-matrix-tool-D9do93/tools/ui-2.0/label-pixel-orac | 29 ms | PASS |
+| T3 --record over an existing file | exit 2 before any browser | 2 | refusing to write over an existing file: /tmp/ui-matrix-tool-k2Xq8y/do | 27 ms | PASS |
+| T4 replacements file not JSON | exit 1 before any browser | 1 | FAIL: ui-replacements.json is not JSON | 35 ms | PASS |
+| T5 well-formed replacement with a fabricated decision link (Inspector R6) | exit 1 before any browser | 1 | FAIL: ui-replacements.json holds 1 replacement(s): the replacement reg | 28 ms | PASS |
+| T6 malformed replacement entry | exit 1 before any browser | 1 | FAIL: ui-replacements.json holds 1 replacement(s): the replacement reg | 28 ms | PASS |
+| T7 extra field in the replacement registry | exit 1 before any browser | 1 | FAIL: ui-replacements.json must be exactly {kind:"gifted-ui-replacemen | 31 ms | PASS |
+| T9 duplicated key hides an entry (G6) | exit 1 before any browser | 1 | FAIL: ui-replacements.json has duplicated key(s): replacements (ambigu | 31 ms | PASS |
+| T8 replacement registry missing | exit 1 before any browser | 1 | FAIL: missing docs/ui-2.0/ui-replacements.json | 31 ms | PASS |
+| R reproducibility | two runs: identical measurements in all 182 rows | — | 182/182 identical | — | PASS |
+PASS: measurement controls 2/37 (--only-controls: partial, DIAGNOSTIC), tool integrity 10/10, reproducibility

@@ -1,0 +1,1 @@
+FAIL: ui-replacements.json has duplicated key(s): a (ambiguous; JSON.parse would silently keep the last one)
