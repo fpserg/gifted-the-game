@@ -125,6 +125,11 @@ function launch(ud){
 // ---------- measurements in the page ----------
 const READY=String.raw`(async()=>{try{await document.fonts.ready;}catch{}
  await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000);})));
+ // MINOR-D: a picture still being fetched or decoded repaints its region by itself; wait (bounded) for <img> decoding
+ // and for CSS background pictures, so that loading is not mistaken for instability (true animation still is)
+ const bg=new Set();for(const e of document.querySelectorAll('*'))for(const m of getComputedStyle(e).backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g))bg.add(m[1]);
+ const lim=p=>Promise.race([p.catch(()=>0),new Promise(r=>setTimeout(r,3000))]);
+ await Promise.all([...[...document.images].map(i=>lim(i.decode())),...[...bg].map(u=>{const i=new Image();i.src=u;return lim(i.decode());})]);
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return true;})()`;
 const COMMON=String.raw`
  const de=document.scrollingElement||document.documentElement;
@@ -313,7 +318,7 @@ async function measureAll(root,bound,runDir){
         const hide=()=>ev(`(async()=>{const e=${q};if(!e)return false;e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');await ${frame};return true;})()`);
         const restore=()=>ev(`(async()=>{const e=${q};if(!e||!e.__uicv)return false;const v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');delete e.__uicv;await ${frame};return true;})()`);
         let decided=null,why='unstable';
-        for(let attempt=0;attempt<3&&decided===null;attempt++){
+        for(let attempt=0;attempt<3&&decided===null;attempt++){if(attempt)await sleep(attempt===1?250:1000); // bounded settling between attempts
          const a1=await shot();await ev(frame);const a2=await shot();if(a1!==a2){why='region changes by itself before hiding';continue;}
          let b1,b2,hid=false,back=false;
          try{hid=await hide();if(!hid){why='element vanished before hiding';break;}b1=await shot();await ev(frame);b2=await shot();}
