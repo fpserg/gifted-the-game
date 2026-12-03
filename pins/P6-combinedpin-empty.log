@@ -1,0 +1,1 @@
+INTEGRITY FAIL: incomplete approval pins: fileSha256, combinedSha256 and baseCommit must all be set or all be empty

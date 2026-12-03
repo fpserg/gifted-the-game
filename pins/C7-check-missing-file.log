@@ -1,0 +1,11 @@
+FAIL: Error: ENOENT: no such file or directory, open '/tmp/pin93b/p13/nope.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at /tmp/pin93b/p13/scripts/behaviour-semantic.cjs:355:25
+    at Object.<anonymous> (/tmp/pin93b/p13/scripts/behaviour-semantic.cjs:376:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)

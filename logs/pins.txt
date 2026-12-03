@@ -1,0 +1,22 @@
+PASS P0-partial-fast-identical expected=3 got=3 :: DIAGNOSTIC ONLY: partial run identical — not a pass of the gate 
+PASS P1-consistent-forgery expected=2 got=2 :: INTEGRITY FAIL: baseline file SHA-256 is not the approved B0-S file 
+PASS P2-forgery+filepin expected=2 got=2 :: INTEGRITY FAIL: combinedSha256 is not the approved B0-S 
+PASS P3-all-pins-forged-computed expected=1 got=1 :: ui-S: DIFFERENT 038cb7a37a7b963a DIFFERENT: ui-S 
+PASS P4-other-commit expected=2 got=2 :: INTEGRITY FAIL: bound to another commit than the approved B0-S 
+PASS P5-filepin-empty expected=2 got=2 :: INTEGRITY FAIL: incomplete approval pins: fileSha256, combinedSha256 and baseCommit must all be set or all be empty 
+PASS P6-combinedpin-empty expected=2 got=2 :: INTEGRITY FAIL: incomplete approval pins: fileSha256, combinedSha256 and baseCommit must all be set or all be empty 
+PASS P7-basepin-empty expected=2 got=2 :: INTEGRITY FAIL: incomplete approval pins: fileSha256, combinedSha256 and baseCommit must all be set or all be empty 
+PASS P8-candidate-partial expected=3 got=3 :: mode: CANDIDATE DIAGNOSTIC ONLY: partial run identical — not a pass of the gate 
+PASS P9-trailing-space expected=2 got=2 :: INTEGRITY FAIL: baseline file SHA-256 is not the approved B0-S file 
+PASS P10-reformatted expected=2 got=2 :: INTEGRITY FAIL: baseline file SHA-256 is not the approved B0-S file 
+PASS P11-other-file-path expected=2 got=2 :: INTEGRITY FAIL: baseline file SHA-256 is not the approved B0-S file 
+PASS P12-same-bytes-other-path-partial expected=3 got=3 :: DIAGNOSTIC ONLY: partial run identical — not a pass of the gate 
+PASS C1-only-duplicates-7x expected=2 got=2 :: usage: --only repeats component(s): ui-S 
+PASS C2-only-empty expected=2 got=2 :: usage: --only with an empty component list or an empty item 
+PASS C3-only-unknown expected=2 got=2 :: unknown component(s): bogus 
+PASS C4-check-without-file expected=2 got=2 :: usage: --dual | --write=<new file> | --check=<file> [--only=...] 
+PASS C5-write-over-approved expected=2 got=2 :: refusing to write over the approved B0-S baseline 
+PASS C6-write-over-existing expected=2 got=2 :: refusing to overwrite an existing file; --write takes a new candidate file 
+PASS C7-check-missing-file expected=2 got=2 :: FAIL: Error: ENOENT: no such file or directory, open '/tmp/pin93b/p13/nope.json' 
+PASS C8-only-5-distinct-padded-to-7 expected=2 got=2 :: usage: --only repeats component(s): progress 
+TOTAL pass=21 fail=0
