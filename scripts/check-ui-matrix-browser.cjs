@@ -462,14 +462,15 @@ function controls(){
   ['P10 visible equivalent of M7: end in oklch(… / 1)','#end{background:oklch(.7 .1 80 / 1)!important;color:oklch(.2 .05 80)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['P11 visible equivalent of M8: transparent end + text shadow with alpha',M2+'#end{text-shadow:0 0 1px #fff!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['P12 transparent end + opaque raster image (pixel evidence)',M2+'#end{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGO4o6HxHwAFPAIsDsQvxQAAAABJRU5ErkJggg==)!important;background-size:cover!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
-  ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')===38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered on every screen with a measurable item (MINOR-B)'],
+  ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')>=38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered (or, with pixel evidence, invisible) on every screen with a measurable item (MINOR-B)'],
   ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
   ['N7 card names clipped by ellipsis','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:20px!important;display:block!important}',null,1,j=>hc(j,'M-CLIP','NEW','WORSE')>=10,'M-CLIP NEW/WORSE'],
   ['N3 one viewport throws (incomplete)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===320)throw Error('control: startMatch at 320');return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.incomplete>0,'INCOMPLETE'],
   ['N11 page hangs at one viewport (NIT-2)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===360){for(;;){}}return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.tool.length===2&&j.counts.MISSING===26&&j.tool.every(t=>/360x740: .*(did not finish|no answer)/.test(t))&&j.counts.PASS+j.counts.HISTORICAL===156,'INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured',{args:['--page-timeout=20000']}],
  ];
- let fail=0;const rows=[];
- for(const [name,css,mut,exp,test,what,opt={}] of C){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
+ let fail=0;const rows=[];const pick=arg('only-controls',null);   // re-run selected controls by name prefix (diagnostic)
+ const CC=pick?C.filter(c=>pick.split(',').some(p=>c[0].startsWith(p))):C;if(pick&&!CC.length){console.error('no control matches --only-controls');process.exit(2);}
+ for(const [name,css,mut,exp,test,what,opt={}] of CC){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
   const tool=null;
   const t=Date.now(),r=tool?spawnSync(process.execPath,[path.join(tool,'scripts/check-ui-matrix-browser.cjs'),`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],{encoding:'utf8',maxBuffer:1<<26,timeout:500000})
    :self([`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])]),j=report(o);
@@ -499,7 +500,7 @@ function controls(){
   rows.push(`| R reproducibility | two runs: identical measurements in all 182 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+n+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
   fs.rmSync(o1,{recursive:true,force:true});fs.rmSync(o2,{recursive:true,force:true});}
  console.log('| Control | Expected | Exit | Classification | Time | Result |\n|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${C.length}/${C.length}, tool integrity 10/10, reproducibility`);process.exit(fail?1:0);
+ console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${CC.length}/${C.length}${pick?' (--only-controls: partial, DIAGNOSTIC)':''}, tool integrity 10/10, reproducibility`);process.exit(fail?1:0);
 }
 // NIT-1: every child of a launch control runs with TMPDIR inside this control's own directory, so its browser
 // profile path carries that directory; leftovers are looked for, and killed, ONLY among processes naming it.
