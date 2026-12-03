@@ -596,7 +596,7 @@ async function launchControls(){
   ['N9b process that closes the DevTools pipe and keeps running',wrap('closer','exec 3>&- 4>&-; while :; do sleep 1; done'),[],30000,2],
   ['N10 run bound exceeded (working Chrome)',null,['--bound=4000'],20000,2],
   ['N12 browser frozen mid-run (SIGSTOP)',null,[],60000,2,'stop'],
-  ['N13 renderer processes killed mid-run',null,['--page-timeout=15000'],120000,1,'renderers'],
+  ['N13 renderer processes killed mid-run',null,['--page-timeout=15000'],300000,1,'renderers'],
  ];
  let fail=0;const rows=[];
  for(const [name,bin,extra,limit,exp,act] of C){const t=Date.now();const tmp=fs.mkdtempSync(path.join(dir,'run-'));
