@@ -1,0 +1,19 @@
+exit=2 206ms :: --controls --only-controls= :: usage: --only-controls with an empty list 0PASS-lines
+exit=2 40ms :: --controls --only-controls=, :: usage: --only-controls with an empty item 0PASS-lines
+exit=2 45ms :: --controls --only-controls= T3 :: usage: --only-controls unknown control id(s):  T3 (exact ids: P0 P1 P2 P3 P4 N1 N1b N1c N1d N2 N4 N5 N5b N5c P6 P7 N8 N8 0PASS-lines
+exit=2 67ms :: --controls --only-controls=T3  :: usage: --only-controls unknown control id(s): T3  (exact ids: P0 P1 P2 P3 P4 N1 N1b N1c N1d N2 N4 N5 N5b N5c P6 P7 N8 N8 0PASS-lines
+exit=2 40ms :: --controls --only-controls=t3 :: usage: --only-controls unknown control id(s): t3 (exact ids: P0 P1 P2 P3 P4 N1 N1b N1c N1d N2 N4 N5 N5b N5c P6 P7 N8 N8b 0PASS-lines
+exit=2 39ms :: --controls --only-controls=T3,T4,T3 :: usage: --only-controls repeats: T3 0PASS-lines
+exit=124 120013ms :: --controls --only-controls=N1 ::  0PASS-lines
+exit=124 120015ms :: --controls --only-controls=N10 ::  0PASS-lines
+exit=2 42ms :: --controls --only-controls :: usage: --only-controls needs =<id,…> 0PASS-lines
+exit=2 46ms :: --controls --only-controls=T3 --only-controls=T3 :: usage: --only-controls given more than once 0PASS-lines
+exit=2 58ms :: --only-controls=T3 :: usage: --only-controls only with --controls 0PASS-lines
+exit=3 210ms :: --controls --only-controls=T3,T4,T9 :: DIAGNOSTIC ONLY: 3 selected control(s) as expected (T3, T4, T9) — a partial run is not a pass of the controls 0PASS-lines
+exit=3 529ms :: --controls --only-controls=CLI :: DIAGNOSTIC ONLY: 1 selected control(s) as expected (CLI) — a partial run is not a pass of the controls 0PASS-lines
+exit=2 37ms :: --pixel-limit=0 :: usage: --pixel-limit must be an integer 1…80 0PASS-lines
+exit=2 38ms :: --pixel-limit=81 :: usage: --pixel-limit must be an integer 1…80 0PASS-lines
+exit=2 36ms :: --pixel-limit=abc :: usage: --pixel-limit must be an integer 1…80 0PASS-lines
+exit=2 39ms :: --pixel-limit=1.5 :: usage: --pixel-limit must be an integer 1…80 0PASS-lines
+exit=2 45ms :: --pixel-limit=-1 :: usage: --pixel-limit must be an integer 1…80 0PASS-lines
+exit=2 38ms :: --pixel-limit= :: usage: --pixel-limit must be an integer 1…80 0PASS-lines

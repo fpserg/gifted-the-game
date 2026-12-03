@@ -1,0 +1,5 @@
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 142 s | FAIL |
+| Control | Expected | Exit | Classification | Time | Result |
+|---|---|---|---|---|---|
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 142 s | FAIL |
+FAIL: 1 control(s) not as expected (partial selection)

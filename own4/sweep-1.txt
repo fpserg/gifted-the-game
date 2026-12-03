@@ -1,0 +1,5 @@
+  S-toggle-130ms on-screen #end decisions: ru 390x844:VISIBLE(false) ru 375x667:VISIBLE(false) ru 430x932:VISIBLE(false) ru 844x390:VISIBLE(false) ru 667x375:VISIBLE(false) en 390x844:VISIBLE(false) en 375x667:VISIBLE(false) en 430x932:VISIBLE(false) en 844x390:VISIBLE(false)
+  S-toggle-150ms on-screen #end decisions: ru 390x844:VISIBLE(false) ru 375x667:VISIBLE(false) ru 360x740:VISIBLE(false) ru 430x932:VISIBLE(false) ru 844x390:VISIBLE(false) ru 667x375:VISIBLE(false) en 390x844:VISIBLE(false) en 375x667:VISIBLE(false) en 360x740:VISIBLE(false) en 430x932:VISIBLE(false) en 844x390:VISIBLE(false) en 667x375:VISIBLE(false)
+  S-toggle-190ms on-screen #end decisions: none
+  S-toggle-210ms on-screen #end decisions: none
+  S-toggle-230ms on-screen #end decisions: none
