@@ -28,6 +28,10 @@
 //               Rendering is ONE class (MINOR-C, Architect 7369096802): actual alpha of every colour (parsed by the
 //               browser), gradients, shadows (alpha and extent), text fill/stroke/shadow; bounded pixel evidence
 //               (capture, hide, capture) for every on-screen element decides what style cannot and confirms the rest.
+//               MINOR-D: the evidence counts only when STABLE (two captures before hiding equal, two while hidden
+//               equal, the capture after restoring equals the first; up to 3 attempts); unstable regions, candidates
+//               that vanish or cannot be restored, and more candidates than the limit (80 per screen; --pixel-limit
+//               can only lower it) make the scenario INCOMPLETE (exit 1) — never a pass.
 //               Known limits (Architect 7369096802, mandatory criteria before visual packages A/B/C): M11 — a required
 //               element shrunk to a few pixels (e.g. transform:scale(.02)) still renders and passes; M12 — invisible
 //               text on a visible box passes (no readability/contrast oracle); elements below the screen get no pixel
@@ -55,7 +59,9 @@
 //                                            [--page-timeout=<ms>]
 //   node scripts/check-ui-matrix-browser.cjs --record=<new file> --root=<UI_HIST tree>  (never over an existing file;
 //                                            the P0 rows must reproduce the P0 record exactly)
-//   node scripts/check-ui-matrix-browser.cjs --controls         positive/negative controls of the measurements
+//   node scripts/check-ui-matrix-browser.cjs --controls [--only-controls=<id,…>]
+//                                            positive/negative controls; a selection by exact ids is DIAGNOSTIC
+//                                            ONLY (exit 3 when as expected, 1 otherwise, 2 for a bad selection)
 //   node scripts/check-ui-matrix-browser.cjs --launch-controls  broken-browser controls (bounded, own processes only)
 'use strict';
 const {spawn,spawnSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
@@ -77,6 +83,8 @@ const REPL=path.join(REPO,'docs','ui-2.0','ui-replacements.json');
 const VIEWPORTS=[[390,844],[375,667],[360,740],[320,568],[430,932],[844,390],[667,375]];
 const LANGS=['ru','en'];
 const BOUND=Number(arg('bound','300000')),PAGE_TIMEOUT=Number(arg('page-timeout','45000'));
+// pixel evidence limit per screen: 80; --pixel-limit may only LOWER it (a control of the fail-closed limit)
+const PIXEL_LIMIT=(()=>{const v=arg('pixel-limit',null);if(v===null)return 80;const n=Number(v);if(!Number.isInteger(n)||n<1||n>80){console.error('usage: --pixel-limit must be an integer 1…80');process.exit(2);}return n;})();
 const INVENTORY={splash:['#splashPlay','#firstBattle'],library:['.lhead','#libx','#ovbox .lc:first'],
  match:['#end','#menuBtn','#libBtn','#helpBtn','#turn','#energy','#opponentReserve','#playerDeck','#board .lane','#hand .hc']};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -186,9 +194,11 @@ const PIXPREP=(sels,[W,H])=>String.raw`(()=>{const W=${W},H=${H},SELS=${JSON.str
  for(const sel of SELS)for(const e of document.querySelectorAll(sel.replace(/:first$/,''))){if(e.hasAttribute('data-uic-px')||!vis(e))continue;
   if(styleRender(e)==='no')continue;const r=e.getBoundingClientRect();
   const x=Math.max(0,r.left),y=Math.max(0,r.top),x2=Math.min(W,r.right),y2=Math.min(H,r.bottom);if(x2-x<1||y2-y<1)continue;
-  if(out.length>=80)break;e.setAttribute('data-uic-px',String(n));out.push({n:n++,x,y,w:x2-x,h:y2-y});}
+  e.setAttribute('data-uic-px',String(n));out.push({n:n++,sel,x,y,w:x2-x,h:y2-y});}
  return out;})()`;
-const PIXCLEAN=String.raw`(()=>{for(const e of document.querySelectorAll('[data-uic-px],[data-uic-invisible]')){e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');}return true;})()`;
+const PIXCLEAN=String.raw`(()=>{let restored=0;for(const e of document.querySelectorAll('[data-uic-px],[data-uic-invisible]')){
+  if(e.__uicv){const v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');delete e.__uicv;restored++;}
+  e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');}return restored;})()`;
 const MEASURE=([W,H])=>String.raw`(()=>{const W=${W},H=${H};${COMMON}
  const scroller=e=>{for(let a=e.parentElement;a&&a!==document.body&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if((s.overflowX==='auto'||s.overflowX==='scroll')&&a.scrollWidth>a.clientWidth+1)return a;}return null;};
  const past=[];let worst=0;
@@ -284,17 +294,42 @@ async function measureAll(root,bound,runDir){
      const langNow=await ev('typeof LANG==="string"?LANG:null');if(langNow!==lang)throw Error('language '+langNow+' instead of '+lang);
      // MINOR-C pixel evidence (bounded): capture each on-screen required element, hide it, capture again
      const frame="new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))";
+     // MINOR-D (#91, Architect 7373461820): the evidence must be stable. Per candidate, up to 3 attempts of
+     //   A1, frame, A2 (before) — hide — B1, frame, B2 (hidden) — restore — C (after);
+     // the attempt counts only if A1=A2, B1=B2 and C=A1 (the region does not change by itself and is restored);
+     // then pixels equal (A1=B1) → renders nothing visible, else → renders. No stable attempt, a candidate that
+     // cannot be captured, hidden or restored, or more candidates than the limit → the scenario is INCOMPLETE (a
+     // tool error, exit 1), never a decision. Hiding is always undone (finally + a final sweep).
      const pixel=async sels=>{const cands=await ev(PIXPREP(sels,[w,h]));if(!cands.length)return;
-      await B.send('Animation.enable',{},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});
-      await B.send('Animation.setPlaybackRate',{playbackRate:0},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});
+      if(cands.length>PIXEL_LIMIT){await ev(PIXCLEAN);throw Error(`pixel evidence: ${cands.length} candidates exceed the limit ${PIXEL_LIMIT} (INCOMPLETE, no element left to style alone)`);}
+      const pass=e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;};
+      await B.send('Animation.enable',{},s).catch(pass);
+      await B.send('Animation.setPlaybackRate',{playbackRate:0},s).catch(pass);
       await ev(`(async()=>{const st=document.createElement('style');st.id='__uic_notrans';st.textContent='*,*::before,*::after{transition:none!important}';document.head.appendChild(st);await ${frame};return true;})()`);
+      const bad=[];
       try{for(const c of cands){const clip={x:c.x,y:c.y,width:c.w,height:c.h,scale:1};
-        const a=(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
-        await ev(`(async()=>{const e=document.querySelector('[data-uic-px="${c.n}"]');e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');await ${frame};return true;})()`);
-        const b=(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
-        await ev(`(async()=>{const e=document.querySelector('[data-uic-px="${c.n}"]'),v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');${a===b?"e.setAttribute('data-uic-invisible','1');":''}await ${frame};return true;})()`);}}
-      finally{await ev(`(async()=>{const st=document.getElementById('__uic_notrans');if(st)st.remove();await ${frame};return true;})()`);
-       await B.send('Animation.setPlaybackRate',{playbackRate:1},s).catch(e=>{if(e instanceof NotRun||e instanceof CdpTimeout)throw e;});}};
+        const shot=async()=>(await B.send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:false},s)).data;
+        const q=`document.querySelector('[data-uic-px="${c.n}"]')`;
+        const hide=()=>ev(`(async()=>{const e=${q};if(!e)return false;e.__uicv=[e.hasAttribute('style'),e.style.getPropertyValue('visibility'),e.style.getPropertyPriority('visibility')];e.style.setProperty('visibility','hidden','important');await ${frame};return true;})()`);
+        const restore=()=>ev(`(async()=>{const e=${q};if(!e||!e.__uicv)return false;const v=e.__uicv;if(v[1])e.style.setProperty('visibility',v[1],v[2]);else e.style.removeProperty('visibility');if(!v[0]&&!e.getAttribute('style'))e.removeAttribute('style');delete e.__uicv;await ${frame};return true;})()`);
+        let decided=null,why='unstable';
+        for(let attempt=0;attempt<3&&decided===null;attempt++){
+         const a1=await shot();await ev(frame);const a2=await shot();if(a1!==a2){why='region changes by itself before hiding';continue;}
+         let b1,b2,hid=false,back=false;
+         try{hid=await hide();if(!hid){why='element vanished before hiding';break;}b1=await shot();await ev(frame);b2=await shot();}
+         finally{if(hid)back=await restore();}
+         if(!back){why='element could not be restored';break;}
+         const c1=await shot();
+         if(b1!==b2){why='region changes by itself while hidden';continue;}
+         if(c1!==a1){why='region not the same after restoring';continue;}
+         decided=a1===b1?'invisible':'visible';}
+        if(decided===null){bad.push(`${c.sel} (${why})`);continue;}
+        if(decided==='invisible')await ev(`(()=>{const e=${q};if(e)e.setAttribute('data-uic-invisible','1');return true;})()`);}}
+      finally{const left=await ev(PIXCLEAN.replace("e.removeAttribute('data-uic-px');e.removeAttribute('data-uic-invisible');","e.removeAttribute('data-uic-px');")).catch(()=>0);
+       await ev(`(async()=>{const st=document.getElementById('__uic_notrans');if(st)st.remove();await ${frame};return true;})()`);
+       await B.send('Animation.setPlaybackRate',{playbackRate:1},s).catch(pass);
+       if(left)bad.push(`${left} element(s) still hidden after the pass were restored by the sweep`);}
+      if(bad.length)throw Error('pixel evidence INCOMPLETE: '+bad.slice(0,4).join('; ')+(bad.length>4?` (+${bad.length-4})`:''));};
      await pixel(INVENTORY.splash);const sp=await ev(MEASURE([w,h])),sr=await ev(REQUIRED(INVENTORY.splash,[w,h]));await ev(PIXCLEAN);
      await ev("library('loc','pick')");await ev(READY);await pixel(INVENTORY.library);
      const lib=await ev(LIBHEAD([w,h])),lm=await ev(MEASURE([w,h])),lr=await ev(REQUIRED(INVENTORY.library,[w,h]));await ev(PIXCLEAN);
@@ -417,12 +452,24 @@ const regWith=(t,list)=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json')
 const M2='#end{background:transparent!important;background-image:none!important;color:transparent!important;border-color:transparent!important;outline:none!important;box-shadow:none!important;text-shadow:none!important}';
 const endGone=j=>j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end')).length===14;
 const endGone12=j=>{const g=j.classified.filter(c=>c.k.includes('M-HIT')&&(c.gone||[]).includes('#end'));return g.length===12&&g.every(c=>!c.k.includes('320x568'));};
+const RASTER='#end{background:transparent!important;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==)!important;color:transparent!important;border-color:transparent!important;outline:none!important;box-shadow:none!important;text-shadow:none!important}';
+const JS_ANIM="setInterval(()=>{const b=document.getElementById('bottom');if(b)b.style.backgroundColor='hsl('+(Math.floor(performance.now())%360)+',80%,50%)';},3);function render(";
+const pixIncomplete=j=>j.incomplete>0&&j.tool.length>0&&j.tool.every(t=>/pixel evidence INCOMPLETE: .*(changes by itself|not the same after restoring)/.test(t));
 const quiet=j=>!j.counts.NEW&&!j.counts.WORSE&&!j.incomplete;
 // a copy of the tool layout (script, records, replacements, oracle) for controls that change those files
 function toolCopy(mut){const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-tool-'));
  for(const [f,src] of [['scripts/check-ui-matrix-browser.cjs',__filename],['docs/ui-2.0/ui-matrix-hist.json',HIST],['docs/ui-2.0/ui-matrix-hist-p1.json',HIST_P1],['docs/ui-2.0/ui-replacements.json',REPL],['tools/ui-2.0/label-pixel-oracle.cjs',ORACLE]]){
   fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.copyFileSync(src,path.join(t,f));}
  if(mut)mut(t);return t;}
+function parseOnly(ids){
+ const f=process.argv.filter(x=>x==='--only-controls'||x.startsWith('--only-controls='));if(!f.length)return null;
+ const die=m=>{console.error('usage: --only-controls '+m);process.exit(2);};
+ if(f.length>1)die('given more than once');if(!f[0].startsWith('--only-controls='))die('needs =<id,…>');
+ const raw=f[0].slice(16);if(!raw.trim())die('with an empty list');const parts=raw.split(',');
+ if(parts.some(x=>!x.trim()))die('with an empty item');
+ const dup=parts.filter((x,i)=>parts.indexOf(x)!==i);if(dup.length)die('repeats: '+[...new Set(dup)].join(', '));
+ const unk=parts.filter(x=>!ids.includes(x));if(unk.length)die('unknown control id(s): '+unk.join(', ')+' (exact ids: '+ids.join(' ')+')');
+ return parts;}
 function controls(){
  const C=[
   ['P0 unchanged UI','',null,0,j=>quiet(j)&&j.identical===j.total,'measurements identical to UI_HIST'],
@@ -462,14 +509,32 @@ function controls(){
   ['P10 visible equivalent of M7: end in oklch(… / 1)','#end{background:oklch(.7 .1 80 / 1)!important;color:oklch(.2 .05 80)!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['P11 visible equivalent of M8: transparent end + text shadow with alpha',M2+'#end{text-shadow:0 0 1px #fff!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
   ['P12 transparent end + opaque raster image (pixel evidence)',M2+'#end{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGO4o6HxHwAFPAIsDsQvxQAAAABJRU5ErkJggg==)!important;background-size:cover!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical'],
-  ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')>=38&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'M-REQUIRED covered (or, with pixel evidence, invisible) on every screen with a measurable item (MINOR-B)'],
+  // MINOR-D (#91, Architect 7373461820): unstable rendering, skipped candidates and the limit are INCOMPLETE, never PASS
+  ['N10 = X12: JS animation behind an end button drawn by a transparent raster',RASTER,d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,pixIncomplete,'INCOMPLETE: pixel evidence unstable (Secondary X12)'],
+  ['N10b = X10: JS animation behind an end button cut by clip-path','#end{clip-path:inset(50%)!important}',d=>once(path.join(d,'game.js'),'function render(',JS_ANIM),1,pixIncomplete,'INCOMPLETE: pixel evidence unstable (Secondary X10)'],
+  ['N10c candidates over the pixel limit (--pixel-limit=3)','',null,1,j=>j.incomplete>0&&j.tool.length===14&&j.tool.every(t=>/exceed the limit 3/.test(t)),'INCOMPLETE in all 14 scenarios',{args:['--pixel-limit=3']}],
+  ['N10d candidate removed by the page when hidden','',d=>once(path.join(d,'game.js'),'function render(',"new MutationObserver(()=>{const e=document.getElementById('end');if(e&&e.style.visibility==='hidden')e.remove();}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['style']});function render("),1,j=>j.incomplete>0&&j.tool.some(t=>/could not be restored|vanished/.test(t)),'INCOMPLETE: candidate could not be restored'],
+  ['N10e = X13: X12 without the animation',RASTER,null,1,endGone12,'#end gone in the 12 on-screen rows (control for N10)'],
+  ['P13 JS timer that paints nothing (title every 3 ms)','',d=>once(path.join(d,'game.js'),'function render(',"setInterval(()=>{document.title='t'+performance.now();},3);function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: timers alone are not instability'],
+  ['P14 CSS animation behind the end button (paused for the evidence)','@keyframes uicp{from{background-color:#123}to{background-color:#c90}}#bottom{animation:uicp .2s infinite alternate!important}',null,0,j=>quiet(j)&&j.identical===j.total,'identical: stable visible'],
+  ['P15 = X9: end button with inline visibility:visible !important','',d=>once(path.join(d,'game.js'),'function render(',"setTimeout(function f(){const e=document.getElementById('end');if(e)e.style.setProperty('visibility','visible','important');else setTimeout(f,50);},0);function render("),0,j=>quiet(j)&&j.identical===j.total,'identical: hiding restored exactly'],
+  ['N6 opaque full-screen layer, pointer-events:none','body::after{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#123}',null,1,j=>hc(j,'M-REQUIRED','NEW','WORSE')>=41&&!hc(j,'M-REQUIRED','PASS')&&j.classified.filter(c=>c.k.includes('M-REQUIRED')&&c.status==='HISTORICAL').every(c=>c.m.items.every(x=>!x.inside||!x.visible)),'≥ 41 M-REQUIRED rows NEW/WORSE (independently observed 41 = NEW 30 + WORSE 11: 38 screens with a covered item, plus 3 historical rows whose on-screen items become invisible by pixel evidence), none PASS (MINOR-B)'],
   ['N6b opaque layer over the end button only, pointer-events:none','#bottom::before{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:2147483647;pointer-events:none;background:rgba(0,0,0,.9)}',null,1,j=>j.classified.filter(c=>c.k.includes('M-REQUIRED match')&&(c.m.items||[]).some(x=>x.c==='#end'&&x.cover)&&(c.status==='NEW'||c.status==='WORSE')).length===12,'M-REQUIRED match: #end covered in all 12 rows where it is on screen'],
   ['N7 card names clipped by ellipsis','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:20px!important;display:block!important}',null,1,j=>hc(j,'M-CLIP','NEW','WORSE')>=10,'M-CLIP NEW/WORSE'],
   ['N3 one viewport throws (incomplete)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===320)throw Error('control: startMatch at 320');return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.incomplete>0,'INCOMPLETE'],
   ['N11 page hangs at one viewport (NIT-2)','',d=>once(path.join(d,'game.js'),'function startMatch(',"function startMatch(){if(innerWidth===360){for(;;){}}return startMatch_.apply(this,arguments);}function startMatch_("),1,j=>j.tool.length===2&&j.counts.MISSING===26&&j.tool.every(t=>/360x740: .*(did not finish|no answer)/.test(t))&&j.counts.PASS+j.counts.HISTORICAL===156,'INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured',{args:['--page-timeout=20000']}],
  ];
- let fail=0;const rows=[];const pick=arg('only-controls',null);   // re-run selected controls by name prefix (diagnostic)
- const CC=pick?C.filter(c=>pick.split(',').some(p=>c[0].startsWith(p))):C;if(pick&&!CC.length){console.error('no control matches --only-controls');process.exit(2);}
+ const TI=['T1','T1b','T2','T3','T4','T5','T6','T7','T9','T8'];
+ const ALL=[...C.map(c=>c[0].split(' ')[0]),...TI,'R','CLI'];
+ if(new Set(ALL).size!==ALL.length){console.error('internal: duplicate control ids');process.exit(2);}
+ // MINOR-E (#91, Architect 7373461820): --only-controls=<id,…> selects controls by EXACT id. Any explicitly selected
+ // run is DIAGNOSTIC ONLY: exit 3 when every selected control is as expected (no "PASS:" line), exit 1 when one is not.
+ // Missing, empty, repeated or unknown ids, an empty item, a flag without value or given twice → exit 2. Only the full
+ // set (no --only-controls) can end with PASS and exit 0.
+ const sel=parseOnly(ALL);
+ const want=id=>!sel||sel.includes(id);
+ const CC=C.filter(c=>want(c[0].split(' ')[0]));
+ let fail=0;const rows=[];
  for(const [name,css,mut,exp,test,what,opt={}] of CC){const d=uiCopy(css,mut),o=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-ctl-out-'));
   const tool=null;
   const t=Date.now(),r=tool?spawnSync(process.execPath,[path.join(tool,'scripts/check-ui-matrix-browser.cjs'),`--root=${d}`,`--out=${o}`,'--no-oracle',...(opt.args||[])],{encoding:'utf8',maxBuffer:1<<26,timeout:500000})
@@ -491,16 +556,31 @@ function controls(){
    ['T7 extra field in the replacement registry',t=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');const j=JSON.parse(fs.readFileSync(f,'utf8'));j.approvedBy='PO';fs.writeFileSync(f,JSON.stringify(j));},[],1,/must be exactly/],
    ['T9 duplicated key hides an entry (G6)',t=>{const f=path.join(t,'docs/ui-2.0/ui-replacements.json');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('"replacements": []','"replacements": [{"from":"#end","to":"#libBtn"}],\n "replacements": []'));},[],1,/duplicated key\(s\): replacements/],
    ['T8 replacement registry missing',t=>fs.rmSync(path.join(t,'docs/ui-2.0/ui-replacements.json')),[],1,/missing docs\/ui-2\.0\/ui-replacements\.json/]]){
+   if(!want(name.split(' ')[0]))continue;
    const t=toolCopy(mut);const args=a.map(x=>x==='--record=EXISTING'?`--record=${path.join(t,'docs/ui-2.0/ui-matrix-hist-p1.json')}`:x);
    const {r,ms,last}=run(t,args);const ok=r.status===exp&&re.test(last)&&ms<5000;if(!ok)fail++;
    rows.push(`| ${name} | exit ${exp} before any browser | ${r.status} | ${last.slice(0,70)} | ${ms} ms | ${ok?'PASS':'FAIL'} |`);fs.rmSync(t,{recursive:true,force:true});}}
- {const o1=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r1-')),o2=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r2-'));
+ // CLI of the selection itself (MINOR-E): rejected arguments exit 2 before anything runs; a valid selection exits 3
+ if(want('CLI')){
+  for(const [name,args,exp,re] of [
+   ['empty list',['--only-controls='],2,/empty/],['empty item',['--only-controls=,T3'],2,/empty item/],['trailing empty item',['--only-controls=T3,'],2,/empty item/],
+   ['repeated id',['--only-controls=T3,T3'],2,/repeats: T3/],['unknown id',['--only-controls=Q9'],2,/unknown control id\(s\): Q9/],['prefix is not an id',['--only-controls=N9x'],2,/unknown control id/],
+   ['flag without value',['--only-controls'],2,/needs =/],['flag given twice',['--only-controls=T3','--only-controls=T4'],2,/more than once/],
+   ['selection without --controls',null,2,/only with --controls/],
+   ['valid selection T3',['--only-controls=T3'],3,/^DIAGNOSTIC ONLY: 1 selected control\(s\) as expected/]]){
+   const q=Date.now(),r=args?self(['--controls',...args],{},120000):spawnSync(process.execPath,[__filename,'--only-controls=T3'],{encoding:'utf8',timeout:60000});
+   const out=((r.stdout||'')+(r.stderr||'')).trim(),last=out.split('\n').pop();
+   const ok=r.status===exp&&re.test(last)&&!/^PASS:/m.test(out)&&!/TypeError|\n\s+at /.test(out);if(!ok)fail++;
+   rows.push(`| CLI ${name} | exit ${exp} | ${r.status} | ${last.slice(0,80)} | ${Date.now()-q} ms | ${ok?'PASS':'FAIL'} |`);}}
+ if(want('R')){const o1=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r1-')),o2=fs.mkdtempSync(path.join(os.tmpdir(),'ui-matrix-r2-'));
   self([`--out=${o1}`,'--no-oracle']);self([`--out=${o2}`,'--no-oracle']);const a=report(o1),b=report(o2);
   const n=a?Object.keys(a.rows).length:0,ok=!!a&&!!b&&JSON.stringify(a.rows)===JSON.stringify(b.rows)&&n===182;if(!ok)fail++;
   rows.push(`| R reproducibility | two runs: identical measurements in all 182 rows | — | ${a&&b?Object.keys(a.rows).filter(k=>JSON.stringify(a.rows[k])===JSON.stringify(b.rows[k])).length+'/'+n+' identical':'—'} | — | ${ok?'PASS':'FAIL'} |`);
   fs.rmSync(o1,{recursive:true,force:true});fs.rmSync(o2,{recursive:true,force:true});}
  console.log('| Control | Expected | Exit | Classification | Time | Result |\n|---|---|---|---|---|---|');for(const r of rows)console.log(r);
- console.log(fail?`FAIL: ${fail} control(s) not as expected`:`PASS: measurement controls ${CC.length}/${C.length}${pick?' (--only-controls: partial, DIAGNOSTIC)':''}, tool integrity 10/10, reproducibility`);process.exit(fail?1:0);
+ if(fail){console.error(`FAIL: ${fail} control(s) not as expected${sel?' (partial selection)':''}`);process.exit(1);}
+ if(sel){console.log(`DIAGNOSTIC ONLY: ${sel.length} selected control(s) as expected (${sel.join(', ')}) — a partial run is not a pass of the controls`);process.exit(3);}
+ console.log(`PASS: measurement controls ${C.length}/${C.length}, tool integrity ${TI.length}/${TI.length}, selection CLI 10/10, reproducibility 182/182`);process.exit(0);
 }
 // NIT-1: every child of a launch control runs with TMPDIR inside this control's own directory, so its browser
 // profile path carries that directory; leftovers are looked for, and killed, ONLY among processes naming it.
@@ -546,6 +626,7 @@ async function launchControls(){
 (async()=>{
  const oracleSha=fs.existsSync(ORACLE)?sha(fs.readFileSync(ORACLE)):null;
  if(oracleSha!==ORACLE_SHA){console.error(`FAIL: ${path.relative(process.cwd(),ORACLE)} SHA-256 ${oracleSha} is not the pinned ${ORACLE_SHA} (${ORACLE_FROM})`);process.exit(1);}
+ if(!flag('controls')&&process.argv.some(x=>x.startsWith('--only-controls'))){console.error('usage: --only-controls only with --controls');process.exit(2);}
  if(flag('controls'))return controls();
  if(flag('launch-controls'))return launchControls();
  const record=arg('record',null);let H=null,L=null;
