@@ -364,3 +364,233 @@ html,body{background:#160e09}
 .settings .lang-options{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
 .settings .lang-option{width:100%;margin:0}
 .settings .lang-option.on{outline:2px solid #f2c46d;outline-offset:2px}
+
+/* ======================================================================================================
+   UI-A (#94, UI-01) — design system and mobile frame of Game of Gifts.
+   A1 tokens · A2 typography · A3 base components · A4 portrait-first frame. Visual layer only: no new
+   interaction, no game logic; the medallion menu (UI-08, package F) and the rules above it stay as they are.
+   ====================================================================================================== */
+/* A2: approved display face, stored locally (assets/fonts/russo-one, SIL OFL 1.1), never from the network. */
+@font-face{font-family:"Russo One";src:url("assets/fonts/russo-one/RussoOne-Regular.ttf?v=ui-a-1") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{
+ /* A1 palette — approved references (#53 UI-01) */
+ --gg-walnut:#302017;--gg-brass:#b88a48;--gg-parchment:#f1dfbd;--gg-emerald:#267354;--gg-sapphire:#3268b5;--gg-red:#b74343;--gg-gold:#d5ac60;
+ /* shades derived from the references (lighter tones keep text readable on the dark table) */
+ --gg-walnut-deep:#1c120c;--gg-walnut-light:#4a3324;--gg-brass-light:#e3be80;--gg-brass-dark:#6e4f26;
+ --gg-parchment-ink:#2b1d12;--gg-emerald-light:#5cc192;--gg-emerald-dark:#174a36;
+ --gg-sapphire-light:#8fb6ee;--gg-sapphire-dark:#1d3f70;--gg-red-light:#f19393;--gg-red-dark:#7a2626;--gg-gold-light:#f3d48d;
+ --gg-ink:#f7ead2;--gg-ink-muted:#d6c3a1;
+ /* materials */
+ --gg-mat-table:var(--gg-walnut-deep);
+ --gg-mat-panel:linear-gradient(180deg,#3b281cf2,#26190ff2);
+ --gg-mat-panel-flat:#2a1c13f0;
+ --gg-mat-parchment:linear-gradient(180deg,#f7ebd0,#ead3a6);
+ --gg-mat-brass:linear-gradient(180deg,#e9c98e,#b88a48 52%,#8a6430);
+ --gg-mat-emerald:linear-gradient(180deg,#3a9a71,#267354 55%,#1b5a40);
+ --gg-mat-sapphire:radial-gradient(circle at 35% 30%,#3768b0,#284f93 50%,#1b3a6c);
+ --gg-mat-walnut:linear-gradient(180deg,#4a3324,#302017);
+ /* functional states — never replaced by a faction colour */
+ --gg-state-positive:var(--gg-emerald-light);--gg-state-positive-bg:#1f6648;
+ --gg-state-negative:var(--gg-red-light);--gg-state-negative-bg:#9e3636;
+ --gg-state-attention:var(--gg-gold);--gg-state-selected:var(--gg-gold);--gg-state-target:var(--gg-emerald-light);
+ --gg-state-focus:#fff3b7;--gg-state-disabled-opacity:.5;
+ /* faction accents (decorative only) */
+ --gg-fac-eng:#c87533;--gg-fac-eng-2:#f0a83c;   /* copper / amber */
+ --gg-fac-ast:#7a5ad8;--gg-fac-ast-2:#3e3a9e;   /* violet / indigo */
+ --gg-fac-kee:#2bb3a3;--gg-fac-kee-2:#101a1b;   /* turquoise / black */
+ /* typography: functional face for all text, display face for titles (packages A/F decide where) */
+ --gg-font-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+ --gg-font-display:"Russo One",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+ --gg-fs-min:13px;--gg-fs-s:13px;--gg-fs-m:14px;--gg-fs-l:16px;--gg-fs-xl:20px;--gg-fs-title:clamp(20px,6vw,30px);
+ --gg-lh-tight:1.15;--gg-lh-body:1.35;
+ /* spacing and sizes */
+ --gg-sp-1:2px;--gg-sp-2:4px;--gg-sp-3:6px;--gg-sp-4:8px;--gg-sp-5:12px;--gg-sp-6:16px;
+ --gg-tap:44px;--gg-frame-pad:8px;
+ /* borders, radii, shadows */
+ --gg-r-s:4px;--gg-r-m:6px;--gg-r-l:10px;--gg-r-pill:999px;
+ --gg-border-thin:1px solid #b88a4880;--gg-border-brass:1px solid var(--gg-brass);--gg-border-gold:2px solid var(--gg-gold);
+ --gg-shadow-1:0 2px 5px #0008;--gg-shadow-2:0 4px 10px #000a;--gg-shadow-press:inset 0 2px 4px #0008;
+ /* three levels of decoration: 1 subtle (board), 2 game (buttons, panels), 3 festive (splash, results) */
+ --gg-decor-1-border:var(--gg-border-thin);--gg-decor-1-shadow:var(--gg-shadow-1);
+ --gg-decor-2-border:var(--gg-border-brass);--gg-decor-2-shadow:inset 0 1px 0 #ffffff2e,0 2px 0 #0007,var(--gg-shadow-1);
+ --gg-decor-3-border:var(--gg-border-gold);--gg-decor-3-shadow:0 0 0 1px #5a3c14,0 0 18px #d5ac6066,var(--gg-shadow-2);
+ /* gold volume title (Typography v1.0): metallic gradient, light edge, dark outline, soft relief */
+ --gg-title-gold-fill:linear-gradient(180deg,#fff4cc 0%,#f3d48d 28%,#d5ac60 52%,#9e6f2b 78%,#efcb7f 100%);
+ --gg-title-gold-solid:#e8c172;--gg-title-gold-stroke:#3d2408;--gg-title-gold-edge:#fff4d6;
+ --gg-title-gold-shadow:0 -1px 0 #fff4d6aa,0 1px 0 #7a5420,0 2px 0 #4a2f10,0 3px 5px #000c;
+ /* the stylesheet above keeps its own names: they now resolve to the tokens */
+ --bg:var(--gg-walnut-deep);--panel:#2a1c13;--panel2:#3a281b;--txt:var(--gg-ink);--mut:var(--gg-ink-muted);
+ --acc:var(--gg-gold);--good:var(--gg-state-positive);--bad:var(--gg-state-negative);
+ --eng:var(--gg-fac-eng);--ast:var(--gg-fac-ast);--kee:var(--gg-fac-kee);
+}
+html,body{font-family:var(--gg-font-ui)}
+
+/* A3: reusable bases. Existing controls take them below; packages B–G use the same classes. */
+.gg-panel{background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-1-shadow);color:var(--gg-ink)}
+.gg-frame{border:var(--gg-decor-2-border);border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-2-shadow)}
+.gg-parchment{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+.gg-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gg-sp-2);min-width:var(--gg-tap);min-height:var(--gg-tap);padding:0 var(--gg-sp-5);border-radius:var(--gg-r-m);font:700 var(--gg-fs-m)/var(--gg-lh-tight) var(--gg-font-ui);cursor:pointer;touch-action:manipulation}
+.gg-btn--primary{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;box-shadow:var(--gg-decor-2-shadow)}
+.gg-btn--secondary{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+.gg-btn--quiet{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:var(--gg-decor-1-border)}
+.gg-btn--danger{background:linear-gradient(180deg,#cf5a5a,var(--gg-red) 55%,var(--gg-red-dark));color:#fff;border:1px solid #f0a0a0}
+.gg-btn:active:not(:disabled){transform:translateY(1px);box-shadow:var(--gg-shadow-press)}
+.gg-btn:disabled{opacity:var(--gg-state-disabled-opacity);cursor:default}
+.gg-display{font-family:var(--gg-font-display);font-weight:400;letter-spacing:.01em}
+.gg-title-gold{font-family:var(--gg-font-display);font-weight:400;color:var(--gg-title-gold-solid);text-shadow:var(--gg-title-gold-shadow);-webkit-text-stroke:1px var(--gg-title-gold-stroke);paint-order:stroke fill}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .gg-title-gold{background:var(--gg-title-gold-fill);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #7a5420) drop-shadow(0 2px 3px #000c)}
+}
+.gg-fac-eng{--gg-fac:var(--gg-fac-eng)}.gg-fac-ast{--gg-fac:var(--gg-fac-ast)}.gg-fac-kee{--gg-fac:var(--gg-fac-kee)}
+
+/* existing controls on the bases (same elements, same actions and states) */
+#end,.btn{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-2-shadow);font-family:var(--gg-font-ui);text-shadow:0 1px 1px #0008}
+.btn.sec,.lbtn,.x,.tab{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+.tab.on{background:var(--gg-mat-brass);color:var(--gg-parchment-ink);border-color:var(--gg-gold-light)}
+#end:active:not(:disabled),.btn:active,.lbtn:active,.x:active,.tab:active{transform:translateY(1px);box-shadow:var(--gg-shadow-press)}
+#end:disabled{opacity:var(--gg-state-disabled-opacity)}
+.who,#turn,#info{background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m);color:var(--gg-ink)}
+#energy{background:var(--gg-mat-sapphire);color:#fff;border:1px solid var(--gg-sapphire-light);border-radius:var(--gg-r-m);text-shadow:0 1px 2px #0009}
+.box{background:var(--gg-mat-panel);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow),0 20px 70px #000a;color:var(--gg-ink)}
+.box p,.box ul{color:var(--gg-ink)}
+.cost{background:var(--gg-mat-sapphire);color:#fff;border:1px solid var(--gg-sapphire-light)}
+.cost,.pw,.sc,#energy{text-shadow:0 0 2px #000c,0 1px 1px #000}
+.pw{text-shadow:none}
+.cost.cheap{background:var(--gg-state-positive-bg);color:#fff}.cost.taxed{background:var(--gg-state-negative-bg);color:#fff}
+.pw{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:1px solid var(--gg-brass)}
+.pw.up{background:var(--gg-state-positive-bg);color:#fff}.pw.dn{background:var(--gg-state-negative-bg);color:#fff}
+.sc.win{color:#86e8b6}
+.sc{text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000c}
+/* faction tags in the info panel: the faction colour stays as text and frame on a dark ground (readable for all three) */
+#info .tag{background:#120b07!important;border:1px solid currentColor;filter:brightness(1.3);text-shadow:none}
+#playerDeck{z-index:3}
+.lane.can{border-color:var(--gg-state-target);border-style:dashed;background:#26735433}
+.hc.sel{box-shadow:0 0 0 2px var(--gg-state-selected),0 6px 14px #0008}
+.mc.pending{outline-color:var(--gg-state-attention)}
+.f-eng{border-color:var(--gg-fac-eng)!important}.f-ast{border-color:var(--gg-fac-ast)!important}.f-kee{border-color:var(--gg-fac-kee)!important}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-state-focus);outline-offset:2px}
+
+/* A4: portrait-first frame. The match fits the screen: the board takes the height that is left, every
+   functional text is at least 13 px, every control at least 44×44 CSS px, safe areas are respected. */
+#app{--gg-slot-min:var(--gg-tap);height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;gap:var(--gg-sp-2);
+ padding:calc(var(--gg-frame-pad) + env(safe-area-inset-top)) calc(var(--gg-frame-pad) + env(safe-area-inset-right)) calc(var(--gg-frame-pad) + env(safe-area-inset-bottom)) calc(var(--gg-frame-pad) + env(safe-area-inset-left))}
+#app>.bar,#app>#opponentReserve,#app>#log,#app>#info,#app>#coach,#app>#bottom,#app>#hand{flex:none}
+.bar{min-height:var(--gg-tap);font-size:var(--gg-fs-s)}
+.bar>div:last-child{gap:var(--gg-sp-2)!important}
+.who{min-height:var(--gg-tap);padding:0 var(--gg-sp-3);gap:var(--gg-sp-2);flex-wrap:nowrap}
+.who b{font-size:var(--gg-fs-s);white-space:nowrap}
+.who .muted{display:none}
+.av{width:28px;height:28px;flex:none}
+.lbtn,#turn{min-width:var(--gg-tap);min-height:var(--gg-tap);display:inline-flex;align-items:center;justify-content:center;padding:0 var(--gg-sp-3);font-size:var(--gg-fs-s);border-radius:var(--gg-r-m)}
+.reserve{height:var(--gg-tap);padding:0 52px}
+.opponent-fan{height:var(--gg-tap)}
+.card-back{width:27px;height:40px;margin-right:-10px}
+.table-deck{width:28px;height:40px}
+.table-deck span{min-width:22px;height:22px;line-height:20px;font-size:var(--gg-fs-s)}
+#board{flex:1 1 0;min-height:0;gap:var(--gg-sp-2);grid-template-rows:minmax(0,1fr)}
+.lane{min-height:0;padding:var(--gg-sp-1);gap:var(--gg-sp-1);display:grid;grid-template-rows:minmax(var(--gg-slot-min),1fr) auto minmax(var(--gg-slot-min),1fr);border-radius:var(--gg-r-m)}
+.slots{min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gg-sp-1)}
+.slot,.mc{height:auto;min-height:0}
+.loc{min-height:0;padding:var(--gg-sp-1);display:flex;flex-direction:column;justify-content:center;gap:0;border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+.loc .ln{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);overflow-wrap:anywhere;hyphens:auto}
+.loc .lt{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);min-height:0;margin:2px 0;display:block;overflow-wrap:anywhere;hyphens:auto}
+.sc{font-size:var(--gg-fs-l);line-height:1.1}
+.cost,.pw{width:20px;height:20px;font-size:var(--gg-fs-s)}
+#log{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);min-height:0;max-height:calc(2 * 1.15em);overflow-y:auto}
+#log:empty{display:none}
+#info{font-size:var(--gg-fs-s);line-height:1.25;min-height:0;height:calc(3 * 1.25em + 10px);padding:5px var(--gg-sp-4);overflow-y:auto;overscroll-behavior:contain}
+#info .tag{font-size:var(--gg-fs-s)}
+#bottom{gap:var(--gg-sp-2);min-height:var(--gg-tap)}
+#energy{min-height:var(--gg-tap);display:flex;align-items:center;padding:0 var(--gg-sp-3);font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);text-align:center}
+#end{min-height:var(--gg-tap);padding:0 var(--gg-sp-5);font-size:var(--gg-fs-m);line-height:var(--gg-lh-tight)}
+#hand{min-height:0;padding:var(--gg-sp-3) 48px var(--gg-sp-1) var(--gg-sp-1);gap:var(--gg-sp-2)}
+#hand .hc{width:62px;height:86px}
+.hc .nm{font-size:var(--gg-fs-s);line-height:1.1;padding:10px 2px 18px;overflow-wrap:anywhere;hyphens:auto}
+#playerDeck{bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));right:calc(var(--gg-frame-pad) + 4px + env(safe-area-inset-right))}
+/* short portrait screens: the rule text moves off the board to the info panel (tap the location), as in landscape */
+@media (orientation:portrait) and (max-height:619px){.loc .lt{display:none}}
+/* hand cards grow with the screen: 4 cards and the deck always fit next to each other */
+#hand .hc{width:clamp(62px,calc((100vw - 2 * var(--gg-frame-pad) - 60px) / 4.3),86px);height:auto;aspect-ratio:5/7}
+.hc .nm{max-height:none;font-weight:600;letter-spacing:-.01em;padding-left:1px;padding-right:1px}
+/* very narrow phones: the opponent's name moves from the top bar to the free left side of the opponent's row */
+@media (max-width:374px) and (orientation:portrait){
+ #app{position:relative}
+ #eWho{position:absolute;z-index:1;left:calc(var(--gg-frame-pad) + env(safe-area-inset-left));top:calc(var(--gg-frame-pad) + env(safe-area-inset-top) + var(--gg-tap) + var(--gg-sp-2))}
+ .bar{justify-content:flex-end}
+ .reserve{justify-content:flex-end;padding:0 46px 0 0}
+ .card-back{margin-right:-14px}
+}
+/* landscape (secondary): board and hand on the left, the command column on the right */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:var(--gg-tap) 40px minmax(0,1fr) auto;gap:var(--gg-sp-2);height:100dvh;
+  padding:calc(var(--gg-frame-pad) + env(safe-area-inset-top)) calc(var(--gg-frame-pad) + env(safe-area-inset-right)) calc(var(--gg-frame-pad) + env(safe-area-inset-bottom)) calc(var(--gg-frame-pad) + env(safe-area-inset-left))}
+ .bar{grid-column:1;grid-row:1}#opponentReserve{grid-column:1;grid-row:2;height:40px}
+ .card-back{width:24px;height:36px;margin-right:-8px}.table-deck{width:26px;height:38px}
+ #board{grid-column:1;grid-row:3}
+ .lane{grid-template-rows:minmax(var(--gg-slot-min),1fr) auto minmax(var(--gg-slot-min),1fr)}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ .loc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;min-height:var(--gg-tap);padding:0 var(--gg-sp-2)}
+ .loc .sc,.loc .sc:first-child,.loc .sc:last-child{float:none;display:block;min-width:0}
+ .loc .sc:first-child{grid-column:1;grid-row:1}.loc .ln{grid-column:2;grid-row:1;display:block}.loc .sc:last-child{grid-column:3;grid-row:1}
+ .loc .lt{display:none}
+ #hand{grid-column:1;grid-row:4;padding:var(--gg-sp-1) 40px var(--gg-sp-1) var(--gg-sp-1);align-items:flex-end}
+ #hand .hc{width:66px;height:84px;aspect-ratio:auto}
+ #energy{justify-content:center}
+ #hand .hc .nm{font-size:var(--gg-fs-s);padding:8px 1px 17px}
+ #bottom{grid-column:2;grid-row:1 / 5;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:var(--gg-sp-3);gap:var(--gg-sp-3);background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-l)}
+ #bottom .who{background:transparent;border:0}
+ #info{position:absolute;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 190px + env(safe-area-inset-bottom));width:172px;height:auto;max-height:none;font-size:var(--gg-fs-s);padding:var(--gg-sp-2) var(--gg-sp-3);z-index:1}
+ /* the command stack keeps a fixed reserve at the bottom of the column: who 44, energy ≤ 3 lines, the turn button 44 */
+ #energy{max-height:60px;overflow-y:auto}
+ #log{position:absolute;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));width:172px;height:auto;max-height:2.4em;font-size:var(--gg-fs-s);padding:0 var(--gg-sp-1);z-index:1}
+ #coach{right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));width:172px}
+ #playerDeck{bottom:calc(var(--gg-frame-pad) + 4px + env(safe-area-inset-bottom));right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+/* library: the header with its close button stays on screen and is centred safely (no negative top) */
+#ov{align-items:flex-start}
+#ov>.box{margin:auto}
+.lhead{position:sticky;top:calc(-1 * var(--gg-sp-6));z-index:2;margin:calc(-1 * var(--gg-sp-6)) calc(-1 * var(--gg-sp-6)) var(--gg-sp-4);padding:var(--gg-sp-4) var(--gg-sp-6);background:var(--gg-mat-panel-flat);border-bottom:var(--gg-decor-1-border);border-radius:var(--gg-r-l) var(--gg-r-l) 0 0}
+.x{width:var(--gg-tap);height:var(--gg-tap);flex:none}
+.tab{min-height:var(--gg-tap);font-size:var(--gg-fs-s)}
+.lc .tx{font-size:var(--gg-fs-s)}.lc .tx b{font-size:var(--gg-fs-m)}.lc .tg,.lc .mu{font-size:var(--gg-fs-s)}
+@media (max-height:520px){#ov{align-items:flex-start}}
+/* bottom row on narrow phones: the turn button takes the remaining width and may wrap; nothing overlaps */
+#bottom>.who{flex:none}
+#energy{flex:0 1 auto;min-width:0}
+#end{flex:1 1 auto;min-width:var(--gg-tap)}
+/* unaffordable hand cards: the art is dimmed, the name and numbers stay readable */
+.hc.dim{opacity:1}
+.hc.dim .art{filter:grayscale(.8) brightness(.5)}
+.hc.dim .cost,.hc.dim .pw{opacity:.75}
+/* narrow landscape (a small phone turned sideways): a slimmer command column */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px) and (max-width:699px){
+ #app{grid-template-columns:minmax(0,1fr) 150px}
+ #info,#log,#coach{width:138px}
+ #playerDeck{right:calc(150px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ .bar .who b{display:none}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #end{flex:none}
+}
+/* very low landscape (a 320-px-high phone turned sideways) */
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{grid-template-rows:var(--gg-tap) 34px minmax(0,1fr) auto}
+ #opponentReserve{height:34px}.card-back{width:20px;height:30px}.table-deck{width:22px;height:32px}
+ #hand .hc{width:62px;height:72px}
+}
+/* First Battle in the same frame: the board flexes, the guidance panel has a bounded height and readable text */
+.first-battle #board{flex:1 1 0}
+.first-battle .slot,.first-battle .mc{height:auto}
+.first-battle #hand .hc{min-width:0}
+.first-battle #coach{flex:none;max-height:32dvh;overflow-y:auto;overscroll-behavior:contain;padding:var(--gg-sp-3) var(--gg-sp-4)}
+.first-battle #coach p,.first-battle #coach b,.first-battle #coach small,.first-battle #coach .coach-close,.lesson-error{font-size:var(--gg-fs-s)}
+.first-battle #coach small{letter-spacing:.04em}
+.first-battle #coach .coach-close{min-height:var(--gg-tap)}
+.first-battle #coach .btn{min-height:var(--gg-tap)}
+/* the location keeps the height of its name and scores (never squeezed below them); a long rule scrolls */
+.loc{min-height:auto}
+.loc .lt{max-height:calc(5 * 1.15em + 4px);overflow-y:auto;overscroll-behavior:contain}
+.first-battle #coach{max-height:min(32dvh,max(72px,calc(100dvh - 470px)))}
+/* landscape First Battle keeps its document flow (it scrolled before UI-A as well; the mentor layout is package D) */
+@media (orientation:landscape) and (max-height:600px){.first-battle #board{flex:0 0 auto}.first-battle .slot,.first-battle .mc{height:48px}.first-battle #coach{max-height:none}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){.loc{min-height:var(--gg-tap)}}
