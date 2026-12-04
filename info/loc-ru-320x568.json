@@ -1,0 +1,12 @@
+{
+ "vw": 320,
+ "vh": 568,
+ "boardRuleDisplay": "",
+ "infoFont": "13px",
+ "maxHiddenPx": 2,
+ "needScroll": [
+  "well:2",
+  "treasury:2"
+ ],
+ "n": 9
+}

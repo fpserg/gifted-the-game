@@ -1,0 +1,54 @@
+{
+ "vw": 375,
+ "vh": 667,
+ "info": {
+  "h": 59,
+  "clientH": 57,
+  "scrollH": 242,
+  "overflowY": "auto",
+  "fontSize": "13px"
+ },
+ "options": [
+  {
+   "w": 110,
+   "h": 154,
+   "visibleFraction": 0.08,
+   "fonts": [
+    11.5,
+    10,
+    10
+   ]
+  },
+  {
+   "w": 110,
+   "h": 154,
+   "visibleFraction": 0.08,
+   "fonts": [
+    11.5,
+    10,
+    10
+   ]
+  },
+  {
+   "w": 110,
+   "h": 154,
+   "visibleFraction": 0.08,
+   "fonts": [
+    11.5,
+    10,
+    10
+   ]
+  }
+ ],
+ "skip": {
+  "w": 119,
+  "h": 32,
+  "visibleFraction": 0,
+  "font": 11
+ },
+ "headerFonts": [
+  13,
+  11
+ ],
+ "docScroll": 0
+}

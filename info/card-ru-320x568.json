@@ -1,0 +1,18 @@
+{
+ "vw": 320,
+ "vh": 568,
+ "cards": 36,
+ "clientH": 57,
+ "over": 31,
+ "maxHidden": 71,
+ "examples": [
+  "eng:e3:4",
+  "eng:e8:6",
+  "eng:e4:4",
+  "eng:e5:4",
+  "eng:e2:4",
+  "eng:e1:6",
+  "eng:e7:4",
+  "eng:e12:22"
+ ]
+}
