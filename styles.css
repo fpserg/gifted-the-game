@@ -564,7 +564,6 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 /* unaffordable hand cards: the art is dimmed, the name and numbers stay readable */
 .hc.dim{opacity:1}
 .hc.dim .art{filter:grayscale(.8) brightness(.5)}
-.hc.dim .cost,.hc.dim .pw{opacity:.75}
 /* narrow landscape (a small phone turned sideways): a slimmer command column */
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px) and (max-width:699px){
  #app{grid-template-columns:minmax(0,1fr) 150px}
@@ -689,7 +688,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
  #bottom{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:end;column-gap:var(--gg-sp-2)}
  #bottom>.who{grid-column:1;grid-row:1;padding:0}#bottom>.who b{display:none}
  #bottom>#energy{grid-column:2;grid-row:1}#bottom>#end{grid-column:1 / -1;grid-row:2}
- #info{bottom:calc(var(--gg-frame-pad) + 118px + env(safe-area-inset-bottom))}
+ #info{bottom:calc(var(--gg-frame-pad) + 112px + env(safe-area-inset-bottom))}
  #app:has(#info .astro-inline) #hand .hc{height:62px}
 }
 /* short portrait screens: while a choice is open the inert hand steps aside (it returns with the next planning

@@ -147,7 +147,9 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
   const u=on.reduce((a,r)=>({l:Math.min(a.l,r.left),t:Math.min(a.t,r.top),r:Math.max(a.r,r.right),b:Math.max(a.b,r.bottom)}),{l:1e9,t:1e9,r:-1e9,b:-1e9});
   // a text in a horizontal scroller that something covers at rest (the deck over the hand) is reached by scrolling
   const full=rs.every(r=>r.top>=-0.5&&r.bottom<=H+0.5),docCut=de.scrollHeight>innerHeight+1&&!full;
-  const ctr=document.elementFromPoint((u.l+u.r)/2,(u.t+u.b)/2),covered=docCut||(!!hscroll(e)&&!!ctr&&!(ctr===e||e.contains(ctr)||ctr.contains(e)));
+  // a text partly scrolled out of a scroll box (list, hand) is read after scrolling it (A-CHOICE reaches each option)
+  const scrolledCut=!!scroller(e)&&rs.some((r,i)=>{const c=clipOf(e,r);return !c||c.width<r.width-0.5||c.height<r.height-0.5;});
+  const ctr=document.elementFromPoint((u.l+u.r)/2,(u.t+u.b)/2),covered=docCut||scrolledCut||(!!hscroll(e)&&!!ctr&&!(ctr===e||e.contains(ctr)||ctr.contains(e)));
   const s=getComputedStyle(e);texts.push({id:e.dataset.uiaT,label,fs:eff,bold:+s.fontWeight>=700,box:[Math.max(0,u.l),Math.max(0,u.t),Math.min(W,u.r),Math.min(H,u.b)],own:!hscroll(e),covered});}
  return {W,H,scrollY:Math.max(0,Math.round(de.scrollHeight-innerHeight)),scrollX:Math.max(0,Math.round(de.scrollWidth-innerWidth)),hit,small,overlap,texts};})()`;
 const LIBHEAD=String.raw`(()=>{const W=innerWidth,H=innerHeight,h=document.querySelector('.lhead'),x=document.getElementById('libx');if(!h||!x)return {ok:false,why:'missing'};
