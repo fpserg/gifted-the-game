@@ -163,6 +163,38 @@ const READY=String.raw`(async()=>{try{await document.fonts.ready;}catch{}await P
  const lim=p=>Promise.race([p.catch(()=>0),new Promise(r=>setTimeout(r,3000))]);await Promise.all([...[...document.images].map(i=>lim(i.decode())),...[...bg].map(u=>{const i=new Image();i.src=u;return lim(i.decode());})]);
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return true;})()`;
 
+
+// ---------- correction cycle (#95 SI 7422505679 / Architect 7422551837): reachable stress states ----------
+// The engine's own UI port opens the human choices (UI_VIEW.chooseCard / chooseLane, exactly what the reveal of an
+// Astromancer card calls); the stress sets are reachable states: any 3 of the 9 locations can be drawn, any 7 cards of
+// the opponent's faction can be in its hand, any card can be shown in the info panel.
+const CHOICE=(kind,n,optional)=>String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[],N=${n},kind=${JSON.stringify(kind)},optional=${optional};
+ const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].join('.'))+(e.dataset.i!==undefined?'['+e.dataset.i+']':e.dataset.l!==undefined?'[lane '+e.dataset.l+']':'');
+ // fully visible: inside the screen and not cut by any ancestor that clips (a hidden scroll fails here)
+ const full=e=>{const r=e.getBoundingClientRect();if(!(r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5))return false;
+  for(let a=e.parentElement;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.overflowX==='visible'&&s.overflowY==='visible')continue;
+   const q=a.getBoundingClientRect();if(r.left<q.left-0.5||r.right>q.right+0.5||r.top<q.top-0.5||r.bottom>q.bottom+0.5)return false;}return true;};
+ const hit=e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!t&&(t===e||e.contains(t));};
+ const shown=e=>{for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.05)return false;}return true;};
+ const check=(e,what)=>{const r=e.getBoundingClientRect();if(!shown(e))bad.push(what+' '+name(e)+' hidden');else if(!full(e))bad.push(what+' '+name(e)+' not fully visible');
+  else{if(r.width<43.5||r.height<43.5)bad.push(what+' '+name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height));if(!hit(e))bad.push(what+' '+name(e)+' not hit at its centre');}};
+ const sel=kind==='list-card'?'.astro-inline-option':kind==='board-card'?'#board .mc.astro-card-target':'#board .lane.astro-lane-target';
+ const opts=[...document.querySelectorAll(sel)];if(opts.length!==N)bad.push('options shown '+opts.length+' of '+N);
+ for(const e of opts)check(e,'option');
+ const sk=document.querySelector('.astro-skip');if(optional){if(!sk)bad.push('leave-as-is missing');else check(sk,'leave-as-is');}else if(sk)bad.push('leave-as-is shown for a mandatory choice');
+ // the board stays in view: every lane on screen, at least 44 px, its centre not under the choice panel
+ for(const l of document.querySelectorAll('#board .lane')){const r=l.getBoundingClientRect();if(!full(l))bad.push('board lane '+l.dataset.l+' not fully on screen');else if(r.height<43.5)bad.push('board lane '+l.dataset.l+' '+Math.round(r.height)+' px');
+  else{const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!t||!l.contains(t))bad.push('board lane '+l.dataset.l+' covered');}}
+ return bad;})()`;
+const INFOFIT=String.raw`(()=>{const i=document.getElementById('info'),r=i.getBoundingClientRect(),bad=[];
+ if(i.scrollHeight>i.clientHeight+1)bad.push('info hides '+(i.scrollHeight-i.clientHeight)+' px behind a scroll');
+ if(r.bottom>innerHeight+0.5||r.top<-0.5)bad.push('info off screen');return bad;})()`;
+const LOCRULE=String.raw`(()=>{const bad=[];for(const l of document.querySelectorAll('#board .loc')){const t=l.querySelector('.lt');const n=(l.querySelector('.ln')||{}).textContent;
+ if(!t){bad.push(n+': no rule');continue;}const s=getComputedStyle(t);if(s.display==='none'||s.visibility==='hidden'){bad.push(n+': rule hidden');continue;}
+ if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)bad.push(n+': rule cut or scrolled');
+ const r=t.getBoundingClientRect(),q=l.getBoundingClientRect();if(r.bottom>q.bottom+1||r.top<q.top-1)bad.push(n+': rule outside its location');
+ if(r.bottom>innerHeight+0.5||r.top<-0.5)bad.push(n+': rule off screen');}return bad;})()`;
+
 async function scenarioRun(B,base,lang,[w,h],opt){
  const rows={},shots=opt.out,info=opt.info||[];const key=`${lang} ${w}x${h}`;
  const {browserContextId:ctx}=await B.send('Target.createBrowserContext',{});const {targetId}=await B.send('Target.createTarget',{url:'about:blank',browserContextId:ctx});
@@ -209,6 +241,29 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   await ev("library('loc','pick')");await ev(READY);const lh=await ev(LIBHEAD);rows[`${key} A-LIBHEAD library`]={ok:lh.ok,why:lh.why};await screen('library',{match:false});
   await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render();true");await screen('match',{match:true});
   await ev(PLAY);await screen('midgame',{match:true});
+  // --- stress states of the correction cycle ---
+  const ids=await ev("LOCS.map(L=>L.id)");const longest=await ev("[...LOCS].sort((a,b)=>locText(b).length-locText(a).length).slice(0,3).map(L=>L.id)");
+  const setLocs=l=>ev(`(()=>{G.locs=${JSON.stringify(l)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];render();return true;})()`);
+  const plain=async()=>{const m=await ev(MEASURE);return [...(m.scrollY||m.scrollX?[`scroll ${m.scrollX}×${m.scrollY}`]:[]),...m.overlap.map(x=>'overlap: '+x),...m.small.map(x=>'small: '+x),...m.hit.map(x=>'hit: '+x)];};
+  // MINOR-2: every location's rule readable on the board (no tap), with a card selected, all 9 locations
+  {const bad=[];for(const set of [ids.slice(0,3),ids.slice(3,6),ids.slice(6,9),longest]){await setLocs(set);
+    await ev("(()=>{const c=G.hand.p[0];if(c){G.sel=c.uid;G.info=cardInfo(c);}render();return true;})()");bad.push(...(await ev(LOCRULE)),...(await plain()));}
+   rows[`${key} A-LOCRULE locations`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')};}
+  // MINOR-1: the whole description of each of the 36 cards in the info panel, next to the three longest rules
+  {await setLocs(longest);const bad=[];const n=await ev('CARDS.length');for(let i=0;i<n;i++){
+    const b=await ev(`(()=>{const d=CARDS[${i}];G.sel=null;G.info=cardInfo({def:d,revealed:false});render();return true;})()`)&&[...(await ev(INFOFIT)),...(await plain())];
+    if(b.length)bad.push(await ev(`CARDS[${i}].id`)+': '+b.join(', '));}
+   await shot('cards-longest');rows[`${key} A-INFO 36 cards`]={ok:!bad.length,why:bad.slice(0,5).join('; ')+(bad.length>5?` (+${bad.length-5})`:'')};}
+  // MAJOR-1: the human choices, through the engine's UI port
+  const choice=async(label,open,kind,n,optional)=>{await ev(open);await sleep(150);await screen(label,{match:true});const bad=await ev(CHOICE(kind,n,optional));
+   rows[`${key} A-CHOICE ${label}`]={ok:!bad.length,why:bad.slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};await ev("(()=>{astroChoice=null;G.info=null;render();return true;})()");};
+  await setLocs(longest);
+  for(const f of ['eng','ast','kee']){   // seven cards with the longest texts of each faction in the opponent's hand
+   await choice('choice-list7-'+f,`(()=>{const cs=CARDS.filter(d=>d.f==='${f}').sort((a,b)=>cardText(b).length-cardText(a).length).slice(0,7).map((d,i)=>({uid:9000+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,false);return true;})()`,'list-card',7,false);}
+  await choice('choice-list3',`(()=>{const cs=G.deck.p.slice(-3);UI_VIEW.chooseCard('list-card','Астромантка: выбери карту',cs,false);return cs.length;})()`,'list-card',await ev('Math.min(3,G.deck.p.length)'),false);
+  {const n=await ev("G.board.flat().filter(c=>c.owner==='p').length");
+   await choice('choice-board',`(()=>{const cs=G.board.flat().filter(c=>c.owner==='p');UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',cs,true);return true;})()`,'board-card',n,true);}
+  await choice('choice-lane',`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return true;})()`,'lane',3,true);
   if(opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
   // First Battle (the tutorial match) in the same frame
   await ev("document.body.classList.remove('first-battle');Tutorial.start();render();true");await sleep(300);await screen('tutorial',{match:true});
