@@ -265,7 +265,7 @@ const CONTROLS=[
  ['C5 low contrast: grey text on the dark panel','#info{color:#5a5047!important}','A-INK'],
  ['C6 control smaller than 44 px','#helpBtn{min-width:0!important;width:24px!important;padding:0!important}','A-HIT'],
  ['C7 text runs under a control','#eWho b{position:relative;left:120px}','A-OVERLAP'],
- ['C8 vertical scroll on the match','.slot,.mc{min-height:160px!important}','A-NOSCROLL'],
+ ['C8 vertical scroll on the match: a taller hand row','#hand{min-height:900px!important}','A-NOSCROLL'],
  ['C9 library header off screen','.lhead{position:relative!important;top:-600px!important}','A-LIBHEAD'],
 ];
 async function controls(){const t0=Date.now();let bad=0;const vps=[[320,568],[390,844],[667,375]];
