@@ -1,0 +1,146 @@
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 134, IMPROVED 8, HISTORICAL 40 | 206 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P4 transparent full-screen layer, pointer-events:none | exit 0, nothing covered (MINOR-B positive) | 0 | PASS 134, HISTORICAL 48 | 207 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 68, IMPROVED 4, HISTORICAL 29, WORSE 15, NEW 66 | 176 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 118, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 16 | 206 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE, M-OVERFLOW NEW | 1 | PASS 56, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 78 | 183 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 120, HISTORICAL 30, WORSE 18, NEW 14 | 209 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE | 1 | PASS 134, HISTORICAL 36, WORSE 12 | 211 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW | 1 | PASS 132, IMPROVED 6, HISTORICAL 38, WORSE 4, NEW 2 | 209 s | PASS |
+| N5 menu button hidden (visibility:hidden) | exit 1, M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 205 s | PASS |
+| N5b end button removed (display:none) | exit 1, M-HIT WORSE (control gone) ×14 | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 199 s | PASS |
+| N5c library close button hidden | exit 1, M-REQUIRED library WORSE/NEW | 1 | PASS 114, HISTORICAL 44, WORSE 4, NEW 20 | 202 s | PASS |
+| P6 lanes as transparent containers with visible contents | exit 0, identical: contents still render (MINOR-C positive) | 0 | PASS 134, HISTORICAL 48 | 208 s | PASS |
+| P7 end button filter:opacity(.9) | exit 0, identical (MINOR-C positive) | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| N8 end button filter:opacity(0) | exit 1, M-HIT WORSE (#end gone) ×14, M-REQUIRED (Inspector O6) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 204 s | PASS |
+| N8b end button rendered fully transparent | exit 1, M-HIT WORSE (#end gone) ×14 (Inspector O8) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 203 s | PASS |
+| N8c ancestor of the end button filter:opacity(0) | exit 1, M-HIT WORSE (#end gone) ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N8d menu button opacity .02 | exit 1, M-HIT WORSE (#menuBtn gone) ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N9 = M5: transparent end + box-shadow 0 0 0 0 rgba(0,0,0,0) | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 200 s | PASS |
+| N9b = M6: transparent end + transparent gradient | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 200 s | PASS |
+| N9c = M7: end in oklch(… / 0) | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 197 s | PASS |
+| N9d = M8: transparent end + text-shadow 0 0 0 transparent | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N9e transparent end + shadows in lab()/color() with alpha 0 | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 204 s | PASS |
+| N9f transparent end + fully transparent raster image (pixel evidence) | exit 1, #end gone in the 12 rows where it is on screen (style undecided, pixels identical; at 320×568 it is below the screen, no pixels) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N9g end clipped away by clip-path (pixel evidence) | exit 1, #end gone in the 12 rows where it is on screen (style says text, pixels identical) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 206 s | PASS |
+| P8 visible equivalent of M5: transparent end + opaque spread shadow | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 203 s | PASS |
+| P9 visible equivalent of M6: transparent end + opaque gradient | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 201 s | PASS |
+| P10 visible equivalent of M7: end in oklch(… / 1) | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 204 s | PASS |
+| P11 visible equivalent of M8: transparent end + text shadow with alpha | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P12 transparent end + opaque raster image (pixel evidence) | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 207 s | PASS |
+| N10 = X12: JS animation behind an end button drawn by a transparent raster | exit 1, #end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X12) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 204 s | PASS |
+| N10b = X10: JS animation behind an end button cut by clip-path | exit 1, #end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X10) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 206 s | PASS |
+| N10c candidates over the pixel limit (--pixel-limit=3) | exit 1, INCOMPLETE in all 14 scenarios | 1 | MISSING 182, INCOMPLETE 196 | 41 s | PASS |
+| N10d page that removes a candidate when it is hidden | exit 0, identical: the frozen page cannot react to the hiding (its observer never removes #end); restoration failure → N10f | 0 | PASS 134, HISTORICAL 48 | 208 s | PASS |
+| N10p40 periodic background change every 40 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p100 periodic background change every 100 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p130 periodic background change every 130 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 205 s | PASS |
+| N10p150 periodic background change every 150 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 209 s | PASS |
+| N10p170 periodic background change every 170 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 207 s | PASS |
+| N10p190 periodic background change every 190 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N10p210 periodic background change every 210 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N10p230 periodic background change every 230 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 204 s | PASS |
+| N10p250 periodic background change every 250 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p400 periodic background change every 400 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 209 s | PASS |
+| N10p1000 periodic background change every 1000 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10f restoration fails (UIC_FAULT=restore) | exit 1, INCOMPLETE in all 14 scenarios, swept | 1 | MISSING 182, INCOMPLETE 196 | 30 s | PASS |
+| N10g error in the middle of the pass (UIC_FAULT=throw) | exit 1, INCOMPLETE in all 14 scenarios; page unfrozen (else: did not resume) | 1 | MISSING 182, INCOMPLETE 196 | 22 s | PASS |
+| N10h no freeze (UIC_FAULT=nofreeze) with a 150 ms change | exit 1, INCOMPLETE in all 14 scenarios: the probe proves isolation missing | 1 | MISSING 182, INCOMPLETE 196 | 39 s | PASS |
+| N10e = X13: X12 without the animation | exit 1, #end gone in the 12 on-screen rows (control for N10) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 205 s | PASS |
+| P13 JS timer that paints nothing (title every 3 ms) | exit 0, identical: timers alone are not instability | 0 | PASS 134, HISTORICAL 48 | 211 s | PASS |
+| P14 CSS animation behind the end button (paused for the evidence) | exit 0, identical: stable visible | 0 | PASS 134, HISTORICAL 48 | 217 s | PASS |
+| P16 visible end button over a 150 ms background change | exit 0, identical: stable visible | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| P17 JS animation outside the candidates (#info, 3 ms) | exit 0, identical: unrelated animation does not count | 0 | PASS 134, HISTORICAL 48 | 211 s | PASS |
+| P15 = X9: end button with inline visibility:visible !important | exit 0, identical: hiding restored exactly | 0 | PASS 134, HISTORICAL 48 | 205 s | PASS |
+| N6 opaque full-screen layer, pointer-events:none | exit 1, ≥ 41 M-REQUIRED rows NEW/WORSE (independently observed 41 = NEW 30 + WORSE 11: 38 screens with a covered item, plus 3 historical rows whose on-screen items become invisible by pixel evidence), none PASS (MINOR-B) | 1 | PASS 104, HISTORICAL 23, WORSE 25, NEW 30 | 178 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 204 s | PASS |
+| N7 card names clipped by ellipsis | exit 1, M-CLIP NEW/WORSE | 1 | PASS 123, HISTORICAL 48, NEW 11 | 204 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 116, HISTORICAL 40, MISSING 26, INCOMPLETE 28 | 196 s | PASS |
+| N11 page hangs at one viewport (NIT-2) | exit 1, INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured | 1 | PASS 112, HISTORICAL 44, MISSING 26, INCOMPLETE 28 | 214 s | PASS |
+| Control | Expected | Exit | Classification | Time | Result |
+|---|---|---|---|---|---|
+| P0 unchanged UI | exit 0, measurements identical to UI_HIST | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| P1 library header fixed in landscape | exit 0, M-LIBHEAD IMPROVED ×4 | 0 | PASS 134, IMPROVED 8, HISTORICAL 40 | 206 s | PASS |
+| P2 menu button 44 px in landscape (no layout shift) | exit 0, M-HIT: 4 landscape rows a smaller historical defect | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P3 hand card names 9 → 11 px | exit 0, M-TEXT: smaller deficit | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P4 transparent full-screen layer, pointer-events:none | exit 0, nothing covered (MINOR-B positive) | 0 | PASS 134, HISTORICAL 48 | 207 s | PASS |
+| N1 body min-width 520 px | exit 1, M-OVERFLOW NEW | 1 | PASS 68, IMPROVED 4, HISTORICAL 29, WORSE 15, NEW 66 | 176 s | PASS |
+| N1b board min-width 640 px | exit 1, M-OVERFLOW NEW in the 10 portrait matches | 1 | PASS 118, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 16 | 206 s | PASS |
+| N1c end button pushed past the right edge | exit 1, M-HIT WORSE, M-OVERFLOW NEW | 1 | PASS 56, IMPROVED 4, HISTORICAL 26, WORSE 18, NEW 78 | 183 s | PASS |
+| N1d end button covered by another layer | exit 1, M-HIT WORSE (not hit) | 1 | PASS 120, HISTORICAL 30, WORSE 18, NEW 14 | 209 s | PASS |
+| N2 hand card text 12 → 6 px | exit 1, M-TEXT WORSE | 1 | PASS 134, HISTORICAL 36, WORSE 12 | 211 s | PASS |
+| N4 end/menu 44 px in portrait push the hand down | exit 1, M-NOSCROLL WORSE/NEW | 1 | PASS 132, IMPROVED 6, HISTORICAL 38, WORSE 4, NEW 2 | 209 s | PASS |
+| N5 menu button hidden (visibility:hidden) | exit 1, M-HIT WORSE (control gone) ×14, M-REQUIRED (MINOR-A) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 205 s | PASS |
+| N5b end button removed (display:none) | exit 1, M-HIT WORSE (control gone) ×14 | 1 | PASS 128, HISTORICAL 25, WORSE 23, NEW 6 | 199 s | PASS |
+| N5c library close button hidden | exit 1, M-REQUIRED library WORSE/NEW | 1 | PASS 114, HISTORICAL 44, WORSE 4, NEW 20 | 202 s | PASS |
+| P6 lanes as transparent containers with visible contents | exit 0, identical: contents still render (MINOR-C positive) | 0 | PASS 134, HISTORICAL 48 | 208 s | PASS |
+| P7 end button filter:opacity(.9) | exit 0, identical (MINOR-C positive) | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| N8 end button filter:opacity(0) | exit 1, M-HIT WORSE (#end gone) ×14, M-REQUIRED (Inspector O6) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 204 s | PASS |
+| N8b end button rendered fully transparent | exit 1, M-HIT WORSE (#end gone) ×14 (Inspector O8) | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 203 s | PASS |
+| N8c ancestor of the end button filter:opacity(0) | exit 1, M-HIT WORSE (#end gone) ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N8d menu button opacity .02 | exit 1, M-HIT WORSE (#menuBtn gone) ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N9 = M5: transparent end + box-shadow 0 0 0 0 rgba(0,0,0,0) | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 200 s | PASS |
+| N9b = M6: transparent end + transparent gradient | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 200 s | PASS |
+| N9c = M7: end in oklch(… / 0) | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 197 s | PASS |
+| N9d = M8: transparent end + text-shadow 0 0 0 transparent | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 199 s | PASS |
+| N9e transparent end + shadows in lab()/color() with alpha 0 | exit 1, #end gone ×14 | 1 | PASS 128, HISTORICAL 26, WORSE 22, NEW 6 | 204 s | PASS |
+| N9f transparent end + fully transparent raster image (pixel evidence) | exit 1, #end gone in the 12 rows where it is on screen (style undecided, pixels identical; at 320×568 it is below the screen, no pixels) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N9g end clipped away by clip-path (pixel evidence) | exit 1, #end gone in the 12 rows where it is on screen (style says text, pixels identical) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 206 s | PASS |
+| P8 visible equivalent of M5: transparent end + opaque spread shadow | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 203 s | PASS |
+| P9 visible equivalent of M6: transparent end + opaque gradient | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 201 s | PASS |
+| P10 visible equivalent of M7: end in oklch(… / 1) | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 204 s | PASS |
+| P11 visible equivalent of M8: transparent end + text shadow with alpha | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 206 s | PASS |
+| P12 transparent end + opaque raster image (pixel evidence) | exit 0, identical | 0 | PASS 134, HISTORICAL 48 | 207 s | PASS |
+| N10 = X12: JS animation behind an end button drawn by a transparent raster | exit 1, #end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X12) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 204 s | PASS |
+| N10b = X10: JS animation behind an end button cut by clip-path | exit 1, #end gone in the 12 on-screen rows: the frozen page isolates the animation (Secondary X10) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 206 s | PASS |
+| N10c candidates over the pixel limit (--pixel-limit=3) | exit 1, INCOMPLETE in all 14 scenarios | 1 | MISSING 182, INCOMPLETE 196 | 41 s | PASS |
+| N10d page that removes a candidate when it is hidden | exit 0, identical: the frozen page cannot react to the hiding (its observer never removes #end); restoration failure → N10f | 0 | PASS 134, HISTORICAL 48 | 208 s | PASS |
+| N10p40 periodic background change every 40 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p100 periodic background change every 100 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p130 periodic background change every 130 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 205 s | PASS |
+| N10p150 periodic background change every 150 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 209 s | PASS |
+| N10p170 periodic background change every 170 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 207 s | PASS |
+| N10p190 periodic background change every 190 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N10p210 periodic background change every 210 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 203 s | PASS |
+| N10p230 periodic background change every 230 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 204 s | PASS |
+| N10p250 periodic background change every 250 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10p400 periodic background change every 400 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 209 s | PASS |
+| N10p1000 periodic background change every 1000 ms behind a transparent-raster end button | exit 1, #end gone in the 12 on-screen rows, no false VISIBLE, no INCOMPLETE | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 208 s | PASS |
+| N10f restoration fails (UIC_FAULT=restore) | exit 1, INCOMPLETE in all 14 scenarios, swept | 1 | MISSING 182, INCOMPLETE 196 | 30 s | PASS |
+| N10g error in the middle of the pass (UIC_FAULT=throw) | exit 1, INCOMPLETE in all 14 scenarios; page unfrozen (else: did not resume) | 1 | MISSING 182, INCOMPLETE 196 | 22 s | PASS |
+| N10h no freeze (UIC_FAULT=nofreeze) with a 150 ms change | exit 1, INCOMPLETE in all 14 scenarios: the probe proves isolation missing | 1 | MISSING 182, INCOMPLETE 196 | 39 s | PASS |
+| N10e = X13: X12 without the animation | exit 1, #end gone in the 12 on-screen rows (control for N10) | 1 | PASS 128, HISTORICAL 30, WORSE 18, NEW 6 | 205 s | PASS |
+| P13 JS timer that paints nothing (title every 3 ms) | exit 0, identical: timers alone are not instability | 0 | PASS 134, HISTORICAL 48 | 211 s | PASS |
+| P14 CSS animation behind the end button (paused for the evidence) | exit 0, identical: stable visible | 0 | PASS 134, HISTORICAL 48 | 217 s | PASS |
+| P16 visible end button over a 150 ms background change | exit 0, identical: stable visible | 0 | PASS 134, HISTORICAL 48 | 209 s | PASS |
+| P17 JS animation outside the candidates (#info, 3 ms) | exit 0, identical: unrelated animation does not count | 0 | PASS 134, HISTORICAL 48 | 211 s | PASS |
+| P15 = X9: end button with inline visibility:visible !important | exit 0, identical: hiding restored exactly | 0 | PASS 134, HISTORICAL 48 | 205 s | PASS |
+| N6 opaque full-screen layer, pointer-events:none | exit 1, ≥ 41 M-REQUIRED rows NEW/WORSE (independently observed 41 = NEW 30 + WORSE 11: 38 screens with a covered item, plus 3 historical rows whose on-screen items become invisible by pixel evidence), none PASS (MINOR-B) | 1 | PASS 104, HISTORICAL 23, WORSE 25, NEW 30 | 178 s | PASS |
+| N6b opaque layer over the end button only, pointer-events:none | exit 1, M-REQUIRED match: #end covered in all 12 rows where it is on screen | 1 | PASS 114, HISTORICAL 42, WORSE 6, NEW 20 | 204 s | PASS |
+| N7 card names clipped by ellipsis | exit 1, M-CLIP NEW/WORSE | 1 | PASS 123, HISTORICAL 48, NEW 11 | 204 s | PASS |
+| N3 one viewport throws (incomplete) | exit 1, INCOMPLETE | 1 | PASS 116, HISTORICAL 40, MISSING 26, INCOMPLETE 28 | 196 s | PASS |
+| N11 page hangs at one viewport (NIT-2) | exit 1, INCOMPLETE: the 2 hung scenarios closed after the page timeout, the other 12 measured | 1 | PASS 112, HISTORICAL 44, MISSING 26, INCOMPLETE 28 | 214 s | PASS |
+| T1 P0 UI_HIST record edited (one measurement) | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist.json SHA-256 ee2e0909b83a2ab03e816c2a | 37 ms | PASS |
+| T1b P1 UI_HIST record edited | exit 1 before any browser | 1 | FAIL: docs/ui-2.0/ui-matrix-hist-p1.json SHA-256 679398fa8c128cf467891 | 37 ms | PASS |
+| T2 oracle changed by one byte | exit 1 before any browser | 1 | FAIL: ../../../tmp/ui-matrix-tool-VLqHcF/tools/ui-2.0/label-pixel-orac | 35 ms | PASS |
+| T3 --record over an existing file | exit 2 before any browser | 2 | refusing to write over an existing file: /tmp/ui-matrix-tool-MdcSml/do | 46 ms | PASS |
+| T4 replacements file not JSON | exit 1 before any browser | 1 | FAIL: ui-replacements.json is not JSON | 46 ms | PASS |
+| T5 well-formed replacement with a fabricated decision link (Inspector R6) | exit 1 before any browser | 1 | FAIL: ui-replacements.json holds 1 replacement(s): the replacement reg | 47 ms | PASS |
+| T6 malformed replacement entry | exit 1 before any browser | 1 | FAIL: ui-replacements.json holds 1 replacement(s): the replacement reg | 41 ms | PASS |
+| T7 extra field in the replacement registry | exit 1 before any browser | 1 | FAIL: ui-replacements.json must be exactly {kind:"gifted-ui-replacemen | 39 ms | PASS |
+| T9 duplicated key hides an entry (G6) | exit 1 before any browser | 1 | FAIL: ui-replacements.json has duplicated key(s): replacements (ambigu | 35 ms | PASS |
+| T8 replacement registry missing | exit 1 before any browser | 1 | FAIL: missing docs/ui-2.0/ui-replacements.json | 36 ms | PASS |
+| CLI empty list | exit 2 | 2 | usage: --only-controls with an empty list | 35 ms | PASS |
+| CLI empty item | exit 2 | 2 | usage: --only-controls with an empty item | 36 ms | PASS |
+| CLI trailing empty item | exit 2 | 2 | usage: --only-controls with an empty item | 38 ms | PASS |
+| CLI repeated id | exit 2 | 2 | usage: --only-controls repeats: T3 | 40 ms | PASS |
+| CLI unknown id | exit 2 | 2 | usage: --only-controls unknown control id(s): Q9 (exact ids: P0 P1 P2 P3 P4 N1 N | 36 ms | PASS |
+| CLI prefix is not an id | exit 2 | 2 | usage: --only-controls unknown control id(s): N9x (exact ids: P0 P1 P2 P3 P4 N1  | 40 ms | PASS |
+| CLI flag without value | exit 2 | 2 | usage: --only-controls needs =<id,…> | 41 ms | PASS |
+| CLI flag given twice | exit 2 | 2 | usage: --only-controls given more than once | 38 ms | PASS |
+| CLI selection without --controls | exit 2 | 2 | usage: --only-controls only with --controls | 36 ms | PASS |
+| CLI valid selection T3 | exit 3 | 3 | DIAGNOSTIC ONLY: 1 selected control(s) as expected (T3) — a partial run is not a | 81 ms | PASS |
+| R reproducibility | two runs: identical measurements in all 182 rows | — | 182/182 identical | — | PASS |
+PASS: measurement controls 61/61, tool integrity 10/10, selection CLI 10/10, reproducibility 182/182

@@ -1,0 +1,8 @@
+09:52:58 start
+09:56:34 tol exit=0 216s
+10:00:01 record exit=0 207s 6b4c37b10ae9c667
+10:03:34 matrix exit=0 213s
+11:34:35 mqx done 5461s
+11:39:12 iso done 277s
+15:01:59 controls exit=0 12167s
+15:01:59 done

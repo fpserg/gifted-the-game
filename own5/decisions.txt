@@ -1,0 +1,24 @@
+    F-tog-40 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-100 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-130 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-150 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-170 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-190 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-210 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-230 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-250 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-400 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-1000 #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-130-phase #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-150-timeout-chain #end decisions {"gone":12,"off":2} incomplete 0
+    F-tog-170-repeat #end decisions {"gone":12,"off":2} incomplete 0
+    F-raf-9frames #end decisions {"gone":12,"off":2} incomplete 0
+    F-css-steps-150 #end decisions {"gone":12,"off":2} incomplete 0
+    F-gif-150-unsupported #end decisions {"VISIBLE":7,"off":2} incomplete 70
+    F-X13-static #end decisions {"gone":12,"off":2} incomplete 0
+    F-pos-visible-end-tog150 #end decisions {"VISIBLE":12,"off":2} incomplete 0
+    F-pos-visible-end-css150 #end decisions {"VISIBLE":12,"off":2} incomplete 0
+    F-pos-transparent-box-text-tog150 #end decisions {"VISIBLE":12,"off":2} incomplete 0
+    G1-scaled-raster-bg-under-invisible-end #end decisions {"gone":12,"off":2} incomplete 0 tool 0
+    G2-scaled-raster-bg-under-visible-end #end decisions {"VISIBLE":12,"off":2} incomplete 0 tool 0
+    G3-odd-scaled-raster-under-invisible-end #end decisions {"gone":12,"off":2} incomplete 0 tool 0
