@@ -1,0 +1,5 @@
+{
+ "kind": "gifted-ui-replacements",
+ "note": "CLOSED in P1 (#91, Architect 7359514333): must stay empty. A format check cannot prove that a decision exists, so no required UI element can be waived here; any entry fails scripts/check-ui-matrix-browser.cjs before the browser starts. Opening the registry needs a separately approved replacement mechanism with independently verified PO decisions and Architect READY scope.",
+ "replacements": []
+}

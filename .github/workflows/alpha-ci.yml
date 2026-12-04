@@ -52,3 +52,46 @@ jobs:
         run: node scripts/check-ai-mutations.cjs
       - name: Run balance simulator check
         run: node scripts/check-simulate-balance.cjs
+
+  # UI-P1 (#91, UI-00 §8): ADDITIVE fast UI 2.0 contract checks in a separate job. The alpha-regression job above is
+  # unchanged. This job is NOT a required status until the Product Owner separately allows activating it in branch
+  # protection after independent inspection; adding it here changes no protection setting.
+  # The full approved-mode B0-S gate (about 20 min) is not run here: it runs at acceptance and in inspection, like B0 v1.
+  ui-contract:
+    name: ui-contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Fixed historical commits read from git objects: the Novice reference 2923eaf (the B0 novice contract that the
+      # B0-S bridge carries), UI_HIST 81e3413 (assertion ledger) and the RU base 7934730 (RU preservation inside the
+      # B0-S controls). A missing commit makes the job fail.
+      - name: Fetch fixed historical commits (Novice reference, UI_HIST, RU base)
+        run: |
+          git fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782
+          git fetch --no-tags --depth=1 origin 81e3413110d6fe7ba5def69cf3ea8c97e549d89f
+          git fetch --no-tags --depth=1 origin 7934730eef32777f11c5a6008b7ab80338d0ad3b
+      - name: B0-S dual run on the current code (B0 v1 hashes reproduced, port = dual)
+        run: node scripts/behaviour-semantic.cjs --dual
+      - name: B0-S fast components against the approved B0-S (DIAGNOSTIC ONLY, exit 3 expected; not the gate)
+        run: |
+          set +e
+          node scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json --only=novice,rules-S,tutorial-S,ui-S,progress
+          status=$?
+          set -e
+          if [ "$status" -ne 3 ]; then echo "expected exit 3 (all fast components identical, DIAGNOSTIC ONLY), got $status"; exit 1; fi
+      - name: B0-S gate integrity
+        run: node scripts/check-semantic-gate-integrity.cjs
+      - name: B0-S negative controls
+        run: node scripts/check-semantic-controls.cjs
+      - name: UI-C level 1
+        run: node scripts/check-ui-contract.cjs
+      - name: Assertion ledger and its controls
+        run: |
+          node scripts/check-ui-ledger.cjs
+          node scripts/check-ui-ledger.cjs --controls

@@ -260,9 +260,13 @@ async function computeS(root,only=ORDER,failFast=false){
  return out;
 }
 const combined=c=>sha(ORDER.map(k=>k+':'+c[k].sha256).join('\n'));
-// Approved B0-S baseline. Empty until a candidate is accepted in a reviewed commit after independent inspection
-// and an Architect decision (UI-00 §6.2 step 5); this tool never writes these values.
-const APPROVED={fileSha256:null,combinedSha256:null,baseCommit:null};
+// Approved B0-S baseline (UI-P1 #91): PO approval #7353264499 of the P0 candidate after the independent APPROVE
+// #7352999574 and the Architect decision #7353039516. The three external pins: SHA-256 of the exact bytes of
+// docs/ui-2.0/semantic-baseline.json, its combined SHA-256 (independently reproduced) and the provenance commit
+// the candidate was computed on. This tool never writes these values; changing them is a reviewed decision.
+const APPROVED={fileSha256:'9278b4a60f2be6ca3fdc21fbd24e652ae8f2ebc49c1d16f0ece1598055d84de1',
+ combinedSha256:'2713f7cb5e1fd53b1864449284f8c5f5d134132079e93b96c6033bffe752f778',
+ baseCommit:'1a5e883321465521cca3c506d35a21b496c5714b'};
 const HEX=/^[0-9a-f]{64}$/;
 const PROGRESS_EXPECTED=['lesson-done={"tutorialCompleted":"true"}','language={"switched":true,"keep":true,"lang":"ru"}',
  'leave-during-reveal={"revealing":true,"cleared":true,"untouched":true}','end-reentrancy={"during":true,"turn":2,"phase":"plan","firstLines":"[\\"log.first.e\\"]"}',
@@ -351,7 +355,16 @@ if(require.main===module)(async()=>{
   const it=integrity(fs.readFileSync(path.resolve(check)));
   if(it.errors.length){console.error('INTEGRITY FAIL: '+it.errors.join('; '));process.exit(2);}
   const ref=it.ref;
-  const only=arg('only',null)?arg('only').split(','):ORDER;
+  // NIT-A (#91): an explicit component list must be a non-empty set of known B0-S components without repeats;
+  // `--only=` (empty), empty items, repeats or a repeated --only flag are refused (exit 2). No --only = the full gate.
+  const onlyFlags=argv.filter(x=>x==='--only'||x.startsWith('--only='));
+  if(onlyFlags.length>1){console.error('usage: --only given more than once');process.exit(2);}
+  if(onlyFlags.length&&!onlyFlags[0].startsWith('--only=')){console.error('usage: --only needs =<component,…>');process.exit(2);}
+  const raw=onlyFlags.length?onlyFlags[0].slice(7):null;
+  if(raw!==null){const parts=raw.split(',');
+   if(!raw.trim()||parts.some(x=>!x.trim())){console.error('usage: --only with an empty component list or an empty item');process.exit(2);}
+   const dup=parts.filter((x,i)=>parts.indexOf(x)!==i);if(dup.length){console.error('usage: --only repeats component(s): '+[...new Set(dup)].join(', '));process.exit(2);}}
+  const only=raw!==null?raw.split(','):ORDER;
   const unknown=only.filter(k=>!ORDER.includes(k));if(unknown.length){console.error('unknown component(s): '+unknown.join(', '));process.exit(2);}
   // --fail-fast (negative controls): stop at the first component that differs; a pass still needs every component.
   const ff=flag('fail-fast')?Object.fromEntries(ORDER.map(k=>[k,ref.components[k].sha256])):false;
