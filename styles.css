@@ -498,7 +498,9 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 .cost,.pw{width:20px;height:20px;font-size:var(--gg-fs-s)}
 #log{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);min-height:0;max-height:calc(2 * 1.15em);overflow-y:auto}
 #log:empty{display:none}
-#info{font-size:var(--gg-fs-s);line-height:1.25;min-height:0;height:calc(3 * 1.25em + 10px);padding:5px var(--gg-sp-4);overflow-y:auto;overscroll-behavior:contain}
+/* MINOR-1 (#95 SI 7422505679): the info panel adapts to its content (the whole card description, never a hidden
+   scroll); it keeps at least three lines so ordinary hints do not make the layout jump */
+#info{font-size:var(--gg-fs-s);line-height:1.25;height:auto;min-height:calc(3 * 1.25em + 10px);max-height:none;padding:5px var(--gg-sp-4);overflow:visible}
 #info .tag{font-size:var(--gg-fs-s)}
 #bottom{gap:var(--gg-sp-2);min-height:var(--gg-tap)}
 #energy{min-height:var(--gg-tap);display:flex;align-items:center;padding:0 var(--gg-sp-3);font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);text-align:center}
@@ -508,7 +510,8 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 .hc .nm{font-size:var(--gg-fs-s);line-height:1.1;padding:10px 2px 18px;overflow-wrap:anywhere;hyphens:auto}
 #playerDeck{bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));right:calc(var(--gg-frame-pad) + 4px + env(safe-area-inset-right))}
 /* short portrait screens: the rule text moves off the board to the info panel (tap the location), as in landscape */
-@media (orientation:portrait) and (max-height:619px){.loc .lt{display:none}}
+/* MINOR-2: the rule of every location stays on the board on every screen: it is read without a tap, so reading
+   it never places a selected card */
 /* hand cards grow with the screen: 4 cards and the deck always fit next to each other */
 #hand .hc{width:clamp(62px,calc((100vw - 2 * var(--gg-frame-pad) - 60px) / 4.3),86px);height:auto;aspect-ratio:5/7}
 .hc .nm{max-height:none;font-weight:600;letter-spacing:-.01em;padding-left:1px;padding-right:1px}
@@ -589,7 +592,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 .first-battle #coach .btn{min-height:var(--gg-tap)}
 /* the location keeps the height of its name and scores (never squeezed below them); a long rule scrolls */
 .loc{min-height:auto}
-.loc .lt{max-height:calc(5 * 1.15em + 4px);overflow-y:auto;overscroll-behavior:contain}
+.loc .lt{max-height:none;overflow:visible}
 .first-battle #coach{max-height:min(32dvh,max(72px,calc(100dvh - 470px)))}
 /* landscape First Battle keeps its document flow (it scrolled before UI-A as well; the mentor layout is package D) */
 @media (orientation:landscape) and (max-height:600px){.first-battle #board{flex:0 0 auto}.first-battle .slot,.first-battle .mc{height:48px}.first-battle #coach{max-height:none}}
