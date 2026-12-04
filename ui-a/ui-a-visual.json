@@ -1,0 +1,2061 @@
+{
+ "browser": "Chrome/153.0.8010.12",
+ "root": "/home/claude/gifted-the-game",
+ "ms": 739637,
+ "summary": {
+  "total": 500,
+  "bad": 0,
+  "incomplete": 0,
+  "byCheck": {
+   "A-LIBHEAD": {
+    "pass": 20,
+    "fail": 0
+   },
+   "A-HIT": {
+    "pass": 104,
+    "fail": 0
+   },
+   "A-TEXT": {
+    "pass": 104,
+    "fail": 0
+   },
+   "A-INK": {
+    "pass": 104,
+    "fail": 0
+   },
+   "A-OVERLAP": {
+    "pass": 104,
+    "fail": 0
+   },
+   "A-NOSCROLL": {
+    "pass": 64,
+    "fail": 0
+   }
+  }
+ },
+ "rows": {
+  "ru 390x844 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 390x844 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 375x667 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 360x740 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 320x568 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 430x932 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 844x390 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 667x375 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 768x1024 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1024x768 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "ru 1440x900 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 390x844 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 375x667 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 360x740 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 320x568 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 430x932 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 844x390 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 667x375 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-NOSCROLL rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP rotated": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-NOSCROLL rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP rotated-back": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 768x1024 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1024x768 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-LIBHEAD library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-HIT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-TEXT library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-INK library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-OVERLAP library": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-NOSCROLL match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-HIT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-TEXT match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-INK match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-OVERLAP match": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-NOSCROLL midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-HIT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-TEXT midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-INK midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-OVERLAP midgame": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-HIT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-TEXT tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-INK tutorial": {
+   "ok": true,
+   "why": ""
+  },
+  "en 1440x900 A-OVERLAP tutorial": {
+   "ok": true,
+   "why": ""
+  }
+ },
+ "errors": [],
+ "info": [
+  "ru 390x844 tutorial scroll 0×0",
+  "ru 375x667 tutorial scroll 0×0",
+  "ru 360x740 tutorial scroll 0×0",
+  "ru 320x568 tutorial scroll 0×0",
+  "ru 430x932 tutorial scroll 0×0",
+  "ru 844x390 tutorial scroll 0×302",
+  "ru 667x375 tutorial scroll 0×317",
+  "ru 768x1024 tutorial scroll 0×0",
+  "ru 1024x768 tutorial scroll 0×0",
+  "ru 1440x900 tutorial scroll 0×0",
+  "en 390x844 tutorial scroll 0×0",
+  "en 375x667 tutorial scroll 0×0",
+  "en 360x740 tutorial scroll 0×0",
+  "en 320x568 tutorial scroll 0×0",
+  "en 430x932 tutorial scroll 0×0",
+  "en 844x390 tutorial scroll 0×302",
+  "en 667x375 tutorial scroll 0×335",
+  "en 768x1024 tutorial scroll 0×0",
+  "en 1024x768 tutorial scroll 0×0",
+  "en 1440x900 tutorial scroll 0×0"
+ ]
+}
