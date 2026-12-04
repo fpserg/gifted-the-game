@@ -597,3 +597,171 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 /* landscape First Battle keeps its document flow (it scrolled before UI-A as well; the mentor layout is package D) */
 @media (orientation:landscape) and (max-height:600px){.first-battle #board{flex:0 0 auto}.first-battle .slot,.first-battle .mc{height:48px}.first-battle #coach{max-height:none}}
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){.loc{min-height:var(--gg-tap)}}
+
+/* ---------- UI-A correction cycle (#95: SI 7422505679, Architect 7422551837 / 7422910562) ---------- */
+/* MINOR-3: the number of cards in the opponent's hand, counted from the card backs (no text, no identity) */
+.opponent-fan{position:relative;counter-reset:gg-hand}
+.opponent-fan .card-back{counter-increment:gg-hand}
+.opponent-fan::after{content:counter(gg-hand);position:absolute;right:-4px;bottom:-2px;z-index:2;min-width:22px;height:22px;padding:0 4px;border-radius:11px;
+ background:var(--gg-mat-panel-flat);border:1px solid var(--gg-brass);color:var(--gg-ink);font:800 var(--gg-fs-s)/20px var(--gg-font-ui);text-align:center;box-shadow:var(--gg-shadow-1)}
+
+/* MAJOR-1: a mandatory or optional choice of the human seat is its own panel state, not an ordinary hint.
+   Text ≥ 13 px, every target ≥ 44×44, "leave as is" fixed outside the list (only when the rules offer it). */
+.astro-inline{gap:var(--gg-sp-3);min-height:0}
+.astro-inline>header{flex:none}
+.astro-inline>header b,.astro-inline>header span{font-size:var(--gg-fs-s)}
+.astro-inline>header span{color:var(--gg-ink-muted)}
+.astro-inline-option{min-height:var(--gg-tap);padding:var(--gg-sp-3) var(--gg-sp-4);border:var(--gg-decor-2-border);border-radius:var(--gg-r-m);background:var(--gg-mat-walnut);color:var(--gg-ink);touch-action:pan-y}
+.astro-inline-option b{font-size:var(--gg-fs-m)}
+.astro-inline-option span{font-size:var(--gg-fs-s);color:var(--gg-sapphire-light)}
+.astro-inline-option small{font-size:var(--gg-fs-s);line-height:1.25;color:var(--gg-ink)}
+.astro-inline-option:hover,.astro-inline-option:focus-visible{border-color:var(--gg-gold);background:var(--gg-mat-walnut);outline:2px solid var(--gg-gold);outline-offset:1px}
+.astro-skip{flex:none;align-self:stretch;min-height:var(--gg-tap);font-size:var(--gg-fs-s);font-weight:700;color:var(--gg-parchment-ink);background:var(--gg-mat-parchment);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+/* the options: one column on phones, the whole description visible; no inner limit while everything fits */
+.astro-inline-options,#info .astro-inline-options{grid-template-columns:minmax(0,1fr);max-height:none;gap:var(--gg-sp-2);overflow:visible}
+@media (min-width:600px){.astro-inline-options,#info .astro-inline-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the panel takes the room between the board (kept at its own height, always visible) and the bottom row; when the
+   options still do not fit, ONLY the list scrolls, inside the panel. The scroll is always signalled: shadows that
+   stay drawn on iOS overlay scrollbars (local/scroll backgrounds), a visible thin scrollbar where the platform has
+   one, and the next option cut by the edge. */
+#app:has(#info .astro-inline) #board{flex:0 0 auto}
+#app:has(#info .astro-inline) #info{flex:1 1 0;min-height:var(--gg-tap);display:flex;flex-direction:column;overflow:hidden}
+#info .astro-inline{flex:1 1 auto;min-height:0}
+#info .astro-inline-options{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 6px 2px 2px;
+ scrollbar-width:thin;scrollbar-color:var(--gg-gold) #0006;
+ background:linear-gradient(var(--gg-walnut-deep) 30%,#1c120c00) top/100% 24px no-repeat local,linear-gradient(#1c120c00,var(--gg-walnut-deep) 70%) bottom/100% 24px no-repeat local,
+  radial-gradient(farthest-side at 50% 0,#d5ac60cc,#d5ac6000) top/100% 14px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#d5ac60cc,#d5ac6000) bottom/100% 14px no-repeat scroll;
+ border-radius:var(--gg-r-m)}
+#info .astro-inline-options::-webkit-scrollbar{width:6px}
+#info .astro-inline-options::-webkit-scrollbar-thumb{background:var(--gg-gold);border-radius:3px}
+/* board-card choice: the targets are the human's own revealed cards; their row block gets the height for 44-px
+   targets, empty slots step aside; on low screens the rule texts give way while the choice lasts (they return
+   with the lane choice and the next planning step) */
+#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fit,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),auto)}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.slot{display:none}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+@media (max-height:760px){#app:has(.mc.astro-card-target) .loc .lt{display:none}}
+/* MINOR-2 in landscape: the rule is on the board here too (name and scores in one row, the rule below) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .loc{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:0;padding:var(--gg-sp-1) var(--gg-sp-2)}
+ .loc .lt{display:block;grid-column:1 / -1;grid-row:2;margin:0}
+ #opponentReserve{height:34px}.opponent-fan{height:34px}.card-back{width:22px;height:32px}
+ #app{grid-template-rows:var(--gg-tap) 34px minmax(0,1fr) auto}
+ #info .astro-inline-options{grid-template-columns:minmax(0,1fr)}
+}
+/* rows of the option list follow their content (a constrained grid must not squeeze the descriptions) */
+.astro-inline-options,#info .astro-inline-options{grid-auto-rows:max-content;align-content:start}
+/* while a choice is open the board stays visible at its own height; for a list choice on low screens the rule
+   texts give way (the lane choice keeps them: the rules matter for where to move) */
+@media (max-height:760px){#app:has(.astro-inline-options) .loc .lt{display:none}}
+#info .astro-inline>header{min-width:0}
+/* the panel's own room on low screens: title and prompt on the left, "leave as is" on the right */
+@media (max-height:760px){#info .astro-inline:has(>.astro-skip):not(:has(.astro-inline-options)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #info .astro-inline:has(>.astro-skip):not(:has(.astro-inline-options))>.astro-skip{align-self:center;padding:0 var(--gg-sp-4)}}
+/* First Battle in portrait: a smaller guidance floor leaves the board room for the rules */
+.first-battle #coach{max-height:min(32dvh,max(72px,calc(100dvh - 520px)))}
+/* landscape: the location keeps its content height; the command column is 184 px on every landscape phone, its
+   info panel stops above the command stack; a list choice widens the column */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .loc{min-height:auto}
+ #app,#app:not(.x){grid-template-columns:minmax(0,1fr) 184px}
+ #info,#log,#coach{width:172px}
+ #playerDeck{right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ #info{bottom:calc(var(--gg-frame-pad) + 168px + env(safe-area-inset-bottom));overflow:visible}
+ #log{max-height:2.4em;overflow-y:auto}
+ #app:has(#info .astro-inline){grid-template-columns:minmax(0,1fr) 232px}
+ #app:has(#info .astro-inline) #info{width:220px;display:flex;flex-direction:column;overflow:hidden}
+ #app:has(#info .astro-inline) #playerDeck{right:calc(232px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+/* the hand is inert while a choice is open (reveal phase): its cards get shorter, names and numbers stay */
+#app:has(#info .astro-inline) #hand .hc{height:62px;aspect-ratio:auto}
+#app:has(#info .astro-inline) #hand .hc .nm{padding-top:4px}
+/* low screens: the generic prompt line of a board or lane choice gives way to the title (the targets are lit) */
+@media (max-height:620px){#info .astro-inline:not(:has(.astro-inline-options))>header span{display:none}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ /* option texts at 13 px here too (an older landscape rule set 9 px) */
+ #info .astro-inline-option small,#info .astro-inline-option span{font-size:var(--gg-fs-s)}
+ #info .astro-inline-option{min-height:var(--gg-tap)}
+ /* a location is at least 44 px and never shorter than its content */
+ .loc::before{content:"";grid-column:1;grid-row:1 / 3;min-height:40px}
+ /* the command stack: the player's avatar next to the energy, the turn button below (≈ 100 px); the info panel
+   gets the rest of the column */
+ #bottom{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:end;column-gap:var(--gg-sp-2)}
+ #bottom>.who{grid-column:1;grid-row:1;padding:0}#bottom>.who b{display:none}
+ #bottom>#energy{grid-column:2;grid-row:1}#bottom>#end{grid-column:1 / -1;grid-row:2}
+ #info{bottom:calc(var(--gg-frame-pad) + 118px + env(safe-area-inset-bottom))}
+ #app:has(#info .astro-inline) #hand .hc{height:62px}
+}
+/* short portrait screens: while a choice is open the inert hand steps aside (it returns with the next planning
+   step) and the generic prompt of a list gives way to its title, so the options and the board share the screen */
+@media (orientation:portrait) and (max-height:620px){
+ #app:has(#info .astro-inline) #hand,#app:has(#info .astro-inline) #playerDeck{display:none}
+ #info .astro-inline>header span{display:none}
+}
+/* the board is never squeezed below its own content (a location keeps its rule and scores) */
+#board{min-height:min-content}
+/* First Battle on short portrait screens: a lower guidance floor and a slimmer opponent row */
+@media (orientation:portrait) and (max-height:620px){
+ .first-battle #coach{max-height:min(32dvh,max(48px,calc(100dvh - 540px)))}
+ .first-battle .reserve{height:36px}.first-battle .opponent-fan{height:36px}.first-battle .card-back{height:34px;width:23px}.first-battle .table-deck{height:34px;width:24px}
+}
+/* a phone turned sideways with 320 px of height: a shorter hand and opponent row */
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{grid-template-rows:var(--gg-tap) 30px minmax(0,1fr) auto}
+ #opponentReserve,.opponent-fan{height:30px}.card-back{width:19px;height:28px}.table-deck{width:20px;height:29px}
+ #hand .hc{width:62px;height:64px}
+}
+/* short portrait phones (iPhone SE 1st gen class): every pixel of chrome goes to the board, the rules and the
+   info panel — slimmer frame and gaps, shorter hand, tighter location boxes */
+@media (orientation:portrait) and (max-height:620px){
+ #app{--gg-frame-pad:4px;gap:2px}
+ .lane{padding:1px;gap:1px}.loc{padding:1px 0}
+ #info{padding:3px var(--gg-sp-3);line-height:1.2;min-height:calc(3 * 1.2em + 6px)}
+ #hand{padding-top:var(--gg-sp-2)}
+ #hand .hc{width:58px;height:76px;aspect-ratio:auto}
+ #app:has(#info .astro-inline) #hand .hc{height:62px}
+}
+/* landscape: while a choice is open the panel uses the whole command column (the turn button is inert then) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #info{bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));z-index:3}
+}
+@media (orientation:portrait) and (max-height:620px){
+ .reserve,.opponent-fan{height:36px}.card-back{height:34px;width:23px}.table-deck{height:34px;width:24px}
+ #hand .hc{width:56px;height:70px}
+ .loc .lt,.loc .ln{line-height:1.1}
+ #info{line-height:1.15;min-height:calc(3 * 1.15em + 6px)}
+}
+/* landscape: while a choice is open the inert command stack steps aside under the full-column panel */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #bottom>*{visibility:hidden}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{--gg-frame-pad:4px;gap:2px;grid-template-rows:var(--gg-tap) 26px minmax(0,1fr) auto}
+ #opponentReserve,.opponent-fan{height:26px}.card-back{width:17px;height:25px}.table-deck{width:18px;height:26px}
+ #hand{padding-top:2px}#hand .hc{width:60px;height:58px}#hand .hc .nm{padding-top:2px;padding-bottom:15px}
+ .loc .lt,.loc .ln{line-height:1.1}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ /* the opponent's fan and deck share the top row with the bar (between the avatar and the buttons) */
+ #app{grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
+ .bar{grid-row:1;position:relative;z-index:1}
+ #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
+ .reserve>.table-deck{position:relative;right:auto;top:auto}
+ #board{grid-row:2}#hand{grid-row:3}#bottom{grid-row:1 / 4}
+ #info,#log,#coach{width:148px}
+ #playerDeck{right:calc(160px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){.reserve>.table-deck{order:-1}.card-back{margin-right:-12px}}
+@media (orientation:portrait) and (max-height:620px){#info{padding:2px var(--gg-sp-3)}#bottom{min-height:var(--gg-tap)}}
+/* First Battle in portrait: the guidance panel takes a share of the free height (at least 48 px) and scrolls
+   inside itself when a lesson text is longer; the board keeps its content height, the document never scrolls */
+@media (orientation:portrait){
+ .first-battle #app>#board{flex:1 1 auto}
+ .first-battle #app>#coach{flex:0 1 auto;min-height:48px;max-height:none;overflow-y:auto}
+}
+/* First Battle uses the same hand as a normal match (the older lesson rule made it 98-px high) */
+.first-battle #hand{min-height:0}
+.first-battle #hand .hc{height:auto;aspect-ratio:5/7}
+@media (orientation:portrait) and (max-height:620px){.first-battle #hand .hc{width:56px;height:70px;aspect-ratio:auto}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){.first-battle #hand .hc{width:66px;height:84px;aspect-ratio:auto}}
+@media (orientation:portrait) and (max-height:620px){.first-battle #app>#coach{min-height:40px;padding:var(--gg-sp-2) var(--gg-sp-3)}}

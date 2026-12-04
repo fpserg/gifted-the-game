@@ -24,7 +24,8 @@
 // Options: --root=<dir> (default the repository), --out=<dir> (screenshots and JSON), --only=<lang>:<w>x<h>[,…]
 // (DIAGNOSTIC ONLY, exit 3 on success), --inject-css=<css> (controls), --controls (positive and negative
 // controls, each in its own run), --font (static font checks, no browser), --pwa (service-worker upgrade from the
-// previous build, offline shell and offline font; --pwa-old=<git ref>, default the merge base on main).
+// previous build, offline shell and offline font; --pwa-old=<git ref>, default the merge base on main), --tutorial
+// (First Battle: every step, both turn-1 lots, document scroll against main; --base-ref=<git ref>).
 'use strict';
 const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),crypto=require('crypto'),zlib=require('zlib'),
  {spawn,spawnSync,execFileSync}=require('child_process');
@@ -127,6 +128,7 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
   // a scrolling document (only the tutorial may scroll, A-NOSCROLL guards the match): off screen = reached by scrolling
   const docScroll=de.scrollHeight>innerHeight+1&&!inside;
   const ok=r.width>=43.5&&r.height>=43.5&&(sc||docScroll?true:inside&&hitOk);if(!ok)hit.push(name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height)+(sc?' (scroller)':inside?(hitOk?'':' covered by '+(top?name(top):'?')):' off screen'));}
+ document.querySelectorAll('[data-uia-t]').forEach(e=>e.removeAttribute('data-uia-t'));   // marks of an earlier measurement never alias
  const texts=[],small=[],overlap=[];let k=0;
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=walk.nextNode())){if(!n.textContent.trim())continue;const e=n.parentElement;if(!e||!vis(e)||e.closest('.hide')||!inScope(e))continue;
@@ -141,7 +143,7 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
     const hitR=on.map(r=>({l:Math.max(r.left,q.left),t:Math.max(r.top,q.top),r:Math.min(r.right,q.right),b:Math.min(r.bottom,q.bottom)})).find(x=>x.r-x.l>1&&x.b-x.t>1);
     if(!hitR)continue;const top=document.elementFromPoint((hitR.l+hitR.r)/2,(hitR.t+hitR.b)/2);if(top&&(top===e||e.contains(top)||top.contains(e)))continue;
     overlap.push(label+' under '+name(c));break;}}
-  if(!e.dataset.uiaT){e.dataset.uiaT=String(++k);}
+  if(!e.dataset.uiaT)e.dataset.uiaT=String(++k);
   const u=on.reduce((a,r)=>({l:Math.min(a.l,r.left),t:Math.min(a.t,r.top),r:Math.max(a.r,r.right),b:Math.max(a.b,r.bottom)}),{l:1e9,t:1e9,r:-1e9,b:-1e9});
   // a text in a horizontal scroller that something covers at rest (the deck over the hand) is reached by scrolling
   const full=rs.every(r=>r.top>=-0.5&&r.bottom<=H+0.5),docCut=de.scrollHeight>innerHeight+1&&!full;
@@ -168,24 +170,29 @@ const READY=String.raw`(async()=>{try{await document.fonts.ready;}catch{}await P
 // The engine's own UI port opens the human choices (UI_VIEW.chooseCard / chooseLane, exactly what the reveal of an
 // Astromancer card calls); the stress sets are reachable states: any 3 of the 9 locations can be drawn, any 7 cards of
 // the opponent's faction can be in its hand, any card can be shown in the info panel.
-const CHOICE=(kind,n,optional)=>String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[],N=${n},kind=${JSON.stringify(kind)},optional=${optional};
+const CHOICE_STATE=String.raw`(()=>{const W=innerWidth,H=innerHeight;
  const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].join('.'))+(e.dataset.i!==undefined?'['+e.dataset.i+']':e.dataset.l!==undefined?'[lane '+e.dataset.l+']':'');
- // fully visible: inside the screen and not cut by any ancestor that clips (a hidden scroll fails here)
  const full=e=>{const r=e.getBoundingClientRect();if(!(r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5))return false;
   for(let a=e.parentElement;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.overflowX==='visible'&&s.overflowY==='visible')continue;
    const q=a.getBoundingClientRect();if(r.left<q.left-0.5||r.right>q.right+0.5||r.top<q.top-0.5||r.bottom>q.bottom+0.5)return false;}return true;};
  const hit=e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!t&&(t===e||e.contains(t));};
  const shown=e=>{for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.05)return false;}return true;};
- const check=(e,what)=>{const r=e.getBoundingClientRect();if(!shown(e))bad.push(what+' '+name(e)+' hidden');else if(!full(e))bad.push(what+' '+name(e)+' not fully visible');
-  else{if(r.width<43.5||r.height<43.5)bad.push(what+' '+name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height));if(!hit(e))bad.push(what+' '+name(e)+' not hit at its centre');}};
- const sel=kind==='list-card'?'.astro-inline-option':kind==='board-card'?'#board .mc.astro-card-target':'#board .lane.astro-lane-target';
- const opts=[...document.querySelectorAll(sel)];if(opts.length!==N)bad.push('options shown '+opts.length+' of '+N);
- for(const e of opts)check(e,'option');
- const sk=document.querySelector('.astro-skip');if(optional){if(!sk)bad.push('leave-as-is missing');else check(sk,'leave-as-is');}else if(sk)bad.push('leave-as-is shown for a mandatory choice');
- // the board stays in view: every lane on screen, at least 44 px, its centre not under the choice panel
- for(const l of document.querySelectorAll('#board .lane')){const r=l.getBoundingClientRect();if(!full(l))bad.push('board lane '+l.dataset.l+' not fully on screen');else if(r.height<43.5)bad.push('board lane '+l.dataset.l+' '+Math.round(r.height)+' px');
-  else{const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!t||!l.contains(t))bad.push('board lane '+l.dataset.l+' covered');}}
- return bad;})()`;
+ // a text inside the option cut by its own box (overflow) or by a fixed height
+ const cut=e=>[...e.querySelectorAll('*')].some(x=>{const s=getComputedStyle(x);return (s.overflowY!=='visible'||s.overflowX!=='visible')&&(x.scrollHeight>x.clientHeight+1||x.scrollWidth>x.clientWidth+1)||s.textOverflow==='ellipsis'||+s.webkitLineClamp>0;});
+ const L=document.querySelector('#info .astro-inline-options');const ls=L&&getComputedStyle(L);
+ const scrolls=!!L&&L.scrollHeight>L.clientHeight+1;
+ // a persistent affordance that does not depend on the platform scrollbar: scroll-attached and content-attached
+ // backgrounds (edge shadows) on the list
+ const afford=!!L&&/local/.test(ls.backgroundAttachment)&&/scroll/.test(ls.backgroundAttachment)&&(ls.backgroundImage.match(/gradient/g)||[]).length>=4;
+ const list=L?L.getBoundingClientRect():null;
+ const item=(e,i)=>{const r=e.getBoundingClientRect();return {i,name:name(e),shown:shown(e),full:full(e),w:Math.round(r.width),h:Math.round(r.height),hit:full(e)&&hit(e),cut:cut(e),
+  inList:!!L&&L.contains(e),cx:r.left+r.width/2,cy:r.top+r.height/2,top:r.top,bottom:r.bottom};};
+ const kind=window.__uiaKind;const sel=kind==='list-card'?'.astro-inline-option':kind==='board-card'?'#board .mc.astro-card-target':'#board .lane.astro-lane-target';
+ const opts=[...document.querySelectorAll(sel)].map(item);const sk=document.querySelector('.astro-skip');
+ const lanes=[...document.querySelectorAll('#board .lane')].map(l=>{const r=l.getBoundingClientRect(),t=full(l)?document.elementFromPoint(r.left+r.width/2,r.top+r.height/2):null;return {l:l.dataset.l,full:full(l),h:Math.round(r.height),hit:!!t&&l.contains(t)};});
+ const de=document.scrollingElement;
+ return {opts,skip:sk?item(sk,-1):null,lanes,scrolls,afford,scrollTop:L?L.scrollTop:0,list:list&&{top:list.top,bottom:list.bottom,cx:list.left+list.width/2,cy:list.top+list.height/2},
+  docScroll:Math.max(0,de.scrollHeight-innerHeight),open:!!astroChoice,res:window.__uiaRes};})()`;
 const INFOFIT=String.raw`(()=>{const i=document.getElementById('info'),r=i.getBoundingClientRect(),bad=[];
  if(i.scrollHeight>i.clientHeight+1)bad.push('info hides '+(i.scrollHeight-i.clientHeight)+' px behind a scroll');
  if(r.bottom>innerHeight+0.5||r.top<-0.5)bad.push('info off screen');return bad;})()`;
@@ -206,7 +213,7 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   await B.send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',acceptLanguage:lang==='en'?'en-US,en':'ru-RU,ru'},s);
   await B.send('Emulation.setLocaleOverride',{locale:lang==='en'?'en-US':'ru-RU'},s).catch(()=>{});
   const seed=parseInt(sha(`gifted-ui-a:${lang}:${w}x${h}`).slice(0,8),16)>>>0;
-  await B.send('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{let x=${seed};Math.random=()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);})();`},s);
+  await B.send('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{let x=${seed};window.__uiaRnd=0;Math.random=()=>(window.__uiaRnd++,(x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296);})();`},s);
   if(opt.css)await B.send('Page.addScriptToEvaluateOnNewDocument',{source:`addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.id='__uia_inject';st.textContent=${JSON.stringify(opt.css)};document.head.appendChild(st);});`},s);
   const ev=async e=>{const r=await B.send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},s,60000);if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').split('\n')[0]);return r.result.value;};
   await B.send('Page.navigate',{url:base},s);for(let i=0;i<150;i++){if(await ev("!!document.getElementById('splashPlay')").catch(()=>false))break;await sleep(100);}await ev(READY);
@@ -214,6 +221,7 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   // M12 ink: each text captured as is and with only that text transparent, on a frozen page
   const ink=async m=>{const bad=[];if(!m.texts.length)return bad;
    await ev(`(()=>{const st=document.createElement('style');st.id='__uia_still';st.textContent='*,*::before,*::after{transition:none!important;caret-color:transparent!important}';document.head.appendChild(st);return true;})()`);
+   await ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');await sleep(150);   // settled frame before freezing
    await B.send('Animation.setPlaybackRate',{playbackRate:0},s);await B.send('Emulation.setScriptExecutionDisabled',{value:true},s);
    try{for(const t of m.texts){const [l,tp,r,b]=t.box;if(r-l<1||b-tp<1||t.covered)continue;const clip={x:l,y:tp,width:r-l,height:b-tp,scale:1};
      const A=(await B.send('Page.captureScreenshot',{format:'png',clip},s)).data;
@@ -224,7 +232,10 @@ async function scenarioRun(B,base,lang,[w,h],opt){
      for(let i=0;i+2<p.px.length&&i+2<q.px.length;i+=p.bpp){const d=Math.max(Math.abs(p.px[i]-q.px[i]),Math.abs(p.px[i+1]-q.px[i+1]),Math.abs(p.px[i+2]-q.px[i+2]));
       if(d>24)cs.push(contrast([p.px[i],p.px[i+1],p.px[i+2]],[q.px[i],q.px[i+1],q.px[i+2]]));}
      const large=t.fs>=24||(t.bold&&t.fs>=18.66),need=large?3:4.5;
-     if(cs.length<3){bad.push(t.label+' renders no visible ink');continue;}
+     if(cs.length<3&&!t.retried){t.retried=true;await sleep(250);m.texts.push(t);continue;}   // one late repaint is not a defect
+     if(cs.length<3&&process.env.UIA_DEBUG){fs.mkdirSync('/tmp/uiadbg',{recursive:true});const f='/tmp/uiadbg/'+t.label.replace(/\W+/g,'_').slice(0,40);fs.writeFileSync(f+'_A.png',Buffer.from(A,'base64'));fs.writeFileSync(f+'_B.png',Buffer.from(Bk,'base64'));fs.writeFileSync(f+'.json',JSON.stringify({clip,t}));}
+     if(cs.length<3){const top=await ev(`(()=>{const e=document.elementFromPoint(${(l+r)/2},${(tp+b)/2});return e?(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].join('.')):'none';})()`);
+      bad.push(t.label+' renders no visible ink (at its place: '+top+')');continue;}
      cs.sort((a,b)=>a-b);const c90=cs[Math.floor(cs.length*0.9)];if(c90<need)bad.push(t.label+' contrast '+c90.toFixed(2)+' < '+need);}}
    finally{await B.send('Emulation.setScriptExecutionDisabled',{value:false},s);await B.send('Animation.setPlaybackRate',{playbackRate:1},s).catch(()=>{});
     await ev(`(()=>{document.getElementById('__uia_still')?.remove();document.querySelectorAll('[data-uia-t]').forEach(e=>e.removeAttribute('data-uia-t'));return true;})()`);}
@@ -238,9 +249,14 @@ async function scenarioRun(B,base,lang,[w,h],opt){
    rows[`${key} A-TEXT ${name}`]={ok:!m.small.length,why:m.small.slice(0,6).join('; ')+(m.small.length>6?` (+${m.small.length-6})`:'')};
    rows[`${key} A-INK ${name}`]={ok:!inkBad.length,why:inkBad.slice(0,6).join('; ')+(inkBad.length>6?` (+${inkBad.length-6})`:'')};
    rows[`${key} A-OVERLAP ${name}`]={ok:!m.overlap.length,why:m.overlap.slice(0,6).join('; ')+(m.overlap.length>6?` (+${m.overlap.length-6})`:'')};};
-  await ev("library('loc','pick')");await ev(READY);const lh=await ev(LIBHEAD);rows[`${key} A-LIBHEAD library`]={ok:lh.ok,why:lh.why};await screen('library',{match:false});
-  await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render();true");await screen('match',{match:true});
-  await ev(PLAY);await screen('midgame',{match:true});
+  const scope=opt.scope||'all',doBase=scope!=='choice',stress=scope!=='base';
+  if(doBase){await ev("library('loc','pick')");await ev(READY);const lh=await ev(LIBHEAD);rows[`${key} A-LIBHEAD library`]={ok:lh.ok,why:lh.why};await screen('library',{match:false});}
+  await ev("closeOv();pickedHero='eng';heroPick();startMatch(false);render();true");if(doBase)await screen('match',{match:true});
+  await ev(PLAY);if(doBase)await screen('midgame',{match:true});
+  // MINOR-3: the opponent's hand count is the number drawn on its fan (one card back per card, a counter badge)
+  {const h=await ev("(()=>{const f=document.querySelector('.opponent-fan');const a=getComputedStyle(f,'::after');return {backs:f.querySelectorAll('.card-back').length,hand:G.hand.e.length,content:a.content,display:a.display,vis:a.visibility};})()");
+   rows[`${key} A-HANDCOUNT match`]={ok:h.backs===h.hand&&/counter\(gg-hand\)/.test(h.content)&&h.display!=='none'&&h.vis!=='hidden',why:JSON.stringify(h)};}
+  if(stress){
   // --- stress states of the correction cycle ---
   const ids=await ev("LOCS.map(L=>L.id)");const longest=await ev("[...LOCS].sort((a,b)=>locText(b).length-locText(a).length).slice(0,3).map(L=>L.id)");
   const setLocs=l=>ev(`(()=>{G.locs=${JSON.stringify(l)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];render();return true;})()`);
@@ -255,18 +271,55 @@ async function scenarioRun(B,base,lang,[w,h],opt){
     if(b.length)bad.push(await ev(`CARDS[${i}].id`)+': '+b.join(', '));}
    await shot('cards-longest');rows[`${key} A-INFO 36 cards`]={ok:!bad.length,why:bad.slice(0,5).join('; ')+(bad.length>5?` (+${bad.length-5})`:'')};}
   // MAJOR-1: the human choices, through the engine's UI port
-  const choice=async(label,open,kind,n,optional)=>{await ev(open);await sleep(150);await screen(label,{match:true});const bad=await ev(CHOICE(kind,n,optional));
-   rows[`${key} A-CHOICE ${label}`]={ok:!bad.length,why:bad.slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};await ev("(()=>{astroChoice=null;G.info=null;render();return true;})()");};
+  // MAJOR-1: every option is reached (by a real touch scroll of the list when it scrolls), readable, ≥ 44, hit, and a
+  // real tap on it resolves the choice with exactly that option; "leave as is" (only when legal) resolves with none;
+  // scrolling never selects; the board stays in view; the game state and the RNG do not move while choosing.
+  const snap="JSON.stringify({h:G.hand,d:G.deck,b:G.board.map(l=>l.map(c=>[c.uid,c.def.id,c.owner,c.revealed])),t:G.turn,s:G.spent,r:window.__uiaRnd})";
+  // real touch input (Input.dispatchTouchEvent): a finger drag on the list, a tap = touch start and end
+  const touch=(type,pts)=>B.send('Input.dispatchTouchEvent',{type,touchPoints:pts},s,20000);
+  const scrollList=async(st,dy)=>{const x=Math.round(st.list.cx),y0=Math.round(dy>0?st.list.bottom-8:st.list.top+8),steps=Math.max(4,Math.ceil(Math.abs(dy)/14));
+   await touch('touchStart',[{x,y:y0}]);for(let k=1;k<=steps;k++){await touch('touchMove',[{x,y:Math.round(y0-dy*k/steps)}]);await sleep(16);}await touch('touchEnd',[]);await sleep(250);};
+  const tap=async(x,y)=>{await touch('touchStart',[{x:Math.round(x),y:Math.round(y)}]);await sleep(40);await touch('touchEnd',[]);await sleep(150);};
+  const reach=async(i,bad)=>{let st=await ev(CHOICE_STATE);for(let k=0;k<14;k++){const o=st.opts[i];if(!o||o.full||!o.inList||!st.scrolls)return st;
+    const before=st.scrollTop,room=Math.max(48,st.list.bottom-st.list.top-10);const need=o.bottom>st.list.bottom?o.bottom-st.list.bottom+12:-(st.list.top-o.top+12);const dy=Math.sign(need)*Math.min(room,Math.max(48,Math.abs(need)));   // a real scroll stroke (beyond the tap slop)
+    await scrollList(st,dy);st=await ev(CHOICE_STATE);if(!st.open){bad.push('a scroll gesture selected an option');return st;}
+    if(Math.abs(st.scrollTop-before)<1){bad.push(`option ${i}: the list does not scroll (scroll trap)`);return st;}}return st;};
+  const choice=async(label,open,kind,n,optional)=>{const bad=[];await ev(`window.__uiaKind=${JSON.stringify(kind)};window.__uiaRes=undefined;true`);
+   await ev(open);await sleep(200);const s0=await ev(snap);await screen(label,{match:true});let st=await ev(CHOICE_STATE);
+   if(st.opts.length!==n)bad.push('options shown '+st.opts.length+' of '+n);
+   if(st.docScroll)bad.push('the document scrolls '+st.docScroll+' px');
+   if(st.scrolls&&!st.afford)bad.push('the list scrolls without a persistent scroll sign');
+   if(kind!=='list-card'&&st.scrolls)bad.push('a board choice scrolls');
+   for(const l of st.lanes)if(!l.full||l.h<43.5||!l.hit)bad.push(`board lane ${l.l} not in view (${l.h} px${l.hit?'':', covered'})`);
+   if(optional){if(!st.skip||!st.skip.shown)bad.push('leave-as-is missing');else{if(!st.skip.full)bad.push('leave-as-is not fully visible');if(st.skip.w<43.5||st.skip.h<43.5)bad.push(`leave-as-is ${st.skip.w}×${st.skip.h}`);if(!st.skip.hit)bad.push('leave-as-is not hit');if(st.skip.inList)bad.push('leave-as-is scrolls with the list');}}
+   else if(st.skip)bad.push('leave-as-is shown for a mandatory choice');
+   for(let i=0;i<st.opts.length;i++){st=await reach(i,bad);const o=st.opts[i];if(!o)continue;
+    if(!o.shown)bad.push(`option ${i} hidden`);else if(!o.full)bad.push(`option ${i} never fully visible`);else{if(o.w<43.5||o.h<43.5)bad.push(`option ${i} ${o.w}×${o.h}`);if(!o.hit)bad.push(`option ${i} not hit`);}
+    if(o.cut)bad.push(`option ${i}: text cut`);}
+   if(await ev(snap)!==s0)bad.push('the game state or the RNG moved while choosing');
+   await ev("(()=>{astroChoice=null;G.info=null;render();return true;})()");
+   // real taps: each option (the last one included) and leave-as-is resolve the port's promise with exactly that value
+   const targets=[...Array(n).keys(),...(optional?['skip']:[])];
+   for(const t of targets){await ev(`window.__uiaRes=undefined;true`);await ev(open.replace("UI_VIEW.","window.__uiaP=UI_VIEW."));
+    await ev("window.__uiaP.then(v=>{window.__uiaRes=v===null?'none':v&&v.uid!==undefined?'uid:'+v.uid:'lane:'+v;});true");await sleep(150);
+    const want=await ev(t==='skip'?"'none'":kind==='lane'?`'lane:'+[...document.querySelectorAll('#board .lane.astro-lane-target')][${t}].dataset.l`:kind==='board-card'?`'uid:'+[...document.querySelectorAll('#board .mc.astro-card-target')][${t}].dataset.uid`:`'uid:'+astroChoice.cards[+[...document.querySelectorAll('.astro-inline-option')][${t}].dataset.i].uid`);
+    let q=t==='skip'?await ev(CHOICE_STATE):await reach(t,bad);const el=t==='skip'?q.skip:q.opts[t];
+    if(!q.open){bad.push(`reaching ${t==='skip'?'leave-as-is':'option '+t} resolved the choice without a tap`);}
+    else if(el&&el.full){await tap(el.cx,el.cy);await sleep(100);const got=await ev('window.__uiaRes');if(got!==want)bad.push(`tap on ${t==='skip'?'leave-as-is':'option '+t}: resolved ${got} instead of ${want}`);}
+    await ev("(()=>{astroChoice=null;G.info=null;render();return true;})()");}
+   if(await ev(snap)!==s0)bad.push('the game state or the RNG moved after resolving through the view');
+   rows[`${key} A-CHOICE ${label}`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};};
   await setLocs(longest);
-  for(const f of ['eng','ast','kee']){   // seven cards with the longest texts of each faction in the opponent's hand
-   await choice('choice-list7-'+f,`(()=>{const cs=CARDS.filter(d=>d.f==='${f}').sort((a,b)=>cardText(b).length-cardText(a).length).slice(0,7).map((d,i)=>({uid:9000+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,false);return true;})()`,'list-card',7,false);}
-  await choice('choice-list3',`(()=>{const cs=G.deck.p.slice(-3);UI_VIEW.chooseCard('list-card','Астромантка: выбери карту',cs,false);return cs.length;})()`,'list-card',await ev('Math.min(3,G.deck.p.length)'),false);
-  {const n=await ev("G.board.flat().filter(c=>c.owner==='p').length");
-   await choice('choice-board',`(()=>{const cs=G.board.flat().filter(c=>c.owner==='p');UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',cs,true);return true;})()`,'board-card',n,true);}
+  // list-card: 1…7 options; the seven longest texts of each faction for 7
+  for(let n=1;n<=7;n++)for(const f of (n===7?['eng','ast','kee']:[['eng','ast','kee'][n%3]])){
+   await choice(`choice-list${n}-${f}`,`(()=>{const cs=CARDS.filter(d=>d.f==='${f}').sort((a,b)=>cardText(b).length-cardText(a).length).slice(0,${n}).map((d,i)=>({uid:9000+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,${n%2===0});return true;})()`,'list-card',n,n%2===0);}
+  {const n=await ev("G.board.flat().filter(c=>c.owner==='p'&&c.revealed).length");
+   await choice('choice-board',`(()=>{const cs=G.board.flat().filter(c=>c.owner==='p'&&c.revealed);UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',cs,true);return true;})()`,'board-card',n,true);}
   await choice('choice-lane',`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return true;})()`,'lane',3,true);
-  if(opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
+  }
+  if(doBase&&opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
   // First Battle (the tutorial match) in the same frame
-  await ev("document.body.classList.remove('first-battle');Tutorial.start();render();true");await sleep(300);await screen('tutorial',{match:true});
+  if(doBase){await ev("document.body.classList.remove('first-battle');Tutorial.start();render();true");await sleep(300);await screen('tutorial',{match:true});}
  }finally{await B.send('Target.closeTarget',{targetId}).catch(()=>{});await B.send('Target.disposeBrowserContext',{browserContextId:ctx}).catch(()=>{});}
  return rows;}
 
@@ -310,28 +363,89 @@ async function pwa(){const oldRef=arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab
  }finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
  for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length}`);return bad?1:0;}
 
+
+// ---------- First Battle, every step, both turn-1 lots (HOLD, Architect 7422910562) ----------
+// Each step of the six lessons: lesson start, card selected, card placed (turn 1: taken back and placed again),
+// after the reveal (review). The document scroll of every step is compared with the same step on main; the portrait
+// tutorial may not scroll at all; the landscape tutorial may not scroll more than on main (its remaining scroll is
+// HISTORICAL, D/UI-05). At every step the actions of the step must be on the page and ≥ 44 px.
+const TUT_WALK=lot=>String.raw`(async()=>{const sleep=ms=>new Promise(r=>setTimeout(r,ms));Math.random=()=>${lot};FAST=true;
+ document.body.classList.remove('first-battle');Tutorial.start();render();await sleep(150);const out=[];
+ const sc=()=>Math.max(0,Math.round(document.scrollingElement.scrollHeight-innerHeight));
+ const need=(sel)=>{const e=document.querySelector(sel);if(!e)return sel+' missing';const r=e.getBoundingClientRect();return r.width<43.5||r.height<43.5?sel+' '+Math.round(r.width)+'×'+Math.round(r.height):'';};
+ const step=(name,sels)=>{out.push({name:'turn '+G.turn+' '+name,scroll:sc(),bad:sels.map(need).filter(Boolean)});};
+ for(let t=0;t<6;t++){const [id,lane]=Tutorial.round();const c=G.hand.p.find(x=>x.def.id===id);
+  step('start',['#hand .hc[data-uid="'+c.uid+'"]','#lessonExit']);
+  document.querySelector('#hand .hc[data-uid="'+c.uid+'"]').click();await sleep(60);step('card selected',['.lane[data-l="'+lane+'"]']);
+  document.querySelector('.lane[data-l="'+lane+'"]').click();await sleep(60);
+  if(G.turn===1){step('placed (take back)',[]);document.querySelector('#board .mc[data-uid="'+c.uid+'"]').click();await sleep(60);
+   document.querySelector('#hand .hc[data-uid="'+c.uid+'"]').click();await sleep(30);document.querySelector('.lane[data-l="'+lane+'"]').click();await sleep(60);}
+  step('ready',['#end']);document.getElementById('end').click();for(let i=0;i<200&&!document.getElementById('lessonNext');i++)await sleep(30);
+  step('review',['#lessonNext']);document.getElementById('lessonNext').click();await sleep(120);if(!G||gameMode!=='tutorial')break;}
+ return out;})()`;
+async function tutorialScroll(){const old=arg('base-ref','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604');const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'uia-tut-'));
+ const oldDir=path.join(tmp,'main');fs.mkdirSync(oldDir);execFileSync('sh',['-c',`git -C "${ROOT}" archive ${old} | tar -x -C "${oldDir}"`]);
+ let cur=ROOT;const {server,port}=await serve(()=>cur);const ud=fs.mkdtempSync(path.join(tmp,'chrome-'));const B=await launch(ud);const rows=[];
+ try{if(B.error)throw new NotRun(B.error);await B.send('Browser.getVersion',{},undefined,20000).catch(e=>{throw new NotRun('no working browser: '+e.message);});
+  for(const lang of LANGS)for(const [w,h] of PHONES)for(const lot of [0.1,0.9]){const res={};
+   for(const [tag,root] of [['main',oldDir],['head',ROOT]]){cur=root;const {browserContextId:ctx}=await B.send('Target.createBrowserContext',{});const {targetId}=await B.send('Target.createTarget',{url:'about:blank',browserContextId:ctx});
+    const {sessionId:s}=await B.send('Target.attachToTarget',{targetId,flatten:true});await B.send('Page.enable',{},s);await B.send('Runtime.enable',{},s);
+    await B.send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:2,mobile:true},s);
+    await B.send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',acceptLanguage:lang==='en'?'en-US,en':'ru-RU,ru'},s);
+    await B.send('Emulation.setLocaleOverride',{locale:lang==='en'?'en-US':'ru-RU'},s).catch(()=>{});
+    const ev=async e=>{const r=await B.send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},s,90000);if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text||'').split('\n')[0]);return r.result.value;};
+    await B.send('Page.navigate',{url:`http://127.0.0.1:${port}/index.html`},s);for(let i=0;i<150;i++){if(await ev("!!document.getElementById('splashPlay')").catch(()=>false))break;await sleep(100);}await ev(READY);
+    res[tag]=await ev(TUT_WALK(lot));await B.send('Target.closeTarget',{targetId}).catch(()=>{});await B.send('Target.disposeBrowserContext',{browserContextId:ctx}).catch(()=>{});}
+   const land=w>h,bad=[];let worst=0;
+   if(res.head.length!==res.main.length)bad.push(`steps ${res.head.length} vs main ${res.main.length}`);
+   res.head.forEach((x,i)=>{const m=res.main[i]||{scroll:0};worst=Math.max(worst,x.scroll);if(x.bad.length)bad.push(x.name+': '+x.bad.join(', '));
+    if(!land&&x.scroll)bad.push(`${x.name}: portrait scroll ${x.scroll}`);if(land&&x.scroll>m.scroll+1)bad.push(`${x.name}: scroll ${x.scroll} > main ${m.scroll}`);});
+   const mainWorst=Math.max(...res.main.map(x=>x.scroll));
+   rows.push({k:`${lang} ${w}x${h} lot ${lot}`,ok:!bad.length,why:bad.slice(0,4).join('; '),steps:res.head.length,head:worst,main:mainWorst,status:!bad.length&&land&&worst?'HISTORICAL':!bad.length?'PASS':'FAIL'});}}
+ finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
+ for(const r of rows)console.log(`| ${r.k} | steps ${r.steps} | worst scroll ${r.head} px (main ${r.main}) | ${r.status}${r.why?' — '+r.why:''} |`);
+ const bad=rows.filter(r=>!r.ok).length,hist=rows.filter(r=>r.status==='HISTORICAL').length;
+ console.log(bad?`FAIL: tutorial ${bad} of ${rows.length}`:`PASS: tutorial ${rows.length} runs (RU/EN × 7 phones × 2 lots), every step; portrait no scroll; landscape no worse than main, ${hist} HISTORICAL (remaining scroll, D/UI-05)`);return bad?1:0;}
+
 // ---------- controls ----------
 const CONTROLS=[
- ['C0 positive: unchanged UI','',null],
- ['C1 M11: a text shrunk by transform (turn counter scale .5)','#turn{transform:scale(.5)}','A-TEXT'],
- ['C2 small font: hand card names 11 px','#hand .hc .nm{font-size:11px!important}','A-TEXT'],
- ['C3 M12: transparent text on a visible button','#end{color:transparent!important}','A-INK'],
- ['C4 M12: text painted like its background','#info{color:#2a1c13!important;text-shadow:none!important}','A-INK'],
- ['C5 low contrast: grey text on the dark panel','#info{color:#5a5047!important}','A-INK'],
- ['C6 control smaller than 44 px','#helpBtn{min-width:0!important;width:24px!important;padding:0!important}','A-HIT'],
- ['C7 text runs under a control','#eWho b{position:relative;left:120px}','A-OVERLAP'],
- ['C8 vertical scroll on the match: a taller hand row','#hand{min-height:900px!important}','A-NOSCROLL'],
- ['C9 library header off screen','.lhead{position:relative!important;top:-600px!important}','A-LIBHEAD'],
+ // [name, css, expected failing check, scope, viewports]
+ ['C0 positive: unchanged UI','',null,'all'],
+ ['C1 M11: a text shrunk by transform (turn counter scale .5)','#turn{transform:scale(.5)}','A-TEXT','base'],
+ ['C2 small font: hand card names 11 px','#hand .hc .nm{font-size:11px!important}','A-TEXT','base'],
+ ['C3 M12: transparent text on a visible button','#end{color:transparent!important}','A-INK','base'],
+ ['C4 M12: text painted like its background','#info{color:#2a1c13!important;text-shadow:none!important}','A-INK','base'],
+ ['C5 low contrast: grey text on the dark panel','#info{color:#5a5047!important}','A-INK','base'],
+ ['C6 control smaller than 44 px','#helpBtn{min-width:0!important;width:24px!important;padding:0!important}','A-HIT','base'],
+ ['C7 text runs under a control','#eWho b{position:relative;left:120px}','A-OVERLAP','base'],
+ ['C8 vertical scroll on the match: a taller hand row','#hand{min-height:900px!important}','A-NOSCROLL','base'],
+ ['C9 library header off screen','.lhead{position:relative!important;top:-600px!important}','A-LIBHEAD','base'],
+ // correction cycle (#95): choices, card descriptions, location rules, hand count
+ ['K1 last option unreachable: the list clips instead of scrolling','#info .astro-inline-options{overflow:hidden!important}','A-CHOICE','choice'],
+ ['K2 hidden refusal','.astro-skip{display:none!important}','A-CHOICE','choice'],
+ ['K3 option description cut','.astro-inline-option small{display:block!important;max-height:16px!important;overflow:hidden!important}','A-CHOICE','choice'],
+ ['K4 scroll without a visible sign','#info .astro-inline-options{background:none!important}','A-CHOICE','choice'],
+ ['K5 scroll trap: the list ignores the finger','#info .astro-inline-options{touch-action:none!important}','A-CHOICE','choice'],
+ ['K6 refusal laid over the last options','.astro-skip{position:relative!important;z-index:9!important;margin-top:-90px!important}','A-CHOICE','choice'],
+ ['K7 the document scrolls instead of the list','#app:has(#info .astro-inline) #info{flex:none!important;overflow:visible!important}#info .astro-inline-options{overflow:visible!important;max-height:none!important}','A-CHOICE','choice'],
+ ['K8 refusal smaller than 44 px','.astro-skip{min-height:28px!important;height:28px!important}','A-CHOICE','choice'],
+ ['K9 the board hidden during a choice','#app:has(#info .astro-inline) #board{visibility:hidden!important}','A-CHOICE','choice'],
+ ['K10 info panel hides part of a description','#info{max-height:3.8em!important;overflow-y:auto!important}','A-INFO','choice'],
+ ['K11 location rules hidden on the board','.loc .lt{display:none!important}','A-LOCRULE','choice'],
+ ['K12 opponent hand count removed','.opponent-fan::after{content:none!important}','A-HANDCOUNT','choice'],
 ];
-async function controls(){const t0=Date.now();let bad=0;const vps=[[320,568],[390,844],[667,375]];
- for(const [name,css,expect] of CONTROLS){const r=await run({root:ROOT,langs:['ru','en'],viewports:vps,css,rotate:false});const s=report(r,true);
+async function controls(){const t0=Date.now();let bad=0;const sel=arg('only-controls');const list=sel?CONTROLS.filter(c=>sel.split(',').includes(c[0].split(' ')[0])):CONTROLS;
+ for(const [name,css,expect,scope] of list){const vps=scope==='choice'?[[390,844],[320,568]]:[[320,568],[390,844],[667,375]];
+  const r=await run({root:ROOT,langs:scope==='choice'?['ru']:['ru','en'],viewports:vps,css,rotate:false,scope});const s=report(r,true);
   const failsOn=Object.entries(s.byCheck).filter(([,v])=>v.fail).map(([k])=>k);
   const good=!r.errors.length&&(expect?failsOn.includes(expect):s.bad===0);if(!good)bad++;
   console.log(`| ${name} | expected: ${expect?'FAIL on '+expect:'PASS'} | got: ${s.bad?'FAIL on '+failsOn.join(','):'PASS'}${r.errors.length?' INCOMPLETE '+r.errors.length:''} | ${Math.round(r.ms/1000)} s | ${good?'PASS':'FAIL'} |`);}
+ if(sel){console.log(bad?`FAIL: ${bad} control(s) not as expected (partial selection)`:`DIAGNOSTIC ONLY: ${list.length} selected control(s) as expected — not a pass of the controls`);return bad?1:3;}
  console.log(bad?`FAIL: ${bad} control(s) not as expected`:`PASS: controls ${CONTROLS.length}/${CONTROLS.length} (${Math.round((Date.now()-t0)/1000)} s)`);return bad?1:0;}
 
 (async()=>{try{
  if(flag('pwa'))process.exit(await pwa());
+ if(flag('tutorial'))process.exit(await tutorialScroll());
  if(flag('controls'))process.exit(await controls());
  const only=arg('only');let langs=LANGS,viewports=[...PHONES,...TABLET];
  if(only){const sel=only.split(',').map(x=>x.split(':'));langs=[...new Set(sel.map(x=>x[0]))];viewports=[...new Set(sel.map(x=>x[1]))].map(v=>v.split('x').map(Number));}
