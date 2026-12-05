@@ -364,3 +364,522 @@ html,body{background:#160e09}
 .settings .lang-options{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
 .settings .lang-option{width:100%;margin:0}
 .settings .lang-option.on{outline:2px solid #f2c46d;outline-offset:2px}
+
+/* ======================================================================================================
+   UI-A (#94, UI-01) — design system and mobile frame of Game of Gifts.
+   A1 tokens · A2 typography · A3 base components · A4 portrait-first frame. Visual layer only: no new
+   interaction, no game logic; the medallion menu (UI-08, package F) and the rules above it stay as they are.
+   ====================================================================================================== */
+/* A2: approved display face, stored locally (assets/fonts/russo-one, SIL OFL 1.1), never from the network. */
+@font-face{font-family:"Russo One";src:url("assets/fonts/russo-one/RussoOne-Regular.ttf?v=ui-a-1") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{
+ /* A1 palette — approved references (#53 UI-01) */
+ --gg-walnut:#302017;--gg-brass:#b88a48;--gg-parchment:#f1dfbd;--gg-emerald:#267354;--gg-sapphire:#3268b5;--gg-red:#b74343;--gg-gold:#d5ac60;
+ /* shades derived from the references (lighter tones keep text readable on the dark table) */
+ --gg-walnut-deep:#1c120c;--gg-walnut-light:#4a3324;--gg-brass-light:#e3be80;--gg-brass-dark:#6e4f26;
+ --gg-parchment-ink:#2b1d12;--gg-emerald-light:#5cc192;--gg-emerald-dark:#174a36;
+ --gg-sapphire-light:#8fb6ee;--gg-sapphire-dark:#1d3f70;--gg-red-light:#f19393;--gg-red-dark:#7a2626;--gg-gold-light:#f3d48d;
+ --gg-ink:#f7ead2;--gg-ink-muted:#d6c3a1;
+ /* materials */
+ --gg-mat-table:var(--gg-walnut-deep);
+ --gg-mat-panel:linear-gradient(180deg,#3b281cf2,#26190ff2);
+ --gg-mat-panel-flat:#2a1c13f0;
+ --gg-mat-parchment:linear-gradient(180deg,#f7ebd0,#ead3a6);
+ --gg-mat-brass:linear-gradient(180deg,#e9c98e,#b88a48 52%,#8a6430);
+ --gg-mat-emerald:linear-gradient(180deg,#3a9a71,#267354 55%,#1b5a40);
+ --gg-mat-sapphire:radial-gradient(circle at 35% 30%,#3768b0,#284f93 50%,#1b3a6c);
+ --gg-mat-walnut:linear-gradient(180deg,#4a3324,#302017);
+ /* functional states — never replaced by a faction colour */
+ --gg-state-positive:var(--gg-emerald-light);--gg-state-positive-bg:#1f6648;
+ --gg-state-negative:var(--gg-red-light);--gg-state-negative-bg:#9e3636;
+ --gg-state-attention:var(--gg-gold);--gg-state-selected:var(--gg-gold);--gg-state-target:var(--gg-emerald-light);
+ --gg-state-focus:#fff3b7;--gg-state-disabled-opacity:.5;
+ /* faction accents (decorative only) */
+ --gg-fac-eng:#c87533;--gg-fac-eng-2:#f0a83c;   /* copper / amber */
+ --gg-fac-ast:#7a5ad8;--gg-fac-ast-2:#3e3a9e;   /* violet / indigo */
+ --gg-fac-kee:#2bb3a3;--gg-fac-kee-2:#101a1b;   /* turquoise / black */
+ /* typography: functional face for all text, display face for titles (packages A/F decide where) */
+ --gg-font-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+ --gg-font-display:"Russo One",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+ --gg-fs-min:13px;--gg-fs-s:13px;--gg-fs-m:14px;--gg-fs-l:16px;--gg-fs-xl:20px;--gg-fs-title:clamp(20px,6vw,30px);
+ --gg-lh-tight:1.15;--gg-lh-body:1.35;
+ /* spacing and sizes */
+ --gg-sp-1:2px;--gg-sp-2:4px;--gg-sp-3:6px;--gg-sp-4:8px;--gg-sp-5:12px;--gg-sp-6:16px;
+ --gg-tap:44px;--gg-frame-pad:8px;
+ /* borders, radii, shadows */
+ --gg-r-s:4px;--gg-r-m:6px;--gg-r-l:10px;--gg-r-pill:999px;
+ --gg-border-thin:1px solid #b88a4880;--gg-border-brass:1px solid var(--gg-brass);--gg-border-gold:2px solid var(--gg-gold);
+ --gg-shadow-1:0 2px 5px #0008;--gg-shadow-2:0 4px 10px #000a;--gg-shadow-press:inset 0 2px 4px #0008;
+ /* three levels of decoration: 1 subtle (board), 2 game (buttons, panels), 3 festive (splash, results) */
+ --gg-decor-1-border:var(--gg-border-thin);--gg-decor-1-shadow:var(--gg-shadow-1);
+ --gg-decor-2-border:var(--gg-border-brass);--gg-decor-2-shadow:inset 0 1px 0 #ffffff2e,0 2px 0 #0007,var(--gg-shadow-1);
+ --gg-decor-3-border:var(--gg-border-gold);--gg-decor-3-shadow:0 0 0 1px #5a3c14,0 0 18px #d5ac6066,var(--gg-shadow-2);
+ /* gold volume title (Typography v1.0): metallic gradient, light edge, dark outline, soft relief */
+ --gg-title-gold-fill:linear-gradient(180deg,#fff4cc 0%,#f3d48d 28%,#d5ac60 52%,#9e6f2b 78%,#efcb7f 100%);
+ --gg-title-gold-solid:#e8c172;--gg-title-gold-stroke:#3d2408;--gg-title-gold-edge:#fff4d6;
+ --gg-title-gold-shadow:0 -1px 0 #fff4d6aa,0 1px 0 #7a5420,0 2px 0 #4a2f10,0 3px 5px #000c;
+ /* the stylesheet above keeps its own names: they now resolve to the tokens */
+ --bg:var(--gg-walnut-deep);--panel:#2a1c13;--panel2:#3a281b;--txt:var(--gg-ink);--mut:var(--gg-ink-muted);
+ --acc:var(--gg-gold);--good:var(--gg-state-positive);--bad:var(--gg-state-negative);
+ --eng:var(--gg-fac-eng);--ast:var(--gg-fac-ast);--kee:var(--gg-fac-kee);
+}
+html,body{font-family:var(--gg-font-ui)}
+
+/* A3: reusable bases. Existing controls take them below; packages B–G use the same classes. */
+.gg-panel{background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-1-shadow);color:var(--gg-ink)}
+.gg-frame{border:var(--gg-decor-2-border);border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-2-shadow)}
+.gg-parchment{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+.gg-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--gg-sp-2);min-width:var(--gg-tap);min-height:var(--gg-tap);padding:0 var(--gg-sp-5);border-radius:var(--gg-r-m);font:700 var(--gg-fs-m)/var(--gg-lh-tight) var(--gg-font-ui);cursor:pointer;touch-action:manipulation}
+.gg-btn--primary{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;box-shadow:var(--gg-decor-2-shadow)}
+.gg-btn--secondary{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+.gg-btn--quiet{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:var(--gg-decor-1-border)}
+.gg-btn--danger{background:linear-gradient(180deg,#cf5a5a,var(--gg-red) 55%,var(--gg-red-dark));color:#fff;border:1px solid #f0a0a0}
+.gg-btn:active:not(:disabled){transform:translateY(1px);box-shadow:var(--gg-shadow-press)}
+.gg-btn:disabled{opacity:var(--gg-state-disabled-opacity);cursor:default}
+.gg-display{font-family:var(--gg-font-display);font-weight:400;letter-spacing:.01em}
+.gg-title-gold{font-family:var(--gg-font-display);font-weight:400;color:var(--gg-title-gold-solid);text-shadow:var(--gg-title-gold-shadow);-webkit-text-stroke:1px var(--gg-title-gold-stroke);paint-order:stroke fill}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .gg-title-gold{background:var(--gg-title-gold-fill);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #7a5420) drop-shadow(0 2px 3px #000c)}
+}
+.gg-fac-eng{--gg-fac:var(--gg-fac-eng)}.gg-fac-ast{--gg-fac:var(--gg-fac-ast)}.gg-fac-kee{--gg-fac:var(--gg-fac-kee)}
+
+/* existing controls on the bases (same elements, same actions and states) */
+#end,.btn{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;border-radius:var(--gg-r-m);box-shadow:var(--gg-decor-2-shadow);font-family:var(--gg-font-ui);text-shadow:0 1px 1px #0008}
+.btn.sec,.lbtn,.x,.tab{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+.tab.on{background:var(--gg-mat-brass);color:var(--gg-parchment-ink);border-color:var(--gg-gold-light)}
+#end:active:not(:disabled),.btn:active,.lbtn:active,.x:active,.tab:active{transform:translateY(1px);box-shadow:var(--gg-shadow-press)}
+#end:disabled{opacity:var(--gg-state-disabled-opacity)}
+.who,#turn,#info{background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m);color:var(--gg-ink)}
+#energy{background:var(--gg-mat-sapphire);color:#fff;border:1px solid var(--gg-sapphire-light);border-radius:var(--gg-r-m);text-shadow:0 1px 2px #0009}
+.box{background:var(--gg-mat-panel);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow),0 20px 70px #000a;color:var(--gg-ink)}
+.box p,.box ul{color:var(--gg-ink)}
+.cost{background:var(--gg-mat-sapphire);color:#fff;border:1px solid var(--gg-sapphire-light)}
+.cost,.pw,.sc,#energy{text-shadow:0 0 2px #000c,0 1px 1px #000}
+.pw{text-shadow:none}
+.cost.cheap{background:var(--gg-state-positive-bg);color:#fff}.cost.taxed{background:var(--gg-state-negative-bg);color:#fff}
+.pw{background:var(--gg-mat-parchment);color:var(--gg-parchment-ink);border:1px solid var(--gg-brass)}
+.pw.up{background:var(--gg-state-positive-bg);color:#fff}.pw.dn{background:var(--gg-state-negative-bg);color:#fff}
+.sc.win{color:#86e8b6}
+.sc{text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000c}
+/* faction tags in the info panel: the faction colour stays as text and frame on a dark ground (readable for all three) */
+#info .tag{background:#120b07!important;border:1px solid currentColor;filter:brightness(1.3);text-shadow:none}
+#playerDeck{z-index:3}
+.lane.can{border-color:var(--gg-state-target);border-style:dashed;background:#26735433}
+.hc.sel{box-shadow:0 0 0 2px var(--gg-state-selected),0 6px 14px #0008}
+.mc.pending{outline-color:var(--gg-state-attention)}
+.f-eng{border-color:var(--gg-fac-eng)!important}.f-ast{border-color:var(--gg-fac-ast)!important}.f-kee{border-color:var(--gg-fac-kee)!important}
+button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-state-focus);outline-offset:2px}
+
+/* A4: portrait-first frame. The match fits the screen: the board takes the height that is left, every
+   functional text is at least 13 px, every control at least 44×44 CSS px, safe areas are respected. */
+#app{--gg-slot-min:var(--gg-tap);height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;gap:var(--gg-sp-2);
+ padding:calc(var(--gg-frame-pad) + env(safe-area-inset-top)) calc(var(--gg-frame-pad) + env(safe-area-inset-right)) calc(var(--gg-frame-pad) + env(safe-area-inset-bottom)) calc(var(--gg-frame-pad) + env(safe-area-inset-left))}
+#app>.bar,#app>#opponentReserve,#app>#log,#app>#info,#app>#coach,#app>#bottom,#app>#hand{flex:none}
+.bar{min-height:var(--gg-tap);font-size:var(--gg-fs-s)}
+.bar>div:last-child{gap:var(--gg-sp-2)!important}
+.who{min-height:var(--gg-tap);padding:0 var(--gg-sp-3);gap:var(--gg-sp-2);flex-wrap:nowrap}
+.who b{font-size:var(--gg-fs-s);white-space:nowrap}
+.who .muted{display:none}
+.av{width:28px;height:28px;flex:none}
+.lbtn,#turn{min-width:var(--gg-tap);min-height:var(--gg-tap);display:inline-flex;align-items:center;justify-content:center;padding:0 var(--gg-sp-3);font-size:var(--gg-fs-s);border-radius:var(--gg-r-m)}
+.reserve{height:var(--gg-tap);padding:0 52px}
+.opponent-fan{height:var(--gg-tap)}
+.card-back{width:27px;height:40px;margin-right:-10px}
+.table-deck{width:28px;height:40px}
+.table-deck span{min-width:22px;height:22px;line-height:20px;font-size:var(--gg-fs-s)}
+#board{flex:1 1 0;min-height:0;gap:var(--gg-sp-2);grid-template-rows:minmax(0,1fr)}
+.lane{min-height:0;padding:var(--gg-sp-1);gap:var(--gg-sp-1);display:grid;grid-template-rows:minmax(var(--gg-slot-min),1fr) auto minmax(var(--gg-slot-min),1fr);border-radius:var(--gg-r-m)}
+.slots{min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gg-sp-1)}
+.slot,.mc{height:auto;min-height:0}
+.loc{min-height:0;padding:var(--gg-sp-1);display:flex;flex-direction:column;justify-content:center;gap:0;border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+.loc .ln{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);overflow-wrap:anywhere;hyphens:auto}
+.loc .lt{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);min-height:0;margin:2px 0;display:block;overflow-wrap:anywhere;hyphens:auto}
+.sc{font-size:var(--gg-fs-l);line-height:1.1}
+.cost,.pw{width:20px;height:20px;font-size:var(--gg-fs-s)}
+#log{font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);min-height:0;max-height:calc(2 * 1.15em);overflow-y:auto}
+#log:empty{display:none}
+/* MINOR-1 (#95 SI 7422505679): the info panel adapts to its content (the whole card description, never a hidden
+   scroll); it keeps at least three lines so ordinary hints do not make the layout jump */
+#info{font-size:var(--gg-fs-s);line-height:1.25;height:auto;min-height:calc(3 * 1.25em + 10px);max-height:none;padding:5px var(--gg-sp-4);overflow:visible}
+#info .tag{font-size:var(--gg-fs-s)}
+#bottom{gap:var(--gg-sp-2);min-height:var(--gg-tap)}
+#energy{min-height:var(--gg-tap);display:flex;align-items:center;padding:0 var(--gg-sp-3);font-size:var(--gg-fs-s);line-height:var(--gg-lh-tight);text-align:center}
+#end{min-height:var(--gg-tap);padding:0 var(--gg-sp-5);font-size:var(--gg-fs-m);line-height:var(--gg-lh-tight)}
+#hand{min-height:0;padding:var(--gg-sp-3) 48px var(--gg-sp-1) var(--gg-sp-1);gap:var(--gg-sp-2)}
+#hand .hc{width:62px;height:86px}
+.hc .nm{font-size:var(--gg-fs-s);line-height:1.1;padding:10px 2px 18px;overflow-wrap:anywhere;hyphens:auto}
+#playerDeck{bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));right:calc(var(--gg-frame-pad) + 4px + env(safe-area-inset-right))}
+/* short portrait screens: the rule text moves off the board to the info panel (tap the location), as in landscape */
+/* MINOR-2: the rule of every location stays on the board on every screen: it is read without a tap, so reading
+   it never places a selected card */
+/* hand cards grow with the screen: 4 cards and the deck always fit next to each other */
+#hand .hc{width:clamp(62px,calc((100vw - 2 * var(--gg-frame-pad) - 60px) / 4.3),86px);height:auto;aspect-ratio:5/7}
+.hc .nm{max-height:none;font-weight:600;letter-spacing:-.01em;padding-left:1px;padding-right:1px}
+/* very narrow phones: the opponent's name moves from the top bar to the free left side of the opponent's row */
+@media (max-width:374px) and (orientation:portrait){
+ #app{position:relative}
+ #eWho{position:absolute;z-index:1;left:calc(var(--gg-frame-pad) + env(safe-area-inset-left));top:calc(var(--gg-frame-pad) + env(safe-area-inset-top) + var(--gg-tap) + var(--gg-sp-2))}
+ .bar{justify-content:flex-end}
+ .reserve{justify-content:flex-end;padding:0 46px 0 0}
+ .card-back{margin-right:-14px}
+}
+/* landscape (secondary): board and hand on the left, the command column on the right */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app{display:grid;grid-template-columns:minmax(0,1fr) 184px;grid-template-rows:var(--gg-tap) 40px minmax(0,1fr) auto;gap:var(--gg-sp-2);height:100dvh;
+  padding:calc(var(--gg-frame-pad) + env(safe-area-inset-top)) calc(var(--gg-frame-pad) + env(safe-area-inset-right)) calc(var(--gg-frame-pad) + env(safe-area-inset-bottom)) calc(var(--gg-frame-pad) + env(safe-area-inset-left))}
+ .bar{grid-column:1;grid-row:1}#opponentReserve{grid-column:1;grid-row:2;height:40px}
+ .card-back{width:24px;height:36px;margin-right:-8px}.table-deck{width:26px;height:38px}
+ #board{grid-column:1;grid-row:3}
+ .lane{grid-template-rows:minmax(var(--gg-slot-min),1fr) auto minmax(var(--gg-slot-min),1fr)}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ .loc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;min-height:var(--gg-tap);padding:0 var(--gg-sp-2)}
+ .loc .sc,.loc .sc:first-child,.loc .sc:last-child{float:none;display:block;min-width:0}
+ .loc .sc:first-child{grid-column:1;grid-row:1}.loc .ln{grid-column:2;grid-row:1;display:block}.loc .sc:last-child{grid-column:3;grid-row:1}
+ .loc .lt{display:none}
+ #hand{grid-column:1;grid-row:4;padding:var(--gg-sp-1) 40px var(--gg-sp-1) var(--gg-sp-1);align-items:flex-end}
+ #hand .hc{width:66px;height:84px;aspect-ratio:auto}
+ #energy{justify-content:center}
+ #hand .hc .nm{font-size:var(--gg-fs-s);padding:8px 1px 17px}
+ #bottom{grid-column:2;grid-row:1 / 5;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:var(--gg-sp-3);gap:var(--gg-sp-3);background:var(--gg-mat-panel);border:var(--gg-decor-1-border);border-radius:var(--gg-r-l)}
+ #bottom .who{background:transparent;border:0}
+ #info{position:absolute;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 190px + env(safe-area-inset-bottom));width:172px;height:auto;max-height:none;font-size:var(--gg-fs-s);padding:var(--gg-sp-2) var(--gg-sp-3);z-index:1}
+ /* the command stack keeps a fixed reserve at the bottom of the column: who 44, energy ≤ 3 lines, the turn button 44 */
+ #energy{max-height:60px;overflow-y:auto}
+ #log{position:absolute;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));width:172px;height:auto;max-height:2.4em;font-size:var(--gg-fs-s);padding:0 var(--gg-sp-1);z-index:1}
+ #coach{right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));width:172px}
+ #playerDeck{bottom:calc(var(--gg-frame-pad) + 4px + env(safe-area-inset-bottom));right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+/* library: the header with its close button stays on screen and is centred safely (no negative top) */
+#ov{align-items:flex-start}
+#ov>.box{margin:auto}
+.lhead{position:sticky;top:calc(-1 * var(--gg-sp-6));z-index:2;margin:calc(-1 * var(--gg-sp-6)) calc(-1 * var(--gg-sp-6)) var(--gg-sp-4);padding:var(--gg-sp-4) var(--gg-sp-6);background:var(--gg-mat-panel-flat);border-bottom:var(--gg-decor-1-border);border-radius:var(--gg-r-l) var(--gg-r-l) 0 0}
+.x{width:var(--gg-tap);height:var(--gg-tap);flex:none}
+.tab{min-height:var(--gg-tap);font-size:var(--gg-fs-s)}
+.lc .tx{font-size:var(--gg-fs-s)}.lc .tx b{font-size:var(--gg-fs-m)}.lc .tg,.lc .mu{font-size:var(--gg-fs-s)}
+@media (max-height:520px){#ov{align-items:flex-start}}
+/* bottom row on narrow phones: the turn button takes the remaining width and may wrap; nothing overlaps */
+#bottom>.who{flex:none}
+#energy{flex:0 1 auto;min-width:0}
+#end{flex:1 1 auto;min-width:var(--gg-tap)}
+/* unaffordable hand cards: the art is dimmed, the name and numbers stay readable */
+.hc.dim{opacity:1}
+.hc.dim .art{filter:grayscale(.8) brightness(.5)}
+/* narrow landscape (a small phone turned sideways): a slimmer command column */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px) and (max-width:699px){
+ #app{grid-template-columns:minmax(0,1fr) 150px}
+ #info,#log,#coach{width:138px}
+ #playerDeck{right:calc(150px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ .bar .who b{display:none}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #end{flex:none}
+}
+/* very low landscape (a 320-px-high phone turned sideways) */
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{grid-template-rows:var(--gg-tap) 34px minmax(0,1fr) auto}
+ #opponentReserve{height:34px}.card-back{width:20px;height:30px}.table-deck{width:22px;height:32px}
+ #hand .hc{width:62px;height:72px}
+}
+/* First Battle in the same frame: the board flexes, the guidance panel has a bounded height and readable text */
+.first-battle #board{flex:1 1 0}
+.first-battle .slot,.first-battle .mc{height:auto}
+.first-battle #hand .hc{min-width:0}
+.first-battle #coach{flex:none;max-height:32dvh;overflow-y:auto;overscroll-behavior:contain;padding:var(--gg-sp-3) var(--gg-sp-4)}
+.first-battle #coach p,.first-battle #coach b,.first-battle #coach small,.first-battle #coach .coach-close,.lesson-error{font-size:var(--gg-fs-s)}
+.first-battle #coach small{letter-spacing:.04em}
+.first-battle #coach .coach-close{min-height:var(--gg-tap)}
+.first-battle #coach .btn{min-height:var(--gg-tap)}
+/* the location keeps the height of its name and scores (never squeezed below them); a long rule scrolls */
+.loc{min-height:auto}
+.loc .lt{max-height:none;overflow:visible}
+.first-battle #coach{max-height:min(32dvh,max(72px,calc(100dvh - 470px)))}
+/* landscape First Battle keeps its document flow (it scrolled before UI-A as well; the mentor layout is package D) */
+@media (orientation:landscape) and (max-height:600px){.first-battle #board{flex:0 0 auto}.first-battle .slot,.first-battle .mc{height:48px}.first-battle #coach{max-height:none}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){.loc{min-height:var(--gg-tap)}}
+
+/* ---------- UI-A correction cycle (#95: SI 7422505679, Architect 7422551837 / 7422910562) ---------- */
+/* MINOR-3: the number of cards in the opponent's hand, counted from the card backs (no text, no identity) */
+.opponent-fan{position:relative;counter-reset:gg-hand}
+.opponent-fan .card-back{counter-increment:gg-hand}
+.opponent-fan::after{content:counter(gg-hand);position:absolute;right:-4px;bottom:-2px;z-index:2;min-width:22px;height:22px;padding:0 4px;border-radius:11px;
+ background:var(--gg-mat-panel-flat);border:1px solid var(--gg-brass);color:var(--gg-ink);font:800 var(--gg-fs-s)/20px var(--gg-font-ui);text-align:center;box-shadow:var(--gg-shadow-1)}
+
+/* MAJOR-1: a mandatory or optional choice of the human seat is its own panel state, not an ordinary hint.
+   Text ≥ 13 px, every target ≥ 44×44, "leave as is" fixed outside the list (only when the rules offer it). */
+.astro-inline{gap:var(--gg-sp-3);min-height:0}
+.astro-inline>header{flex:none}
+.astro-inline>header b,.astro-inline>header span{font-size:var(--gg-fs-s)}
+.astro-inline>header span{color:var(--gg-ink-muted)}
+.astro-inline-option{min-height:var(--gg-tap);padding:var(--gg-sp-3) var(--gg-sp-4);border:var(--gg-decor-2-border);border-radius:var(--gg-r-m);background:var(--gg-mat-walnut);color:var(--gg-ink);touch-action:pan-y}
+.astro-inline-option b{font-size:var(--gg-fs-m)}
+.astro-inline-option span{font-size:var(--gg-fs-s);color:var(--gg-sapphire-light)}
+.astro-inline-option small{font-size:var(--gg-fs-s);line-height:1.25;color:var(--gg-ink)}
+.astro-inline-option:hover,.astro-inline-option:focus-visible{border-color:var(--gg-gold);background:var(--gg-mat-walnut);outline:2px solid var(--gg-gold);outline-offset:1px}
+.astro-skip{flex:none;align-self:stretch;min-height:var(--gg-tap);font-size:var(--gg-fs-s);font-weight:700;color:var(--gg-parchment-ink);background:var(--gg-mat-parchment);border:var(--gg-decor-1-border);border-radius:var(--gg-r-m)}
+/* the options: one column on phones, the whole description visible; no inner limit while everything fits */
+.astro-inline-options,#info .astro-inline-options{grid-template-columns:minmax(0,1fr);max-height:none;gap:var(--gg-sp-2);overflow:visible}
+@media (min-width:600px){.astro-inline-options,#info .astro-inline-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the panel takes the room between the board (kept at its own height, always visible) and the bottom row; when the
+   options still do not fit, ONLY the list scrolls, inside the panel. The scroll is always signalled: shadows that
+   stay drawn on iOS overlay scrollbars (local/scroll backgrounds), a visible thin scrollbar where the platform has
+   one, and the next option cut by the edge. */
+#app:has(#info .astro-inline) #board{flex:0 0 auto}
+#app:has(#info .astro-inline) #info{flex:1 1 0;min-height:var(--gg-tap);display:flex;flex-direction:column;overflow:hidden}
+#info .astro-inline{flex:1 1 auto;min-height:0}
+#info .astro-inline-options{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 6px 2px 2px;
+ scrollbar-width:thin;scrollbar-color:var(--gg-gold) #0006;
+ background:linear-gradient(var(--gg-walnut-deep) 30%,#1c120c00) top/100% 24px no-repeat local,linear-gradient(#1c120c00,var(--gg-walnut-deep) 70%) bottom/100% 24px no-repeat local,
+  radial-gradient(farthest-side at 50% 0,#d5ac60cc,#d5ac6000) top/100% 14px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#d5ac60cc,#d5ac6000) bottom/100% 14px no-repeat scroll;
+ border-radius:var(--gg-r-m)}
+#info .astro-inline-options::-webkit-scrollbar{width:6px}
+#info .astro-inline-options::-webkit-scrollbar-thumb{background:var(--gg-gold);border-radius:3px}
+/* board-card choice: the targets are the human's own revealed cards; their row block gets the height for 44-px
+   targets, empty slots step aside; on low screens the rule texts give way while the choice lasts (they return
+   with the lane choice and the next planning step) */
+#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fit,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),auto)}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.slot{display:none}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+
+/* MINOR-2 in landscape: the rule is on the board here too (name and scores in one row, the rule below) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .loc{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:0;padding:var(--gg-sp-1) var(--gg-sp-2)}
+ .loc .lt{display:block;grid-column:1 / -1;grid-row:2;margin:0}
+ #opponentReserve{height:34px}.opponent-fan{height:34px}.card-back{width:22px;height:32px}
+ #app{grid-template-rows:var(--gg-tap) 34px minmax(0,1fr) auto}
+ #info .astro-inline-options{grid-template-columns:minmax(0,1fr)}
+}
+/* rows of the option list follow their content (a constrained grid must not squeeze the descriptions) */
+.astro-inline-options,#info .astro-inline-options{grid-auto-rows:max-content;align-content:start}
+/* while a choice is open the board stays visible at its own height; for a list choice on low screens the rule
+   texts give way (the lane choice keeps them: the rules matter for where to move) */
+@media (orientation:portrait) and (max-height:620px){#app:has(.astro-inline-options) .loc .lt{display:none}}
+#info .astro-inline>header{min-width:0}
+/* the panel's own room on low screens: title and prompt on the left, "leave as is" on the right */
+@media (max-height:760px){#info .astro-inline:has(>.astro-skip):not(:has(.astro-inline-options)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #info .astro-inline:has(>.astro-skip):not(:has(.astro-inline-options))>.astro-skip{align-self:center;padding:0 var(--gg-sp-4)}}
+/* First Battle in portrait: a smaller guidance floor leaves the board room for the rules */
+.first-battle #coach{max-height:min(32dvh,max(72px,calc(100dvh - 520px)))}
+/* landscape: the location keeps its content height; the command column is 184 px on every landscape phone, its
+   info panel stops above the command stack; a list choice widens the column */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .loc{min-height:auto}
+ #app,#app:not(.x){grid-template-columns:minmax(0,1fr) 184px}
+ #info,#log,#coach{width:172px}
+ #playerDeck{right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ #info{bottom:calc(var(--gg-frame-pad) + 168px + env(safe-area-inset-bottom));overflow:visible}
+ #log{max-height:2.4em;overflow-y:auto}
+ #app:has(#info .astro-inline){grid-template-columns:minmax(0,1fr) 232px}
+ #app:has(#info .astro-inline) #info{width:220px;display:flex;flex-direction:column;overflow:hidden}
+ #app:has(#info .astro-inline) #playerDeck{right:calc(232px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+/* the hand is inert while a choice is open (reveal phase): its cards get shorter, names and numbers stay */
+#app:has(#info .astro-inline) #hand .hc{height:62px;aspect-ratio:auto}
+#app:has(#info .astro-inline) #hand .hc .nm{padding-top:4px}
+/* low screens: the generic prompt line of a board or lane choice gives way to the title (the targets are lit) */
+@media (max-height:620px){#info .astro-inline:not(:has(.astro-inline-options))>header span{display:none}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ /* option texts at 13 px here too (an older landscape rule set 9 px) */
+ #info .astro-inline-option small,#info .astro-inline-option span{font-size:var(--gg-fs-s)}
+ #info .astro-inline-option{min-height:var(--gg-tap)}
+ /* a location is at least 44 px and never shorter than its content */
+ .loc::before{content:"";grid-column:1;grid-row:1 / 3;min-height:40px}
+ /* the command stack: the player's avatar next to the energy, the turn button below (≈ 100 px); the info panel
+   gets the rest of the column */
+ #bottom{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:end;column-gap:var(--gg-sp-2)}
+ #bottom>.who{grid-column:1;grid-row:1;padding:0}#bottom>.who b{display:none}
+ #bottom>#energy{grid-column:2;grid-row:1}#bottom>#end{grid-column:1 / -1;grid-row:2}
+ #info{bottom:calc(var(--gg-frame-pad) + 112px + env(safe-area-inset-bottom))}
+ #app:has(#info .astro-inline) #hand .hc{height:62px}
+}
+/* short portrait screens: while a choice is open the inert hand steps aside (it returns with the next planning
+   step) and the generic prompt of a list gives way to its title, so the options and the board share the screen */
+@media (orientation:portrait) and (max-height:620px){
+ #app:has(#info .astro-inline) #hand,#app:has(#info .astro-inline) #playerDeck{display:none}
+ #info .astro-inline>header span{display:none}
+}
+/* the board is never squeezed below its own content (a location keeps its rule and scores) */
+#board{min-height:min-content}
+/* First Battle on short portrait screens: a lower guidance floor and a slimmer opponent row */
+@media (orientation:portrait) and (max-height:620px){
+ .first-battle #coach{max-height:min(32dvh,max(48px,calc(100dvh - 540px)))}
+ .first-battle .reserve{height:36px}.first-battle .opponent-fan{height:36px}.first-battle .card-back{height:34px;width:23px}.first-battle .table-deck{height:34px;width:24px}
+}
+/* a phone turned sideways with 320 px of height: a shorter hand and opponent row */
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{grid-template-rows:var(--gg-tap) 30px minmax(0,1fr) auto}
+ #opponentReserve,.opponent-fan{height:30px}.card-back{width:19px;height:28px}.table-deck{width:20px;height:29px}
+ #hand .hc{width:62px;height:64px}
+}
+/* short portrait phones (iPhone SE 1st gen class): every pixel of chrome goes to the board, the rules and the
+   info panel — slimmer frame and gaps, shorter hand, tighter location boxes */
+@media (orientation:portrait) and (max-height:620px){
+ #app{--gg-frame-pad:4px;gap:2px}
+ .lane{padding:1px;gap:1px}.loc{padding:1px 0}
+ #info{padding:3px var(--gg-sp-3);line-height:1.2;min-height:calc(3 * 1.2em + 6px)}
+ #hand{padding-top:var(--gg-sp-2)}
+ #hand .hc{width:58px;height:76px;aspect-ratio:auto}
+ #app:has(#info .astro-inline) #hand .hc{height:62px}
+}
+/* landscape: while a choice is open the panel uses the whole command column (the turn button is inert then) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #info{bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));z-index:3}
+}
+@media (orientation:portrait) and (max-height:620px){
+ .reserve,.opponent-fan{height:36px}.card-back{height:34px;width:23px}.table-deck{height:34px;width:24px}
+ #hand .hc{width:56px;height:70px}
+ .loc .lt,.loc .ln{line-height:1.1}
+ #info{line-height:1.15;min-height:calc(3 * 1.15em + 6px)}
+}
+/* landscape: while a choice is open the inert command stack steps aside under the full-column panel */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #bottom>*{visibility:hidden}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ #app{--gg-frame-pad:4px;gap:2px;grid-template-rows:var(--gg-tap) 26px minmax(0,1fr) auto}
+ #opponentReserve,.opponent-fan{height:26px}.card-back{width:17px;height:25px}.table-deck{width:18px;height:26px}
+ #hand{padding-top:2px}#hand .hc{width:60px;height:58px}#hand .hc .nm{padding-top:2px;padding-bottom:15px}
+ .loc .lt,.loc .ln{line-height:1.1}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){
+ /* the opponent's fan and deck share the top row with the bar (between the avatar and the buttons) */
+ #app{grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
+ .bar{grid-row:1;position:relative;z-index:1}
+ #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
+ .reserve>.table-deck{position:relative;right:auto;top:auto}
+ #board{grid-row:2}#hand{grid-row:3}#bottom{grid-row:1 / 4}
+ #info,#log,#coach{width:148px}
+ #playerDeck{right:calc(160px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+@media (orientation:landscape) and (max-height:359px) and (min-width:560px){.reserve>.table-deck{order:-1}.card-back{margin-right:-12px}}
+@media (orientation:portrait) and (max-height:620px){#info{padding:2px var(--gg-sp-3)}#bottom{min-height:var(--gg-tap)}}
+/* First Battle in portrait: the guidance panel takes a share of the free height (at least 48 px) and scrolls
+   inside itself when a lesson text is longer; the board keeps its content height, the document never scrolls */
+@media (orientation:portrait){
+ .first-battle #app>#board{flex:1 1 auto}
+ .first-battle #app>#coach{flex:0 1 auto;min-height:48px;max-height:none;overflow-y:auto}
+}
+/* First Battle uses the same hand as a normal match (the older lesson rule made it 98-px high) */
+.first-battle #hand{min-height:0}
+.first-battle #hand .hc{height:auto;aspect-ratio:5/7}
+@media (orientation:portrait) and (max-height:620px){.first-battle #hand .hc{width:56px;height:70px;aspect-ratio:auto}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){.first-battle #hand .hc{width:66px;height:84px;aspect-ratio:auto}}
+@media (orientation:portrait) and (max-height:620px){.first-battle #app>#coach{min-height:40px;padding:var(--gg-sp-2) var(--gg-sp-3)}}
+
+/* ---------- UI-A correction cycle 3 (#95: SI 7430191088, Architect 7430221987 / 7430308795, PO 7431361803) ---------- */
+/* MAJOR-2: every placed card is a tap target of at least 44×44 CSS px with its own area (the grid gap keeps the
+   areas apart). The slot grid gets as many 44-px rows as the cards need; empty places take no row. */
+/* the lane is a column: each side starts from the rows its own cards need and shares the spare height (a grid with
+   two 1fr rows would give the opponent's side as many rows as ours) */
+.lane,#app:has(#info .astro-inline) .lane{display:flex;flex-direction:column}
+.lane>.slots{flex:1 1 auto}.lane>.loc{flex:0 0 auto}
+.slots{grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),1fr);align-content:stretch;min-height:var(--gg-tap)}
+.slots>.slot{display:none}
+#board .mc{min-height:var(--gg-tap);min-width:var(--gg-tap);height:auto}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--gg-tap),1fr)}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .slots,#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fill,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),1fr)}
+}
+/* a crowded board (three or four cards on a side) on low screens: the frame gives the board room */
+@media (orientation:portrait) and (max-height:700px){
+ #app:has(.slots>.mc:nth-child(3)){gap:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:56px}
+ #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:30px}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{height:28px;width:19px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:28px;width:20px}
+ #app:has(.slots>.mc:nth-child(3)) .sc{font-size:14px;line-height:1}
+ .loc .lt{margin:0}
+ #app:has(.slots>.mc:nth-child(3)) .lane{gap:1px}#app:has(.slots>.mc:nth-child(3)) .slots{row-gap:2px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ /* the opponent's fan and deck join the top bar, the hand gets shorter */
+ #app:has(.slots>.mc:nth-child(3)){grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
+ #app:has(.slots>.mc:nth-child(3)) .bar{grid-row:1;position:relative;z-index:1}
+ #app:has(.slots>.mc:nth-child(3)) #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
+ #app:has(.slots>.mc:nth-child(3)) .reserve>.table-deck{position:relative;right:auto;top:auto;order:-1}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{margin-right:-12px}
+ #app:has(.slots>.mc:nth-child(3)) #board{grid-row:2}#app:has(.slots>.mc:nth-child(3)) #hand{grid-row:3}#app:has(.slots>.mc:nth-child(3)) #bottom{grid-row:1 / 4}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:70px}
+}
+
+/* HOLD-1/2: the minimum of UI-06. While a choice is open, «View game board» (in the place of the inert bottom row)
+   folds the panel away: the board, the location rules and the own hand are shown; «Return to selection» brings the
+   same panel back. Taps on the table are swallowed by the adapter while viewing. */
+.choice-tools{display:none}
+.choice-tools>button{display:none;flex:1 1 auto;align-items:center;justify-content:center;min-height:var(--gg-tap);padding:0 var(--gg-sp-4);
+ font:700 var(--gg-fs-m)/var(--gg-lh-tight) var(--gg-font-ui);border-radius:var(--gg-r-m);cursor:pointer;touch-action:manipulation}
+#viewBoardBtn{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+#backToChoiceBtn{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;box-shadow:var(--gg-decor-2-shadow)}
+#viewBoardBtn::before{content:"▾";margin-right:6px}#backToChoiceBtn::before{content:"▴";margin-right:6px}
+#app:has(#info .astro-inline) #choiceTools{display:flex;flex:none;gap:var(--gg-sp-2)}
+body:not(.gg-view-board) #app:has(#info .astro-inline) #viewBoardBtn{display:flex}
+body.gg-view-board #app:has(#info .astro-inline) #backToChoiceBtn{display:flex}
+#app:has(#info .astro-inline) #bottom{display:none}
+body.gg-view-board #app:has(#info .astro-inline) #info{display:none}
+body.gg-view-board #app:has(#info .astro-inline) #board{flex:1 1 auto}
+body.gg-view-board #app:has(#info .astro-inline) #hand{display:flex}
+body.gg-view-board #app:has(#info .astro-inline) #playerDeck{display:block}
+body.gg-view-board #app:has(#info .astro-inline) #hand .hc{height:auto;aspect-ratio:5/7}
+body.gg-view-board #app:has(#info .astro-inline) .loc .lt{display:block}
+body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+@media (orientation:portrait) and (max-height:620px){body.gg-view-board #app:has(#info .astro-inline) #hand .hc{width:56px;height:70px;aspect-ratio:auto}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #bottom{display:grid}
+ #app:has(#info .astro-inline) #choiceTools{position:absolute;z-index:4;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));width:220px}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #info{bottom:calc(var(--gg-frame-pad) + 58px + env(safe-area-inset-bottom))}
+ body.gg-view-board #app:has(#info .astro-inline) #bottom>*{visibility:visible}
+ body.gg-view-board #app:has(#info .astro-inline){grid-template-columns:minmax(0,1fr) 184px}
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));bottom:auto;width:172px}
+ body.gg-view-board #app:has(#info .astro-inline) #playerDeck{right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ body.gg-view-board #app:has(#info .astro-inline) #hand .hc{height:84px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(.slots>.mc:nth-child(3)){--gg-frame-pad:4px;gap:2px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:58px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:2px;padding-bottom:15px}
+ #app:has(.slots>.mc:nth-child(3)) .lane{padding:1px;gap:1px}
+ #app:has(.slots>.mc:nth-child(3)) .loc .lt,#app:has(.slots>.mc:nth-child(3)) .loc .ln{line-height:1.05}
+ #app:has(.slots>.mc:nth-child(3)) .slots{gap:1px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){#app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}}
+/* while a choice is open the placed cards are not actionable (the adapter ignores them; a board-card choice keeps
+   44-px rows for its own targets): their rows may be lower, so the board, the options and the rules share the screen */
+#app:has(#info .astro-inline) .slots{grid-auto-rows:minmax(24px,1fr);min-height:24px}
+#app:has(#info .astro-inline) #board .mc{min-height:24px}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+/* crowded board on the smallest portrait phones: the last pixels */
+@media (orientation:portrait) and (max-height:700px){
+ #app:has(.slots>.mc:nth-child(3)){gap:0}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:1px;padding-bottom:14px}
+ #app:has(.slots>.mc:nth-child(3)) #info{line-height:1.05;padding-top:1px;padding-bottom:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:0}
+ #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:26px}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{height:25px;width:17px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:25px;width:18px}
+ /* the log box keeps one line (it still scrolls, as the two-line box does elsewhere) */
+ #app:has(.slots>.mc:nth-child(3)) #log{line-height:1.05;max-height:1.05em}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top))}
+}
+/* the targets of a board-card choice keep 44-px rows (more specific than the lowered rows of an open choice) */
+#app:has(#info .astro-inline):has(.mc.astro-card-target) #board .lane>.slots:last-child{grid-auto-rows:minmax(var(--gg-tap),1fr);min-height:var(--gg-tap)}
+#app:has(#info .astro-inline):has(.mc.astro-card-target) #board .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+
+/* landscape: while the panel is open, «View game board» takes the place of the log line at the top of the side
+   column (the log line comes back with the board view and after the choice), so the options get the full height */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));bottom:auto}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #info{top:calc(var(--gg-frame-pad) + 6px + var(--gg-tap) + 4px + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom))}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #log{visibility:hidden}
+}
+/* landscape ≥ 700 px wide: the merged opponent row starts after the opponent's name box (the name is shown there) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:700px){
+ #app:has(.slots>.mc:nth-child(3)) #opponentReserve{padding-left:156px}
+}
+/* portrait phones up to 760 px high: while a list choice is open the inactive hand and the location rules give the
+   options their room; «View game board» shows both (and the board) without closing the choice */
+@media (orientation:portrait) and (max-height:760px){
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #hand,
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #playerDeck{display:none}
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) .loc .lt{display:none}
+}

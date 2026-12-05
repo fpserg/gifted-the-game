@@ -45,6 +45,9 @@ const ALLOWED_NEW={
   ['Сверхновая: выбери свою карту для перемещения',1,'CHOICE_TITLES'],
   ['Сверхновая: выбери новую локацию',1,'CHOICE_TITLES'],
   ['Колесо судьбы:',1,'choiceTitle: recognises the Wheel of Fortune title'],
+  // UI-A (#94): the two UI-06 labels, authorised by PO 7431361803 (Architect 7430308795), exactly once each
+  ['Посмотреть игровой стол',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #viewBoardBtn'],
+  ['Вернуться к выбору',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #backToChoiceBtn'],
  ],
  'tutorial.js':[
   ['Кузня увеличит её силу на 1 при раскрытии.',1,'tut.place: the hint is also passed as the {hint} parameter for other languages'],
@@ -258,6 +261,11 @@ const CONTROLS=[
  ['static page text changed','index.html','>Меню</button>','>Меню игры</button>',['layer 1: index.html: historical Russian text «Меню»']],
  ['manifest description changed','manifest.json','Карточная игра Game of Gifts','Карточная игра «Game of Gifts»',['layer 1: manifest.json']],
  ['unexpected new Russian text','game.js',"tx('settings.back','Назад')","tx('settings.back','Вернуться')",['new Russian text «Вернуться»','«Назад» expected']],
+ // UI-A (#94): the PO authorisation covers exactly the two UI-06 labels, once each — anything more stays rejected
+ ['UI-06: an unauthorised new phrase next to the authorised ones','game.js',"tx('choice.back','Вернуться к выбору')","tx('choice.back','Вернуться к выбору')+tx('choice.peek','Показать стол')",['new Russian text «Показать стол»']],
+ ['UI-06: an authorised phrase used twice','game.js',"tx('choice.back','Вернуться к выбору')","tx('choice.back','Вернуться к выбору')+tx('choice.back2','Вернуться к выбору')",['«Вернуться к выбору» 2× instead of 1×']],
+ ['UI-06: an authorised phrase reworded','game.js',"tx('choice.viewBoard','Посмотреть игровой стол')","tx('choice.viewBoard','Посмотреть стол')",['«Посмотреть игровой стол» expected 1×, found 0×','new Russian text «Посмотреть стол»']],
+ ['UI-06: an authorised phrase moved to the static page','index.html','<button id="viewBoardBtn" type="button"></button>','<button id="viewBoardBtn" type="button">Посмотреть игровой стол</button>',['layer 1: index.html: new Russian text «Посмотреть игровой стол»']],
 ];
 async function controls(root,base){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ru-preservation-'));const rows=[];
