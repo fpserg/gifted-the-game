@@ -377,8 +377,11 @@ async function scenarioRun(B,base,lang,[w,h],opt){
     if(st.viewing||!st.panel)bad.push(`round ${round}: «Return to selection» did not bring the panel back`);if(st.opts!==st0.opts)bad.push(`round ${round}: options changed (${st.opts} vs ${st0.opts})`);}
    if(await ev(snap)!==s0)bad.push('the game state or the RNG moved during view/return');
    // after returning, the last option is still reached and chosen by a real tap
+   // (if a tap while viewing already closed the choice, the row fails here instead of the run being incomplete)
+   try{
    const last=optsN-1;const want=await ev(kind==='lane'?`'lane:'+[...document.querySelectorAll('#board .lane.astro-lane-target')][${last}].dataset.l`:`'uid:'+astroChoice.cards[+[...document.querySelectorAll('.astro-inline-option')][${last}].dataset.i].uid`);
    const q=await reach(last,bad);const el=q.opts[last];if(el&&el.full){await tap(el.cx,el.cy);await sleep(120);const got=await ev('window.__uiaRes');if(got!==want)bad.push(`after view/return the last option resolved ${got} instead of ${want}`);}else bad.push('after view/return the last option is not reachable');
+   }catch(e){bad.push('the choice is gone after view/return ('+String(e&&e.message||e).slice(0,80)+')');}
    await ev("(()=>{astroChoice=null;G.info=null;endBoardView();render();return true;})()");
    rows[`${key} A-VIEWBOARD ${label}`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')};};
   await ev(`window.__uiaKind='list-card';true`);
