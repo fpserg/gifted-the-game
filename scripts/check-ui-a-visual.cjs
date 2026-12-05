@@ -117,7 +117,10 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
  const scaleOf=e=>{let k=1;for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const t=getComputedStyle(a).transform;if(t&&t!=='none'){const m=new DOMMatrixReadOnly(t);k*=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c));}}return k;};
  const ov=document.getElementById('ov'),scope=ov&&vis(ov)&&!ov.classList.contains('hide')?ov:document.getElementById('app');
  const inScope=e=>scope.contains(e)||(scope.id==='app'&&!ov.contains(e)&&e!==ov);
- const ctls=[...document.querySelectorAll('button,[role=button],#board .lane,#board .loc,.tab')].filter(e=>vis(e)&&inScope(e));
+ // placed cards are controls (inspect, take back) unless a choice is open: then only the targets of a board-card choice
+ // act (the board handler ignores every other card while astroChoice is set)
+ const mcActs=e=>!astroChoice||(astroChoice.kind==='board-card'&&e.classList.contains('astro-card-target'));
+ const ctls=[...document.querySelectorAll('button,[role=button],#board .lane,#board .loc,#board .mc,.tab')].filter(e=>vis(e)&&inScope(e)&&(!e.matches('#board .mc')||mcActs(e)));
  // the part of a rectangle that is really on screen: clipped by every ancestor that clips (scroll boxes included)
  const clipOf=(e,r)=>{let l=r.left,t=r.top,R=r.right,b=r.bottom;for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);
    if(s.overflowX!=='visible'||s.overflowY!=='visible'){const q=a.getBoundingClientRect(),cw=a.clientWidth,ch=a.clientHeight;const L=q.left+a.clientLeft,T=q.top+a.clientTop;
@@ -318,6 +321,70 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   {const n=await ev("G.board.flat().filter(c=>c.owner==='p'&&c.revealed).length");
    await choice('choice-board',`(()=>{const cs=G.board.flat().filter(c=>c.owner==='p'&&c.revealed);UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',cs,true);return true;})()`,'board-card',n,true);}
   await choice('choice-lane',`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return true;})()`,'lane',3,true);
+  // MAJOR-2 (SI 7430191088): 1–4 cards on each side of every location (own pending, opponent revealed), the three
+  // longest rules, planning phase. Every placed card: ≥ 44×44, on screen, its area not overlapping a neighbour's, hit
+  // at its centre; a real tap on an opponent card shows exactly that card; a real tap on an own pending card takes
+  // exactly that card back to the hand and leaves every other card where it was.
+  const PLACE=k=>`(()=>{astroChoice=null;G.phase='plan';G.sel=null;G.info=null;G.locs=${JSON.stringify(longest)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];
+   let u=7000;for(let l=0;l<3;l++)G.board[l]=[];
+   for(let l=0;l<3;l++)for(let i=0;i<${k};i++){const e={uid:u++,def:CARDS.filter(d=>d.f===G.fac.e)[(l*4+i)%12],owner:'e',revealed:true,lane:l,pending:false,buff:0,paid:0};G.board[l].push(e);
+    const p={uid:u++,def:CARDS.filter(d=>d.f===G.fac.p)[(l*4+i)%12],owner:'p',revealed:false,lane:-1,pending:false,buff:0,paid:0};G.hand.p.push(p);place('p',p,l);}
+   G.spent.p=0;render();return true;})()`;
+  const PGEOM=String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[];const cs=[...document.querySelectorAll('#board .mc')];const R=cs.map(e=>e.getBoundingClientRect());
+   cs.forEach((e,i)=>{const r=R[i],t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    if(r.width<43.5||r.height<43.5)bad.push('card '+e.dataset.uid+' '+Math.round(r.width)+'×'+Math.round(r.height));
+    if(r.left<-0.5||r.top<-0.5||r.right>W+0.5||r.bottom>H+0.5)bad.push('card '+e.dataset.uid+' off screen');
+    else if(!t||!(t===e||e.contains(t)))bad.push('card '+e.dataset.uid+' not hit at its centre');
+    for(let j=i+1;j<cs.length;j++){const q=R[j];if(r.left<q.right-0.5&&r.right>q.left+0.5&&r.top<q.bottom-0.5&&r.bottom>q.top+0.5)bad.push('cards '+e.dataset.uid+' and '+cs[j].dataset.uid+' overlap');}});
+   return {bad,list:cs.map((e,i)=>({uid:+e.dataset.uid,x:R[i].left+R[i].width/2,y:R[i].top+R[i].height/2,own:findCard(+e.dataset.uid).owner==='p'}))};})()`;
+  for(let k=1;k<=4;k++){const bad=[];await ev(PLACE(k));await sleep(150);if(k===4)await screen('placed-4',{match:true});
+   let g=await ev(PGEOM);bad.push(...g.bad);
+   for(const c of g.list.filter(c=>!c.own)){await tap(c.x,c.y);const got=await ev(`(()=>{const c=findCard(${c.uid});return typeof G.info==='string'&&G.info.includes(cardName(c.def));})()`);if(!got)bad.push(`tap on opponent card ${c.uid} did not show it`);}
+   for(const c of g.list.filter(c=>c.own)){await ev(PLACE(k));await sleep(80);const g2=await ev(PGEOM);const me=g2.list.find(x=>x.uid===c.uid);const before=await ev("JSON.stringify(G.board.map(l=>l.map(c=>c.uid)))");
+    await tap(me.x,me.y);const after=await ev(`(()=>({back:G.hand.p.some(c=>c.uid===${c.uid}),board:JSON.stringify(G.board.map(l=>l.map(c=>c.uid).filter(u=>u!==${c.uid})))}))()`);
+    if(!after.back)bad.push(`tap on own card ${c.uid} did not take it back`);if(after.board!==JSON.stringify(JSON.parse(before).map(l=>l.filter(u=>u!==c.uid))))bad.push(`tap on own card ${c.uid} moved another card`);}
+   rows[`${key} A-PLACED ${k} per side`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
+  await ev(PLACE(2));
+  // HOLD-1/2 (UI-06 minimum): «View game board» folds the choice away — the board, all rules and the own hand are
+  // visible, every tap on the table is swallowed (no choice, placement or state change), the view survives a
+  // rotation, «Return to selection» brings back exactly the same options; twice; then a real tap on the last option
+  // resolves with it. Lane choice: tapping a lit lane while viewing does not choose it.
+  const VIEWSTATE=String.raw`(()=>{const W=innerWidth,H=innerHeight;const vis=e=>{if(!e)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden')return false;}const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+   const box=e=>{const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,in:r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5};};
+   const v=document.getElementById('viewBoardBtn'),b=document.getElementById('backToChoiceBtn');
+   const rules=[...document.querySelectorAll('#board .loc .lt')];const hand=[...document.querySelectorAll('#hand .hc')];
+   return {viewing:document.body.classList.contains('gg-view-board'),panel:vis(document.querySelector('#info .astro-inline')),view:vis(v)?box(v):null,back:vis(b)?box(b):null,
+    rules:rules.length===3&&rules.every(e=>vis(e)&&box(e).in&&e.scrollHeight<=e.clientHeight+1),hand:hand.length>0&&hand.every(e=>vis(e)),handN:hand.length,
+    opts:astroChoice?(astroChoice.cards||astroChoice.lanes).map(c=>c&&c.uid!==undefined?c.uid:c).join(','):null,
+    lane:(()=>{const l=document.querySelector('#board .lane');return l?box(l):null;})(),card:(()=>{const c=document.querySelector('#hand .hc');return c?box(c):null;})(),
+    mc:(()=>{const c=document.querySelector('#board .mc');return c?box(c):null;})(),docScroll:Math.max(0,document.scrollingElement.scrollHeight-innerHeight)};})()`;
+  const view=async(label,open,optsN,kind)=>{const bad=[];await ev("window.__uiaRes=undefined;true");await ev(open.replace("UI_VIEW.","window.__uiaP=UI_VIEW."));
+   await ev("window.__uiaP.then(v=>{window.__uiaRes=v===null?'none':v&&v.uid!==undefined?'uid:'+v.uid:'lane:'+v;});true");await sleep(200);
+   const st0=await ev(VIEWSTATE);const s0=await ev(snap);
+   for(let round=1;round<=2;round++){let st=await ev(VIEWSTATE);
+    if(!st.view||!st.view.in||st.view.w<43.5||st.view.h<43.5){bad.push(`round ${round}: «View game board» not usable`);break;}
+    await tap(st.view.x,st.view.y);await sleep(150);st=await ev(VIEWSTATE);if(round===1)await screen(label+'-view',{match:true});
+    if(!st.viewing||st.panel)bad.push(`round ${round}: the panel did not fold away`);
+    if(!st.rules)bad.push(`round ${round}: location rules not all visible while viewing`);if(!st.hand)bad.push(`round ${round}: own hand not visible while viewing`);
+    if(st.docScroll)bad.push(`round ${round}: the document scrolls ${st.docScroll}`);
+    if(!st.back||!st.back.in||st.back.w<43.5||st.back.h<43.5)bad.push(`round ${round}: «Return to selection» not usable`);
+    // taps on the table while viewing: a lane (a lit lane in a lane choice), a placed card, a hand card
+    for(const t of [st.lane,st.mc,st.card].filter(Boolean)){await tap(t.x,t.y);await sleep(80);}
+    const after=await ev(VIEWSTATE);if(after.opts!==st0.opts||await ev('window.__uiaRes')!==undefined)bad.push(`round ${round}: a tap while viewing chose or closed the choice`);
+    if(await ev(snap)!==s0)bad.push(`round ${round}: a tap while viewing changed the game state or the RNG`);if(await ev('G.sel')!==null)bad.push(`round ${round}: a tap while viewing selected a card`);
+    if(round===1&&w<h){await metrics(h,w);await sleep(250);const r=await ev(VIEWSTATE);if(!r.viewing||!r.back||!r.back.in)bad.push('rotation lost the board view or its return button');await metrics(w,h);await sleep(250);}
+    st=await ev(VIEWSTATE);if(st.back)await tap(st.back.x,st.back.y);await sleep(150);st=await ev(VIEWSTATE);
+    if(st.viewing||!st.panel)bad.push(`round ${round}: «Return to selection» did not bring the panel back`);if(st.opts!==st0.opts)bad.push(`round ${round}: options changed (${st.opts} vs ${st0.opts})`);}
+   if(await ev(snap)!==s0)bad.push('the game state or the RNG moved during view/return');
+   // after returning, the last option is still reached and chosen by a real tap
+   const last=optsN-1;const want=await ev(kind==='lane'?`'lane:'+[...document.querySelectorAll('#board .lane.astro-lane-target')][${last}].dataset.l`:`'uid:'+astroChoice.cards[+[...document.querySelectorAll('.astro-inline-option')][${last}].dataset.i].uid`);
+   const q=await reach(last,bad);const el=q.opts[last];if(el&&el.full){await tap(el.cx,el.cy);await sleep(120);const got=await ev('window.__uiaRes');if(got!==want)bad.push(`after view/return the last option resolved ${got} instead of ${want}`);}else bad.push('after view/return the last option is not reachable');
+   await ev("(()=>{astroChoice=null;G.info=null;endBoardView();render();return true;})()");
+   rows[`${key} A-VIEWBOARD ${label}`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')};};
+  await ev(`window.__uiaKind='list-card';true`);
+  await view('list7',`(()=>{const cs=CARDS.filter(d=>d.f==='ast').sort((a,b)=>cardText(b).length-cardText(a).length).slice(0,7).map((d,i)=>({uid:9100+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,false);return true;})()`,7,'list-card');
+  await ev(`window.__uiaKind='lane';true`);
+  await view('lane',`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return true;})()`,3,'lane');
   }
   if(doBase&&opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
   // First Battle (the tutorial match) in the same frame
@@ -337,9 +404,15 @@ function report(r,quiet){const list=Object.entries(r.rows);const bad=list.filter
  return {total:list.length,bad:bad.length,incomplete:r.errors.length,byCheck:list.reduce((m,[k,v])=>{const c=k.split(' ')[2];m[c]=m[c]||{pass:0,fail:0};m[c][v.ok?'pass':'fail']++;return m;},{})};}
 
 // ---------- PWA: upgrade from the previous build, offline shell and offline font (--pwa) ----------
-async function pwa(){const oldRef=arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604');const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'uia-pwa-'));const oldDir=path.join(tmp,'old');fs.mkdirSync(oldDir);
+async function pwaFrom(oldRef){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'uia-pwa-'));const oldDir=path.join(tmp,'old');fs.mkdirSync(oldDir);
  execFileSync('sh',['-c',`git -C "${ROOT}" archive ${oldRef} | tar -x -C "${oldDir}"`]);let current=oldDir;const {server,port,log}=await serve(()=>current);
- const ud=fs.mkdtempSync(path.join(tmp,'chrome-'));const B=await launch(ud);const res=[],ok=(c,m)=>res.push({ok:!!c,m});
+ // the versions are read from both trees, so the check follows every candidate (one source of truth: service-worker.js)
+ const swOf=d=>fs.readFileSync(path.join(d,'service-worker.js'),'utf8'),nameOf=t=>t.match(/CACHE_NAME = '([^']+)'/)[1],cssOf=t=>t.match(/'\.\/(styles\.css\?v=[^']+)'/)[1];
+ const oldSw=swOf(oldDir),newSw=swOf(ROOT),OLD=nameOf(oldSw),NEW=nameOf(newSw),OLDCSS=cssOf(oldSw),NEWCSS=cssOf(newSw);
+ const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');const res=[],ok=(c,m)=>res.push({ok:!!c,m:`[from ${oldRef.slice(0,7)}] `+m});
+ ok(OLD!==NEW&&OLDCSS!==NEWCSS,`unique versions: cache ${OLD} → ${NEW}, ${OLDCSS} → ${NEWCSS}`);
+ ok(html.includes(`href="${NEWCSS}"`)&&[...newSw.matchAll(/'\.\/((?:game|tutorial)\.js\?v=[^']+|locales\/en\.js\?v=[^']+)'/g)].every(m=>html.includes(`src="${m[1]}"`)),'index.html and the worker shell name the same versions');
+ const ud=fs.mkdtempSync(path.join(tmp,'chrome-'));const B=await launch(ud);
  try{if(B.error)throw new NotRun(B.error);await B.send('Browser.getVersion',{},undefined,20000).catch(e=>{throw new NotRun('no working browser: '+e.message);});
   const {targetId}=await B.send('Target.createTarget',{url:'about:blank'});const {sessionId:s}=await B.send('Target.attachToTarget',{targetId,flatten:true});
   await B.send('Page.enable',{},s);await B.send('Runtime.enable',{},s);await B.send('Network.enable',{},s);
@@ -349,22 +422,22 @@ async function pwa(){const oldRef=arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab
   const caches=`(async()=>{const ks=await caches.keys();const out={};for(const k of ks){const c=await caches.open(k);out[k]=(await c.keys()).map(r=>new URL(r.url).pathname+new URL(r.url).search);}return out;})()`;
   const fontState=`(async()=>{try{await document.fonts.load('20px "Russo One"','ИГРА PLAY');}catch(e){}return {loaded:document.fonts.check('20px "Russo One"','ИГРА PLAY'),faces:[...document.fonts].filter(f=>f.family.replace(/"/g,'')==='Russo One').map(f=>f.status)};})()`;
   const sheet=`[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')).join(',')`;
-  // 1. the previous build installed with its worker
-  await load();ok(await ev(swReady),'previous build: its service worker controls the page');let c=await ev(caches);const oldName=Object.keys(c)[0];ok(/v12-l1b/.test(oldName||''),'previous build cache '+oldName);
-  // 2. the new build online: the new worker installs, takes over, removes the old cache; one generation only
+  await load();ok(await ev(swReady),'previous build: its service worker controls the page');let c=await ev(caches);ok(Object.keys(c)[0]===OLD,'previous build cache '+Object.keys(c)[0]);
   current=ROOT;await load();await ev(`(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();return true;})()`);
-  for(let i=0;i<100;i++){c=await ev(caches);if(Object.keys(c).some(k=>/v13-ui-a/.test(k))&&Object.keys(c).length===1)break;await sleep(200);}
-  const names=Object.keys(c);ok(names.length===1&&/game-of-gifts-v13-ui-a/.test(names[0]),'after the upgrade only the new cache exists: '+names.join(', '));
-  const entries=c[names[0]]||[];ok(entries.includes('/assets/fonts/russo-one/RussoOne-Regular.ttf')||entries.some(e=>e.startsWith('/assets/fonts/russo-one/RussoOne-Regular.ttf?v=')),'the new cache holds the versioned font');
-  ok(entries.some(e=>e==='/styles.css?v=ui-a-1')&&!entries.some(e=>e==='/styles.css?v=l1b-1'),'the new cache holds the new stylesheet and not the previous one');
-  await load();ok((await ev(sheet))==='styles.css?v=ui-a-1','reloaded page uses the new stylesheet');const f1=await ev(fontState);ok(f1.loaded,'font loads online: '+JSON.stringify(f1));
+  for(let i=0;i<100;i++){c=await ev(caches);if(Object.keys(c).includes(NEW)&&Object.keys(c).length===1)break;await sleep(200);}
+  const names=Object.keys(c);ok(names.length===1&&names[0]===NEW,'after the upgrade only the new cache exists: '+names.join(', '));
+  const entries=c[names[0]]||[];ok(entries.some(e=>e.startsWith('/assets/fonts/russo-one/RussoOne-Regular.ttf?v=')),'the new cache holds the versioned font');
+  ok(entries.includes('/'+NEWCSS)&&!entries.includes('/'+OLDCSS),'the new cache holds the new stylesheet and not the previous one');
+  await load();ok((await ev(sheet))===NEWCSS,'reloaded page uses the new stylesheet');const f1=await ev(fontState);ok(f1.loaded,'font loads online: '+JSON.stringify(f1));
+  ok(await ev("!!document.getElementById('viewBoardBtn')&&typeof installChoiceTools==='function'"),'the new page and script are live (choice tools present)');
   ok(!log.some(p=>/googleapis|gstatic/.test(p)),'no network font request');
-  // 3. offline: the server is gone; the new shell, stylesheet and font come from the cache
-  current=null;await load();ok((await ev(sheet))==='styles.css?v=ui-a-1','offline: the cached new build is served');const f2=await ev(fontState);ok(f2.loaded,'offline: font loads from the cache: '+JSON.stringify(f2));
-  ok(await ev("getComputedStyle(document.body).fontFamily.length>0&&!!document.getElementById('splashPlay')"),'offline: the menu renders');
+  current=null;await load();ok((await ev(sheet))===NEWCSS,'offline: the cached new build is served');const f2=await ev(fontState);ok(f2.loaded,'offline: font loads from the cache: '+JSON.stringify(f2));
+  ok(await ev("!!document.getElementById('splashPlay')&&typeof installChoiceTools==='function'"),'offline: the menu and the new script render');
  }finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
- for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length}`);return bad?1:0;}
-
+ return res;}
+async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef')).split(',');const res=[];
+ for(const r of refs)res.push(...await pwaFrom(r));
+ for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length} (upgrade from ${refs.map(r=>r.slice(0,7)).join(' and ')}, offline)`);return bad?1:0;}
 
 // ---------- First Battle, every step, both turn-1 lots (HOLD, Architect 7422910562) ----------
 // Each step of the six lessons: lesson start, card selected, card placed (turn 1: taken back and placed again),
@@ -435,10 +508,19 @@ const CONTROLS=[
  ['K10 info panel hides part of a description','#info{max-height:3.8em!important;overflow-y:auto!important}','A-INFO','choice'],
  ['K11 location rules hidden on the board','.loc .lt{display:none!important}','A-LOCRULE','choice'],
  ['K12 opponent hand count removed','.opponent-fan::after{content:none!important}','A-HANDCOUNT','choice'],
+ // cycle 3 (#95): placed cards and the UI-06 view
+ ['K13 placed cards shorter than 44 px','#board .slots{grid-auto-rows:30px!important}#board .mc{min-height:30px!important;height:30px!important}','A-PLACED','choice'],
+ ['K14 neighbouring card areas overlap','#board .slots>.mc{margin-bottom:-12px!important}','A-PLACED','choice'],
+ ['K15 «View game board» missing','#viewBoardBtn{display:none!important}','A-VIEWBOARD','choice'],
+ ['K16 «Return to selection» missing','#backToChoiceBtn{display:none!important}','A-VIEWBOARD','choice'],
+ ['K17 the board view hides the rules','body.gg-view-board .loc .lt{display:none!important}','A-VIEWBOARD','choice'],
+ ['K18 taps on the table are not swallowed while viewing (game.js mutation)','',  'A-VIEWBOARD','choice',{file:'game.js',from:"if(t&&t.closest&&t.closest('#app')){e.stopPropagation();if(e.type==='click')e.preventDefault();}",to:''}],
 ];
 async function controls(){const t0=Date.now();let bad=0;const sel=arg('only-controls');const list=sel?CONTROLS.filter(c=>sel.split(',').includes(c[0].split(' ')[0])):CONTROLS;
- for(const [name,css,expect,scope] of list){const vps=scope==='choice'?[[390,844],[320,568]]:[[320,568],[390,844],[667,375]];
-  const r=await run({root:ROOT,langs:scope==='choice'?['ru']:['ru','en'],viewports:vps,css,rotate:false,scope});const s=report(r,true);
+ for(const [name,css,expect,scope,mut] of list){const vps=scope==='choice'?[[390,844],[320,568]]:[[320,568],[390,844],[667,375]];
+  let root=ROOT,tmpRoot=null;if(mut){tmpRoot=fs.mkdtempSync(path.join(os.tmpdir(),'uia-mut-'));execFileSync('sh',['-c',`git -C "${ROOT}" ls-files -z | xargs -0 -I{} cp --parents "{}" "${tmpRoot}"`],{cwd:ROOT});
+   const f=path.join(tmpRoot,mut.file),t=fs.readFileSync(f,'utf8');if(t.split(mut.from).length!==2)throw Error(name+': mutation anchor not found exactly once');fs.writeFileSync(f,t.replace(mut.from,()=>mut.to));root=tmpRoot;}
+  const r=await run({root,langs:scope==='choice'?['ru']:['ru','en'],viewports:vps,css,rotate:false,scope});if(tmpRoot)fs.rmSync(tmpRoot,{recursive:true,force:true});const s=report(r,true);
   const failsOn=Object.entries(s.byCheck).filter(([,v])=>v.fail).map(([k])=>k);
   const good=!r.errors.length&&(expect?failsOn.includes(expect):s.bad===0);if(!good)bad++;
   console.log(`| ${name} | expected: ${expect?'FAIL on '+expect:'PASS'} | got: ${s.bad?'FAIL on '+failsOn.join(','):'PASS'}${r.errors.length?' INCOMPLETE '+r.errors.length:''} | ${Math.round(r.ms/1000)} s | ${good?'PASS':'FAIL'} |`);}

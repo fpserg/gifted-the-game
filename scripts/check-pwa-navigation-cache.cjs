@@ -11,8 +11,9 @@ const INDEX = './index.html';
 const shell = label => '<!doctype html><div id="app"></div><script src="tutorial.js"></script><script src="game.js"></script>' + label;
 const cacheName = source.match(/const CACHE_NAME = '([^']+)'/)?.[1];
 // #77 L1a moved the cache name from v10 to v11 (locales/en.js, new script versions); #77 L1b to v12 (new
-// approved medallion art and label styles); UI-A (#94) to v13 (design-system stylesheet and the local Russo One font).
-assert.equal(cacheName, 'game-of-gifts-v13-ui-a');
+// approved medallion art and label styles); UI-A (#94) to v13 (design-system stylesheet and the local Russo One font)
+// and, for the final candidate of PR #95, to v14 (new stylesheet, game.js and English resource versions).
+assert.equal(cacheName, 'game-of-gifts-v14-ui-a2');
 
 class Response {
   constructor(body = '', { status = 200, contentType = 'text/html' } = {}) {
