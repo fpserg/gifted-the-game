@@ -1,0 +1,1 @@
+en-320x568-K2 {"setup":{"placed":12,"phase":"plan","mc":12},"after":{"n":12,"minSide":46,"small":[],"covered":["e23 L0 4.5% {\"#eWho\":46}","e17 L0 3.9% {\"#eWho\":39}"],"minBox":46.7,"taps":{"ok":6,"bad":["e23 info:The enemy card hasn’t been revealed yet.","e17 info:The enemy card hasn’t been revealed yet.","e20 info:The enemy card hasn’t been revealed yet."]}}}

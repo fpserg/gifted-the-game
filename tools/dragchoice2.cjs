@@ -1,0 +1,5 @@
+module.exports=async({ev,swipe})=>{const res=[];
+ const lanes=await ev(`[...document.querySelectorAll('#board .lane')].map(e=>{const r=e.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height*0.75;const t=document.elementFromPoint(x,y);return {x,y,hit:t?(t.closest('.lane')?'lane':(t.id||t.className)):'none'}})`);
+ for(const L of lanes){const hc=await ev(`(()=>{const e=document.querySelector('#hand .hc');if(!e)return null;const r=e.getBoundingClientRect();const c=getComputedStyle(document.getElementById('hand'));return {x:r.left+r.width/2,y:r.top+r.height/2,vis:c.display!=='none'&&r.height>5&&r.top<innerHeight}})()`);
+  if(!hc||!hc.vis){res.push('hand not visible');break;}const b=await ev(`JSON.stringify(G.board)`.replace('G.board','G.board.map(l=>l.map(c=>c.uid))'));await swipe(hc.x,hc.y,L.x,L.y,14);const a=await ev(`JSON.stringify(G.board.map(l=>l.map(c=>c.uid)))`);res.push(L.hit+':'+(a!==b?'PLACED':'no'));}
+ return {res,choiceOpen:await ev('!!astroChoice'),pending:await ev('window.__res')};};
