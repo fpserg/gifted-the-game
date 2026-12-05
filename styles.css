@@ -791,14 +791,15 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
  #app:has(.slots>.mc:nth-child(3)) .lane{gap:1px}#app:has(.slots>.mc:nth-child(3)) .slots{row-gap:2px}
 }
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
- /* the opponent's fan and deck join the top bar, the hand gets shorter */
- #app:has(.slots>.mc:nth-child(3)){grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
- #app:has(.slots>.mc:nth-child(3)) .bar{grid-row:1;position:relative;z-index:1}
- #app:has(.slots>.mc:nth-child(3)) #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
- #app:has(.slots>.mc:nth-child(3)) .reserve>.table-deck{position:relative;right:auto;top:auto;order:-1}
- #app:has(.slots>.mc:nth-child(3)) .card-back{margin-right:-12px}
- #app:has(.slots>.mc:nth-child(3)) #board{grid-row:2}#app:has(.slots>.mc:nth-child(3)) #hand{grid-row:3}#app:has(.slots>.mc:nth-child(3)) #bottom{grid-row:1 / 4}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:70px}
+ /* the opponent's fan and deck join the top bar, the hand gets shorter (cycle 4: on every board — a tall location
+    rule on a 360-px-high phone pushed the placed cards under the hand) */
+ #app{grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
+ #app .bar{grid-row:1;position:relative;z-index:1}
+ #app #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
+ #app .reserve>.table-deck{position:relative;right:auto;top:auto;order:-1}
+ #app .card-back{margin-right:-12px}
+ #app #board{grid-row:2}#app #hand{grid-row:3}#app #bottom{grid-row:1 / 4}
+ #app #hand .hc{height:70px}
 }
 
 /* HOLD-1/2: the minimum of UI-06. While a choice is open, «View game board» (in the place of the inert bottom row)
@@ -874,7 +875,7 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 }
 /* landscape ≥ 700 px wide: the merged opponent row starts after the opponent's name box (the name is shown there) */
 @media (orientation:landscape) and (max-height:600px) and (min-width:700px){
- #app:has(.slots>.mc:nth-child(3)) #opponentReserve{padding-left:156px}
+ #app #opponentReserve{padding-left:156px}
 }
 /* portrait phones up to 760 px high: while a list choice is open the inactive hand and the location rules give the
    options their room; «View game board» shows both (and the board) without closing the choice */
