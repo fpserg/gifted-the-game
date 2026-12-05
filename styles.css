@@ -780,7 +780,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
  .slots,#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fill,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),1fr)}
 }
 /* a crowded board (three or four cards on a side) on low screens: the frame gives the board room */
-@media (orientation:portrait) and (max-height:620px){
+@media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:56px}
@@ -847,7 +847,7 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 #app:has(#info .astro-inline) #board .mc{min-height:24px}
 #app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
 /* crowded board on the smallest portrait phones: the last pixels */
-@media (orientation:portrait) and (max-height:620px){
+@media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:0}
  #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}
  #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:1px;padding-bottom:14px}
@@ -871,4 +871,15 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
  body:not(.gg-view-board) #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));bottom:auto}
  body:not(.gg-view-board) #app:has(#info .astro-inline) #info{top:calc(var(--gg-frame-pad) + 6px + var(--gg-tap) + 4px + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom))}
  body:not(.gg-view-board) #app:has(#info .astro-inline) #log{visibility:hidden}
+}
+/* landscape ≥ 700 px wide: the merged opponent row starts after the opponent's name box (the name is shown there) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:700px){
+ #app:has(.slots>.mc:nth-child(3)) #opponentReserve{padding-left:156px}
+}
+/* portrait phones up to 760 px high: while a list choice is open the inactive hand and the location rules give the
+   options their room; «View game board» shows both (and the board) without closing the choice */
+@media (orientation:portrait) and (max-height:760px){
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #hand,
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #playerDeck{display:none}
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) .loc .lt{display:none}
 }
