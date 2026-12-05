@@ -883,3 +883,15 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
  body:not(.gg-view-board) #app:has(#info .astro-inline-options) #playerDeck{display:none}
  body:not(.gg-view-board) #app:has(#info .astro-inline-options) .loc .lt{display:none}
 }
+
+/* ---------- UI-A correction cycle 4 (#95: SI 7440477401, Architect 7440513639) ---------- */
+/* MAJOR-3: on phones narrower than 360 px the opponent's name box no longer sits on the opponent's row (its 44 px
+   reached into the board and covered the top cards of the left lane): it moves into the free left end of the top
+   bar, as the avatar alone (as on small landscape phones). */
+@media (max-width:359px) and (orientation:portrait){
+ #eWho{top:calc(var(--gg-frame-pad) + env(safe-area-inset-top))}
+ #eWho b{display:none}
+ .reserve{padding-right:46px}
+}
+/* placed cards: a smaller corner radius, so a whole 44×44 square of the card's own surface fits a 44–46 px card */
+#board .mc{border-radius:3px}

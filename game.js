@@ -1004,7 +1004,7 @@ function tableReserves(){
 }
 /* ================= ПОРТ ОТОБРАЖЕНИЯ (UI) ================= */
 // The browser implementation of matchView (GIFTED-004E B2): redraw, result dialog, the human seat's choices.
-let astroChoice=null;
+let astroChoice=null,cancelDrag=()=>{};
 function finishAstroChoice(value){
  if(!astroChoice)return;
  const resolve=astroChoice.resolve;astroChoice=null;G.info=null;endBoardView();render();resolve(value);
@@ -1054,11 +1054,11 @@ const UI_VIEW=Object.freeze({
  result:showMatchResult,
  chooseCard:(kind,title,cards,optional)=>new Promise(resolve=>{
   astroChoice={kind,title,cards,resolve,optional};
-  G.info=null;render();
+  cancelDrag();G.info=null;render();
  }),
  chooseLane:(title,lanes,optional)=>new Promise(resolve=>{
   astroChoice={kind:'lane',title,lanes,resolve,optional};
-  G.info=null;render();
+  cancelDrag();G.info=null;render();
  }),
 });
 if(HAS_DOM)matchView=UI_VIEW;
@@ -1207,7 +1207,10 @@ function heroPick(){
 function installGestures(){
  let drag=null;
  function clear(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;document.querySelectorAll('.drop-target').forEach(e=>e.classList.remove('drop-target'));}
+ // a pending player choice (#53 UI-06) is modal: no ordinary drag starts, moves or commits while it is open
+ cancelDrag=()=>{if(drag&&drag.ghost)suppressClickUntil=Date.now()+500;clear();};
  $('app').addEventListener('pointerdown',e=>{
+  if(astroChoice)return;
   if(!G||G.phase!=='plan'||!e.isPrimary||e.button!==0||!$('ov').classList.contains('hide'))return;
   const card=e.target.closest('#hand .hc, #board .mc');if(!card)return;
   const c=findCard(+card.dataset.uid);if(!c||c.owner!=='p'||(c.lane>=0&&!c.pending))return;
@@ -1215,6 +1218,7 @@ function installGestures(){
  });
  window.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(astroChoice){cancelDrag();return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.ghost){
    if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)){clear();return;}
@@ -1232,6 +1236,7 @@ function installGestures(){
  },{passive:true});
  window.addEventListener('pointerup',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(astroChoice){cancelDrag();return;}
   if(drag.ghost){
    suppressClickUntil=Date.now()+500;
    const c=drag.c,target=document.elementFromPoint(e.clientX,e.clientY),lane=target&&target.closest('.lane');
