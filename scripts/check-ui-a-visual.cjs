@@ -126,11 +126,17 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
    if(s.overflowX!=='visible'||s.overflowY!=='visible'){const q=a.getBoundingClientRect(),cw=a.clientWidth,ch=a.clientHeight;const L=q.left+a.clientLeft,T=q.top+a.clientTop;
     if(s.overflowX!=='visible'){l=Math.max(l,L);R=Math.min(R,L+cw);}if(s.overflowY!=='visible'){t=Math.max(t,T);b=Math.min(b,T+ch);}}}
   l=Math.max(l,0);t=Math.max(t,0);R=Math.min(R,W);b=Math.min(b,H);return R-l>0.5&&b-t>0.5?{left:l,top:t,right:R,bottom:b,width:R-l,height:b-t}:null;};
- const hit=[];for(const e of ctls){const r=e.getBoundingClientRect();const sc=scroller(e);const inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5;
+ const hit=[],mcCover=[];for(const e of ctls){const r=e.getBoundingClientRect();const sc=scroller(e);const inside=r.left>=-0.5&&r.top>=-0.5&&r.right<=W+0.5&&r.bottom<=H+0.5;
   const cx=r.left+r.width/2,cy=r.top+r.height/2,top=inside?document.elementFromPoint(cx,cy):null,hitOk=!!top&&(top===e||e.contains(top)||(top.closest&&top.closest('[role=button],button')===e));
   // a scrolling document (only the tutorial may scroll, A-NOSCROLL guards the match): off screen = reached by scrolling
   const docScroll=de.scrollHeight>innerHeight+1&&!inside;
-  const ok=r.width>=43.5&&r.height>=43.5&&(sc||docScroll?true:inside&&hitOk);if(!ok)hit.push(name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height)+(sc?' (scroller)':inside?(hitOk?'':' covered by '+(top?name(top):'?')):' off screen'));}
+  const ok=r.width>=43.5&&r.height>=43.5&&(sc||docScroll?true:inside&&hitOk);if(!ok)hit.push(name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height)+(sc?' (scroller)':inside?(hitOk?'':' covered by '+(top?name(top):'?')):' off screen'));
+  // placed cards (both sides): the effective own target by hit testing on a 2-px grid — the largest square where
+  // elementFromPoint gives the card itself (rounded corners, clipping, foreign overlays) — and the covered share
+  if(ok&&inside&&!sc&&window.__uiaCards!==false&&e.matches('#board .mc')){const st=2,cols=Math.ceil(r.width/st),rows=Math.ceil(r.height/st);let best=0,prev=new Array(cols).fill(0),tot=0,cov=0,by='';
+   for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const t=x<W&&y<H?document.elementFromPoint(x,y):null;const o=!!(t&&t.closest&&t.closest('.mc')===e);const inBox=x<r.right-1&&y<r.bottom-1;if(inBox)tot++;
+     if(!o&&inBox){cov++;if(t&&!by)by=name(t);}cur[i]=o?(i&&j?Math.min(prev[i],cur[i-1],prev[i-1]):0)+1:0;if(cur[i]>best)best=cur[i];}prev=cur;}
+   if(best*st<44)hit.push(name(e)+' '+e.dataset.uid+' effective target '+best*st+' px');if(100*cov/tot>1)mcCover.push(name(e)+' '+e.dataset.uid+' '+(100*cov/tot).toFixed(1)+' % under '+by);}}
  document.querySelectorAll('[data-uia-t]').forEach(e=>e.removeAttribute('data-uia-t'));   // marks of an earlier measurement never alias
  const texts=[],small=[],overlap=[];let k=0;
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -154,6 +160,7 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
   const scrolledCut=!!scroller(e)&&rs.some((r,i)=>{const c=clipOf(e,r);return !c||c.width<r.width-0.5||c.height<r.height-0.5;});
   const ctr=document.elementFromPoint((u.l+u.r)/2,(u.t+u.b)/2),covered=docCut||scrolledCut||(!!hscroll(e)&&!!ctr&&!(ctr===e||e.contains(ctr)||ctr.contains(e)));
   const s=getComputedStyle(e);texts.push({id:e.dataset.uiaT,label,fs:eff,bold:+s.fontWeight>=700,box:[Math.max(0,u.l),Math.max(0,u.t),Math.min(W,u.r),Math.min(H,u.b)],own:!hscroll(e),covered});}
+ overlap.push(...mcCover.map(x=>"placed card "+x));
  return {W,H,scrollY:Math.max(0,Math.round(de.scrollHeight-innerHeight)),scrollX:Math.max(0,Math.round(de.scrollWidth-innerWidth)),hit,small,overlap,texts};})()`;
 const LIBHEAD=String.raw`(()=>{const W=innerWidth,H=innerHeight,h=document.querySelector('.lhead'),x=document.getElementById('libx');if(!h||!x)return {ok:false,why:'missing'};
  const r=h.getBoundingClientRect(),c=x.getBoundingClientRect(),top=document.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
@@ -265,7 +272,8 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   // --- stress states of the correction cycle ---
   const ids=await ev("LOCS.map(L=>L.id)");const longest=await ev("[...LOCS].sort((a,b)=>locText(b).length-locText(a).length).slice(0,3).map(L=>L.id)");
   const setLocs=l=>ev(`(()=>{G.locs=${JSON.stringify(l)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];render();return true;})()`);
-  const plain=async()=>{const m=await ev(MEASURE);return [...(m.scrollY||m.scrollX?[`scroll ${m.scrollX}×${m.scrollY}`]:[]),...m.overlap.map(x=>'overlap: '+x),...m.small.map(x=>'small: '+x),...m.hit.map(x=>'hit: '+x)];};
+  // (the per-card hit grid runs in every screen and in A-PLACED; the 36-card and 9-location loops skip it)
+  const plain=async()=>{await ev('window.__uiaCards=false;1');const m=await ev(MEASURE);await ev('window.__uiaCards=true;1');return [...(m.scrollY||m.scrollX?[`scroll ${m.scrollX}×${m.scrollY}`]:[]),...m.overlap.map(x=>'overlap: '+x),...m.small.map(x=>'small: '+x),...m.hit.map(x=>'hit: '+x)];};
   // MINOR-2: every location's rule readable on the board (no tap), with a card selected, all 9 locations
   {const bad=[];for(const set of [ids.slice(0,3),ids.slice(3,6),ids.slice(6,9),longest]){await setLocs(set);
     await ev("(()=>{const c=G.hand.p[0];if(c){G.sel=c.uid;G.info=cardInfo(c);}render();return true;})()");bad.push(...(await ev(LOCRULE)),...(await plain()));}
@@ -325,25 +333,47 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   // longest rules, planning phase. Every placed card: ≥ 44×44, on screen, its area not overlapping a neighbour's, hit
   // at its centre; a real tap on an opponent card shows exactly that card; a real tap on an own pending card takes
   // exactly that card back to the hand and leaves every other card where it was.
-  const PLACE=k=>`(()=>{astroChoice=null;G.phase='plan';G.sel=null;G.info=null;G.locs=${JSON.stringify(longest)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];
+  // MAJOR-2/MAJOR-3: k cards on each side of every lane (the longest rules), the opponent's revealed or face down.
+  const PLACE=(k,hidden)=>`(()=>{astroChoice=null;G.phase='plan';G.sel=null;G.info=null;G.locs=${JSON.stringify(longest)}.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];
    let u=7000;for(let l=0;l<3;l++)G.board[l]=[];
-   for(let l=0;l<3;l++)for(let i=0;i<${k};i++){const e={uid:u++,def:CARDS.filter(d=>d.f===G.fac.e)[(l*4+i)%12],owner:'e',revealed:true,lane:l,pending:false,buff:0,paid:0};G.board[l].push(e);
+   for(let l=0;l<3;l++)for(let i=0;i<${k};i++){const e={uid:u++,def:CARDS.filter(d=>d.f===G.fac.e)[(l*4+i)%12],owner:'e',revealed:${hidden?'false':'true'},lane:l,pending:false,buff:0,paid:0};G.board[l].push(e);
     const p={uid:u++,def:CARDS.filter(d=>d.f===G.fac.p)[(l*4+i)%12],owner:'p',revealed:false,lane:-1,pending:false,buff:0,paid:0};G.hand.p.push(p);place('p',p,l);}
    G.spent.p=0;render();return true;})()`;
-  const PGEOM=String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[];const cs=[...document.querySelectorAll('#board .mc')];const R=cs.map(e=>e.getBoundingClientRect());
-   cs.forEach((e,i)=>{const r=R[i],t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-    if(r.width<43.5||r.height<43.5)bad.push('card '+e.dataset.uid+' '+Math.round(r.width)+'×'+Math.round(r.height));
-    if(r.left<-0.5||r.top<-0.5||r.right>W+0.5||r.bottom>H+0.5)bad.push('card '+e.dataset.uid+' off screen');
-    else if(!t||!(t===e||e.contains(t)))bad.push('card '+e.dataset.uid+' not hit at its centre');
-    for(let j=i+1;j<cs.length;j++){const q=R[j];if(r.left<q.right-0.5&&r.right>q.left+0.5&&r.top<q.bottom-0.5&&r.bottom>q.top+0.5)bad.push('cards '+e.dataset.uid+' and '+cs[j].dataset.uid+' overlap');}});
-   return {bad,list:cs.map((e,i)=>({uid:+e.dataset.uid,x:R[i].left+R[i].width/2,y:R[i].top+R[i].height/2,own:findCard(+e.dataset.uid).owner==='p'}))};})()`;
-  for(let k=1;k<=4;k++){const bad=[];await ev(PLACE(k));await sleep(150);if(k===4)await screen('placed-4',{match:true});
+  // Geometry by actual hit testing: for every placed card (both sides) the largest square of points (2-px grid) where
+  // elementFromPoint gives the card itself — the effective own target, which counts rounded corners, clipping and
+  // foreign overlays — must be at least 44×44; the share of the card's box covered by a foreign element at most 1 %;
+  // the boxes of two cards never overlap.
+  const PGEOM=String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[],st=2;const cs=[...document.querySelectorAll('#board .mc')];const R=cs.map(e=>e.getBoundingClientRect());
+   const own=(e,x,y)=>{if(x<0||y<0||x>=W||y>=H)return false;const t=document.elementFromPoint(x,y);return !!(t&&t.closest&&t.closest('.mc')===e);};
+   const sq=(e,r)=>{const cols=Math.max(1,Math.ceil(r.width/st)),rows=Math.max(1,Math.ceil(r.height/st));let best=0,bi=0,bj=0,prev=new Array(cols).fill(0),tot=0,cov=0;const by={};
+    for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const o=own(e,x,y);const inBox=x<r.right-1&&y<r.bottom-1;if(inBox)tot++;
+      if(!o&&inBox){cov++;const t=(x>=0&&y>=0&&x<W&&y<H)?document.elementFromPoint(x,y):null;const k=!t?'off screen':t.id?'#'+t.id:(t.closest('[id]')?'#'+t.closest('[id]').id:'')+'>'+(typeof t.className==='string'?t.className.split(' ')[0]:t.tagName);by[k]=(by[k]||0)+1;}
+      cur[i]=o?(i&&j?Math.min(prev[i],cur[i-1],prev[i-1]):0)+1:0;if(cur[i]>best){best=cur[i];bi=i;bj=j;}}prev=cur;}
+    const side=best*st,x1=r.left+bi*st+1,y1=r.top+bj*st+1;return {side,x0:x1-side+st,y0:y1-side+st,x1,y1,covPct:100*cov/tot,by};};
+   const list=cs.map((e,i)=>{const r=R[i],q=sq(e,r),c=findCard(+e.dataset.uid),id=(c.owner==='p'?'own ':'opponent ')+e.dataset.uid;
+    if(r.left<-0.5||r.top<-0.5||r.right>W+0.5||r.bottom>H+0.5)bad.push(id+' off screen');
+    if(q.side<44)bad.push(id+' effective target '+q.side+' px (box '+Math.round(r.width)+'×'+Math.round(r.height)+')');
+    const fk=Object.entries(q.by).sort((a,b)=>b[1]-a[1]).map(([k])=>k);if(q.covPct>1)bad.push(id+' '+q.covPct.toFixed(1)+' % covered by '+fk.slice(0,2).join(', '));
+    for(let j=i+1;j<cs.length;j++){const o=R[j];if(r.left<o.right-0.5&&r.right>o.left+0.5&&r.top<o.bottom-0.5&&r.bottom>o.top+0.5)bad.push('cards '+e.dataset.uid+' and '+cs[j].dataset.uid+' overlap');}
+    return {uid:+e.dataset.uid,lane:c.lane,own:c.owner==='p',revealed:!!c.revealed,cx:(q.x0+q.x1)/2,cy:(q.y0+q.y1)/2,pts:[[(q.x0+q.x1)/2,(q.y0+q.y1)/2,'centre'],[q.x0+3,q.y0+3,'top-left'],[q.x1-3,q.y0+3,'top-right'],[q.x0+3,q.y1-3,'bottom-left'],[q.x1-3,q.y1-3,'bottom-right']]};});
+   return {bad,list};})()`;
+  const firsts=l=>[...new Set(l.map(c=>c.lane))].map(n=>l.find(c=>c.lane===n));
+  for(const hidden of [false,true])for(let k=1;k<=4;k++){const bad=[];await ev(PLACE(k,hidden));await sleep(150);if(k===4&&!hidden)await screen('placed-4',{match:true});if(k===4&&hidden)await screen('placed-4-hidden',{match:true});
    let g=await ev(PGEOM);bad.push(...g.bad);
-   for(const c of g.list.filter(c=>!c.own)){await tap(c.x,c.y);const got=await ev(`(()=>{const c=findCard(${c.uid});return typeof G.info==='string'&&G.info.includes(cardName(c.def));})()`);if(!got)bad.push(`tap on opponent card ${c.uid} did not show it`);}
-   for(const c of g.list.filter(c=>c.own)){await ev(PLACE(k));await sleep(80);const g2=await ev(PGEOM);const me=g2.list.find(x=>x.uid===c.uid);const before=await ev("JSON.stringify(G.board.map(l=>l.map(c=>c.uid)))");
-    await tap(me.x,me.y);const after=await ev(`(()=>({back:G.hand.p.some(c=>c.uid===${c.uid}),board:JSON.stringify(G.board.map(l=>l.map(c=>c.uid).filter(u=>u!==${c.uid})))}))()`);
-    if(!after.back)bad.push(`tap on own card ${c.uid} did not take it back`);if(after.board!==JSON.stringify(JSON.parse(before).map(l=>l.filter(u=>u!==c.uid))))bad.push(`tap on own card ${c.uid} moved another card`);}
-   rows[`${key} A-PLACED ${k} per side`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
+   // the opponent's cards: a real tap (centre; the four corners of the effective square on the first card of each lane)
+   // shows that very card (or «not revealed yet»), nothing else changes
+   const opp=g.list.filter(c=>!c.own),oppF=firsts(opp);
+   for(const c of opp)for(const [x,y,where] of (oppF.includes(c)&&!hidden?c.pts:c.pts.slice(0,1))){await ev("(()=>{G.info=null;render();return 1})()");const before=await ev("JSON.stringify([G.board.map(l=>l.map(c=>c.uid)),G.hand.p.map(c=>c.uid)])");await tap(x,y);
+    const got=await ev(`(()=>{const c=findCard(${c.uid});return typeof G.info==='string'&&(c.revealed?G.info.includes(cardName(c.def)):G.info===tx('info.enemyHidden','Карта врага ещё не раскрыта.'));})()`);
+    if(!got)bad.push(`${where} tap on opponent card ${c.uid} did not show it`);if(await ev("JSON.stringify([G.board.map(l=>l.map(c=>c.uid)),G.hand.p.map(c=>c.uid)])")!==before)bad.push(`${where} tap on opponent card ${c.uid} changed the board`);}
+   // own pending cards: a real tap (centre; corners on the first card of each lane) takes back exactly that card
+   // (own cards are the same in both opponent variants: their taps run once, with the opponent's cards revealed)
+   const mine=hidden?[]:g.list.filter(c=>c.own),mineF=firsts(mine);
+   for(const c of mine)for(const where of (mineF.includes(c)?['centre','top-left','top-right','bottom-left','bottom-right']:['centre'])){await ev(PLACE(k,hidden));await sleep(60);const g2=await ev(PGEOM);const me=g2.list.find(x=>x.uid===c.uid);const [x,y]=me.pts.find(p=>p[2]===where);
+    const before=await ev("JSON.stringify(G.board.map(l=>l.map(c=>c.uid)))");await tap(x,y);
+    const after=await ev(`(()=>({back:G.hand.p.some(c=>c.uid===${c.uid}),board:JSON.stringify(G.board.map(l=>l.map(c=>c.uid).filter(u=>u!==${c.uid})))}))()`);
+    if(!after.back)bad.push(`${where} tap on own card ${c.uid} did not take it back`);if(after.board!==JSON.stringify(JSON.parse(before).map(l=>l.filter(u=>u!==c.uid))))bad.push(`${where} tap on own card ${c.uid} moved another card`);}
+   rows[`${key} A-PLACED ${k} per side${hidden?' (opponent face down)':''}`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
   await ev(PLACE(2));
   // HOLD-1/2 (UI-06 minimum): «View game board» folds the choice away — the board, all rules and the own hand are
   // visible, every tap on the table is swallowed (no choice, placement or state change), the view survives a
@@ -388,6 +418,56 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   await view('list7',`(()=>{const cs=CARDS.filter(d=>d.f==='ast').sort((a,b)=>cardText(b).length-cardText(a).length).slice(0,7).map((d,i)=>({uid:9100+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,false);return true;})()`,7,'list-card');
   await ev(`window.__uiaKind='lane';true`);
   await view('lane',`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return true;})()`,3,'lane');
+  // Architect 7440513639 (#53 UI-06 / #94 no NEW/WORSE): an open choice is modal for ordinary drag — real finger drags
+  // hand→lane and placed card→hand neither start, move nor commit while a list, board-card or lane choice is open
+  // (panel and board view), a choice opened in the middle of a drag clears the ghost and the highlights and the drop
+  // does nothing; the promise, the choice object, its options and order, the selection, the game state and the RNG
+  // stay; the same drags work outside a choice (positive) and a cancelled drag (pointercancel) does nothing.
+  {const bad=[];
+   const DS=String.raw`(()=>({ghost:document.querySelectorAll('.drag-ghost').length,drop:document.querySelectorAll('.drop-target').length,
+     board:JSON.stringify(G.board.map(l=>l.map(c=>c.uid+(c.pending?'p':'')))),hand:G.hand.p.map(c=>c.uid).join(','),sel:G.sel,res:window.__uiaRes,
+     same:!!astroChoice&&astroChoice===window.__uiaAC,opts:astroChoice?JSON.stringify((astroChoice.cards||astroChoice.lanes).map(c=>c&&c.uid!==undefined?c.uid:c)):null}))()`;
+   const GEO=String.raw`(()=>{const vis=e=>{if(!e)return false;for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden')return false;}const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight;};
+     const ctr=e=>{const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};};
+     const hc=[...document.querySelectorAll('#hand .hc')].find(e=>{const k=G.hand.p.find(x=>x.uid===+e.dataset.uid);return vis(e)&&k&&effCost('p',k)<=G.turn-G.spent.p;});
+     const l=[0,1,2].find(l=>canPlay('p',l));const loc=l===undefined?null:document.querySelector('#board .lane[data-l="'+l+'"] .loc');
+     const pend=[...document.querySelectorAll('#board .mc.pending')].find(vis);const hand=document.getElementById('hand');
+     return {hc:hc?{uid:+hc.dataset.uid,...ctr(hc)}:null,lane:loc&&vis(loc)?{l,...ctr(loc)}:null,pend:pend?{uid:+pend.dataset.uid,...ctr(pend)}:null,hand:vis(hand)?ctr(hand):null};})()`;
+   const drag=async(a,b,mid,end='touchEnd')=>{const steps=10,v=a.y+Math.sign(b.y-a.y||-1)*24;const pts=[[a.x,a.y+(v-a.y)/2],[a.x,v]];for(let k=1;k<=steps-2;k++)pts.push([a.x+(b.x-a.x)*k/(steps-2),v+(b.y-v)*k/(steps-2)]);
+    await touch('touchStart',[{x:Math.round(a.x),y:Math.round(a.y)}]);await sleep(30);
+    for(let k=0;k<pts.length;k++){await touch('touchMove',[{x:Math.round(pts[k][0]),y:Math.round(pts[k][1])}]);await sleep(16);if(mid&&k===4)await mid();}
+    await touch(end,end==='touchEnd'?[]:[]);await sleep(220);};
+   const reset=async()=>{await ev("(()=>{astroChoice=null;endBoardView();window.__uiaRes=undefined;window.__uiaAC=null;return 1})()");await ev(PLACE(1));await sleep(120);};
+   const OPEN={list:`(()=>{const cs=CARDS.filter(d=>d.f==='kee').slice(0,3).map((d,i)=>({uid:9200+i,def:d,owner:'e'}));G.hand.e=cs;UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,true);return 1;})()`,
+    board:`(()=>{UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',G.board.flat().filter(c=>c.owner==='p'),true);return 1;})()`,
+    lane:`(()=>{UI_VIEW.chooseLane('Сверхновая: выбери новую локацию',[0,1,2],true);return 1;})()`};
+   const open=async kind=>{await ev(OPEN[kind].replace('UI_VIEW.','window.__uiaP=UI_VIEW.'));await ev("window.__uiaAC=astroChoice;window.__uiaP.then(v=>{window.__uiaRes=v===null?'none':v&&v.uid!==undefined?'uid:'+v.uid:'lane:'+v;});1");await sleep(150);};
+   const still=async(label,d0,s0)=>{const d=await ev(DS);
+    if(d.ghost||d.drop)bad.push(label+': a drag ghost or a highlight is shown');if(d.board!==d0.board||d.hand!==d0.hand)bad.push(label+': the drag moved a card');
+    if(d.res!==undefined)bad.push(label+': the choice was resolved');if(!d.same||d.opts!==d0.opts)bad.push(label+': the choice or its options changed');
+    if(d.sel!==d0.sel)bad.push(label+': the selection changed');if(await ev(snap)!==s0)bad.push(label+': the game state or the RNG changed');};
+   // positive controls outside a choice: hand→lane plays, placed card→hand takes back, a cancelled drag does nothing
+   await reset();{let g=await ev(GEO);if(!g.hc||!g.lane)bad.push('positive: no playable hand card or lane');else{await drag(g.hc,g.lane);const d=await ev(DS);
+     if(!JSON.parse(d.board)[g.lane.l].includes(g.hc.uid+'p'))bad.push('positive: an ordinary drag hand→lane did not play the card');if(d.ghost||d.drop)bad.push('positive: the ghost stayed');}}
+   await reset();{let g=await ev(GEO);if(!g.pend||!g.hand)bad.push('positive: no placed card or hand');else{await drag(g.pend,g.hand);const d=await ev(DS);
+     if(!d.hand.split(',').includes(String(g.pend.uid)))bad.push('positive: an ordinary drag card→hand did not take it back');}}
+   await reset();{let g=await ev(GEO);const b0=(await ev(DS)).board;let ghost=0;await drag(g.hc,g.lane,async()=>{ghost=(await ev(DS)).ghost;},'touchCancel');const d=await ev(DS);
+     if(!ghost)bad.push('positive: the drag did not start (no ghost)');if(d.ghost||d.drop||d.board!==b0)bad.push('pointercancel: the cancelled drag left a ghost or moved a card');}
+   // inside a choice: panel and board view, every kind; rotation in the middle of a drag (portrait phones)
+   for(const kind of ['list','board','lane'])for(const mode of ['panel','view']){await reset();await open(kind);
+    if(mode==='view'){const v=await ev("(()=>{const b=document.getElementById('viewBoardBtn');const r=b.getBoundingClientRect();return r.width?{x:r.left+r.width/2,y:r.top+r.height/2}:null})()");if(!v){bad.push(kind+' view: no «View game board»');continue;}await tap(v.x,v.y);}
+    const d0=await ev(DS),s0=await ev(snap);let g=await ev(GEO),done=0;
+    if(g.hc&&g.lane){await drag(g.hc,g.lane);await still(`${kind} ${mode}: hand→lane`,d0,s0);done++;}
+    if(g.pend&&g.hand){await drag(g.pend,g.hand);await still(`${kind} ${mode}: card→hand`,d0,s0);done++;}
+    if(g.hc&&g.lane&&w<h&&mode==='panel'){await drag(g.hc,g.lane,async()=>{await metrics(h,w);await sleep(150);await metrics(w,h);await sleep(150);});await still(`${kind} ${mode}: hand→lane with rotation`,d0,s0);}
+    if(!done&&mode==='view')bad.push(`${kind} ${mode}: nothing to drag (hand or board not shown)`);}
+   // a choice opened in the middle of a drag: the ghost and the highlights go, the drop does nothing
+   for(const [kind,what] of [['list','hand→lane'],['lane','card→hand']]){await reset();const g=await ev(GEO);const a=what==='hand→lane'?g.hc:g.pend,b=what==='hand→lane'?g.lane:g.hand;
+    if(!a||!b){bad.push('mid-gesture '+what+': nothing to drag');continue;}let d0=null,s0=null,ghost=0;
+    await drag(a,b,async()=>{ghost=(await ev(DS)).ghost;await open(kind);d0=await ev(DS);s0=await ev(snap);if(d0.ghost||d0.drop)bad.push(`mid-gesture ${what}: the ghost or a highlight stays when the choice opens`);});
+    if(!ghost)bad.push(`mid-gesture ${what}: the drag had not started`);else await still(`mid-gesture ${what} (${kind} choice)`,d0,s0);}
+   await ev("(()=>{astroChoice=null;endBoardView();G.info=null;render();return 1})()");
+   rows[`${key} A-DRAG choice modal`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
   }
   if(doBase&&opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
   // First Battle (the tutorial match) in the same frame
@@ -414,6 +494,10 @@ async function pwaFrom(oldRef){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'u
  const oldSw=swOf(oldDir),newSw=swOf(ROOT),OLD=nameOf(oldSw),NEW=nameOf(newSw),OLDCSS=cssOf(oldSw),NEWCSS=cssOf(newSw);
  const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');const res=[],ok=(c,m)=>res.push({ok:!!c,m:`[from ${oldRef.slice(0,7)}] `+m});
  ok(OLD!==NEW&&OLDCSS!==NEWCSS,`unique versions: cache ${OLD} → ${NEW}, ${OLDCSS} → ${NEWCSS}`);
+ // every versioned shell resource whose content changed has a new URL (no stale mixed shell after the upgrade)
+ const shellOf=t=>[...t.matchAll(/'\.\/([^']+\?v=[^']+)'/g)].map(m=>m[1]),OLDSHELL=shellOf(oldSw),NEWSHELL=shellOf(newSw);
+ const changed=NEWSHELL.filter(u=>{const f=u.split('?')[0];let a=null;try{a=execFileSync('git',['-C',ROOT,'show',`${oldRef}:${f}`]);}catch{}const b=fs.readFileSync(path.join(ROOT,f));return !a||!a.equals(b);});
+ ok(changed.every(u=>!OLDSHELL.includes(u)),'every changed shell resource has a new version: '+changed.join(', '));
  ok(html.includes(`href="${NEWCSS}"`)&&[...newSw.matchAll(/'\.\/((?:game|tutorial)\.js\?v=[^']+|locales\/en\.js\?v=[^']+)'/g)].every(m=>html.includes(`src="${m[1]}"`)),'index.html and the worker shell name the same versions');
  const ud=fs.mkdtempSync(path.join(tmp,'chrome-'));const B=await launch(ud);
  try{if(B.error)throw new NotRun(B.error);await B.send('Browser.getVersion',{},undefined,20000).catch(e=>{throw new NotRun('no working browser: '+e.message);});
@@ -431,16 +515,18 @@ async function pwaFrom(oldRef){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'u
   const names=Object.keys(c);ok(names.length===1&&names[0]===NEW,'after the upgrade only the new cache exists: '+names.join(', '));
   const entries=c[names[0]]||[];ok(entries.some(e=>e.startsWith('/assets/fonts/russo-one/RussoOne-Regular.ttf?v=')),'the new cache holds the versioned font');
   ok(entries.includes('/'+NEWCSS)&&!entries.includes('/'+OLDCSS),'the new cache holds the new stylesheet and not the previous one');
-  await load();ok((await ev(sheet))===NEWCSS,'reloaded page uses the new stylesheet');const f1=await ev(fontState);ok(f1.loaded,'font loads online: '+JSON.stringify(f1));
-  ok(await ev("!!document.getElementById('viewBoardBtn')&&typeof installChoiceTools==='function'"),'the new page and script are live (choice tools present)');
+  ok(NEWSHELL.every(u=>entries.includes('/'+u))&&!entries.some(e=>OLDSHELL.includes(e.slice(1))&&!NEWSHELL.includes(e.slice(1))),'the new cache holds exactly the new shell versions (no stale mixed shell)');
+  await load();ok((await ev(sheet))===NEWCSS,'reloaded page uses the new stylesheet');
+  const scripts=await ev("[...document.querySelectorAll('script[src]')].map(e=>e.getAttribute('src'))");ok(scripts.filter(x=>/\?v=/.test(x)).every(x=>NEWSHELL.includes(x)),'reloaded page loads only new script versions: '+scripts.join(', '));const f1=await ev(fontState);ok(f1.loaded,'font loads online: '+JSON.stringify(f1));
+  ok(await ev("!!document.getElementById('viewBoardBtn')&&typeof installChoiceTools==='function'&&/cancelDrag\\(\\)/.test(String(UI_VIEW.chooseCard))"),'the new page and script are live (choice tools, modal drag guard)');
   ok(!log.some(p=>/googleapis|gstatic/.test(p)),'no network font request');
   current=null;await load();ok((await ev(sheet))===NEWCSS,'offline: the cached new build is served');const f2=await ev(fontState);ok(f2.loaded,'offline: font loads from the cache: '+JSON.stringify(f2));
   ok(await ev("!!document.getElementById('splashPlay')&&typeof installChoiceTools==='function'"),'offline: the menu and the new script render');
  }finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
  return res;}
-async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef')).split(',');const res=[];
+async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef,988d54033db22a376195ff39625461beebe39ff6')).split(',');const res=[];
  for(const r of refs)res.push(...await pwaFrom(r));
- for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length} (upgrade from ${refs.map(r=>r.slice(0,7)).join(' and ')}, offline)`);return bad?1:0;}
+ for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length} (upgrade from ${refs.map(r=>r.slice(0,7)).join(', ')}, offline)`);return bad?1:0;}
 
 // ---------- First Battle, every step, both turn-1 lots (HOLD, Architect 7422910562) ----------
 // Each step of the six lessons: lesson start, card selected, card placed (turn 1: taken back and placed again),
@@ -518,11 +604,15 @@ const CONTROLS=[
  ['K16 «Return to selection» missing','#backToChoiceBtn{display:none!important}','A-VIEWBOARD','choice'],
  ['K17 the board view hides the rules','body.gg-view-board .loc .lt{display:none!important}','A-VIEWBOARD','choice'],
  ['K18 taps on the table are not swallowed while viewing (game.js mutation)','',  'A-VIEWBOARD','choice',{file:'game.js',from:"if(t&&t.closest&&t.closest('#app')){e.stopPropagation();if(e.type==='click')e.preventDefault();}",to:''}],
+ ['K19 partial overlay on the opponent’s cards (the opponent’s row reaches into the board)','#opponentReserve{position:relative!important;z-index:5!important;margin-bottom:-18px!important}','A-PLACED','choice'],
+ ['K20 effective target below 44 px inside a box of 44 px or more (round cards)','#board .mc{border-radius:50%!important}','A-PLACED','choice'],
+ ['K21 ordinary drag not blocked during a choice (game.js: guards removed)','','A-DRAG','choice',{file:'game.js',edits:[["  if(astroChoice)return;\n  if(!G||G.phase!=='plan'","  if(!G||G.phase!=='plan'"],["  if(astroChoice){cancelDrag();return;}\n  const dx","  const dx"],["  if(astroChoice){cancelDrag();return;}\n  if(drag.ghost){","  if(drag.ghost){"],["  cancelDrag();G.info=null;render();\n }),\n chooseLane","  G.info=null;render();\n }),\n chooseLane"],["  cancelDrag();G.info=null;render();\n }),\n});","  G.info=null;render();\n }),\n});"]]}],
+ ['K22 a choice opened mid-drag keeps the ghost (game.js: no cancelDrag when a choice opens)','','A-DRAG','choice',{file:'game.js',edits:[["  cancelDrag();G.info=null;render();\n }),\n chooseLane","  G.info=null;render();\n }),\n chooseLane"],["  cancelDrag();G.info=null;render();\n }),\n});","  G.info=null;render();\n }),\n});"]]}],
 ];
 async function controls(){const t0=Date.now();let bad=0;const sel=arg('only-controls');const list=sel?CONTROLS.filter(c=>sel.split(',').includes(c[0].split(' ')[0])):CONTROLS;
  for(const [name,css,expect,scope,mut] of list){const vps=scope==='choice'?[[390,844],[320,568]]:[[320,568],[390,844],[667,375]];
   let root=ROOT,tmpRoot=null;if(mut){tmpRoot=fs.mkdtempSync(path.join(os.tmpdir(),'uia-mut-'));execFileSync('sh',['-c',`git -C "${ROOT}" ls-files -z | xargs -0 -I{} cp --parents "{}" "${tmpRoot}"`],{cwd:ROOT});
-   const f=path.join(tmpRoot,mut.file),t=fs.readFileSync(f,'utf8');if(t.split(mut.from).length!==2)throw Error(name+': mutation anchor not found exactly once');fs.writeFileSync(f,t.replace(mut.from,()=>mut.to));root=tmpRoot;}
+   const f=path.join(tmpRoot,mut.file);let t=fs.readFileSync(f,'utf8');for(const [from,to] of mut.edits||[[mut.from,mut.to]]){if(t.split(from).length!==2)throw Error(name+': mutation anchor not found exactly once: '+from);t=t.replace(from,()=>to);}fs.writeFileSync(f,t);root=tmpRoot;}
   const r=await run({root,langs:scope==='choice'?['ru']:['ru','en'],viewports:vps,css,rotate:false,scope});if(tmpRoot)fs.rmSync(tmpRoot,{recursive:true,force:true});const s=report(r,true);
   const failsOn=Object.entries(s.byCheck).filter(([,v])=>v.fail).map(([k])=>k);
   const good=!r.errors.length&&(expect?failsOn.includes(expect):s.bad===0);if(!good)bad++;
