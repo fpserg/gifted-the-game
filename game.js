@@ -1007,8 +1007,27 @@ function tableReserves(){
 let astroChoice=null;
 function finishAstroChoice(value){
  if(!astroChoice)return;
- const resolve=astroChoice.resolve;astroChoice=null;G.info=null;render();resolve(value);
+ const resolve=astroChoice.resolve;astroChoice=null;G.info=null;endBoardView();render();resolve(value);
 }
+// UI-A (#94): the minimum of UI-06 (#53), moved into A by Architect 7430221987 / 7430308795 and PO 7431361803.
+// While a choice of the human seat is open, «View game board» shows the board, the location rules and the own hand;
+// «Return to selection» brings back the same panel. Pure view state (a class on <body>): astroChoice and its promise
+// are not touched, nothing is drawn or executed again; while viewing every other tap, press and drag on the table is
+// swallowed, so no game action can happen. UI adapter only: no engine, rule, RNG or hidden-information change.
+function endBoardView(){if(HAS_DOM&&document.body&&document.body.classList)document.body.classList.remove('gg-view-board');}
+function choiceToolsTexts(){if(!HAS_DOM||typeof document.querySelector!=='function')return;
+ const v=document.querySelector('#viewBoardBtn'),b=document.querySelector('#backToChoiceBtn');
+ if(v)v.textContent=tx('choice.viewBoard','Посмотреть игровой стол');if(b)b.textContent=tx('choice.back','Вернуться к выбору');}
+function installChoiceTools(){if(!HAS_DOM||typeof document.addEventListener!=='function'||typeof document.querySelector!=='function'||!document.querySelector('#viewBoardBtn'))return;
+ const viewing=()=>document.body.classList.contains('gg-view-board');
+ const swallow=e=>{if(!viewing())return;if(!astroChoice){endBoardView();return;}
+  const t=e.target;if(t&&t.closest&&t.closest('#backToChoiceBtn'))return;
+  if(t&&t.closest&&t.closest('#app')){e.stopPropagation();if(e.type==='click')e.preventDefault();}};
+ for(const type of ['click','pointerdown','mousedown','touchstart','dragstart'])document.addEventListener(type,swallow,true);
+ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#viewBoardBtn')){if(astroChoice)document.body.classList.add('gg-view-board');}
+  else if(t.closest('#backToChoiceBtn'))endBoardView();},true);
+ choiceToolsTexts();}
 function astroChoiceHtml(){
  if(!astroChoice)return '';
  const c=astroChoice,title=escapeHtml(choiceTitle(c));
@@ -1233,6 +1252,7 @@ function applyStaticTexts(){
  const help=q('#helpBtn');if(help)help.setAttribute('aria-label',tx('static.helpAria','Обучение'));
  if(!G)set('#end',tx('end.turn','Завершить ход'));
  const lb=q('#langBtn');if(lb){lb.setAttribute('aria-label',tx('settings.btnAria','Настройки и язык'));set('#langBtn .lang-code',LANG.toUpperCase());}
+ choiceToolsTexts();
 }
 // A minimal settings screen with the language choice, reachable before the match (splash and hero choice).
 let settingsFrom='splash';
@@ -1250,5 +1270,6 @@ function renderSettings(){
 }
 if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
 if(HAS_DOM&&LOCALE)applyStaticTexts();
+if(HAS_DOM)installChoiceTools();
 if(HAS_DOM){installGestures();splashScreen();}
 

@@ -639,7 +639,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 #app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fit,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),auto)}
 #app:has(.mc.astro-card-target) .lane>.slots:last-child>.slot{display:none}
 #app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
-@media (max-height:760px){#app:has(.mc.astro-card-target) .loc .lt{display:none}}
+
 /* MINOR-2 in landscape: the rule is on the board here too (name and scores in one row, the rule below) */
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  .loc{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:0;padding:var(--gg-sp-1) var(--gg-sp-2)}
@@ -652,7 +652,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 .astro-inline-options,#info .astro-inline-options{grid-auto-rows:max-content;align-content:start}
 /* while a choice is open the board stays visible at its own height; for a list choice on low screens the rule
    texts give way (the lane choice keeps them: the rules matter for where to move) */
-@media (max-height:760px){#app:has(.astro-inline-options) .loc .lt{display:none}}
+@media (orientation:portrait) and (max-height:620px){#app:has(.astro-inline-options) .loc .lt{display:none}}
 #info .astro-inline>header{min-width:0}
 /* the panel's own room on low screens: title and prompt on the left, "leave as is" on the right */
 @media (max-height:760px){#info .astro-inline:has(>.astro-skip):not(:has(.astro-inline-options)){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -764,3 +764,111 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 @media (orientation:portrait) and (max-height:620px){.first-battle #hand .hc{width:56px;height:70px;aspect-ratio:auto}}
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){.first-battle #hand .hc{width:66px;height:84px;aspect-ratio:auto}}
 @media (orientation:portrait) and (max-height:620px){.first-battle #app>#coach{min-height:40px;padding:var(--gg-sp-2) var(--gg-sp-3)}}
+
+/* ---------- UI-A correction cycle 3 (#95: SI 7430191088, Architect 7430221987 / 7430308795, PO 7431361803) ---------- */
+/* MAJOR-2: every placed card is a tap target of at least 44×44 CSS px with its own area (the grid gap keeps the
+   areas apart). The slot grid gets as many 44-px rows as the cards need; empty places take no row. */
+/* the lane is a column: each side starts from the rows its own cards need and shares the spare height (a grid with
+   two 1fr rows would give the opponent's side as many rows as ours) */
+.lane,#app:has(#info .astro-inline) .lane{display:flex;flex-direction:column}
+.lane>.slots{flex:1 1 auto}.lane>.loc{flex:0 0 auto}
+.slots{grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),1fr);align-content:stretch;min-height:var(--gg-tap)}
+.slots>.slot{display:none}
+#board .mc{min-height:var(--gg-tap);min-width:var(--gg-tap);height:auto}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(var(--gg-tap),1fr)}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .slots,#app:has(.mc.astro-card-target) .lane>.slots:last-child{grid-template-columns:repeat(auto-fill,minmax(var(--gg-tap),1fr));grid-template-rows:none;grid-auto-rows:minmax(var(--gg-tap),1fr)}
+}
+/* a crowded board (three or four cards on a side) on low screens: the frame gives the board room */
+@media (orientation:portrait) and (max-height:620px){
+ #app:has(.slots>.mc:nth-child(3)){gap:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:56px}
+ #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:30px}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{height:28px;width:19px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:28px;width:20px}
+ #app:has(.slots>.mc:nth-child(3)) .sc{font-size:14px;line-height:1}
+ .loc .lt{margin:0}
+ #app:has(.slots>.mc:nth-child(3)) .lane{gap:1px}#app:has(.slots>.mc:nth-child(3)) .slots{row-gap:2px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ /* the opponent's fan and deck join the top bar, the hand gets shorter */
+ #app:has(.slots>.mc:nth-child(3)){grid-template-rows:var(--gg-tap) minmax(0,1fr) auto}
+ #app:has(.slots>.mc:nth-child(3)) .bar{grid-row:1;position:relative;z-index:1}
+ #app:has(.slots>.mc:nth-child(3)) #opponentReserve{grid-column:1;grid-row:1;height:var(--gg-tap);justify-content:flex-start;align-items:center;padding:0 0 0 52px;gap:10px;z-index:0}
+ #app:has(.slots>.mc:nth-child(3)) .reserve>.table-deck{position:relative;right:auto;top:auto;order:-1}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{margin-right:-12px}
+ #app:has(.slots>.mc:nth-child(3)) #board{grid-row:2}#app:has(.slots>.mc:nth-child(3)) #hand{grid-row:3}#app:has(.slots>.mc:nth-child(3)) #bottom{grid-row:1 / 4}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:70px}
+}
+
+/* HOLD-1/2: the minimum of UI-06. While a choice is open, «View game board» (in the place of the inert bottom row)
+   folds the panel away: the board, the location rules and the own hand are shown; «Return to selection» brings the
+   same panel back. Taps on the table are swallowed by the adapter while viewing. */
+.choice-tools{display:none}
+.choice-tools>button{display:none;flex:1 1 auto;align-items:center;justify-content:center;min-height:var(--gg-tap);padding:0 var(--gg-sp-4);
+ font:700 var(--gg-fs-m)/var(--gg-lh-tight) var(--gg-font-ui);border-radius:var(--gg-r-m);cursor:pointer;touch-action:manipulation}
+#viewBoardBtn{background:var(--gg-mat-walnut);color:var(--gg-ink);border:var(--gg-decor-2-border);box-shadow:var(--gg-decor-2-shadow)}
+#backToChoiceBtn{background:var(--gg-mat-emerald);color:#fff;border:1px solid #7fd1a9;box-shadow:var(--gg-decor-2-shadow)}
+#viewBoardBtn::before{content:"▾";margin-right:6px}#backToChoiceBtn::before{content:"▴";margin-right:6px}
+#app:has(#info .astro-inline) #choiceTools{display:flex;flex:none;gap:var(--gg-sp-2)}
+body:not(.gg-view-board) #app:has(#info .astro-inline) #viewBoardBtn{display:flex}
+body.gg-view-board #app:has(#info .astro-inline) #backToChoiceBtn{display:flex}
+#app:has(#info .astro-inline) #bottom{display:none}
+body.gg-view-board #app:has(#info .astro-inline) #info{display:none}
+body.gg-view-board #app:has(#info .astro-inline) #board{flex:1 1 auto}
+body.gg-view-board #app:has(#info .astro-inline) #hand{display:flex}
+body.gg-view-board #app:has(#info .astro-inline) #playerDeck{display:block}
+body.gg-view-board #app:has(#info .astro-inline) #hand .hc{height:auto;aspect-ratio:5/7}
+body.gg-view-board #app:has(#info .astro-inline) .loc .lt{display:block}
+body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+@media (orientation:portrait) and (max-height:620px){body.gg-view-board #app:has(#info .astro-inline) #hand .hc{width:56px;height:70px;aspect-ratio:auto}}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(#info .astro-inline) #bottom{display:grid}
+ #app:has(#info .astro-inline) #choiceTools{position:absolute;z-index:4;right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom));width:220px}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #info{bottom:calc(var(--gg-frame-pad) + 58px + env(safe-area-inset-bottom))}
+ body.gg-view-board #app:has(#info .astro-inline) #bottom>*{visibility:visible}
+ body.gg-view-board #app:has(#info .astro-inline){grid-template-columns:minmax(0,1fr) 184px}
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));bottom:auto;width:172px}
+ body.gg-view-board #app:has(#info .astro-inline) #playerDeck{right:calc(184px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ body.gg-view-board #app:has(#info .astro-inline) #hand .hc{height:84px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app:has(.slots>.mc:nth-child(3)){--gg-frame-pad:4px;gap:2px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:58px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:2px;padding-bottom:15px}
+ #app:has(.slots>.mc:nth-child(3)) .lane{padding:1px;gap:1px}
+ #app:has(.slots>.mc:nth-child(3)) .loc .lt,#app:has(.slots>.mc:nth-child(3)) .loc .ln{line-height:1.05}
+ #app:has(.slots>.mc:nth-child(3)) .slots{gap:1px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){#app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}}
+/* while a choice is open the placed cards are not actionable (the adapter ignores them; a board-card choice keeps
+   44-px rows for its own targets): their rows may be lower, so the board, the options and the rules share the screen */
+#app:has(#info .astro-inline) .slots{grid-auto-rows:minmax(24px,1fr);min-height:24px}
+#app:has(#info .astro-inline) #board .mc{min-height:24px}
+#app:has(.mc.astro-card-target) .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+/* crowded board on the smallest portrait phones: the last pixels */
+@media (orientation:portrait) and (max-height:620px){
+ #app:has(.slots>.mc:nth-child(3)){gap:0}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:1px;padding-bottom:14px}
+ #app:has(.slots>.mc:nth-child(3)) #info{line-height:1.05;padding-top:1px;padding-bottom:1px}
+ #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:0}
+ #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:26px}
+ #app:has(.slots>.mc:nth-child(3)) .card-back{height:25px;width:17px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:25px;width:18px}
+ /* the log box keeps one line (it still scrolls, as the two-line box does elsewhere) */
+ #app:has(.slots>.mc:nth-child(3)) #log{line-height:1.05;max-height:1.05em}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top))}
+}
+/* the targets of a board-card choice keep 44-px rows (more specific than the lowered rows of an open choice) */
+#app:has(#info .astro-inline):has(.mc.astro-card-target) #board .lane>.slots:last-child{grid-auto-rows:minmax(var(--gg-tap),1fr);min-height:var(--gg-tap)}
+#app:has(#info .astro-inline):has(.mc.astro-card-target) #board .lane>.slots:last-child>.mc{min-height:var(--gg-tap)}
+
+/* landscape: while the panel is open, «View game board» takes the place of the log line at the top of the side
+   column (the log line comes back with the board view and after the choice), so the options get the full height */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-top));bottom:auto}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #info{top:calc(var(--gg-frame-pad) + 6px + var(--gg-tap) + 4px + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-bottom))}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #log{visibility:hidden}
+}
