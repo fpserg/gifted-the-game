@@ -291,7 +291,9 @@ async function scenarioRun(B,base,lang,[w,h],opt){
   // real touch input (Input.dispatchTouchEvent): a finger drag on the list, a tap = touch start and end
   const touch=(type,pts)=>B.send('Input.dispatchTouchEvent',{type,touchPoints:pts},s,20000);
   const scrollList=async(st,dy)=>{const x=Math.round(st.list.cx),y0=Math.round(dy>0?st.list.bottom-8:st.list.top+8),steps=Math.max(4,Math.ceil(Math.abs(dy)/14));
-   await touch('touchStart',[{x,y:y0}]);for(let k=1;k<=steps;k++){await touch('touchMove',[{x,y:Math.round(y0-dy*k/steps)}]);await sleep(16);}await touch('touchEnd',[]);await sleep(250);};
+   await touch('touchStart',[{x,y:y0}]);for(let k=1;k<=steps;k++){await touch('touchMove',[{x,y:Math.round(y0-dy*k/steps)}]);await sleep(16);}await touch('touchEnd',[]);await sleep(250);
+   // the list has come to rest (no inertia left) before anything is measured or tapped — a loaded machine is slower
+   for(let i=0,p=null;i<20;i++){const q=await ev("(()=>{const l=document.querySelector('#info .astro-inline-options');return l?l.scrollTop:-1})()");if(q===p)break;p=q;await sleep(100);}};
   const tap=async(x,y)=>{await touch('touchStart',[{x:Math.round(x),y:Math.round(y)}]);await sleep(40);await touch('touchEnd',[]);await sleep(150);};
   const reach=async(i,bad)=>{let st=await ev(CHOICE_STATE);for(let k=0;k<14;k++){const o=st.opts[i];if(!o||o.full||!o.inList||!st.scrolls)return st;
     const before=st.scrollTop,room=Math.max(48,st.list.bottom-st.list.top-10);const need=o.bottom>st.list.bottom?o.bottom-st.list.bottom+12:-(st.list.top-o.top+12);const dy=Math.sign(need)*Math.min(room,Math.max(48,Math.abs(need)));   // a real scroll stroke (beyond the tap slop)
