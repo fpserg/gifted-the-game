@@ -1,0 +1,12 @@
+{
+ "maxDoc": 0,
+ "minLanesOnScreen": 3,
+ "minHandOnScreen": 4,
+ "vw": 667,
+ "vh": 375,
+ "cards": 36,
+ "clientH": 205,
+ "over": 0,
+ "maxHidden": 0,
+ "examples": []
+}

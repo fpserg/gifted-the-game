@@ -1,0 +1,242 @@
+﻿2026-12-04T23:38:24.7248535Z Current runner version: '2.338.2'
+2026-12-04T23:38:24.7267857Z ##[group]Runner Image Provisioner
+2026-12-04T23:38:24.7268406Z Hosted Compute Agent
+2026-12-04T23:38:24.7268894Z Version: 20261111.635
+2026-12-04T23:38:24.7269277Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T23:38:24.7269829Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T23:38:24.7270249Z Worker ID: {97aaa534-973f-41d3-935a-b340cdda8da6}
+2026-12-04T23:38:24.7270667Z Region: centralus
+2026-12-04T23:38:24.7271042Z Cloud: Azure
+2026-12-04T23:38:24.7271403Z ##[endgroup]
+2026-12-04T23:38:24.7272389Z ##[group]Operating System
+2026-12-04T23:38:24.7272807Z Ubuntu
+2026-12-04T23:38:24.7273152Z 26.04.1
+2026-12-04T23:38:24.7273528Z LTS
+2026-12-04T23:38:24.7274003Z ##[endgroup]
+2026-12-04T23:38:24.7274320Z ##[group]Runner Image
+2026-12-04T23:38:24.7274714Z Image: ubuntu-26.04
+2026-12-04T23:38:24.7275051Z Version: 20261129.15.1
+2026-12-04T23:38:24.7275872Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T23:38:24.7276727Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T23:38:24.7277318Z ##[endgroup]
+2026-12-04T23:38:24.7277968Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T23:38:24.7279192Z Contents: read
+2026-12-04T23:38:24.7279531Z Metadata: read
+2026-12-04T23:38:24.7279901Z ##[endgroup]
+2026-12-04T23:38:24.7281195Z Secret source: Actions
+2026-12-04T23:38:24.7281818Z Cache mode: write
+2026-12-04T23:38:24.7282255Z Prepare workflow directory
+2026-12-04T23:38:24.7500957Z Prepare all required actions
+2026-12-04T23:38:24.7543830Z Getting action download info
+2026-12-04T23:38:24.9944084Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T23:38:25.0557990Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-04T23:38:25.1970289Z Complete job name: alpha-regression
+2026-12-04T23:38:25.2500565Z ##[group]Run actions/checkout@v4
+2026-12-04T23:38:25.2500999Z with:
+2026-12-04T23:38:25.2501253Z   repository: fpserg/gifted-the-game
+2026-12-04T23:38:25.2503260Z   token: ***
+2026-12-04T23:38:25.2503504Z   ssh-strict: true
+2026-12-04T23:38:25.2503891Z   ssh-user: git
+2026-12-04T23:38:25.2504141Z   persist-credentials: true
+2026-12-04T23:38:25.2504406Z   clean: true
+2026-12-04T23:38:25.2504659Z   sparse-checkout-cone-mode: true
+2026-12-04T23:38:25.2504946Z   fetch-depth: 1
+2026-12-04T23:38:25.2505182Z   fetch-tags: false
+2026-12-04T23:38:25.2505436Z   show-progress: true
+2026-12-04T23:38:25.2505685Z   lfs: false
+2026-12-04T23:38:25.2505950Z   submodules: false
+2026-12-04T23:38:25.2506199Z   set-safe-directory: true
+2026-12-04T23:38:25.2506481Z   allow-unsafe-pr-checkout: false
+2026-12-04T23:38:25.2506847Z ##[endgroup]
+2026-12-04T23:38:25.4496153Z Syncing repository: fpserg/gifted-the-game
+2026-12-04T23:38:25.4497725Z ##[group]Getting Git version info
+2026-12-04T23:38:25.4498436Z Working directory is '/home/runner/work/gifted-the-game/gifted-the-game'
+2026-12-04T23:38:25.4499386Z [command]/usr/bin/git version
+2026-12-04T23:38:25.4507144Z git version 2.56.1
+2026-12-04T23:38:25.4520736Z ##[endgroup]
+2026-12-04T23:38:25.4531422Z Temporarily overriding HOME='/home/runner/work/_temp/e4d9dafb-42fd-4e55-a569-2ba75fa1df5b' before making global git config changes
+2026-12-04T23:38:25.4532696Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T23:38:25.4535130Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-04T23:38:25.4589858Z Deleting the contents of '/home/runner/work/gifted-the-game/gifted-the-game'
+2026-12-04T23:38:25.4592338Z ##[group]Initializing the repository
+2026-12-04T23:38:25.4596667Z [command]/usr/bin/git init /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-04T23:38:25.4682782Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T23:38:25.4684515Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T23:38:25.4686901Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T23:38:25.4687741Z hint: call:
+2026-12-04T23:38:25.4688164Z hint:
+2026-12-04T23:38:25.4688651Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T23:38:25.4689248Z hint:
+2026-12-04T23:38:25.4689738Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T23:38:25.4690694Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T23:38:25.4691467Z hint:
+2026-12-04T23:38:25.4691946Z hint: 	git branch -m <name>
+2026-12-04T23:38:25.4692482Z hint:
+2026-12-04T23:38:25.4693127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T23:38:25.4694372Z Initialized empty Git repository in /home/runner/work/gifted-the-game/gifted-the-game/.git/
+2026-12-04T23:38:25.4702382Z [command]/usr/bin/git remote add origin https://github.com/fpserg/gifted-the-game
+2026-12-04T23:38:25.4769079Z ##[endgroup]
+2026-12-04T23:38:25.4769551Z ##[group]Disabling automatic garbage collection
+2026-12-04T23:38:25.4773370Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T23:38:25.4808733Z ##[endgroup]
+2026-12-04T23:38:25.4809389Z ##[group]Setting up auth
+2026-12-04T23:38:25.4814529Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T23:38:25.4849685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T23:38:25.5236656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T23:38:25.5273129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T23:38:25.5568121Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T23:38:25.5598591Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T23:38:25.5810059Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T23:38:25.5841537Z ##[endgroup]
+2026-12-04T23:38:25.5842068Z ##[group]Fetching the repository
+2026-12-04T23:38:25.5847483Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bc5a4942cf394da21c523aa672b8763cc9413f0f:refs/remotes/pull/95/merge
+2026-12-04T23:38:26.7173332Z From https://github.com/fpserg/gifted-the-game
+2026-12-04T23:38:26.7175487Z  * [new ref]         bc5a4942cf394da21c523aa672b8763cc9413f0f -> pull/95/merge
+2026-12-04T23:38:26.7180023Z ##[endgroup]
+2026-12-04T23:38:26.7181099Z ##[group]Determining the checkout info
+2026-12-04T23:38:26.7182326Z ##[endgroup]
+2026-12-04T23:38:26.7183388Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T23:38:26.7224899Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T23:38:26.7251039Z ##[group]Checking out the ref
+2026-12-04T23:38:26.7252014Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/95/merge
+2026-12-04T23:38:26.7741968Z Note: switching to 'refs/remotes/pull/95/merge'.
+2026-12-04T23:38:26.7742709Z 
+2026-12-04T23:38:26.7743265Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T23:38:26.7744678Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T23:38:26.7745885Z state without impacting any branches by switching back to a branch.
+2026-12-04T23:38:26.7746618Z 
+2026-12-04T23:38:26.7747099Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T23:38:26.7748265Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T23:38:26.7748901Z 
+2026-12-04T23:38:26.7749390Z   git switch -c <new-branch-name>
+2026-12-04T23:38:26.7749836Z 
+2026-12-04T23:38:26.7750139Z Or undo this operation with:
+2026-12-04T23:38:26.7750655Z 
+2026-12-04T23:38:26.7750970Z   git switch -
+2026-12-04T23:38:26.7751374Z 
+2026-12-04T23:38:26.7751983Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T23:38:26.7752845Z 
+2026-12-04T23:38:26.7753953Z HEAD is now at bc5a494 Merge 4247a32f6306fb27bbffeb59ba69abcb33e929ef into f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604
+2026-12-04T23:38:26.7796182Z ##[endgroup]
+2026-12-04T23:38:26.7798452Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T23:38:26.7820126Z bc5a4942cf394da21c523aa672b8763cc9413f0f
+2026-12-04T23:38:26.8162650Z ##[group]Run actions/setup-node@v4
+2026-12-04T23:38:26.8163372Z with:
+2026-12-04T23:38:26.8163990Z   node-version: 22
+2026-12-04T23:38:26.8164555Z   always-auth: false
+2026-12-04T23:38:26.8165147Z   check-latest: false
+2026-12-04T23:38:26.8170723Z   token: ***
+2026-12-04T23:38:26.8171281Z ##[endgroup]
+2026-12-04T23:38:26.9137058Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-04T23:38:26.9139505Z (node:2178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T23:38:26.9142114Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T23:38:26.9144524Z ##[group]Environment details
+2026-12-04T23:38:27.1755070Z node: v22.23.5
+2026-12-04T23:38:27.1755999Z npm: 10.9.9
+2026-12-04T23:38:27.1756561Z yarn: 1.22.22
+2026-12-04T23:38:27.1757854Z ##[endgroup]
+2026-12-04T23:38:27.1899908Z ##[group]Run node --check game.js
+2026-12-04T23:38:27.1900704Z [36;1mnode --check game.js[0m
+2026-12-04T23:38:27.1901387Z [36;1mnode --check tutorial.js[0m
+2026-12-04T23:38:27.1902125Z [36;1mnode --check service-worker.js[0m
+2026-12-04T23:38:27.1939126Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:27.1939779Z ##[endgroup]
+2026-12-04T23:38:27.2613398Z ##[group]Run node scripts/check-menu-assets-smoke.cjs
+2026-12-04T23:38:27.2614560Z [36;1mnode scripts/check-menu-assets-smoke.cjs[0m
+2026-12-04T23:38:27.2644378Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:27.2645011Z ##[endgroup]
+2026-12-04T23:38:27.2877061Z PASS: both menu medallions are valid 1254x1254 extended WebP files
+2026-12-04T23:38:27.2957320Z ##[group]Run node scripts/check-first-battle.cjs
+2026-12-04T23:38:27.2958187Z [36;1mnode scripts/check-first-battle.cjs[0m
+2026-12-04T23:38:27.2958958Z [36;1mnode scripts/check-ui.cjs[0m
+2026-12-04T23:38:27.2959735Z [36;1mnode scripts/check-menu-remediation.cjs[0m
+2026-12-04T23:38:27.2987473Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:27.2988095Z ##[endgroup]
+2026-12-04T23:38:27.5901208Z PASS: 100 six-turn runs (both turn-1 initiative lots), fixed initiative on turns 2-6, actions/refunds, effects, computed 2:1, restart and normal-mode exit.
+2026-12-04T23:38:27.5902044Z [[[4,2],[0,0],[0,0]],[[2,5],[2,0],[0,0]],[[2,5],[5,3],[0,0]],[[9,9],[6,3],[0,0]],[[11,9],[11,8],[0,0]],[[11,9],[12,8],[0,5]]]
+2026-12-04T23:38:27.6312663Z PASS: Inline board/deck choices, Starfall/Gadalka effects, and next-card tax cost all work.
+2026-12-04T23:38:27.6665745Z PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+2026-12-04T23:38:27.6810289Z ##[group]Run node scripts/check-pwa-navigation-cache.cjs
+2026-12-04T23:38:27.6810776Z [36;1mnode scripts/check-pwa-navigation-cache.cjs[0m
+2026-12-04T23:38:27.6850708Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:27.6851013Z ##[endgroup]
+2026-12-04T23:38:27.7095654Z PASS T1 HTTP 200 caches successful entry HTML and returns network
+2026-12-04T23:38:27.7103376Z PASS T2 HTTP 503 preserves fallback
+2026-12-04T23:38:27.7108263Z PASS T3 HTTP 404 preserves fallback
+2026-12-04T23:38:27.7114613Z PASS T4 network exception uses cached valid HTML
+2026-12-04T23:38:27.7118801Z PASS T5 no cache returns HTTP failure or Response.error without poisoning
+2026-12-04T23:38:27.7123590Z PASS T6 offline after server error still returns unchanged valid shell
+2026-12-04T23:38:27.7141748Z PASS T7 new cache install and activation discard poisoned v9
+2026-12-04T23:38:27.7147241Z PASS T8 ordinary non-navigation assets retain cache-first behavior
+2026-12-04T23:38:27.7152676Z PASS T9 unrelated navigation cannot overwrite entry HTML
+2026-12-04T23:38:27.7158683Z PASS T10 reject cached 200 non-HTML and network 200 non-HTML for entry
+2026-12-04T23:38:27.7166972Z PASS T11 image menu network-first HTTP fallback unchanged
+2026-12-04T23:38:27.7171525Z PASS T12 reject HTTP 200 HTML error bodies, including poisoned cache
+2026-12-04T23:38:27.7187870Z PASS T13 valid upgrade installs both fetched HTML entries and activates safely
+2026-12-04T23:38:27.7198707Z PASS T14 HTTP 200 error document rejects install, keeps v9 intact
+2026-12-04T23:38:27.7206268Z PASS T15 valid index but invalid root rejects installation
+2026-12-04T23:38:27.7216326Z PASS T16 valid root but invalid index rejects installation
+2026-12-04T23:38:27.7224288Z PASS T17 partial installation failure deletes v10 without touching v9
+2026-12-04T23:38:27.7231618Z PASS T18 rejected update leaves previous offline app available
+2026-12-04T23:38:27.7232076Z PASS: 18 PWA navigation/cache regression cases
+2026-12-04T23:38:27.7297489Z ##[group]Run git fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782
+2026-12-04T23:38:27.7297895Z [36;1mgit fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782[0m
+2026-12-04T23:38:27.7325218Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:27.7325398Z ##[endgroup]
+2026-12-04T23:38:28.0884374Z From https://github.com/fpserg/gifted-the-game
+2026-12-04T23:38:28.0885033Z  * branch            2923eafca24d8b23ec0b3de71306ca555919b782 -> FETCH_HEAD
+2026-12-04T23:38:28.0917469Z ##[group]Run node scripts/check-ai-architecture.cjs 2923eafca24d8b23ec0b3de71306ca555919b782
+2026-12-04T23:38:28.0917891Z [36;1mnode scripts/check-ai-architecture.cjs 2923eafca24d8b23ec0b3de71306ca555919b782[0m
+2026-12-04T23:38:28.0945809Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:28.0946005Z ##[endgroup]
+2026-12-04T23:38:31.1585300Z PASS: 90 normal matches and the tutorial (both lots) keep baseline 2923eaf RNG order and state; strategy registry, per-side choice, legal actions and target choices; observe() unchanged by hidden state at 1080 planning points; legacy Novice plan unchanged by the same hidden changes at 1080 points; 270 matches with the new strategy (p, e, both): 1986 successful plays and 272 effect choices, every legal turn played, 18 matches with plays by both sides on all six turns
+2026-12-04T23:38:31.1892079Z ##[group]Run node scripts/check-tactician.cjs
+2026-12-04T23:38:31.1892308Z [36;1mnode scripts/check-tactician.cjs[0m
+2026-12-04T23:38:31.1922150Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:31.1922303Z ##[endgroup]
+2026-12-04T23:38:34.6935481Z PASS: tactician scenarios (eng synergy, kee destroy, ast effect, two lanes, skip/rules, unknown locations, opponent still to act, target choice, initiative branches) for both sides; 60 full matches vs Novice (360 plans): phase plan every turn, no illegal action, no side effects, no real RNG use; plans unchanged by hidden state at 360 points
+2026-12-04T23:38:34.7292328Z ##[group]Run node scripts/check-ai-mutations.cjs
+2026-12-04T23:38:34.7292555Z [36;1mnode scripts/check-ai-mutations.cjs[0m
+2026-12-04T23:38:34.7320669Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:34.7320818Z ##[endgroup]
+2026-12-04T23:38:41.8465931Z DETECTED original 004A bug: phase set after opponent planning
+2026-12-04T23:38:42.6680289Z DETECTED observe() leaks the opponent hand
+2026-12-04T23:38:43.4805654Z DETECTED observe() leaks face-down card ids
+2026-12-04T23:38:43.5513425Z DETECTED Novice uses face-down enemy power (baseline check)
+2026-12-04T23:38:44.3026385Z DETECTED Novice uses face-down enemy power (honesty check alone)
+2026-12-04T23:38:44.3462827Z DETECTED extra Math.random call in the dispatcher
+2026-12-04T23:38:44.4001621Z DETECTED legacy lane choice takes the last best option
+2026-12-04T23:38:44.7426223Z DETECTED play() skips the energy check
+2026-12-04T23:38:45.0910966Z DETECTED play() skips the phase check
+2026-12-04T23:38:45.1635051Z DETECTED sandbox does not restore the random stream
+2026-12-04T23:38:45.5767716Z DETECTED sandbox does not restore the uid counter
+2026-12-04T23:38:46.7264775Z DETECTED Tactician copies the opponent face-down cards into its sandbox
+2026-12-04T23:38:46.7862051Z DETECTED Tactician evaluates only one branch on an initiative tie
+2026-12-04T23:38:46.8394649Z DETECTED Tactician treats lanes as decided before the opponent acts
+2026-12-04T23:38:46.8932755Z DETECTED Tactician Owl blocks the safest lane instead of the contested one
+2026-12-04T23:38:46.9657309Z DETECTED Tactician search ignores location availability
+2026-12-04T23:38:46.9660913Z PASS: controls pass; all 16 mutants detected by check-ai-architecture.cjs / check-tactician.cjs with the expected message
+2026-12-04T23:38:46.9726884Z ##[group]Run node scripts/check-simulate-balance.cjs
+2026-12-04T23:38:46.9727129Z [36;1mnode scripts/check-simulate-balance.cjs[0m
+2026-12-04T23:38:46.9754921Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:38:46.9755079Z ##[endgroup]
+2026-12-04T23:38:48.2825386Z PASS: simulator 3000 games/run (seed 20261118), 3 pairs x 2 seats, counters consistent, same seed identical, seed 20261119 differs; AI per seat (Novice default, independent p/e)
+2026-12-04T23:38:48.3045488Z Post job cleanup.
+2026-12-04T23:38:48.3855940Z (node:2469) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T23:38:48.3856552Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T23:38:48.4053083Z Post job cleanup.
+2026-12-04T23:38:48.4724564Z [command]/usr/bin/git version
+2026-12-04T23:38:48.4768760Z git version 2.56.1
+2026-12-04T23:38:48.4815715Z Temporarily overriding HOME='/home/runner/work/_temp/b6cb0089-1c30-4e85-9413-1c81ec8ee974' before making global git config changes
+2026-12-04T23:38:48.4816509Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T23:38:48.4821229Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gifted-the-game/gifted-the-game
+2026-12-04T23:38:48.4874020Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T23:38:48.4931820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T23:38:48.5281031Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T23:38:48.5307307Z http.https://github.com/.extraheader
+2026-12-04T23:38:48.5316447Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T23:38:48.5352906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T23:38:48.5606695Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T23:38:48.5634231Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T23:38:48.5971343Z Cleaning up orphan processes
+2026-12-04T23:38:48.6276182Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

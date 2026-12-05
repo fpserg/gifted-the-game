@@ -1,0 +1,17 @@
+{
+ "vw": 390,
+ "vh": 844,
+ "before": {
+  "rules": 3,
+  "hand": 4,
+  "handCount": 4
+ },
+ "during": {
+  "rules": 3,
+  "hand": 4
+ },
+ "after": {
+  "rules": 3,
+  "hand": 4
+ }
+}
