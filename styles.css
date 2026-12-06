@@ -896,3 +896,11 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 }
 /* placed cards: a smaller corner radius, so a whole 44×44 square of the card's own surface fits a 44–46 px card */
 #board .mc{border-radius:3px}
+/* the lowest landscape phones (≤ 340 px high, 568×320): a shorter hand and tighter lanes, so a five-line location
+   rule and a 44-px card on each side stay above the hand */
+@media (orientation:landscape) and (max-height:340px) and (min-width:560px){
+ #app #hand .hc{height:54px}
+ #app .lane{padding:1px;gap:1px}
+ #app .loc .lt,#app .loc .ln{line-height:1.08}
+ #app{--gg-frame-pad:4px}
+}
