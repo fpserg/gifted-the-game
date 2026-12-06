@@ -1,0 +1,16 @@
+ru-740x360-K3-R0 {"setup":{"placed":18,"phase":"plan","mc":18,"revealedEnemy":0},"after":{"n":18,"minSide":56,"small":[],"visualCovered":[],"covered":[],"minBox":57.1,"taps":{"ok":12,"bad":[]}}}
+Error: ENOTEMPTY: directory not empty, rmdir '/tmp/probe95-Tt0RKM/Default'
+    at Object.rmdirSync (node:fs:1193:11)
+    at _rmdirSync (node:internal/fs/rimraf:261:21)
+    at rimrafSync (node:internal/fs/rimraf:194:7)
+    at node:internal/fs/rimraf:254:9
+    at Array.forEach (<anonymous>)
+    at _rmdirSync (node:internal/fs/rimraf:251:7)
+    at rimrafSync (node:internal/fs/rimraf:194:7)
+    at Object.rmSync (node:fs:1239:10)
+    at /home/claude/insp95/tools/probe95b.cjs:44:95 {
+  errno: -39,
+  code: 'ENOTEMPTY',
+  syscall: 'rmdir',
+  path: '/tmp/probe95-Tt0RKM/Default'
+}

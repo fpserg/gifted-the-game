@@ -1,0 +1,5 @@
+module.exports=async({ev,swipe,tap,sleep,shot})=>{const g=async()=>await ev(`(()=>{const os=[...document.querySelectorAll('.astro-inline-option')];const o=os.pop();const l=o.parentElement;const r=o.getBoundingClientRect(),lr=l.getBoundingClientRect();return {optH:r.height,listH:l.clientHeight,scrollTop:l.scrollTop,scrollMax:l.scrollHeight-l.clientHeight,optTop:r.top-lr.top,optBottom:r.bottom-lr.top,overflowY:getComputedStyle(l).overflowY,lx:lr.left+lr.width/2,ly0:lr.top+lr.height*0.8,ly1:lr.top+lr.height*0.2,cx:r.left+r.width/2,cy:Math.min(r.top+r.height/2,lr.bottom-6),n:os.length+1}})()`);
+ const hist=[await g()];for(let i=0;i<6;i++){const a=hist[hist.length-1];await swipe(a.lx,a.ly0,a.lx,a.ly1,10);hist.push(await g());}
+ await shot('lastopt');const a=hist[hist.length-1];
+ // tap the visible part of the last option
+ await tap(a.cx,Math.max(a.cy,0));await sleep(200);return {first:hist[0],last:a,scrollTops:hist.map(h=>Math.round(h.scrollTop)),res:await ev('window.__res'),want:await ev('window.__want[window.__want.length-1]')};};
