@@ -132,11 +132,13 @@ const MEASURE=String.raw`(()=>{const W=innerWidth,H=innerHeight,de=document.scro
   const docScroll=de.scrollHeight>innerHeight+1&&!inside;
   const ok=r.width>=43.5&&r.height>=43.5&&(sc||docScroll?true:inside&&hitOk);if(!ok)hit.push(name(e)+' '+Math.round(r.width)+'×'+Math.round(r.height)+(sc?' (scroller)':inside?(hitOk?'':' covered by '+(top?name(top):'?')):' off screen'));
   // placed cards (both sides): the effective own target by hit testing on a 2-px grid — the largest square where
-  // elementFromPoint gives the card itself (rounded corners, clipping, foreign overlays) — and the covered share
-  if(ok&&inside&&!sc&&window.__uiaCards!==false&&e.matches('#board .mc')){const st=2,cols=Math.ceil(r.width/st),rows=Math.ceil(r.height/st);let best=0,prev=new Array(cols).fill(0),tot=0,cov=0,by='';
-   for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const t=x<W&&y<H?document.elementFromPoint(x,y):null;const o=!!(t&&t.closest&&t.closest('.mc')===e);const inBox=x<r.right-1&&y<r.bottom-1;if(inBox)tot++;
-     if(!o&&inBox){cov++;if(t&&!by)by=name(t);}cur[i]=o?(i&&j?Math.min(prev[i],cur[i-1],prev[i-1]):0)+1:0;if(cur[i]>best)best=cur[i];}prev=cur;}
-   if(best*st<44)hit.push(name(e)+' '+e.dataset.uid+' effective target '+best*st+' px');if(100*cov/tot>1)mcCover.push(name(e)+' '+e.dataset.uid+' '+(100*cov/tot).toFixed(1)+' % under '+by);}}
+  // elementFromPoint gives the card itself — and no occlusion: a point of the card where another element is hit
+  // (painted over it) fails at any share; a point where the card's own ancestor is hit is allowed only as a
+  // boundary/rounded-corner sample (within 1.5 px of the edge or outside the corner arc), anywhere else it is a hole
+  if(ok&&inside&&!sc&&window.__uiaCards!==false&&e.matches('#board .mc')){const ptKind=(e,r,rad,x,y,t)=>{if(!t||!t.contains(e))return 'occluded';const dx=Math.min(x-r.left,r.right-x),dy=Math.min(y-r.top,r.bottom-y);if(dx<1.5||dy<1.5)return 'edge';if(dx<rad+1.5&&dy<rad+1.5&&Math.hypot(rad-dx,rad-dy)>rad-1.5)return 'edge';return 'hole';};const rad=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;const st=2,cols=Math.ceil(r.width/st),rows=Math.ceil(r.height/st);let best=0,prev=new Array(cols).fill(0),occ=0,hole=0,by='';
+   for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const t=x<W&&y<H?document.elementFromPoint(x,y):null;const o=!!(t&&t.closest&&t.closest('.mc')===e);
+     if(!o&&x<r.right&&y<r.bottom){const k=ptKind(e,r,rad,x,y,t);if(k==='occluded'){occ++;if(!by)by=t?name(t):'?';}else if(k==='hole')hole++;}cur[i]=o?(i&&j?Math.min(prev[i],cur[i-1],prev[i-1]):0)+1:0;if(cur[i]>best)best=cur[i];}prev=cur;}
+   if(best*st<44)hit.push(name(e)+' '+e.dataset.uid+' effective target '+best*st+' px');if(occ)mcCover.push(name(e)+' '+e.dataset.uid+' occluded at '+occ+' points by '+by);if(hole)mcCover.push(name(e)+' '+e.dataset.uid+' not hit at '+hole+' inner points');}}
  document.querySelectorAll('[data-uia-t]').forEach(e=>e.removeAttribute('data-uia-t'));   // marks of an earlier measurement never alias
  const texts=[],small=[],overlap=[];let k=0;
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -343,19 +345,22 @@ async function scenarioRun(B,base,lang,[w,h],opt){
    G.spent.p=0;render();return true;})()`;
   // Geometry by actual hit testing: for every placed card (both sides) the largest square of points (2-px grid) where
   // elementFromPoint gives the card itself — the effective own target, which counts rounded corners, clipping and
-  // foreign overlays — must be at least 44×44; the share of the card's box covered by a foreign element at most 1 %;
+  // foreign overlays — must be at least 44×44; no point of the card is painted over by another element (any share);
+  // the card misses only boundary/rounded-corner samples;
   // the boxes of two cards never overlap.
   const PGEOM=String.raw`(()=>{const W=innerWidth,H=innerHeight,bad=[],st=2;const cs=[...document.querySelectorAll('#board .mc')];const R=cs.map(e=>e.getBoundingClientRect());
    const own=(e,x,y)=>{if(x<0||y<0||x>=W||y>=H)return false;const t=document.elementFromPoint(x,y);return !!(t&&t.closest&&t.closest('.mc')===e);};
    const sq=(e,r)=>{const cols=Math.max(1,Math.ceil(r.width/st)),rows=Math.max(1,Math.ceil(r.height/st));let best=0,bi=0,bj=0,prev=new Array(cols).fill(0),tot=0,cov=0;const by={};
-    for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const o=own(e,x,y);const inBox=x<r.right-1&&y<r.bottom-1;if(inBox)tot++;
-      if(!o&&inBox){cov++;const t=(x>=0&&y>=0&&x<W&&y<H)?document.elementFromPoint(x,y):null;const k=!t?'off screen':t.id?'#'+t.id:(t.closest('[id]')?'#'+t.closest('[id]').id:'')+'>'+(typeof t.className==='string'?t.className.split(' ')[0]:t.tagName);by[k]=(by[k]||0)+1;}
+    const ptKind=(e,r,rad,x,y,t)=>{if(!t||!t.contains(e))return 'occluded';const dx=Math.min(x-r.left,r.right-x),dy=Math.min(y-r.top,r.bottom-y);if(dx<1.5||dy<1.5)return 'edge';if(dx<rad+1.5&&dy<rad+1.5&&Math.hypot(rad-dx,rad-dy)>rad-1.5)return 'edge';return 'hole';};const rad=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;
+    for(let j=0;j<rows;j++){const cur=new Array(cols).fill(0);for(let i=0;i<cols;i++){const x=r.left+i*st+1,y=r.top+j*st+1;const o=own(e,x,y);
+      if(!o&&x<r.right&&y<r.bottom){const t=(x>=0&&y>=0&&x<W&&y<H)?document.elementFromPoint(x,y):null;const pk=ptKind(e,r,rad,x,y,t);if(pk==='occluded')cov++;else if(pk==='hole')tot++;
+       if(pk!=='edge'){const k=(pk==='hole'?'hole: ':'')+(!t?'off screen':t.id?'#'+t.id:(t.closest('[id]')?'#'+t.closest('[id]').id:'')+'>'+(typeof t.className==='string'?t.className.split(' ')[0]:t.tagName));by[k]=(by[k]||0)+1;}}
       cur[i]=o?(i&&j?Math.min(prev[i],cur[i-1],prev[i-1]):0)+1:0;if(cur[i]>best){best=cur[i];bi=i;bj=j;}}prev=cur;}
-    const side=best*st,x1=r.left+bi*st+1,y1=r.top+bj*st+1;return {side,x0:x1-side+st,y0:y1-side+st,x1,y1,covPct:100*cov/tot,by};};
+    const side=best*st,x1=r.left+bi*st+1,y1=r.top+bj*st+1;return {side,x0:x1-side+st,y0:y1-side+st,x1,y1,occ:cov,holes:tot,by};};
    const list=cs.map((e,i)=>{const r=R[i],q=sq(e,r),c=findCard(+e.dataset.uid),id=(c.owner==='p'?'own ':'opponent ')+e.dataset.uid;
     if(r.left<-0.5||r.top<-0.5||r.right>W+0.5||r.bottom>H+0.5)bad.push(id+' off screen');
     if(q.side<44)bad.push(id+' effective target '+q.side+' px (box '+Math.round(r.width)+'×'+Math.round(r.height)+')');
-    const fk=Object.entries(q.by).sort((a,b)=>b[1]-a[1]).map(([k])=>k);if(q.covPct>1)bad.push(id+' '+q.covPct.toFixed(1)+' % covered by '+fk.slice(0,2).join(', '));
+    const fk=Object.entries(q.by).sort((a,b)=>b[1]-a[1]).map(([k])=>k);if(q.occ||q.holes)bad.push(id+(q.occ?' occluded at '+q.occ+' points':'')+(q.holes?' not hit at '+q.holes+' inner points':'')+' ('+fk.slice(0,2).join(', ')+')');
     for(let j=i+1;j<cs.length;j++){const o=R[j];if(r.left<o.right-0.5&&r.right>o.left+0.5&&r.top<o.bottom-0.5&&r.bottom>o.top+0.5)bad.push('cards '+e.dataset.uid+' and '+cs[j].dataset.uid+' overlap');}
     return {uid:+e.dataset.uid,lane:c.lane,own:c.owner==='p',revealed:!!c.revealed,cx:(q.x0+q.x1)/2,cy:(q.y0+q.y1)/2,pts:[[(q.x0+q.x1)/2,(q.y0+q.y1)/2,'centre'],[q.x0+3,q.y0+3,'top-left'],[q.x1-3,q.y0+3,'top-right'],[q.x0+3,q.y1-3,'bottom-left'],[q.x1-3,q.y1-3,'bottom-right']]};});
    return {bad,list};})()`;
@@ -470,6 +475,42 @@ async function scenarioRun(B,base,lang,[w,h],opt){
     if(!ghost)bad.push(`mid-gesture ${what}: the drag had not started`);else await still(`mid-gesture ${what} (${kind} choice)`,d0,s0);}
    await ev("(()=>{astroChoice=null;endBoardView();G.info=null;render();return 1})()");
    rows[`${key} A-DRAG choice modal`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
+  // Architect 7454502983: the opponent's faction name stays visible and readable on every board, choice and view,
+  // for every faction: present (the localized name), not clipped, at least 13 px as rendered, not under another
+  // element, its box clear of the board, the cards, the opponent's fan and deck and the controls.
+  {const bad=[];const OPP=String.raw`(()=>{const W=innerWidth,H=innerHeight,out=[];const w=document.getElementById('eWho'),b=w&&w.querySelector('b');
+    const vis=e=>{for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;}const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+    if(!b||!vis(b))return ['the opponent’s name is not shown'];if(b.textContent.trim()!==facName(G.fac.e))out.push('name «'+b.textContent+'» instead of «'+facName(G.fac.e)+'»');
+    const r=b.getBoundingClientRect(),q=w.getBoundingClientRect();let k=1;for(let a=b;a&&a!==document.documentElement;a=a.parentElement){const t=getComputedStyle(a).transform;if(t&&t!=='none'){const m=new DOMMatrixReadOnly(t);k*=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c));}}
+    const fs=parseFloat(getComputedStyle(b).fontSize)*k;if(fs<12.95)out.push('name '+fs.toFixed(1)+' px');
+    if(r.left<-0.5||r.top<-0.5||r.right>W+0.5||r.bottom>H+0.5)out.push('name off screen');if(b.scrollWidth>b.clientWidth+1||r.right>q.right+0.5||r.bottom>q.bottom+0.5||r.top<q.top-0.5)out.push('name clipped');
+    for(const[x,y] of [[r.left+2,r.top+r.height/2],[(r.left+r.right)/2,r.top+r.height/2],[r.right-2,r.top+r.height/2]]){const t=document.elementFromPoint(x,y);if(!t||!w.contains(t)){out.push('name under '+(t?(t.id||t.className):'?'));break;}}
+    for(const e of document.querySelectorAll('#board,#board .mc,.opponent-fan,#opponentReserve .table-deck,#opponentReserve .card-back,button,#turn')){if(!vis(e))continue;const o=e.getBoundingClientRect();
+     if(q.left<o.right-0.5&&q.right>o.left+0.5&&q.top<o.bottom-0.5&&q.bottom>o.top+0.5){out.push('name box overlaps '+(e.id?'#'+e.id:e.className.split(' ')[0]));}}
+    return [...new Set(out)];})()`;
+   const fac0=await ev('G.fac.e');
+   for(const f of ['eng','kee','ast']){await ev(`(()=>{G.fac.e='${f}';return 1})()`);
+    for(const k of [0,1,4]){await ev(PLACE(k));await sleep(80);bad.push(...(await ev(OPP)).map(x=>`${f} ${k} per side: ${x}`));}
+    await ev(PLACE(4));await ev(`(()=>{const cs=CARDS.filter(d=>d.f==='kee').slice(0,3).map((d,i)=>({uid:9300+i,def:d,owner:'e'}));UI_VIEW.chooseCard('list-card','Астромантка: выбери карту соперника для сброса',cs,true);return 1;})()`);await sleep(120);
+    bad.push(...(await ev(OPP)).map(x=>`${f} list choice: ${x}`));
+    await ev("(()=>{document.body.classList.add('gg-view-board');return 1})()");await sleep(80);bad.push(...(await ev(OPP)).map(x=>`${f} board view: ${x}`));
+    await ev("(()=>{astroChoice=null;endBoardView();G.info=null;render();return 1})()");}
+   await ev(`(()=>{G.fac.e=${JSON.stringify(fac0)};render();return 1})()`);
+   rows[`${key} A-OPPNAME faction name`]={ok:!bad.length,why:[...new Set(bad)].slice(0,6).join('; ')+(bad.length>6?` (+${bad.length-6})`:'')};}
+  // Architect 7454502983: the selection of a hand card while a choice is pending (unchanged from main) acts on
+  // nothing: a real tap and Enter on a hand card leave the choice (object, options, promise), the board, hands,
+  // decks, energy, turn and the RNG as they were; a lane tap after it plays nothing; the choice panel stays.
+  {const bad=[];await ev(PLACE(1));
+   await ev("(()=>{window.__uiaRes=undefined;window.__uiaP=UI_VIEW.chooseCard('board-card','Сверхновая: выбери свою карту для перемещения',G.board.flat().filter(c=>c.owner==='p'),true);window.__uiaAC=astroChoice;window.__uiaP.then(v=>{window.__uiaRes=v===null?'none':'uid:'+(v&&v.uid);});return 1})()");await sleep(150);
+   const CS=String.raw`(()=>({same:astroChoice===window.__uiaAC,opts:astroChoice?astroChoice.cards.map(c=>c.uid).join(','):null,res:window.__uiaRes,panel:!!document.querySelector('#info .astro-inline')}))()`;
+   const s0=await ev(snap),c0=await ev(CS);
+   const hc=await ev("(()=>{const e=[...document.querySelectorAll('#hand .hc')].find(e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(document.getElementById('hand'));return s.display!=='none'&&r.width>0&&r.bottom<=innerHeight;});if(!e)return null;const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,uid:+e.dataset.uid}})()");
+   if(hc){await tap(hc.x,hc.y);await ev(`(()=>{const e=document.querySelector('#hand .hc[data-uid="${hc.uid}"]');if(e)e.focus();return 1})()`);
+    for(const t of ['keyDown','keyUp'])await B.send('Input.dispatchKeyEvent',{type:t,key:'Enter',code:'Enter',windowsVirtualKeyCode:13},s);await sleep(120);
+    const l=await ev("(()=>{const e=[...document.querySelectorAll('#board .loc')][0];const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()");await tap(l.x,l.y);}
+   const c1=await ev(CS);if(!c1.same||c1.opts!==c0.opts||c1.res!==undefined||!c1.panel)bad.push('the pending choice changed or closed');if(await ev(snap)!==s0)bad.push('a hand selection during the choice changed the game state or the RNG');
+   rows[`${key} A-CHOICESEL hand selection during a choice${hc?'':' (hand not shown during the choice)'}`]={ok:!bad.length,why:bad.join('; ')};
+   await ev("(()=>{astroChoice=null;endBoardView();G.sel=null;G.info=null;render();return 1})()");}
   }
   if(doBase&&opt.rotate&&w<h){await metrics(h,w);await sleep(300);await screen('rotated',{match:true});await metrics(w,h);await sleep(300);await screen('rotated-back',{match:true});}
   // First Battle (the tutorial match) in the same frame
@@ -526,7 +567,7 @@ async function pwaFrom(oldRef){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'u
   ok(await ev("!!document.getElementById('splashPlay')&&typeof installChoiceTools==='function'"),'offline: the menu and the new script render');
  }finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
  return res;}
-async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef,988d54033db22a376195ff39625461beebe39ff6')).split(',');const res=[];
+async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef,988d54033db22a376195ff39625461beebe39ff6,e648bedf3b600aa85ab12a792fe8e6a0c810fa88')).split(',');const res=[];
  for(const r of refs)res.push(...await pwaFrom(r));
  for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length} (upgrade from ${refs.map(r=>r.slice(0,7)).join(', ')}, offline)`);return bad?1:0;}
 
@@ -610,6 +651,7 @@ const CONTROLS=[
  ['K20 effective target below 44 px inside a box of 44 px or more (round cards)','#board .mc{border-radius:50%!important}','A-PLACED','choice'],
  ['K21 ordinary drag not blocked during a choice (game.js: guards removed)','','A-DRAG','choice',{file:'game.js',edits:[["  if(astroChoice)return;\n  if(!G||G.phase!=='plan'","  if(!G||G.phase!=='plan'"],["  if(astroChoice){cancelDrag();return;}\n  const dx","  const dx"],["  if(astroChoice){cancelDrag();return;}\n  if(drag.ghost){","  if(drag.ghost){"],["  cancelDrag();G.info=null;render();\n }),\n chooseLane","  G.info=null;render();\n }),\n chooseLane"],["  cancelDrag();G.info=null;render();\n }),\n});","  G.info=null;render();\n }),\n});"]]}],
  ['K22 a choice opened mid-drag keeps the ghost (game.js: no cancelDrag when a choice opens)','','A-DRAG','choice',{file:'game.js',edits:[["  cancelDrag();G.info=null;render();\n }),\n chooseLane","  G.info=null;render();\n }),\n chooseLane"],["  cancelDrag();G.info=null;render();\n }),\n});","  G.info=null;render();\n }),\n});"]]}],
+ ['K23 the opponent’s faction name hidden','#eWho b{display:none!important}','A-OPPNAME','choice'],
 ];
 async function controls(){const t0=Date.now();let bad=0;const sel=arg('only-controls');const list=sel?CONTROLS.filter(c=>sel.split(',').includes(c[0].split(' ')[0])):CONTROLS;
  for(const [name,css,expect,scope,mut] of list){const vps=scope==='choice'?[[390,844],[320,568]]:[[320,568],[390,844],[667,375]];
