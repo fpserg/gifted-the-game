@@ -569,7 +569,6 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
  #app{grid-template-columns:minmax(0,1fr) 150px}
  #info,#log,#coach{width:138px}
  #playerDeck{right:calc(150px + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
- .bar .who b{display:none}
 }
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  #end{flex:none}
@@ -787,6 +786,9 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
  #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:30px}
  #app:has(.slots>.mc:nth-child(3)) .card-back{height:28px;width:19px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:28px;width:20px}
  #app:has(.slots>.mc:nth-child(3)) .sc{font-size:14px;line-height:1}
+ /* (line-height 1: the font ascent of the score digits reached 3 px above the score into the card above it — hit
+    testing and the glow — so the score clips to its own line) */
+ #app:has(.slots>.mc:nth-child(3)) .loc .sc{overflow:hidden}
  .loc .lt{margin:0}
  #app:has(.slots>.mc:nth-child(3)) .lane{gap:1px}#app:has(.slots>.mc:nth-child(3)) .slots{row-gap:2px}
 }
@@ -886,12 +888,16 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 }
 
 /* ---------- UI-A correction cycle 4 (#95: SI 7440477401, Architect 7440513639) ---------- */
-/* MAJOR-3: on phones narrower than 360 px the opponent's name box no longer sits on the opponent's row (its 44 px
-   reached into the board and covered the top cards of the left lane): it moves into the free left end of the top
-   bar, as the avatar alone (as on small landscape phones). */
+/* MAJOR-3: on phones narrower than 360 px the opponent's name box (avatar and faction name, a label, not a control)
+   sits exactly in the opponent's row — same top, same height — instead of a 44-px box that reached into the board
+   and covered the top cards of the left lane. The row keeps the fan and the deck on its right. */
 @media (max-width:359px) and (orientation:portrait){
- #eWho{top:calc(var(--gg-frame-pad) + env(safe-area-inset-top))}
- #eWho b{display:none}
+ #app{gap:2px;--gg-who-row:36px;--gg-who-gap:2px}
+ #app:has(.slots>.mc:nth-child(3)){--gg-who-row:26px;--gg-who-gap:0px}
+ #opponentReserve{height:var(--gg-who-row)}
+ #eWho{top:calc(var(--gg-frame-pad) + env(safe-area-inset-top) + var(--gg-tap) + var(--gg-who-gap));height:var(--gg-who-row);min-height:0;padding:0 var(--gg-sp-3);gap:var(--gg-sp-2)}
+ #eWho .av{width:calc(var(--gg-who-row) - 6px);height:calc(var(--gg-who-row) - 6px)}
+ #eWho b{line-height:1.1}
  .reserve{padding-right:46px}
 }
 /* placed cards: a smaller corner radius, so a whole 44×44 square of the card's own surface fits a 44–46 px card */
@@ -903,4 +909,30 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
  #app .lane{padding:1px;gap:1px}
  #app .loc .lt,#app .loc .ln{line-height:1.08}
  #app{--gg-frame-pad:4px}
+}
+/* Architect 7454502983: the opponent's faction name stays visible on small landscape phones too.
+   600–699 px wide (667×375): the name box stays in the top bar; the opponent's deck and a tighter fan follow it. */
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px) and (max-width:699px){
+ #app #opponentReserve{padding-left:142px;gap:4px}
+ #app .card-back{margin-right:-15px}
+}
+/* below 600 px wide (568×320): the top bar has no room for the name, the fan and the four buttons — the name box (a
+   label, 28 px high) goes to the top of the command column; the log keeps one line (it scrolls, as on crowded
+   portrait boards) and the panel follows; the fan and deck start at the left of the bar */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px) and (max-width:599px){
+ .bar{display:contents}
+ #eWho{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:start;justify-self:center;margin-top:4px;max-width:138px;min-height:0;height:28px}
+ #eWho .av{width:22px;height:22px}
+ .bar>div{grid-column:1;grid-row:1;justify-self:end;align-self:start;position:relative;z-index:1}
+ #app #opponentReserve{padding-left:4px}
+ #log{top:calc(var(--gg-frame-pad) + 4px + 32px + env(safe-area-inset-top));line-height:1.15;max-height:1.15em}
+ #info{top:calc(var(--gg-frame-pad) + 4px + 32px + 1.3em + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 2 * var(--gg-tap) + 18px + env(safe-area-inset-bottom));padding-top:2px;padding-bottom:2px}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 4px + 32px + env(safe-area-inset-top))}
+ body:not(.gg-view-board) #app:has(#info .astro-inline) #info{top:calc(var(--gg-frame-pad) + 4px + 32px + var(--gg-tap) + 4px + env(safe-area-inset-top))}
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 4px + 32px + 1.3em + env(safe-area-inset-top))}
+}
+/* 375–389 px portrait: the name box in the top bar fits the longest faction name before the first button */
+@media (min-width:375px) and (max-width:389px) and (orientation:portrait){
+ #eWho{padding:0 3px;gap:3px}
+ #eWho .av{width:24px;height:24px}
 }
