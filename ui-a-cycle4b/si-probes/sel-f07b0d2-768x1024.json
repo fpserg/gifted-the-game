@@ -1,0 +1,18 @@
+{
+ "setup": {
+  "placed": 6,
+  "phase": "plan",
+  "mc": 6
+ },
+ "after": {
+  "selAfterTap": 4,
+  "selAfterEnter": null,
+  "stateSame": true,
+  "s0": "{\"b\":[[\"3p\",\"23p\"],[\"8p\",\"17p\"],[\"9p\",\"20p\"]],\"h\":[4],\"he\":1,\"d\":\"8/8\",\"sp\":0,\"t\":6,\"ph\":\"plan\",\"rn\":0}",
+  "s1": "{\"b\":[[\"3p\",\"23p\"],[\"8p\",\"17p\"],[\"9p\",\"20p\"]],\"h\":[4],\"he\":1,\"d\":\"8/8\",\"sp\":0,\"t\":6,\"ph\":\"plan\",\"rn\":0}",
+  "choiceSame": true,
+  "resolved": false,
+  "panel": true,
+  "infoShown": "xНажми на подсвеченную карту на столе.Ос"
+ }
+}
