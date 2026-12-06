@@ -1094,7 +1094,17 @@ function render(){
  const ic=G.info;
  $('info').innerHTML=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?tx('info.plan','Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.'):tx('info.reveal','Карты раскрываются…'));
  renderCoach();
+ infoScrollState(true);
 }
+// Architect 7463242425 (variant B): on short screens a long card description scrolls inside the info panel; the panel
+// draws a persistent scroll track and thumb (CSS variables) whenever its text is taller than the panel
+let infoLastHtml='';
+function infoScrollState(fromRender){if(!HAS_DOM||typeof document.querySelector!=='function')return;const i=document.querySelector('#info');if(!i||!i.classList)return;
+ if(fromRender&&i.innerHTML!==infoLastHtml){infoLastHtml=i.innerHTML;i.scrollTop=0;}
+ const can=!astroChoice&&i.scrollHeight>i.clientHeight+1;i.classList.toggle('gg-info-scroll',can);
+ if(can){const h=i.clientHeight/i.scrollHeight,range=i.scrollHeight-i.clientHeight,t=range>0?i.scrollTop/range:0;
+  i.style.setProperty('--gg-info-th-n',h.toFixed(4));i.style.setProperty('--gg-info-tt-n',(t*(1-h)).toFixed(4));
+  i.classList.toggle('gg-info-more',t<0.999);}else i.classList.remove('gg-info-more');}
 function findCard(uid){for(const l of G.board)for(const c of l)if(c.uid===uid)return c;return G.hand.p.find(c=>c.uid===uid);}
 
 if(HAS_DOM){
@@ -1276,5 +1286,6 @@ function renderSettings(){
 if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
 if(HAS_DOM&&LOCALE)applyStaticTexts();
 if(HAS_DOM)installChoiceTools();
+if(HAS_DOM&&typeof document.querySelector==='function'&&document.querySelector('#info')){document.querySelector('#info').addEventListener('scroll',()=>infoScrollState(false),{passive:true});if(typeof addEventListener==='function')addEventListener('resize',()=>infoScrollState(false));}
 if(HAS_DOM){installGestures();splashScreen();}
 

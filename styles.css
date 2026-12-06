@@ -782,7 +782,8 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 @media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:56px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:62px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:2px;padding-bottom:16px}
  #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:30px}
  #app:has(.slots>.mc:nth-child(3)) .card-back{height:28px;width:19px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:28px;width:20px}
  #app:has(.slots>.mc:nth-child(3)) .sc{font-size:14px;line-height:1}
@@ -852,14 +853,10 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 /* crowded board on the smallest portrait phones: the last pixels */
 @media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:0}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:1px;padding-bottom:14px}
- #app:has(.slots>.mc:nth-child(3)) #info{line-height:1.05;padding-top:1px;padding-bottom:1px}
+ #app:has(.slots>.mc:nth-child(3)) #info{padding-top:1px;padding-bottom:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:0}
  #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:26px}
  #app:has(.slots>.mc:nth-child(3)) .card-back{height:25px;width:17px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:25px;width:18px}
- /* the log box keeps one line (it still scrolls, as the two-line box does elsewhere) */
- #app:has(.slots>.mc:nth-child(3)) #log{line-height:1.05;max-height:1.05em}
 }
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top))}
@@ -936,3 +933,28 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
  #eWho{padding:0 3px;gap:3px}
  #eWho .av{width:24px;height:24px}
 }
+
+/* ---------- UI-A cycle 5 (Architect 7463242425, variant B of BG 7463208131) ---------- */
+/* The info panel adapts: on a screen tall enough it shows the whole description; when the board, the hand and the
+   controls leave it less room, it keeps at least three lines and the rest of the description scrolls inside the
+   panel (the board, the hand, the bar and the buttons never shrink). A persistent track and thumb on the right edge
+   (drawn by the panel's own background, positioned by the adapter) show that it scrolls and where the reader is. */
+body:not(.first-battle) #app>*{flex-shrink:0}
+body:not(.first-battle) #app>#info{flex-shrink:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#info.gg-info-scroll{padding-right:calc(var(--gg-sp-4) + 10px);
+ background:linear-gradient(var(--gg-gold),var(--gg-gold)) no-repeat right 5px top calc(4px + (100% - 8px) * var(--gg-info-tt-n,0)) / 4px calc((100% - 8px) * var(--gg-info-th-n,1)),
+  linear-gradient(#f5e7cd40,#f5e7cd40) no-repeat right 5px top 4px / 4px calc(100% - 8px),var(--gg-mat-panel)}
+/* landscape side column: the panel has a fixed box there, the same scrolling applies */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body:not(.first-battle) #app:not(:has(#info .astro-inline)) #info{overflow-y:auto;overscroll-behavior:contain}
+}
+/* compact location heading on short portrait screens: the two scores stand left and right of the name, as in
+   landscape (the rule text keeps the full width) */
+@media (orientation:portrait) and (max-height:620px){
+ .loc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:2px}
+ .loc .sc:first-child{grid-column:1;grid-row:1}.loc .ln{grid-column:2;grid-row:1}.loc .sc:last-child{grid-column:3;grid-row:1}
+ .loc .lt{grid-column:1 / 4;grid-row:2}
+ #info .tag{margin-left:3px;padding:0 3px}
+}
+/* the empty-hand line: 13 px and no 30-px padding (the hand row kept 77 px for it) */
+#hand>div:not(.hc){padding:var(--gg-sp-3) var(--gg-sp-2)!important;font-size:var(--gg-fs-s)!important;align-self:center}
