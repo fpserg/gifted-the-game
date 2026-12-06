@@ -1,0 +1,15 @@
+{
+ "setup": {
+  "opts": 5,
+  "view": true
+ },
+ "after": {
+  "res": [
+   "lane:PLACED",
+   "lane:no",
+   "lane:no"
+  ],
+  "choiceOpen": true,
+  "pending": "pending"
+ }
+}
