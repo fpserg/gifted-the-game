@@ -1,0 +1,25 @@
+938a939,962
+> /* EXPERIMENT (not committed): every allowed compaction at once, portrait ≤ 620 */
+> @media (orientation:portrait) and (max-height:620px){
+>  #hand>div:not(.hc){padding:6px!important;font-size:13px!important}
+>  #app .loc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:2px}
+>  #app .loc .sc:first-child{grid-column:1;grid-row:1}
+>  #app .loc .ln{grid-column:2;grid-row:1}
+>  #app .loc .sc:last-child{grid-column:3;grid-row:1}
+>  #app .loc .lt{grid-column:1 / 4;grid-row:2}
+>  #app .lane{padding:0}
+>  #app{--gg-frame-pad:2px}
+>  #app #info{padding-top:0;padding-bottom:0}
+>  #app #info>div:first-child{row-gap:0}
+> }
+> @media (orientation:portrait) and (max-height:620px){
+>  #app #info{line-height:1.1}
+>  #app .loc .lt{line-height:1.02}
+> }
+> @media (orientation:portrait) and (max-height:620px){
+>  #app #info .tag{margin-left:3px;padding:0 3px}
+> }
+> @media (orientation:portrait) and (max-height:620px){
+>  #app #hand .hc{height:64px!important}
+>  #app #log{max-height:2.3em!important;line-height:1.15!important}
+> }
