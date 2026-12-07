@@ -1,0 +1,31 @@
+| Integrity case | Result | Detail |
+|---|---|---|
+| B0 dual: --hist-root = exact UI_HIST copy | OK | exit 0: PASS: historical mode (raw B0 v1 on UI_HIST) and current mode (B0-S dual = port, B0 v1 after the authorised status mapping) — see both tables |
+| B0 dual: --hist-root with a changed game.js (substituted historical reference) | OK | exit 2: INTEGRITY FAIL (historical source): --hist-root: game.js is not the UI_HIST 81e3413 file (tampered historical reference) |
+| B0 dual: --hist-root with a missing file | OK | exit 2: INTEGRITY FAIL (historical source): --hist-root: tutorial.js missing |
+| B0 dual: UI_HIST absent from git objects | OK | exit 2: INTEGRITY FAIL (historical source): UI_HIST 81e3413110d6fe7ba5def69cf3ea8c97e549d89f is not available in git objects (git fetch origin 81e3413110d6fe7ba5def69cf3ea8c97e549d89f): Command failed: git -C |
+| B0 dual: current code whose run fails (incomplete test) | OK | exit 2:     at async /home/claude/pr97m/scripts/behaviour-semantic.cjs:378:41 |
+| B0 dual: current code with a wrong status glyph | OK | exit 1: FAIL: current mode |
+| RU historical: UI_HIST from git objects | OK | exit 0: PASS: Russian texts preserved against main 7934730 (pinned SHA-256): layer 1 historical segments/distinct game.js 219/206, tutorial.js 56/54, index.html 4/4, manifest.json 1/1, plus 22 allowed new cop |
+| RU historical: a root that is not UI_HIST | WRONG | exit 1:     at Module.load (node:internal/modules/cjs/loader:1505:32) |
+| RU historical: UI_HIST absent from git objects | OK | exit 1:     at Module.load (node:internal/modules/cjs/loader:1505:32) |
+| RU current: substituted base (expected texts would follow it) | OK | exit 1:     at node:internal/main/run_main_module:36:49 |
+| RU current: current code whose run fails | OK | exit 1:     at Module.load (node:internal/modules/cjs/loader:1505:32) |
+| RU current: wrong status glyph | OK | exit 1:     at Module.load (node:internal/modules/cjs/loader:1505:32) |
+| status contract: UI_HIST absent from git objects | OK | exit 2: INTEGRITY FAIL: UI_HIST not available in git objects: Command failed: git -C /home/claude/pr97m show 81e3413110d6fe7ba5def69cf3ea8c97e549d89f:game.js |
+| full contract CLI: map with the last of 17 entries removed (PI case 1) | OK | exit 1 — expected assertion check-ru-preservation-L2#30:303530f1abe0 missing |
+| full contract CLI: map with the first entry duplicated (PI case 2) | OK | exit 1 — appears 2× (duplicate) |
+| full contract CLI: unmodified copy of the map, entries reversed | OK | exit 0 — exactly the 17 expected assertions |
+| map-only CLI: duplicate + deletion keeping 17 entries | OK | exit 1 — (duplicate) |
+| map-only CLI: map file missing | OK | exit 1 — missing |
+| map-only CLI: map not JSON | OK | exit 1 — not JSON |
+| map-only CLI: duplicated ledger ID | OK | exit 1 — appears 2× |
+| map-only CLI: ledger missing | OK | exit 1 — missing |
+| trace: an extra raw difference outside the status (attribute on every rule) | OK | exit 1 — raw difference not attributed to any expected assertion |
+| trace: opponent-blocked lanes keep the historical markup (expected raw steps missing) | OK | exit 1 — raw differing steps on the fixture, expected |
+| trace: unmodified fixture | OK | exit 0 — each attributed to exactly its expected assertion |
+| RU layer-1 exception: a #95 label copied a second time is not hidden | OK | exit 1 — «Посмотреть игровой стол» 2× |
+| RU layer-1 exception: another new Russian text is not hidden | OK | exit 1 — «Вернуться назад» |
+| RU layer-1 exception: a #95 label in another file is not hidden | OK | exit 1 — tutorial.js: new Russian text «Посмотреть игровой стол» |
+| expected texts: a source without them is refused (not taken from the code under test) | OK | Russian lane.suppressed «⏸ Правило отключено на этот ход.» found 0× in the historical base game.js (expected 1); English lane.suppressed «⏸ The rule is disabled this turn.» found 0× in UI_HIST locales |
+FAIL: 1 integrity case(s) wrong

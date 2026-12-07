@@ -1,0 +1,18 @@
+## HISTORICAL MODE — UI_HIST 81e3413 (read from git objects)
+| B0 component | raw B0 v1 reproduced (= approved B0) | B0-S dual | B0-S port-only | equal |
+|---|---|---|---|---|
+| rules | yes ab025e6a890eb5f7 / ab025e6a890eb5f7 | aa32cd5a7b44ec39 | — (rules is port-only already) | yes |
+| tutorial | yes 657dd943eb12ccfb / 657dd943eb12ccfb | 738f975f3e913bc9 | 738f975f3e913bc9 | yes |
+| ui | yes fd611c2766271aed / fd611c2766271aed | 038cb7a37a7b963a | 038cb7a37a7b963a | yes |
+HISTORICAL PASS: raw B0 v1 rules/tutorial/ui reproduced on UI_HIST; B0-S dual = port-only
+
+## CURRENT MODE — /home/claude/trees/f07b0d2 (HEAD (not a git checkout))
+| B0 component | raw B0 v1 (= approved?) | raw steps ≠ UI_HIST | after the authorised status mapping (= approved?) | mapped steps ≠ UI_HIST | B0-S dual = port-only |
+|---|---|---|---|---|---|
+| rules | yes ab025e6a890eb5f7 | — | — (no DOM; raw must equal) | — | — (port-only already) |
+| tutorial | yes (raw identical) 657dd943eb12ccfb | 0 | yes 657dd943eb12ccfb (fragments mapped: own 0, foe 0, off 0) | 0 | yes |
+| ui | yes (raw identical) fd611c2766271aed | 0 | yes fd611c2766271aed (fragments mapped: own 0, foe 0, off 0) | 0 | yes |
+rules-S journal events without a key: 0
+CURRENT PASS: B0-S dual = port-only; B0 v1 equals the approved hashes after the authorised status mapping only (raw differences, if any, are listed above and are not a historical PASS)
+(2 s)
+PASS: historical mode (raw B0 v1 on UI_HIST) and current mode (B0-S dual = port, B0 v1 after the authorised status mapping) — see both tables

@@ -1,0 +1,11 @@
+  PASS B0-S fast components identical in both copies and equal to the candidate (exit 3,3):
+      novice: identical 223aa4d10c46b4de
+      rules-S: identical aa32cd5a7b44ec39
+      tutorial-S: identical 738f975f3e913bc9
+      ui-S: identical 038cb7a37a7b963a
+      progress: identical f5087b3238168f92
+  PASS dual run PASS in both copies, identical tables (exit 0,0)
+  PASS UI-C level 1 PASS in both copies with identical per-item results (exit 0,0)
+  PASS ledger rebuilt from UI_HIST under both environments is byte-identical to the committed ledger
+
+4 PASS, 0 FAIL

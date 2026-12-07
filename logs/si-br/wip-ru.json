@@ -1,0 +1,312 @@
+{
+ "setup": {
+  "lanes": [
+   "Кузня. ⛔ Ты не можешь играть здесь в этом ходу.",
+   "Пустошь. ⛔ Соперник не может играть здесь в этом ходу.",
+   "Библиотека. ⏸ Правило отключено на этот ход."
+  ],
+  "marks": [
+   "⛔▾|true",
+   "⛔▴|true",
+   "⏸|true"
+  ]
+ },
+ "after": {
+  "cases": [
+   {
+    "sel": true,
+    "l": 0,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 0,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 0,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 1,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 1,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 1,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 2,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 2,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": true,
+    "l": 2,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 0,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 0,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 0,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 1,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 1,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 1,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 2,
+    "how": "touch",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 2,
+    "how": "enter",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   },
+   {
+    "sel": false,
+    "l": 2,
+    "how": "touch-mark",
+    "changed": [],
+    "infoOk": true,
+    "ok": true
+   }
+  ],
+  "placement": {
+   "lb": {
+    "x": 321,
+    "y": 464.828125,
+    "hitStatus": false,
+    "hitLane": true
+   },
+   "pre": {
+    "hand": [
+     3,
+     8,
+     9,
+     4,
+     44
+    ],
+    "sel": 44,
+    "cost": 1,
+    "spent": 0,
+    "b2": [],
+    "draws": 0,
+    "deck": [
+     5,
+     2,
+     1,
+     7,
+     12,
+     6,
+     10,
+     11
+    ],
+    "deckE": [
+     15,
+     13,
+     24,
+     19,
+     22,
+     21,
+     18,
+     14
+    ],
+    "UID": 45,
+    "log": 0
+   },
+   "post": {
+    "hand": [
+     3,
+     8,
+     9,
+     4
+    ],
+    "sel": null,
+    "spent": 1,
+    "b2": [
+     44
+    ],
+    "b2last": {
+     "uid": 44,
+     "lane": 2,
+     "pending": true,
+     "owner": "p"
+    },
+    "draws": 0,
+    "deck": [
+     5,
+     2,
+     1,
+     7,
+     12,
+     6,
+     10,
+     11
+    ],
+    "deckE": [
+     15,
+     13,
+     24,
+     19,
+     22,
+     21,
+     18,
+     14
+    ],
+    "UID": 45,
+    "log": 0
+   },
+   "ok": true
+  },
+  "choice": {
+   "viewing": true,
+   "vb": {
+    "x": 195,
+    "y": 740,
+    "w": 374,
+    "h": 44,
+    "hit": ""
+   },
+   "st": {
+    "x": 69,
+    "y": 373.796875,
+    "w": 108,
+    "h": 44,
+    "hit": "ln loc-status st-own"
+   },
+   "statusTapChanged": [],
+   "sameAfterStatusTap": true,
+   "back": {
+    "viewing": false,
+    "same": true,
+    "pending": true,
+    "options": 3
+   },
+   "afterReturnChanged": [],
+   "ok": true
+  },
+  "ax": {
+   "buttons": [
+    "Кузня. ⛔ Ты не можешь играть здесь в этом ходу.",
+    "Пустошь. ⛔ Соперник не может играть здесь в этом ходу.",
+    "Библиотека. ⏸ Правило отключено на этот ход."
+   ],
+   "visibleMarkNodes": 0,
+   "expected": [
+    "Кузня. ⛔ Ты не можешь играть здесь в этом ходу.",
+    "Пустошь. ⛔ Соперник не может играть здесь в этом ходу.",
+    "Библиотека. ⏸ Правило отключено на этот ход."
+   ],
+   "ok": true
+  },
+  "texts": {
+   "own": "⛔ Ты не можешь играть здесь в этом ходу.",
+   "foe": "⛔ Соперник не может играть здесь в этом ходу.",
+   "off": "⏸ Правило отключено на этот ход.",
+   "names": [
+    "Кузня",
+    "Пустошь",
+    "Библиотека"
+   ],
+   "rules": [
+    "Сыгранная здесь карта получает +1 силы.",
+    "Карты здесь −1 силы.",
+    "Сыграв карту здесь, возьми карту."
+   ]
+  },
+  "summary": {
+   "casesOk": 18,
+   "cases": 18,
+   "ax": true,
+   "placement": true,
+   "choice": true
+  }
+ }
+}

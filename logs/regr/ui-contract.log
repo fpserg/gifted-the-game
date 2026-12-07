@@ -1,0 +1,17 @@
+| Check | PASS | FAIL |
+|---|---|---|
+| UIC-HIDDEN-HAND | 42 | 0 |
+| UIC-NUMBERS | 36 | 0 |
+| UIC-LEADER | 36 | 0 |
+| UIC-END | 106 | 0 |
+| UIC-LANG | 42 | 0 |
+| UIC-HINTS | 26 | 0 |
+| UIC-SELECT | 166 | 0 |
+| UIC-UNDO | 6 | 0 |
+| UIC-RESULT | 6 | 0 |
+| UIC-CHOICE | 8 | 0 |
+KNOWN DEFECT HD-RU-PLURAL: RU aria of the deck/opponent hand has no plural forms: "Колода: 1 карт" (L1a, kept for B0)
+KNOWN DEFECT HD-LANDSCAPE-LIBRARY: library header outside the viewport in landscape (y=-431 at 844×390, #53 7313057172) — checked by the browser matrix
+KNOWN DEFECT HD-CAPTION-RULE: caption visibility rule disagrees with the pixel oracle in edge cases (MINOR-A/B, #53 7327825785) — checked by the browser matrix
+NOT IMPLEMENTED (#53, not counted): UI-02 skip-turn confirmation; UI-04 full journal history; UI-05 mentor in the lesson; UI-06 target choice with collapse; UI-07 animations; UI-08 adaptive splash, logo, battle summary; language switch during a match (not approved)
+PASS: UI-C level 1 — 474 checks, 10 contract items, RU and EN × 3 heroes; 3 known historical defect(s) reported, not counted as PASS

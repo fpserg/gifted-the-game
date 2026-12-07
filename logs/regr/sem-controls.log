@@ -1,0 +1,53 @@
+PASS     positive
+DETECTED novice-constant (0 s)
+DETECTED novice-dispatch-comment (0 s)
+DETECTED novice-threshold (0 s)
+DETECTED match-rng-draw (1 s)
+DETECTED initiative-tie (1 s)
+DETECTED card-cost (1 s)
+DETECTED location-effect (1 s)
+DETECTED astro-target (1 s)
+DETECTED tutorial-text (2 s)
+DETECTED ui-render (1 s)
+DETECTED ui-library (1 s)
+DETECTED render-rng (1 s)
+DETECTED render-mutates-G (1 s)
+DETECTED selection-not-reset (1 s)
+DETECTED end-reentrancy (1 s)
+DETECTED hint-progression (0 s)
+DETECTED hidden-hand-leak (1 s)
+DETECTED progress-lang-clears (1 s)
+DETECTED progress-key (1 s)
+DETECTED stale-reveal (1 s)
+DETECTED journal-key (1 s)
+DETECTED journal-mask (1 s)
+DETECTED tutorial-error-key (1 s)
+DETECTED astro-auto (1 s)
+| Контроль | Область | Обязаны увидеть | Результат | с | Итог |
+|---|---|---|---|---|---|
+| positive | копия без изменений в другом каталоге | S identical, UI-C PASS, RU PASS | S exit 3 (progress: f5087b3238168f92 (0 s)); UI-C exit 0; RU exit 0 | 2 | PASS |
+| novice-constant | Новичок | S:novice | S novice DIFFERENT | 0 | PASS |
+| novice-dispatch-comment | Новичок (обход комментарием) | S:novice | S novice DIFFERENT | 0 | PASS |
+| novice-threshold | Новичок | S:novice | S novice DIFFERENT | 0 | PASS |
+| match-rng-draw | RNG матча (лишний вызов) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| initiative-tie | Правило инициативы | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| card-cost | Правило карты (стоимость k1) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| location-effect | Правило локации (Кузня) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| astro-target | Выбор цели (Астромантка) | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| tutorial-text | Текст урока | S= RU | S identical; RU FAIL | 2 | PASS |
+| ui-render | Разметка счёта линии | S= UIC:UIC-LEADER | S identical; UI-C UIC-LEADER FAIL | 1 | PASS |
+| ui-library | Текст библиотеки | S= RU | S identical; RU FAIL | 1 | PASS |
+| render-rng | Отрисовка расходует RNG матча | S:ui-S | S ui-S DIFFERENT | 1 | PASS |
+| render-mutates-G | Отрисовка меняет состояние (порядок руки) | S:tutorial-S|ui-S | S tutorial-S DIFFERENT | 1 | PASS |
+| selection-not-reset | Выбор не сбрасывается при раскрытии | S= UIC:UIC-SELECT | S identical; UI-C UIC-SELECT FAIL | 1 | PASS |
+| end-reentrancy | Повторное раскрытие не блокируется | S:tutorial-S|ui-S|progress UIC:UIC-END | S progress DIFFERENT; UI-C UIC-END FAIL | 1 | PASS |
+| hint-progression | Подсказки обучения (шаг после возврата) | UIC:UIC-HINTS | UI-C UIC-HINTS FAIL | 0 | PASS |
+| hidden-hand-leak | Утечка скрытой руки соперника | S= UIC:UIC-HIDDEN-HAND | S identical; UI-C UIC-HIDDEN-HAND FAIL | 1 | PASS |
+| progress-lang-clears | Смена языка стирает прогресс | S:progress | S progress DIFFERENT | 1 | PASS |
+| progress-key | Ключ прогресса урока переименован | S:tutorial-S|progress | S tutorial-S DIFFERENT | 1 | PASS |
+| stale-reveal | Старое раскрытие трогает новый матч | S:progress | S progress DIFFERENT | 1 | PASS |
+| journal-key | Журнал: другой ключ, тот же русский текст | S:rules-S | S rules-S DIFFERENT | 1 | PASS |
+| journal-mask | Журнал: Шпион раскрывает скрытую карту | S:rules-S|tutorial-S|ui-S|progress | S progress DIFFERENT | 1 | PASS |
+| tutorial-error-key | Ошибка урока: другой ключ | S:tutorial-S | S tutorial-S DIFFERENT | 1 | PASS |
+| astro-auto | Выбор Астромантки решается без игрока | S:ui-S | S ui-S DIFFERENT | 1 | PASS |
+PASS: positive control + 24/24 changes as expected (4 ai-only controls not run: --with-ai)

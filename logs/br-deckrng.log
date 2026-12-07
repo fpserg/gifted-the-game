@@ -1,0 +1,127 @@
+  PASS ru lane 0 own, card selected, Enter: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 0 own, card selected, Enter: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  FAIL ru lane 0 own, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2531115814→1344864333, draws 68→69
+  FAIL ru lane 0 own, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2531115814→1344864333, draws 68→69
+  PASS ru lane 0 own, card selected, touch: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, card selected, touch: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  FAIL ru lane 0 own, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 601962120→501278791, draws 134→135
+  FAIL ru lane 0 own, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 601962120→501278791, draws 134→135
+  PASS ru lane 1 foe, card selected, Enter: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 1 foe, card selected, Enter: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  FAIL ru lane 1 foe, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4093114539→3050157582, draws 203→204
+  FAIL ru lane 1 foe, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4093114539→3050157582, draws 203→204
+  PASS ru lane 1 foe, card selected, touch: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, card selected, touch: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  FAIL ru lane 1 foe, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1635835490→1076316761, draws 272→273
+  FAIL ru lane 1 foe, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1635835490→1076316761, draws 272→273
+  PASS ru lane 2 off, card selected, Enter: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 2 off, card selected, Enter: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  FAIL ru lane 2 off, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3217525135→3914787234, draws 335→336
+  FAIL ru lane 2 off, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3217525135→3914787234, draws 335→336
+  PASS ru lane 2 off, card selected, touch: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, card selected, touch: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  FAIL ru lane 2 off, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2322181849→1923631716, draws 401→402
+  FAIL ru lane 2 off, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2322181849→1923631716, draws 401→402
+  PASS ru lane 0 own, no selection, Enter: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 0 own, no selection, Enter: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  FAIL ru lane 0 own, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4239924915→1837028470, draws 467→468
+  FAIL ru lane 0 own, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4239924915→1837028470, draws 467→468
+  PASS ru lane 0 own, no selection, touch: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, no selection, touch: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  FAIL ru lane 0 own, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1614780317→1147614296, draws 533→534
+  FAIL ru lane 0 own, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1614780317→1147614296, draws 533→534
+  PASS ru lane 1 foe, no selection, Enter: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 1 foe, no selection, Enter: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  FAIL ru lane 1 foe, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2990169111→2287323786, draws 599→600
+  FAIL ru lane 1 foe, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2990169111→2287323786, draws 599→600
+  PASS ru lane 1 foe, no selection, touch: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, no selection, touch: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  FAIL ru lane 1 foe, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1918163102→8054629, draws 668→669
+  FAIL ru lane 1 foe, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1918163102→8054629, draws 668→669
+  PASS ru lane 2 off, no selection, Enter: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 2 off, no selection, Enter: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  FAIL ru lane 2 off, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 159164585→3682064884, draws 737→738
+  FAIL ru lane 2 off, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 159164585→3682064884, draws 737→738
+  PASS ru lane 2 off, no selection, touch: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, no selection, touch: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  FAIL ru lane 2 off, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3595996466→1693977321, draws 800→801
+  FAIL ru lane 2 off, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3595996466→1693977321, draws 800→801
+  PASS ru placement: both pages start from the same state
+  PASS ru placement: expected transition is not trivial (22 differences, cost 1)
+  PASS ru placement: a real tap moved card 49 from the hand to lane 2
+  PASS ru placement: state = expected transition exactly (all bindings, identity, RNG, storage)
+  PASS ru placement: after 1.2 s still = expected transition
+  PASS ru choice: «View game board» present
+  PASS ru choice: board view opened by a real tap
+  PASS ru choice: tap on a status while viewing the board changes nothing (choice identity, options, promise pending, state, RNG)
+  PASS ru choice: «Return to selection» brings back the same pending choice
+  PASS en lane 0 own, card selected, Enter: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 0 own, card selected, Enter: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  FAIL en lane 0 own, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2531115814→1344864333, draws 68→69
+  FAIL en lane 0 own, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2531115814→1344864333, draws 68→69
+  PASS en lane 0 own, card selected, touch: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, card selected, touch: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  FAIL en lane 0 own, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 601962120→501278791, draws 134→135
+  FAIL en lane 0 own, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 601962120→501278791, draws 134→135
+  PASS en lane 1 foe, card selected, Enter: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 1 foe, card selected, Enter: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  FAIL en lane 1 foe, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4093114539→3050157582, draws 203→204
+  FAIL en lane 1 foe, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4093114539→3050157582, draws 203→204
+  PASS en lane 1 foe, card selected, touch: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, card selected, touch: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  FAIL en lane 1 foe, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1635835490→1076316761, draws 272→273
+  FAIL en lane 1 foe, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1635835490→1076316761, draws 272→273
+  PASS en lane 2 off, card selected, Enter: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 2 off, card selected, Enter: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  FAIL en lane 2 off, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3217525135→3914787234, draws 335→336
+  FAIL en lane 2 off, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3217525135→3914787234, draws 335→336
+  PASS en lane 2 off, card selected, touch: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, card selected, touch: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  FAIL en lane 2 off, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2322181849→1923631716, draws 401→402
+  FAIL en lane 2 off, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2322181849→1923631716, draws 401→402
+  PASS en lane 0 own, no selection, Enter: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 0 own, no selection, Enter: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  FAIL en lane 0 own, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4239924915→1837028470, draws 467→468
+  FAIL en lane 0 own, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 4239924915→1837028470, draws 467→468
+  PASS en lane 0 own, no selection, touch: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, no selection, touch: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  FAIL en lane 0 own, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1614780317→1147614296, draws 533→534
+  FAIL en lane 0 own, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1614780317→1147614296, draws 533→534
+  PASS en lane 1 foe, no selection, Enter: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 1 foe, no selection, Enter: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  FAIL en lane 1 foe, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2990169111→2287323786, draws 599→600
+  FAIL en lane 1 foe, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 2990169111→2287323786, draws 599→600
+  PASS en lane 1 foe, no selection, touch: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, no selection, touch: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  FAIL en lane 1 foe, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1918163102→8054629, draws 668→669
+  FAIL en lane 1 foe, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 1918163102→8054629, draws 668→669
+  PASS en lane 2 off, no selection, Enter: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 2 off, no selection, Enter: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  FAIL en lane 2 off, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 159164585→3682064884, draws 737→738
+  FAIL en lane 2 off, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 159164585→3682064884, draws 737→738
+  PASS en lane 2 off, no selection, touch: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, no selection, touch: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  FAIL en lane 2 off, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3595996466→1693977321, draws 800→801
+  FAIL en lane 2 off, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 | RNG stream: state 3595996466→1693977321, draws 800→801
+  PASS en placement: both pages start from the same state
+  PASS en placement: expected transition is not trivial (22 differences, cost 1)
+  PASS en placement: a real tap moved card 49 from the hand to lane 2
+  PASS en placement: state = expected transition exactly (all bindings, identity, RNG, storage)
+  PASS en placement: after 1.2 s still = expected transition
+  PASS en choice: «View game board» present
+  PASS en choice: board view opened by a real tap
+  PASS en choice: tap on a status while viewing the board changes nothing (choice identity, options, promise pending, state, RNG)
+  PASS en choice: «Return to selection» brings back the same pending choice
+FAIL: 48 browser check(s)

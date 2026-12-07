@@ -1,0 +1,1421 @@
+{
+ "b0": {
+  "histV1": "fd611c2766271aed81cbeb1cd614967786a31ef9cdb5be161c5be1d9f1ce10a4",
+  "wipV1": "f6d88947ee47b931c317c3bd5a4d2773651d24b3165127f94bfa191c07fee9cd",
+  "steps": 70,
+  "approvedUi": "fd611c2766271aed81cbeb1cd614967786a31ef9cdb5be161c5be1d9f1ce10a4",
+  "diff": [
+   {
+    "step": "eng|turn3|14",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "eng t3-turn"
+   },
+   {
+    "step": "eng|planned|15",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "eng t4-planned"
+   },
+   {
+    "step": "ast|turn3|15",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast t3-turn"
+   },
+   {
+    "step": "ast|planned|16",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast t4-planned"
+   },
+   {
+    "step": "ast|choice|17",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast choice (dynamic)"
+   },
+   {
+    "step": "ast|turn4|18",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast t4-turn"
+   },
+   {
+    "step": "ast|planned|19",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast t5-planned"
+   },
+   {
+    "step": "ast|choice|20",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast choice (dynamic)"
+   },
+   {
+    "step": "ast|choice|21",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "ast choice (dynamic)"
+   }
+  ]
+ },
+ "ru": {
+  "diff": [
+   {
+    "step": "eng|board: cannot play",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "eng|lane states",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "eng|unknown lane, empty hand",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "eng|choice Лунная сова: выбери локацию для блока",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Галактика: выбери правило для отключения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Сверхновая: выбери новую локацию",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Астромантка: выбери карту",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|coach over 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach reveal 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 4 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 2 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 3 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 0 1",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach no card",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "eng|lesson intro",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   },
+   {
+    "step": "eng|board: cannot play",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "eng|lane states",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "eng|unknown lane, empty hand",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "eng|choice Лунная сова: выбери локацию для блока",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Галактика: выбери правило для отключения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Сверхновая: выбери новую локацию",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Астромантка: выбери карту",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "eng|coach over 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach reveal 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 4 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 2 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 3 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 0 1",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach plan 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "eng|coach no card",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "eng|lesson intro",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   },
+   {
+    "step": "ast|board: cannot play",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "ast|lane states",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "ast|unknown lane, empty hand",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "ast|choice Лунная сова: выбери локацию для блока",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Галактика: выбери правило для отключения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Сверхновая: выбери новую локацию",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Астромантка: выбери карту",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|coach over 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach reveal 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 4 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 2 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 3 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 0 1",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach no card",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "ast|lesson intro",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   },
+   {
+    "step": "ast|board: cannot play",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "ast|lane states",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "ast|unknown lane, empty hand",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "ast|choice Лунная сова: выбери локацию для блока",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Галактика: выбери правило для отключения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Сверхновая: выбери новую локацию",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Астромантка: выбери карту",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "ast|coach over 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach reveal 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 4 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 2 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 3 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 0 1",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach plan 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "ast|coach no card",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "ast|lesson intro",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   },
+   {
+    "step": "kee|board: cannot play",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "kee|turn 3 revealed",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' revealed')"
+   },
+   {
+    "step": "kee|turn 4 planned",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' planned')"
+   },
+   {
+    "step": "kee|turn 4 revealed",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' revealed')"
+   },
+   {
+    "step": "kee|turn 5 planned",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' planned')"
+   },
+   {
+    "step": "kee|lane states",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "kee|unknown lane, empty hand",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "kee|choice Лунная сова: выбери локацию для блока",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Галактика: выбери правило для отключения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Сверхновая: выбери новую локацию",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Астромантка: выбери карту",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|coach over 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach reveal 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 4 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 2 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 3 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 0 1",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 0 0",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach no card",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "kee|lesson intro",
+    "cfg": "ru-device+en",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   },
+   {
+    "step": "kee|board: cannot play",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('board: cannot play')"
+   },
+   {
+    "step": "kee|turn 3 revealed",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' revealed')"
+   },
+   {
+    "step": "kee|turn 4 planned",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' planned')"
+   },
+   {
+    "step": "kee|turn 4 revealed",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' revealed')"
+   },
+   {
+    "step": "kee|turn 5 planned",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('turn '+t+' planned')"
+   },
+   {
+    "step": "kee|lane states",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lane states')"
+   },
+   {
+    "step": "kee|unknown lane, empty hand",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('unknown lane, empty hand')"
+   },
+   {
+    "step": "kee|choice Лунная сова: выбери локацию для блока",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Галактика: выбери правило для отключения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Сверхновая: выбери новую локацию",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Астромантка: выбери карту",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Астромантка: выбери карту соперника для сброса",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Сверхновая: выбери свою карту для перемещения",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('choice '+title)"
+   },
+   {
+    "step": "kee|coach over 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach reveal 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 4 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 2 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 3 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 0 1",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach plan 0 0",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step(`coach ${ph} ${st} ${sel}`)"
+   },
+   {
+    "step": "kee|coach no card",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('coach no card')"
+   },
+   {
+    "step": "kee|lesson intro",
+    "cfg": "no-language",
+    "fields": [
+     "#board.innerHTML"
+    ],
+    "ledgerText": "step('lesson intro')"
+   }
+  ],
+  "total": 730,
+  "histDiff": 0,
+  "dupNames": []
+ },
+ "ids": {
+  "B0-ui#15:525b63e9c8c8": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "eng|turn3|14"
+   ]
+  },
+  "B0-ui#16:6bdd238d1052": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "eng|planned|15"
+   ]
+  },
+  "B0-ui#38:f34323b6212e": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "ast|turn3|15"
+   ]
+  },
+  "B0-ui#39:8dea06e99a47": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "ast|planned|16"
+   ]
+  },
+  "B0-ui#46:5cf726d130de": {
+   "n": 3,
+   "unique": 3,
+   "steps": [
+    "ast|choice|17",
+    "ast|choice|20",
+    "ast|choice|21"
+   ]
+  },
+  "B0-ui#40:c784d2499722": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "ast|turn4|18"
+   ]
+  },
+  "B0-ui#41:043ec121c58e": {
+   "n": 1,
+   "unique": 1,
+   "steps": [
+    "ast|planned|19"
+   ]
+  },
+  "check-ru-preservation-L2#9:6c5b5ce5a66e": {
+   "n": 6,
+   "unique": 6,
+   "steps": [
+    "eng|board: cannot play@ru-device+en",
+    "eng|board: cannot play@no-language",
+    "ast|board: cannot play@ru-device+en",
+    "ast|board: cannot play@no-language",
+    "kee|board: cannot play@ru-device+en",
+    "kee|board: cannot play@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#1:4a740902e8ac": {
+   "n": 122,
+   "unique": 122,
+   "steps": [
+    "eng|board: cannot play@ru-device+en",
+    "eng|lane states@ru-device+en",
+    "eng|unknown lane, empty hand@ru-device+en",
+    "eng|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "eng|choice Галактика: выбери правило для отключения@ru-device+en",
+    "eng|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "eng|choice Астромантка: выбери карту@ru-device+en",
+    "eng|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "eng|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "eng|coach over 0 0@ru-device+en",
+    "eng|coach reveal 0 0@ru-device+en",
+    "eng|coach plan 4 0@ru-device+en",
+    "eng|coach plan 2 0@ru-device+en",
+    "eng|coach plan 3 0@ru-device+en",
+    "eng|coach plan 0 1@ru-device+en",
+    "eng|coach plan 0 0@ru-device+en",
+    "eng|coach no card@ru-device+en",
+    "eng|lesson intro@ru-device+en",
+    "eng|board: cannot play@no-language",
+    "eng|lane states@no-language",
+    "eng|unknown lane, empty hand@no-language",
+    "eng|choice Лунная сова: выбери локацию для блока@no-language",
+    "eng|choice Галактика: выбери правило для отключения@no-language",
+    "eng|choice Сверхновая: выбери новую локацию@no-language",
+    "eng|choice Астромантка: выбери карту@no-language",
+    "eng|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "eng|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language",
+    "eng|coach over 0 0@no-language",
+    "eng|coach reveal 0 0@no-language",
+    "eng|coach plan 4 0@no-language",
+    "eng|coach plan 2 0@no-language",
+    "eng|coach plan 3 0@no-language",
+    "eng|coach plan 0 1@no-language",
+    "eng|coach plan 0 0@no-language",
+    "eng|coach no card@no-language",
+    "eng|lesson intro@no-language",
+    "ast|board: cannot play@ru-device+en",
+    "ast|lane states@ru-device+en",
+    "ast|unknown lane, empty hand@ru-device+en",
+    "ast|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "ast|choice Галактика: выбери правило для отключения@ru-device+en",
+    "ast|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "ast|choice Астромантка: выбери карту@ru-device+en",
+    "ast|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "ast|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "ast|coach over 0 0@ru-device+en",
+    "ast|coach reveal 0 0@ru-device+en",
+    "ast|coach plan 4 0@ru-device+en",
+    "ast|coach plan 2 0@ru-device+en",
+    "ast|coach plan 3 0@ru-device+en",
+    "ast|coach plan 0 1@ru-device+en",
+    "ast|coach plan 0 0@ru-device+en",
+    "ast|coach no card@ru-device+en",
+    "ast|lesson intro@ru-device+en",
+    "ast|board: cannot play@no-language",
+    "ast|lane states@no-language",
+    "ast|unknown lane, empty hand@no-language",
+    "ast|choice Лунная сова: выбери локацию для блока@no-language",
+    "ast|choice Галактика: выбери правило для отключения@no-language",
+    "ast|choice Сверхновая: выбери новую локацию@no-language",
+    "ast|choice Астромантка: выбери карту@no-language",
+    "ast|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "ast|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language",
+    "ast|coach over 0 0@no-language",
+    "ast|coach reveal 0 0@no-language",
+    "ast|coach plan 4 0@no-language",
+    "ast|coach plan 2 0@no-language",
+    "ast|coach plan 3 0@no-language",
+    "ast|coach plan 0 1@no-language",
+    "ast|coach plan 0 0@no-language",
+    "ast|coach no card@no-language",
+    "ast|lesson intro@no-language",
+    "kee|board: cannot play@ru-device+en",
+    "kee|turn 3 revealed@ru-device+en",
+    "kee|turn 4 planned@ru-device+en",
+    "kee|turn 4 revealed@ru-device+en",
+    "kee|turn 5 planned@ru-device+en",
+    "kee|lane states@ru-device+en",
+    "kee|unknown lane, empty hand@ru-device+en",
+    "kee|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "kee|choice Галактика: выбери правило для отключения@ru-device+en",
+    "kee|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "kee|choice Астромантка: выбери карту@ru-device+en",
+    "kee|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "kee|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "kee|coach over 0 0@ru-device+en",
+    "kee|coach reveal 0 0@ru-device+en",
+    "kee|coach plan 4 0@ru-device+en",
+    "kee|coach plan 2 0@ru-device+en",
+    "kee|coach plan 3 0@ru-device+en",
+    "kee|coach plan 0 1@ru-device+en",
+    "kee|coach plan 0 0@ru-device+en",
+    "kee|coach no card@ru-device+en",
+    "kee|lesson intro@ru-device+en",
+    "kee|board: cannot play@no-language",
+    "kee|turn 3 revealed@no-language",
+    "kee|turn 4 planned@no-language",
+    "kee|turn 4 revealed@no-language",
+    "kee|turn 5 planned@no-language",
+    "kee|lane states@no-language",
+    "kee|unknown lane, empty hand@no-language",
+    "kee|choice Лунная сова: выбери локацию для блока@no-language",
+    "kee|choice Галактика: выбери правило для отключения@no-language",
+    "kee|choice Сверхновая: выбери новую локацию@no-language",
+    "kee|choice Астромантка: выбери карту@no-language",
+    "kee|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "kee|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language",
+    "kee|coach over 0 0@no-language",
+    "kee|coach reveal 0 0@no-language",
+    "kee|coach plan 4 0@no-language",
+    "kee|coach plan 2 0@no-language",
+    "kee|coach plan 3 0@no-language",
+    "kee|coach plan 0 1@no-language",
+    "kee|coach plan 0 0@no-language",
+    "kee|coach no card@no-language",
+    "kee|lesson intro@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#25:948fe5441872": {
+   "n": 6,
+   "unique": 6,
+   "steps": [
+    "eng|lane states@ru-device+en",
+    "eng|lane states@no-language",
+    "ast|lane states@ru-device+en",
+    "ast|lane states@no-language",
+    "kee|lane states@ru-device+en",
+    "kee|lane states@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#26:47754abf4d39": {
+   "n": 6,
+   "unique": 6,
+   "steps": [
+    "eng|unknown lane, empty hand@ru-device+en",
+    "eng|unknown lane, empty hand@no-language",
+    "ast|unknown lane, empty hand@ru-device+en",
+    "ast|unknown lane, empty hand@no-language",
+    "kee|unknown lane, empty hand@ru-device+en",
+    "kee|unknown lane, empty hand@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#27:355b2c84d8f8": {
+   "n": 42,
+   "unique": 42,
+   "steps": [
+    "eng|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "eng|choice Галактика: выбери правило для отключения@ru-device+en",
+    "eng|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "eng|choice Астромантка: выбери карту@ru-device+en",
+    "eng|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "eng|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "eng|choice Лунная сова: выбери локацию для блока@no-language",
+    "eng|choice Галактика: выбери правило для отключения@no-language",
+    "eng|choice Сверхновая: выбери новую локацию@no-language",
+    "eng|choice Астромантка: выбери карту@no-language",
+    "eng|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "eng|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language",
+    "ast|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "ast|choice Галактика: выбери правило для отключения@ru-device+en",
+    "ast|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "ast|choice Астромантка: выбери карту@ru-device+en",
+    "ast|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "ast|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "ast|choice Лунная сова: выбери локацию для блока@no-language",
+    "ast|choice Галактика: выбери правило для отключения@no-language",
+    "ast|choice Сверхновая: выбери новую локацию@no-language",
+    "ast|choice Астромантка: выбери карту@no-language",
+    "ast|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "ast|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language",
+    "kee|choice Лунная сова: выбери локацию для блока@ru-device+en",
+    "kee|choice Галактика: выбери правило для отключения@ru-device+en",
+    "kee|choice Сверхновая: выбери новую локацию@ru-device+en",
+    "kee|choice Астромантка: выбери карту@ru-device+en",
+    "kee|choice Астромантка: выбери карту соперника для сброса@ru-device+en",
+    "kee|choice Сверхновая: выбери свою карту для перемещения@ru-device+en",
+    "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@ru-device+en",
+    "kee|choice Лунная сова: выбери локацию для блока@no-language",
+    "kee|choice Галактика: выбери правило для отключения@no-language",
+    "kee|choice Сверхновая: выбери новую локацию@no-language",
+    "kee|choice Астромантка: выбери карту@no-language",
+    "kee|choice Астромантка: выбери карту соперника для сброса@no-language",
+    "kee|choice Сверхновая: выбери свою карту для перемещения@no-language",
+    "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#28:64331c08fbd5": {
+   "n": 42,
+   "unique": 42,
+   "steps": [
+    "eng|coach over 0 0@ru-device+en",
+    "eng|coach reveal 0 0@ru-device+en",
+    "eng|coach plan 4 0@ru-device+en",
+    "eng|coach plan 2 0@ru-device+en",
+    "eng|coach plan 3 0@ru-device+en",
+    "eng|coach plan 0 1@ru-device+en",
+    "eng|coach plan 0 0@ru-device+en",
+    "eng|coach over 0 0@no-language",
+    "eng|coach reveal 0 0@no-language",
+    "eng|coach plan 4 0@no-language",
+    "eng|coach plan 2 0@no-language",
+    "eng|coach plan 3 0@no-language",
+    "eng|coach plan 0 1@no-language",
+    "eng|coach plan 0 0@no-language",
+    "ast|coach over 0 0@ru-device+en",
+    "ast|coach reveal 0 0@ru-device+en",
+    "ast|coach plan 4 0@ru-device+en",
+    "ast|coach plan 2 0@ru-device+en",
+    "ast|coach plan 3 0@ru-device+en",
+    "ast|coach plan 0 1@ru-device+en",
+    "ast|coach plan 0 0@ru-device+en",
+    "ast|coach over 0 0@no-language",
+    "ast|coach reveal 0 0@no-language",
+    "ast|coach plan 4 0@no-language",
+    "ast|coach plan 2 0@no-language",
+    "ast|coach plan 3 0@no-language",
+    "ast|coach plan 0 1@no-language",
+    "ast|coach plan 0 0@no-language",
+    "kee|coach over 0 0@ru-device+en",
+    "kee|coach reveal 0 0@ru-device+en",
+    "kee|coach plan 4 0@ru-device+en",
+    "kee|coach plan 2 0@ru-device+en",
+    "kee|coach plan 3 0@ru-device+en",
+    "kee|coach plan 0 1@ru-device+en",
+    "kee|coach plan 0 0@ru-device+en",
+    "kee|coach over 0 0@no-language",
+    "kee|coach reveal 0 0@no-language",
+    "kee|coach plan 4 0@no-language",
+    "kee|coach plan 2 0@no-language",
+    "kee|coach plan 3 0@no-language",
+    "kee|coach plan 0 1@no-language",
+    "kee|coach plan 0 0@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#29:fb93d7a6324d": {
+   "n": 6,
+   "unique": 6,
+   "steps": [
+    "eng|coach no card@ru-device+en",
+    "eng|coach no card@no-language",
+    "ast|coach no card@ru-device+en",
+    "ast|coach no card@no-language",
+    "kee|coach no card@ru-device+en",
+    "kee|coach no card@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#30:303530f1abe0": {
+   "n": 6,
+   "unique": 6,
+   "steps": [
+    "eng|lesson intro@ru-device+en",
+    "eng|lesson intro@no-language",
+    "ast|lesson intro@ru-device+en",
+    "ast|lesson intro@no-language",
+    "kee|lesson intro@ru-device+en",
+    "kee|lesson intro@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#21:2441173be504": {
+   "n": 4,
+   "unique": 4,
+   "steps": [
+    "kee|turn 3 revealed@ru-device+en",
+    "kee|turn 4 revealed@ru-device+en",
+    "kee|turn 3 revealed@no-language",
+    "kee|turn 4 revealed@no-language"
+   ]
+  },
+  "check-ru-preservation-L2#19:eed57aa71fb9": {
+   "n": 4,
+   "unique": 4,
+   "steps": [
+    "kee|turn 4 planned@ru-device+en",
+    "kee|turn 5 planned@ru-device+en",
+    "kee|turn 4 planned@no-language",
+    "kee|turn 5 planned@no-language"
+   ]
+  }
+ },
+ "fieldsSummary": {
+  "b0": [
+   "#board.innerHTML"
+  ],
+  "ru": [
+   "#board.innerHTML"
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+| Control | Result | Reason |
+|---|---|---|
+| positive: unmodified fixture | PASS | contract and both current modes pass |
+| own mark shows the opponent glyph | DETECTED | ru: status markup accepted by the mapping — status at lane 0: glyph «⛔▴» is not the own glyph «⛔▾» (fragments: 1:foe, 2:off) \|\| ru: mapped board = board of the unchanged UI_HIST in the same state and language — differs |
+| button side class swapped (own → foe) | DETECTED | ru: status markup accepted by the mapping — status at lane 0: side mark st-own / button st-foe (fragments: 1:foe, 2:off) \|\| ru: mapped board = board of the unchanged UI_HIST in the same state and language — differs |
+| accessible name without the location name | DETECTED | ru: status markup accepted by the mapping — status at lane 0: accessible name «⛔ Ты не можешь играть здесь в этом ходу.» is not «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) (fragments: none — historical presentation) \|\| ru: mapped board |
+| accessible name of a wrong location | DETECTED | ru: status markup accepted by the mapping — status at lane 0: accessible name «Пустошь. ⛔ Ты не можешь играть здесь в этом ходу.» is not «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) (fragments: none — historical presentation) \|\| ru: map |
+| status of the other side (own ↔ foe texts) | DETECTED | ru: status markup accepted by the mapping — status at lane 0: accessible name «Кузня. ⛔ Соперник не может играть здесь в этом ходу.» is not «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) (fragments: 2:off) \|\| ru: mapped board = board of t |
+| duration changed («на следующем ходу») | DETECTED | ru: status markup accepted by the mapping — status at lane 0: accessible name «Кузня. ⛔ Ты не можешь играть здесь на следующем ходу.» is not «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) (fragments: 1:foe, 2:off) \|\| ru: mapped board = bo |
+| message key shown instead of the text | DETECTED | ru: status markup accepted by the mapping — status at lane 2: accessible name «Библиотека. lane.suppressed» is not «Библиотека. ⏸ Правило отключено на этот ход.» (lane.suppressed) (fragments: 0:own, 1:foe) \|\| ru: mapped board = board of the unchanged UI_HIST |
+| status dropped (old name, no status line) | DETECTED | ru: mapped board = board of the unchanged UI_HIST in the same state and language — differs \|\| ru lane 0: historical status line «⛔ Ты не можешь играть здесь в этом ходу.» (no new markup on this code) |
+| status on a wrong lane (data-l + 1) | DETECTED | ru: status markup accepted by the mapping — status at lane 1: data-l 1 on the mark, 0 on the button (fragments: none — historical presentation) \|\| ru: mapped board = board of the unchanged UI_HIST in the same state and language — differs |
+| foreign DOM change (attribute on the rule) | DETECTED | ru: status markup accepted by the mapping — status markup outside the authorised form: locations/loc_forge.webp) center/cover"><div class="sc">0</div>    <span class="st-mark loc-status st-own" data-l="0" aria-hidden="true">⛔▾</span><button type="button" (frag |
+| foreign state change in render | DETECTED | B0 dual current: run failed: unclassified field G.flagged \|\| RU layer 2 current: layer 2: eng, Russian device, English resource loaded: step «board: cannot play» differs from main 7934730 (after the authorised status mapping): …"info\":\"Сюда сейчас нельзя с |
+| inspection plays the card (status handler removed) | DETECTED | inspection: ru lane 0 own, card selected, 1 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text) \|\| inspection: ru lane 0 own, card selected, 2 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь |
+| inspection clears the selection | DETECTED | inspection: ru lane 0 own, card selected, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers) — 1 difference(s): G.sel: 25 → null \|\| inspection: ru lane 0 own, card selected, 1 tap(s): after deferred work (timers, microtasks): state |
+| inspection without the status text | DETECTED | inspection: ru lane 0 own, card selected, 1 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text) \|\| inspection: ru lane 0 own, card selected, 2 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь |
+| PI #7472962820 combined: rng.next() + own deck pop in the status branch | DETECTED | inspection: ru lane 0 own, card selected, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers) — 2 difference(s): G.deck.p.7: removed; G.deck.p.<len>: 8 → 7 \| RNG stream: state 843609389→439473320, draws 37→38 \|\| inspection: ru lane |
+| handler messages swapped (cannot play ↔ no energy) | DETECTED | RU layer 2 current: layer 2: eng, Russian device, English resource loaded: step «board: cannot play» differs from main 7934730 (after the authorised status mapping): …false,\"e\":false}],\"phase\":\"plan\",\"sel\":1,\"info\":\"Сюда сейчас нельзя сыграть карту. |
+| map: positive: the committed map | MAP-OK | accepted |
+| map: positive: same map, entries in reverse order | MAP-OK | accepted |
+| map: positive: same map, entries sorted by ID descending | MAP-OK | accepted |
+| map: entry 1/17 removed (B0-ui#15:525b63e9c8c8) | DETECTED | refused: map: expected assertion B0-ui#15:525b63e9c8c8 missing |
+| map: entry 2/17 removed (B0-ui#16:6bdd238d1052) | DETECTED | refused: map: expected assertion B0-ui#16:6bdd238d1052 missing |
+| map: entry 3/17 removed (B0-ui#38:f34323b6212e) | DETECTED | refused: map: expected assertion B0-ui#38:f34323b6212e missing |
+| map: entry 4/17 removed (B0-ui#39:8dea06e99a47) | DETECTED | refused: map: expected assertion B0-ui#39:8dea06e99a47 missing |
+| map: entry 5/17 removed (B0-ui#40:c784d2499722) | DETECTED | refused: map: expected assertion B0-ui#40:c784d2499722 missing |
+| map: entry 6/17 removed (B0-ui#41:043ec121c58e) | DETECTED | refused: map: expected assertion B0-ui#41:043ec121c58e missing |
+| map: entry 7/17 removed (B0-ui#46:5cf726d130de) | DETECTED | refused: map: expected assertion B0-ui#46:5cf726d130de missing |
+| map: entry 8/17 removed (check-ru-preservation-L2#1:4a740902e8ac) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#1:4a740902e8ac missing |
+| map: entry 9/17 removed (check-ru-preservation-L2#9:6c5b5ce5a66e) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#9:6c5b5ce5a66e missing |
+| map: entry 10/17 removed (check-ru-preservation-L2#19:eed57aa71fb9) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#19:eed57aa71fb9 missing |
+| map: entry 11/17 removed (check-ru-preservation-L2#21:2441173be504) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#21:2441173be504 missing |
+| map: entry 12/17 removed (check-ru-preservation-L2#25:948fe5441872) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#25:948fe5441872 missing |
+| map: entry 13/17 removed (check-ru-preservation-L2#26:47754abf4d39) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#26:47754abf4d39 missing |
+| map: entry 14/17 removed (check-ru-preservation-L2#27:355b2c84d8f8) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#27:355b2c84d8f8 missing |
+| map: entry 15/17 removed (check-ru-preservation-L2#28:64331c08fbd5) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#28:64331c08fbd5 missing |
+| map: entry 16/17 removed (check-ru-preservation-L2#29:fb93d7a6324d) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#29:fb93d7a6324d missing |
+| map: entry 17/17 removed (check-ru-preservation-L2#30:303530f1abe0) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#30:303530f1abe0 missing |
+| map: entry duplicated (18 entries) | DETECTED | refused: map: ID B0-ui#15:525b63e9c8c8 appears 2× (duplicate) |
+| map: one entry replaced by a duplicate of another (count stays 17) | DETECTED | refused: map: expected assertion check-ru-preservation-L2#30:303530f1abe0 missing |
+| map: entry replaced by a valid unrelated ledger entry with consistent metadata (B0-ui#7:953377fa4d96) | DETECTED | refused: map: ID B0-ui#7:953377fa4d96 is not one of the 17 expected assertions (a valid but unrelated ledger entry) |
+| map: extra unknown ID | DETECTED | refused: map: ID B0-ui#999:000000000000 is not one of the 17 expected assertions (unknown to the ledger) |
+| map: wrong ledgerStatus | DETECTED | refused: B0-ui#39:8dea06e99a47: ledgerStatus KEEP instead of MOVE-S |
+| map: wrong ledgerTarget | DETECTED | refused: check-ru-preservation-L2#9:6c5b5ce5a66e: ledgerTarget differs |
+| map: wrong assertion text | DETECTED | refused: check-ru-preservation-L2#19:eed57aa71fb9: assertion text differs |
+| map: historical check of the other kind | DETECTED | refused: B0-ui#15:525b63e9c8c8: historical check is not the B0 historical mode |
+| map: current check missing | DETECTED | refused: check-ru-preservation-L2#21:2441173be504: current check is not the RU current mode |
+| map: raw step missing | DETECTED | refused: B0-ui#46:5cf726d130de: raw steps differ from the fixture evidence |
+| map: wrong raw step | DETECTED | refused: B0-ui#15:525b63e9c8c8: raw steps differ from the fixture evidence |
+| map: raw step duplicated | DETECTED | refused: check-ru-preservation-L2#26:47754abf4d39: raw steps differ from the fixture evidence |
+| map: wrong raw count | DETECTED | refused: check-ru-preservation-L2#27:355b2c84d8f8: rawDiffCount 41 instead of 42 |
+| map: wrong field | DETECTED | refused: check-ru-preservation-L2#28:64331c08fbd5: field #log.innerHTML instead of #board.innerHTML |
+| map: wrong kind | DETECTED | refused: B0-ui#38:f34323b6212e: kind RU instead of B0 |
+| map: map empty (no entries) | DETECTED | refused: map entries missing or empty |
+| map: map malformed (not an object) | DETECTED | refused: map missing or malformed |
+| map: map of another kind | DETECTED | refused: map kind is not gifted-status-mapping-assertion-map |
+| map: malformed entry | DETECTED | refused: map: malformed entry |
+| map: ledger missing | DETECTED | refused: ledger missing or malformed |
+| map: duplicated ledger ID | DETECTED | refused: ledger: ID B0-ui#15:525b63e9c8c8 appears 2× |
+| map: ledger and map changed consistently (self-confirming) | DETECTED | refused: check-ru-preservation-L2#9:6c5b5ce5a66e: ledger entry (status/target/assertion) differs from the expected historical assertion |
+| map: ledger entry turned REPLACE | DETECTED | refused: B0-ui#16:6bdd238d1052: ledger status REPLACE (only KEEP/MOVE-S allowed) |
+| map: ledger entry deleted | DETECTED | refused: check-ru-preservation-L2#26:47754abf4d39: not in the ledger |
+PASS: positive fixture and 16/16 code mutations refused; assertion map 3 positive accepted, 41 corruptions refused

@@ -1,0 +1,17 @@
+DETECTED original 004A bug: phase set after opponent planning
+DETECTED observe() leaks the opponent hand
+DETECTED observe() leaks face-down card ids
+DETECTED Novice uses face-down enemy power (baseline check)
+DETECTED Novice uses face-down enemy power (honesty check alone)
+DETECTED extra Math.random call in the dispatcher
+DETECTED legacy lane choice takes the last best option
+DETECTED play() skips the energy check
+DETECTED play() skips the phase check
+DETECTED sandbox does not restore the random stream
+DETECTED sandbox does not restore the uid counter
+DETECTED Tactician copies the opponent face-down cards into its sandbox
+DETECTED Tactician evaluates only one branch on an initiative tie
+DETECTED Tactician treats lanes as decided before the opponent acts
+DETECTED Tactician Owl blocks the safest lane instead of the contested one
+DETECTED Tactician search ignores location availability
+PASS: controls pass; all 16 mutants detected by check-ai-architecture.cjs / check-tactician.cjs with the expected message

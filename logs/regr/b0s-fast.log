@@ -1,0 +1,14 @@
+novice: 223aa4d10c46b4de (0 s)
+novice: 223aa4d10c46b4de (0 s)
+rules-S: aa32cd5a7b44ec39 (1 s)
+tutorial-S: 738f975f3e913bc9 (0 s)
+ui-S: 038cb7a37a7b963a (0 s)
+progress: f5087b3238168f92 (0 s)
+novice: identical 223aa4d10c46b4de
+rules-S: identical aa32cd5a7b44ec39
+tutorial-S: identical 738f975f3e913bc9
+ui-S: identical 038cb7a37a7b963a
+progress: identical f5087b3238168f92
+mode: APPROVED
+DIAGNOSTIC ONLY: partial run identical — not a pass of the gate
+fast exit=3 (expected 3)

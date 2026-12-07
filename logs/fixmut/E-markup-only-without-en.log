@@ -1,0 +1,131 @@
+Status contract on /tmp/fm-E-markup-only-without-en
+  PASS ru: status markup accepted by the mapping (fragments: 0:own, 1:foe, 2:off)
+  PASS ru: mapped board = board of the unchanged UI_HIST in the same state and language
+  PASS ru: sides on the real lanes (0 own, 1 foe, 2 off)
+  PASS ru lane 0: accessible name «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»
+  PASS ru lane 1: accessible name «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»
+  PASS ru lane 2: accessible name «Библиотека. ⏸ Правило отключено на этот ход.»
+  PASS en: status markup accepted by the mapping (fragments: none — historical presentation)
+  FAIL en: mapped board = board of the unchanged UI_HIST in the same state and language — differs
+  PASS en: sides on the real lanes (0 own, 1 foe, 2 off)
+  FAIL en lane 0: historical status line «⛔ You can’t play here this turn.» (no new markup on this code)
+  FAIL en lane 1: historical status line «⛔ The opponent can’t play here this turn.» (no new markup on this code)
+  FAIL en lane 2: historical status line «⏸ The rule is disabled this turn.» (no new markup on this code)
+  PASS inspection: ru observer: 204 engine bindings observed
+  PASS inspection: ru observer: observation complete (no unreadable binding or accessor)
+  PASS inspection: ru: status control present on lanes 0, 1, 2 (found: [0,1,2])
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 0 own, card selected, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 0 own, card selected, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 1 foe, card selected, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 1 foe, card selected, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.» (UI_HIST text)
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 2 off, card selected, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.» (UI_HIST text)
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 2 off, card selected, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 0 own, no selection, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 0 own, no selection, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 1 foe, no selection, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.» (UI_HIST text)
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 1 foe, no selection, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.» (UI_HIST text)
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 2 off, no selection, 1 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.» (UI_HIST text)
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): game state unchanged (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): deferred work fully drained (queue 0)
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): after deferred work (timers, microtasks): state unchanged
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): equal to the paired context without inspection
+  PASS inspection: ru lane 2 off, no selection, 2 tap(s): next 8 engine random draws equal to the paired context
+  PASS inspection: ru placement: tap on the body of lane 2: expected transition is not trivial (22 differences, cost 1)
+  PASS inspection: ru placement: tap on the body of lane 2: card 25 moved from the hand to lane 2
+  PASS inspection: ru placement: tap on the body of lane 2: state = expected transition exactly (all bindings, identity, RNG, storage, timers)
+  PASS inspection: ru placement: tap on the body of lane 2: after deferred work still = expected transition
+  PASS inspection: ru pending choice list-card: tap on the lane 0 status: choice (identity, kind, title, options in order, resolve) and every other state unchanged, promise still pending
+  PASS inspection: ru pending choice board-card: tap on the lane 0 status: choice (identity, kind, title, options in order, resolve) and every other state unchanged, promise still pending
+  PASS inspection: ru pending choice lane (other lanes are targets): tap on the lane 0 status: choice (identity, kind, title, options in order, resolve) and every other state unchanged, promise still pending
+  PASS inspection: ru pending lane choice targeting lane 2: tap on its status = tap on its body (modal semantics)
+  PASS inspection: ru engine choice with a status on the board (ast match, seed 4801): an engine choice with a non-target status was reached and probed
+  PASS inspection: ru engine choice with a status on the board (ast match, seed 4801): tap on lane 0 status during the board-card choice changes nothing (choice, state, RNG)
+  PASS inspection: ru engine choice with a status on the board (ast match, seed 4801): the match played to the result equals the paired match without the tap (state, RNG, storage)
+  PASS inspection: en observer: 205 engine bindings observed
+  PASS inspection: en observer: observation complete (no unreadable binding or accessor)
+  FAIL inspection: en: status control present on lanes 0, 1, 2 (found: [])
+  FAIL inspection: en lane 0 own, card selected, 1 tap(s): no status control on lane 0 — nothing to inspect
+  FAIL inspection: en lane 0 own, card selected, 2 tap(s): no status control on lane 0 — nothing to inspect
+  FAIL inspection: en lane 1 foe, card selected, 1 tap(s): no status control on lane 1 — nothing to inspect
+  FAIL inspection: en lane 1 foe, card selected, 2 tap(s): no status control on lane 1 — nothing to inspect
+  FAIL inspection: en lane 2 off, card selected, 1 tap(s): no status control on lane 2 — nothing to inspect
+  FAIL inspection: en lane 2 off, card selected, 2 tap(s): no status control on lane 2 — nothing to inspect
+  FAIL inspection: en lane 0 own, no selection, 1 tap(s): no status control on lane 0 — nothing to inspect
+  FAIL inspection: en lane 0 own, no selection, 2 tap(s): no status control on lane 0 — nothing to inspect
+  FAIL inspection: en lane 1 foe, no selection, 1 tap(s): no status control on lane 1 — nothing to inspect
+  FAIL inspection: en lane 1 foe, no selection, 2 tap(s): no status control on lane 1 — nothing to inspect
+  FAIL inspection: en lane 2 off, no selection, 1 tap(s): no status control on lane 2 — nothing to inspect
+  FAIL inspection: en lane 2 off, no selection, 2 tap(s): no status control on lane 2 — nothing to inspect
+  PASS inspection: en placement: tap on the body of lane 2: expected transition is not trivial (22 differences, cost 1)
+  PASS inspection: en placement: tap on the body of lane 2: card 25 moved from the hand to lane 2
+  PASS inspection: en placement: tap on the body of lane 2: state = expected transition exactly (all bindings, identity, RNG, storage, timers)
+  PASS inspection: en placement: tap on the body of lane 2: after deferred work still = expected transition
+  FAIL inspection: en pending choice list-card: tap on the lane 0 status: no status control on lane 0 during the choice
+  FAIL inspection: en pending choice board-card: tap on the lane 0 status: no status control on lane 0 during the choice
+  FAIL inspection: en pending choice lane (other lanes are targets): tap on the lane 0 status: no status control on lane 0 during the choice
+  PASS inspection: en pending lane choice targeting lane 2: tap on its status = tap on its body (modal semantics)
+  FAIL inspection: en engine choice with a status on the board (ast match, seed 4801): an engine choice with a non-target status was reached and probed
+  PASS inspection: en engine choice with a status on the board (ast match, seed 4801): the match played to the result equals the paired match without the tap (state, RNG, storage)
+  PASS B0 dual current: = approved after mapping
+  FAIL RU layer 2 current: layer 2: eng, Russian device, English resource loaded: step «board: cannot play» differs from main 7934730 (after the authorised status mapping): … class=\"lt\">Сыгранная здесь карта: удача (50%) — +3 силы.<br>⛔ Ты не можешь играть здесь в этом ходу.</div>\n   <div c… vs … class=\"lt\">Сыгранная здесь карта: удача (50%) — +3 силы.</div>\n   <div class=\"sc\">0</div></div><div class=\"slots\…
+  PASS RU layer 1 (diagnostic: only the two #95 labels, exactly): ordinary RU gate FAILS on exactly 2 #95 label message(s): «Посмотреть игровой стол» 1×, «Вернуться к выбору» 1×
+  PASS assertion map: exactly the 17 expected assertions (7 B0, 10 RU), unique, exact ledger metadata, checks, raw steps and field
+  PASS assertion map trace on this tree: B0 9 and RU 122 raw differing steps, each attributed to exactly its expected assertion
+FAIL: 22 check(s)
+exit=1

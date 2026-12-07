@@ -1,0 +1,26 @@
+| Sample | Expected | Result | Detail |
+|---|---|---|---|
+| own, Russian | map | OK | = historical |
+| foe, Russian | map | OK | = historical |
+| off, Russian | map | OK | = historical |
+| own, English | map | OK | = historical |
+| off, English | map | OK | = historical |
+| historical form unchanged | map | OK | = historical |
+| wrong glyph (foe glyph on own) | refuse | OK | status at lane 0: glyph «⛔▴» is not the own glyph «⛔▾» |
+| side swapped on the button | refuse | OK | status at lane 0: side mark st-own / button st-foe |
+| unknown side | refuse | OK | status at lane 0: side mark st-xx / button st-xx |
+| wrong status text for the side (foe text on own) | refuse | OK | status at lane 0: accessible name «Колодец удачи. ⛔ Соперник не может играть здесь в этом ходу.» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу. |
+| wrong duration («на следующем ходу») | refuse | OK | status at lane 0: accessible name «Колодец удачи. ⛔ Ты не можешь играть здесь на следующем ходу.» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу |
+| English status in the Russian game | refuse | OK | status at lane 0: accessible name «Колодец удачи. ⛔ You can’t play here this turn.» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.block |
+| message key instead of text | refuse | OK | status at lane 0: accessible name «Колодец удачи. lane.blocked.p» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) |
+| accessible name without the location name | refuse | OK | status at lane 0: accessible name «⛔ Ты не можешь играть здесь в этом ходу.» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.blocked.p) |
+| accessible name of another location | refuse | OK | status at lane 0: accessible name «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.» is not «Колодец удачи. ⛔ Ты не можешь играть здесь в этом ходу.» (lane.block |
+| data-l of another lane on both | refuse | OK | status at lane 1: data-l 1, but the enclosing .loc is lane 0 |
+| data-l differs between mark and button | refuse | OK | status at lane 0: data-l 0 on the mark, 2 on the button |
+| status kept twice (also under the rule) | map-differs | OK | ≠ historical |
+| extra attribute on the button | refuse | OK | status markup outside the authorised form: ="loc blocked" data-l="0" style="x"><div class="sc win">2</div>
+   <span class="st-mark loc-status st-own" data-l="0" |
+| mark without the button | refuse | OK | status markup outside the authorised form: ="loc blocked" data-l="0" style="x"><div class="sc win">2</div>
+   <span class="st-mark loc-status st-own" data-l="0" |
+| status markup outside a lane | refuse | OK | status markup outside the authorised form: <div class="ovl"><span class="st-mark">⛔▾</span></div> |
+PASS: status mapping self-test 21/21; expected texts verified against base 7934730 (RU) and UI_HIST 81e3413 (EN)

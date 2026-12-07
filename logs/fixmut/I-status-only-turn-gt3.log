@@ -1,0 +1,26 @@
+Status contract on /tmp/fm-I-status-only-turn-gt3
+  PASS ru: status markup accepted by the mapping (fragments: none — historical presentation)
+  FAIL ru: mapped board = board of the unchanged UI_HIST in the same state and language — differs
+  PASS ru: sides on the real lanes (0 own, 1 foe, 2 off)
+  FAIL ru lane 0: historical status line «⛔ Ты не можешь играть здесь в этом ходу.» (no new markup on this code)
+  FAIL ru lane 1: historical status line «⛔ Соперник не может играть здесь в этом ходу.» (no new markup on this code)
+  FAIL ru lane 2: historical status line «⏸ Правило отключено на этот ход.» (no new markup on this code)
+  PASS en: status markup accepted by the mapping (fragments: none — historical presentation)
+  FAIL en: mapped board = board of the unchanged UI_HIST in the same state and language — differs
+  PASS en: sides on the real lanes (0 own, 1 foe, 2 off)
+  FAIL en lane 0: historical status line «⛔ You can’t play here this turn.» (no new markup on this code)
+  FAIL en lane 1: historical status line «⛔ The opponent can’t play here this turn.» (no new markup on this code)
+  FAIL en lane 2: historical status line «⏸ The rule is disabled this turn.» (no new markup on this code)
+  PASS inspection: ru observer: 204 engine bindings observed
+  PASS inspection: ru observer: observation complete (no unreadable binding or accessor)
+  PASS inspection: ru: no status control on this code (historical presentation) — inspection probes not applicable
+  PASS inspection: en observer: 205 engine bindings observed
+  PASS inspection: en observer: observation complete (no unreadable binding or accessor)
+  PASS inspection: en: no status control on this code (historical presentation) — inspection probes not applicable
+  PASS B0 dual current: = approved after mapping
+  FAIL RU layer 2 current: layer 2: eng, Russian device, English resource loaded: step «board: cannot play» differs from main 7934730 (after the authorised status mapping): … class=\"lt\">Сыгранная здесь карта: удача (50%) — +3 силы.<br>⛔ Ты не можешь играть здесь в этом ходу.</div>\n   <div c… vs … class=\"lt\">Сыгранная здесь карта: удача (50%) — +3 силы.</div>\n   <div class=\"sc\">0</div></div><div class=\"slots\…
+  PASS RU layer 1 (diagnostic: only the two #95 labels, exactly): ordinary RU gate FAILS on exactly 2 #95 label message(s): «Посмотреть игровой стол» 1×, «Вернуться к выбору» 1×
+  PASS assertion map: exactly the 17 expected assertions (7 B0, 10 RU), unique, exact ledger metadata, checks, raw steps and field
+  FAIL assertion map trace on this tree: no authorised markup, but 9 B0 / 122 RU raw differences
+FAIL: 10 check(s)
+exit=1

@@ -1,0 +1,127 @@
+  PASS ru lane 0 own, card selected, Enter: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 0 own, card selected, Enter: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  PASS ru lane 0 own, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 0 own, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 0 own, card selected, touch: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, card selected, touch: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  PASS ru lane 0 own, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 0 own, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 1 foe, card selected, Enter: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 1 foe, card selected, Enter: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  PASS ru lane 1 foe, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 1 foe, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 1 foe, card selected, touch: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, card selected, touch: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  PASS ru lane 1 foe, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 1 foe, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 2 off, card selected, Enter: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, card selected, Enter: the status button takes keyboard focus
+  PASS ru lane 2 off, card selected, Enter: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  PASS ru lane 2 off, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 2 off, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 2 off, card selected, touch: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, card selected, touch: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  PASS ru lane 2 off, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 2 off, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 0 own, no selection, Enter: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 0 own, no selection, Enter: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  PASS ru lane 0 own, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 0 own, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 0 own, no selection, touch: accessible name (Chrome AX tree) button «Кузня. ⛔ Ты не можешь играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 0 own, no selection, touch: inspection shows «Кузня», its rule and «⛔ Ты не можешь играть здесь в этом ходу.»
+  PASS ru lane 0 own, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 0 own, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 1 foe, no selection, Enter: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 1 foe, no selection, Enter: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  PASS ru lane 1 foe, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 1 foe, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 1 foe, no selection, touch: accessible name (Chrome AX tree) button «Пустошь. ⛔ Соперник не может играть здесь в этом ходу.»; glyph mark hidden from AT: true
+  PASS ru lane 1 foe, no selection, touch: inspection shows «Пустошь», its rule and «⛔ Соперник не может играть здесь в этом ходу.»
+  PASS ru lane 1 foe, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 1 foe, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 2 off, no selection, Enter: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, no selection, Enter: the status button takes keyboard focus
+  PASS ru lane 2 off, no selection, Enter: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  PASS ru lane 2 off, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 2 off, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru lane 2 off, no selection, touch: accessible name (Chrome AX tree) button «Библиотека. ⏸ Правило отключено на этот ход.»; glyph mark hidden from AT: true
+  PASS ru lane 2 off, no selection, touch: inspection shows «Библиотека», its rule and «⏸ Правило отключено на этот ход.»
+  PASS ru lane 2 off, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS ru lane 2 off, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS ru placement: both pages start from the same state
+  PASS ru placement: expected transition is not trivial (22 differences, cost 1)
+  PASS ru placement: a real tap moved card 49 from the hand to lane 2
+  FAIL ru placement: state = expected transition exactly (all bindings, identity, RNG, storage) — 2 difference(s): logLines.<len>: 0 → 1; logLines.0: added
+  FAIL ru placement: after 1.2 s still = expected transition — 2 difference(s): logLines.<len>: 0 → 1; logLines.0: added
+  PASS ru choice: «View game board» present
+  PASS ru choice: board view opened by a real tap
+  PASS ru choice: tap on a status while viewing the board changes nothing (choice identity, options, promise pending, state, RNG)
+  PASS ru choice: «Return to selection» brings back the same pending choice
+  PASS en lane 0 own, card selected, Enter: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 0 own, card selected, Enter: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  PASS en lane 0 own, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 0 own, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 0 own, card selected, touch: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, card selected, touch: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  PASS en lane 0 own, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 0 own, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 1 foe, card selected, Enter: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 1 foe, card selected, Enter: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  PASS en lane 1 foe, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 1 foe, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 1 foe, card selected, touch: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, card selected, touch: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  PASS en lane 1 foe, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 1 foe, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 2 off, card selected, Enter: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, card selected, Enter: the status button takes keyboard focus
+  PASS en lane 2 off, card selected, Enter: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  PASS en lane 2 off, card selected, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 2 off, card selected, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 2 off, card selected, touch: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, card selected, touch: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  PASS en lane 2 off, card selected, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 2 off, card selected, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 0 own, no selection, Enter: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 0 own, no selection, Enter: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  PASS en lane 0 own, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 0 own, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 0 own, no selection, touch: accessible name (Chrome AX tree) button «Forge. ⛔ You can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 0 own, no selection, touch: inspection shows «Forge», its rule and «⛔ You can’t play here this turn.»
+  PASS en lane 0 own, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 0 own, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 1 foe, no selection, Enter: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 1 foe, no selection, Enter: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  PASS en lane 1 foe, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 1 foe, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 1 foe, no selection, touch: accessible name (Chrome AX tree) button «Wasteland. ⛔ The opponent can’t play here this turn.»; glyph mark hidden from AT: true
+  PASS en lane 1 foe, no selection, touch: inspection shows «Wasteland», its rule and «⛔ The opponent can’t play here this turn.»
+  PASS en lane 1 foe, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 1 foe, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 2 off, no selection, Enter: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, no selection, Enter: the status button takes keyboard focus
+  PASS en lane 2 off, no selection, Enter: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  PASS en lane 2 off, no selection, Enter: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 2 off, no selection, Enter: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en lane 2 off, no selection, touch: accessible name (Chrome AX tree) button «Library. ⏸ The rule is disabled this turn.»; glyph mark hidden from AT: true
+  PASS en lane 2 off, no selection, touch: inspection shows «Library», its rule and «⏸ The rule is disabled this turn.»
+  PASS en lane 2 off, no selection, touch: game state unchanged (all 205 bindings, identity, RNG, storage)
+  PASS en lane 2 off, no selection, touch: after 1.2 s (timers, frames, microtasks) still unchanged
+  PASS en placement: both pages start from the same state
+  PASS en placement: expected transition is not trivial (22 differences, cost 1)
+  PASS en placement: a real tap moved card 49 from the hand to lane 2
+  FAIL en placement: state = expected transition exactly (all bindings, identity, RNG, storage) — 2 difference(s): logLines.<len>: 0 → 1; logLines.0: added
+  FAIL en placement: after 1.2 s still = expected transition — 2 difference(s): logLines.<len>: 0 → 1; logLines.0: added
+  PASS en choice: «View game board» present
+  PASS en choice: board view opened by a real tap
+  PASS en choice: tap on a status while viewing the board changes nothing (choice identity, options, promise pending, state, RNG)
+  PASS en choice: «Return to selection» brings back the same pending choice
+FAIL: 4 browser check(s)

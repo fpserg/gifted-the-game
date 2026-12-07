@@ -1,0 +1,23 @@
+  PASS 0 differences → 0 counted — 0 difference(s): 
+  PASS 1 differences → 1 counted — 1 difference(s): k0: 0 → 1
+  PASS 12 differences → 12 counted — 12 difference(s): k0: 0 → 1; k1: 1 → 2; k2: 2 → 3; … (+9 more, all counted)
+  PASS 13 differences → 13 counted — 13 difference(s): k0: 0 → 1; k1: 1 → 2; k2: 2 → 3; … (+10 more, all counted)
+  PASS 40 differences → 40 counted — 40 difference(s): k0: 0 → 1; k1: 1 → 2; k2: 2 → 3; … (+37 more, all counted)
+  PASS forbidden difference AFTER 29 others is counted (not cut by the display limit) — 30 difference(s): k0: 0 → 1; k1: 1 → 2; k2: 2 → 3; … (+27 more, all counted)
+  PASS forbidden difference BEFORE 30 others is counted
+  PASS several differences, nested
+  PASS added key
+  PASS removed key
+  PASS identity change with equal content
+  PASS display limit: 3 shown, full count 20 stated — 20 difference(s): k0: 0 → 1; k1: 1 → 2; k2: 2 → 3; … (+17 more, all counted)
+  PASS engine names include let without initializer, class, var, function — G,K,f,infoLastHtml,infoLastHtmlX,noInit,v
+  PASS presentation-only change (G.info, infoLastHtml) → 0 differences
+  PASS sibling/prefix names (G.infoX, infoLastHtmlX, G.handX) are NOT excluded — G.handX,G.infoX,infoLastHtmlX
+  PASS array replaced by an equal array → identity difference — 1 difference(s): G.hand.p (identity 3→6)
+  PASS binding without initializer and class static changes are seen
+  PASS new global property becomes an observed binding
+  PASS global accessor → observation incomplete — ["gx (global accessor)"]
+  PASS accessor → observation incomplete — ["G.x"]
+  PASS unknown binding → observation incomplete
+  PASS WeakMap content read through its live key is compared
+PASS: comparator/observer self-test 22/22

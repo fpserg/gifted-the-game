@@ -1,0 +1,20 @@
+{
+ "b0": {
+  "histV1": "fd611c2766271aed81cbeb1cd614967786a31ef9cdb5be161c5be1d9f1ce10a4",
+  "wipV1": "fd611c2766271aed81cbeb1cd614967786a31ef9cdb5be161c5be1d9f1ce10a4",
+  "steps": 70,
+  "approvedUi": "fd611c2766271aed81cbeb1cd614967786a31ef9cdb5be161c5be1d9f1ce10a4",
+  "diff": []
+ },
+ "ru": {
+  "diff": [],
+  "total": 730,
+  "histDiff": 0,
+  "dupNames": []
+ },
+ "ids": {},
+ "fieldsSummary": {
+  "b0": [],
+  "ru": []
+ }
+}
