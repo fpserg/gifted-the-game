@@ -19,7 +19,7 @@
 // Usage: node scripts/check-status-contract.cjs [root] [--controls | --integrity] [--base-dir=<dir with the 4 RU base files>]
 'use strict';
 const fs=require('fs'),os=require('os'),path=require('path');
-const M=require('./ui-status-markup.cjs'),RU=require('./check-ru-preservation.cjs'),SEM=require('./behaviour-semantic.cjs');
+const INSP=require('./check-status-inspection.cjs'),M=require('./ui-status-markup.cjs'),RU=require('./check-ru-preservation.cjs'),SEM=require('./behaviour-semantic.cjs');
 const REPO=path.join(__dirname,'..');
 const args=process.argv.slice(2),root=path.resolve(args.find(a=>!a.startsWith('--'))||REPO);
 const baseDir=(args.find(a=>a.startsWith('--base-dir='))||'').slice(11)||null;
@@ -34,8 +34,7 @@ function boardRun(src,lang){
  return c;
 }
 const board=c=>c.run("document.getElementById('board').innerHTML");
-const state=c=>c.run("JSON.stringify({board:G.board,hand:G.hand,sel:G.sel,spent:G.spent,phase:G.phase,turn:G.turn,blocked:G.blockedUntil,off:G.locDisabledUntil,log:logLines})");
-function contract(dir,hist){
+async function contract(dir,hist){
  const res=[];const ok=(c,m)=>res.push([c?'PASS':'FAIL',m]);
  for(const lang of ['ru','en']){
   const src=(LANGS[lang].withEn?read(dir,'locales/en.js')+'\n':'')+read(dir,'tutorial.js')+'\n'+read(dir,'game.js');
@@ -50,15 +49,10 @@ function contract(dir,hist){
    if(!m.mapped.length){ok(want.includes(`<br>${t}</div>`)&&board(c).includes(`<br>${t}</div>`),`${lang} lane ${l}: historical status line «${t}» (no new markup on this code)`);continue;}
    const name=(new RegExp(`aria-label="([^"]*)\\. ${t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"`).exec(board(c))||[])[1];
    ok(!!name,`${lang} lane ${l}: accessible name «${name}. ${t}»`);
-   const before=state(c),rng=c.run('0'),info0=c.run('G.info');
-   c.fire('board','click',{target:RU.target({'.loc-status':{dataset:{l:String(l)}},'.lane':{dataset:{l}},'.loc':{dataset:{l}}})});
-   const info=c.run('G.info')||'';
-   ok(info.includes(t)&&info.includes(name||'\u0000'),`${lang} lane ${l}: inspection shows the location and «${t}»`);
-   ok(state(c)===before,`${lang} lane ${l}: inspection changes nothing else (board, hand, selection, energy, phase, journal)`);
-   c.run('G.info=null;render()');}
-  if(m.mapped.length){const before=state(c);c.fire('board','click',{target:RU.target({'.lane':{dataset:{l:2}}})});
-   ok(state(c)!==before,`${lang}: control — the same click on the lane body of the playable lane 2 does play the card`);}
+   }
  }
+ // inspection: the complete-state proof (scripts/check-status-inspection.cjs — PI #7472962820, Architect #7472998086)
+ for(const [st,msg] of await INSP.inspection(dir,hist))res.push([st,'inspection: '+msg]);
  return res;
 }
 // The assertion map (docs/ui-2.0/status-mapping-assertion-map.json): every entry names a ledger entry that exists with
@@ -106,8 +100,9 @@ const MUT=[
  ['foreign DOM change (attribute on the rule)','<div class="lt">${L?locText(L)','<div class="lt" title="">${L?locText(L)',['differs']],
  ['foreign state change in render','const status=laneStatusText(l);','const status=laneStatusText(l);if(status)G.flagged=true;',['differs','unknown field','B0 v1 after mapping']],
  ['inspection plays the card (status handler removed)',"const st=e.target.closest('.loc-status');if(st){G.info=locInspect(+st.dataset.l);render();return;}",'',['inspection']],
- ['inspection clears the selection',"if(st){G.info=locInspect(+st.dataset.l);render();return;}","if(st){G.sel=null;G.info=locInspect(+st.dataset.l);render();return;}",['changes nothing else']],
+ ['inspection clears the selection',"if(st){G.info=locInspect(+st.dataset.l);render();return;}","if(st){G.sel=null;G.info=locInspect(+st.dataset.l);render();return;}",['G.sel']],
  ['inspection without the status text',"return `<b>${L.icon} ${locName(L)}</b><br>${locText(L)}${st?'<br>'+st:''}`;","return `<b>${L.icon} ${locName(L)}</b><br>${locText(L)}`;",['inspection shows']],
+ ['PI #7472962820 combined: rng.next() + own deck pop in the status branch',"if(st){G.info=locInspect(+st.dataset.l);render();return;}","if(st){rng.next();G.deck.p.pop();G.info=locInspect(+st.dataset.l);render();return;}",['G.deck.p','RNG stream untouched']],
  ['handler messages swapped (cannot play ↔ no energy)',"G.info=tx('info.cantPlay','Сюда сейчас нельзя сыграть карту.');render();return;}\n   if(effCost('p',sel)>G.turn-G.spent.p){G.info=tx('info.noEnergy','Не хватает энергии ⚡')","G.info=tx('info.noEnergy','Не хватает энергии ⚡');render();return;}\n   if(effCost('p',sel)>G.turn-G.spent.p){G.info=tx('info.cantPlay','Сюда сейчас нельзя сыграть карту.')",['differs']],
 ];
 const copyTree=(src,dst)=>{for(const f of ['game.js','tutorial.js','index.html','manifest.json','locales/en.js','styles.css']){if(!fs.existsSync(path.join(src,f)))continue;fs.mkdirSync(path.dirname(path.join(dst,f)),{recursive:true});fs.copyFileSync(path.join(src,f),path.join(dst,f));}};
@@ -153,7 +148,7 @@ function integrity(fixture){
   if(ve.length||bad.length){console.error('INTEGRITY FAIL: '+[...ve,...bad.map(r=>'self-test '+r[0])].join('; '));process.exit(2);}}
  if(args.includes('--integrity'))return integrity(root);
  if(!args.includes('--controls')){
-  const r=contract(root,hist);console.log(`Status contract on ${root}`);for(const [s,m] of r)console.log(`  ${s} ${m}`);
+  const r=await contract(root,hist);console.log(`Status contract on ${root}`);for(const [s,m] of r)console.log(`  ${s} ${m}`);
   const cm=await currentModes(root,base);for(const [n,okk,d] of cm)console.log(`  ${okk?'PASS':'FAIL'} ${n}: ${d}`);
   const vm_=validateMap();cm.push(['assertion map',!vm_.length,vm_[0]||'17 entries match the ledger, each with a historical and a current check']);console.log(`  ${vm_.length?'FAIL':'PASS'} assertion map: ${vm_[0]||'entries match the ledger (no REPLACE/RETIRE), each with a historical and a current check'}`);
   const bad=r.filter(x=>x[0]==='FAIL').length+cm.filter(x=>!x[1]).length;
@@ -161,14 +156,14 @@ function integrity(fixture){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'status-contract-'));const rows=[];
  try{
   const pos=path.join(tmp,'pos');copyTree(root,pos);
-  const pr=contract(pos,hist),pc=await currentModes(pos,base);const pf=[...pr.filter(x=>x[0]==='FAIL').map(x=>x[1]),...pc.filter(x=>!x[1]).map(x=>x[0]+': '+x[2])];
+  const pr=await contract(pos,hist),pc=await currentModes(pos,base);const pf=[...pr.filter(x=>x[0]==='FAIL').map(x=>x[1]),...pc.filter(x=>!x[1]).map(x=>x[0]+': '+x[2])];
   const markup=pr.some(x=>/fragments: 0:own/.test(x[1]));
   rows.push(['positive: unmodified fixture',!pf.length&&markup?'PASS':'FAIL',pf[0]||(markup?'contract and both current modes pass':'the fixture has no authorised status markup')]);
   for(const [name,from,to,reasons] of MUT){
    const d=path.join(tmp,'m'+rows.length);copyTree(root,d);const g=read(d,'game.js'),n=g.split(from).length-1;
    if(n<1){rows.push([name,'FAIL',`anchor not found in game.js`]);continue;}
    fs.writeFileSync(path.join(d,'game.js'),g.split(from).join(to));
-   const r=contract(d,hist),cm=await currentModes(d,base);
+   const r=await contract(d,hist),cm=await currentModes(d,base);
    const fails=[...r.filter(x=>x[0]==='FAIL').map(x=>x[1]),...cm.filter(x=>!x[1]).map(x=>x[0]+': '+x[2])];
    const hit=fails.length&&reasons.some(s=>fails.some(f=>f.includes(s)));
    rows.push([name,hit?'DETECTED':'FAIL',fails.length?(hit?'':'missing reason ['+reasons.join(' | ')+'] — got: ')+fails.slice(0,2).join(' || '):'mutation passed']);

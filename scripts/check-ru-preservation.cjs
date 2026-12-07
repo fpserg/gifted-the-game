@@ -312,7 +312,7 @@ async function controls(root,base){
  if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
  console.log(`PASS: positive control and ${rows.length-1}/${CONTROLS.length} mutations detected for the stated reasons`);
 }
-module.exports={check,readBase,layer2,mapStep,context,target,historicalFiles,BASE,UI_HIST,FILES};
+module.exports={check,readBase,layer2,mapStep,context,makeDom,target,historicalFiles,BASE,UI_HIST,FILES};
 if(require.main===module)(async()=>{
  const args=process.argv.slice(2),rootArg=args.find(a=>!a.startsWith('--')),root=path.resolve(rootArg||path.join(__dirname,'..'));
  const mode=args.includes('--historical')?'historical':'current';
