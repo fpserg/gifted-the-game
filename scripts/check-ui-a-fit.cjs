@@ -279,7 +279,7 @@ const CONTROLS=[
  ['a new entry keeps the scrolled journal position',{from:"if(lg.textContent!==lt){lg.textContent=lt;lg.scrollTop=0;}",to:"if(lg.textContent!==lt){lg.textContent=lt;}"},'new entry is not shown'],
  ['location text painted over by placed cards','.lane>.loc{margin-top:-30px!important}','covered by'],
  ['fourth starting card behind the hand edge (deck row reserved, fa09f980)','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #hand{margin-right:48px}}','starting card 4'],
- ['deck counter over the fourth starting card','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #playerDeck#playerDeck{top:auto;left:auto;right:8px;bottom:14px;z-index:9}}','starting card 4'],
+ ['deck counter over the fourth starting card','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #playerDeck#playerDeck{top:auto;left:auto;right:8px;bottom:14px;z-index:9}}','deck counter over a hand card'],
  ['old HEAD 321481d (MAJOR-4 as found by SI)',{ref:'321481dfc7a581e84720bb90f1bd97e2752c1ac4'},'outside the safe viewport'],
 ];
 async function controls(){
