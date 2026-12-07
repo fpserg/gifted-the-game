@@ -1084,7 +1084,7 @@ function render(){
    ${status?`<span class="st-mark loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-hidden="true">${blocked?'⛔▾':foeBlocked?'⛔▴':'⏸'}</span><button type="button" class="ln loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-label="${locName(L)}. ${status}">${locName(L)}</button>`:`<div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div>`}<div class="lt">${L?locText(L):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
    <div class="sc${wp==='p'?' win':''}">${laneTotal(l,'p')}</div></div>${slots(l,'p')}</div>`;}
  $('board').innerHTML=b;
- $('log').textContent=logLines.join(' · ');
+ {const lg=$('log'),lt=logLines.join(' · ');if(lg.textContent!==lt){lg.textContent=lt;lg.scrollTop=0;}}
  const left=G.turn-G.spent.p;
  $('energy').textContent=tx('energy',`Энергия ${left}/${G.turn}`,{left,turn:G.turn})+(surchargeOf('p')?tx('energy.surcharge',' · +1 к следующей карте'):'');
  $('end').disabled=G.phase!=='plan';

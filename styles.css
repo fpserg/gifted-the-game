@@ -1064,3 +1064,35 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
  body:not(.first-battle) #app>#log{max-height:calc(2 * 1.25em + 2px);min-height:calc(1.25em + 2px);flex-shrink:40}
  body:not(.first-battle) #app>#log:empty{min-height:0}
 }
+/* ---------- UI-A cycle 5, C (Architect 7490353546): narrow portrait — the player's deck counter leaves the hand row ----------
+   4 cards of 74 px (full names at >=13 px) need 312 px; beside the deck the hand had 264 px (304 px at 360) and the 4th starting card was
+   reachable only by scrolling. The same #playerDeck element (same markup, count and aria-label) moves into the free left
+   end of the header row (the buttons start at x>=88 at 320 px; below 375 px the opponent's name is in its own row, so that
+   end is free), the hand gets the full row. */
+@media (orientation:portrait) and (max-width:374px){
+ body:not(.first-battle) #app#app #playerDeck#playerDeck{top:calc(var(--gg-frame-pad) + 5px + env(safe-area-inset-top));left:calc(var(--gg-frame-pad) + 8px + env(safe-area-inset-left));right:auto;bottom:auto}
+ body:not(.first-battle) #app#app #hand{margin-right:0}
+}
+/* ---------- UI-A cycle 5, D (Architect 7490353546): landscape phones from 700 px — the command column gives way so that
+   four placed cards (44 px each) stand in one row per side: a lane's slot row needs 4 × 44 + 3 = 179 px, i.e. a board of
+   3 × 185 + 2 × 4 = 563 px. The column takes what is left inside the safe area, between 150 and 184 px. ---------- */
+@media (orientation:landscape) and (max-height:600px) and (min-width:700px){
+ :root{--gg-cmdw:clamp(150px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 575px),184px)}
+ #app,#app:not(.x){grid-template-columns:minmax(0,1fr) var(--gg-cmdw)}
+ #info,#log,#coach{width:calc(var(--gg-cmdw) - 12px)}
+ #playerDeck{right:calc(var(--gg-cmdw) + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+ body.gg-view-board #app:has(#info .astro-inline){grid-template-columns:minmax(0,1fr) var(--gg-cmdw)}
+ body.gg-view-board #app:has(#info .astro-inline) #choiceTools{width:calc(var(--gg-cmdw) - 12px)}
+ body.gg-view-board #app:has(#info .astro-inline) #playerDeck{right:calc(var(--gg-cmdw) + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
+}
+/* D: in the top bar the opponent's fan and deck end before the four buttons (they were painted over by «Меню» on
+   667×375 and narrower bars); the backs overlap more when the room is short — 100cqw is the room left for deck + fan */
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px){
+ #app #opponentReserve{padding-right:236px;container-type:inline-size}
+ #app .opponent-fan{flex:0 1 auto;min-width:0}#app .reserve>.table-deck{flex:none}
+ #app .opponent-fan .card-back{width:22px;margin-right:clamp(-21px,calc((100cqw - 36px - 16px - 22px) / max(var(--n) - 1,1) - 22px),-8px)}
+}
+/* E: landscape bars from 600 px — the journal shows two lines (its top row has room for 2.6 lines above the panel) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px){
+ #app #log{max-height:calc(2 * 1.25em)}
+}
