@@ -90,16 +90,17 @@ const OWN=['__RNG','__OBS','__INTR','__intr','__ids','__nid'];
    }
    // placement: real tap vs expected transition in a second page (same seed, same setup, explicit rule script)
    await probe(`${lang} placement`,async()=>{
-    const T=m=>process.env.SB_TRACE&&console.error(' .. '+m);T('open E');const E=await openPage(lang);T('setup P');await P.setup(true);T('setup E');await E.setup(true);T('rects');
-    const r=await P.rect('#board .lane[data-l="2"] > .slots:last-child');await sleep(100);await E.rect('#board .lane[data-l="2"] > .slots:last-child');await sleep(100);
-    T('obs');const p0=await P.obs(),e0=await E.obs();T('tap');const s0=same(e0,p0);ok(s0.ok,`${lang} placement: both pages start from the same state${s0.ok?'':' — '+s0.text}`);
-    const uid=await P.ev('G.sel');await P.tap(r.x,r.y);const k=await E.ev(INSP.EXPECTED_PLACE(2));await sleep(250);
-    const e1=await E.obs(),p1=await P.obs();
+    // two FRESH pages with identical history (same seed, same setup): A gets the real tap, E the expected transition
+    const A=await openPage(lang),E=await openPage(lang);await A.setup(true);await E.setup(true);
+    const r=await A.rect('#board .lane[data-l="2"] > .slots:last-child');await sleep(100);await E.rect('#board .lane[data-l="2"] > .slots:last-child');await sleep(100);
+    const p0=await A.obs(),e0=await E.obs();const s0=same(e0,p0);ok(s0.ok,`${lang} placement: both pages start from the same state${s0.ok?'':' — '+s0.text}`);
+    const uid=await A.ev('G.sel');await A.tap(r.x,r.y);const k=await E.ev(INSP.EXPECTED_PLACE(2));await sleep(250);
+    const e1=await E.obs(),p1=await A.obs();
     ok(SC.compareAll(e0.state,e1.state).length>=6&&k>0,`${lang} placement: expected transition is not trivial (${SC.compareAll(e0.state,e1.state).length} differences, cost ${k})`);
-    ok(await P.ev(`G.board[2].at(-1).uid===${uid}&&!G.hand.p.some(c=>c.uid===${uid})`),`${lang} placement: a real tap moved card ${uid} from the hand to lane 2`);
+    ok(await A.ev(`G.board[2].at(-1).uid===${uid}&&!G.hand.p.some(c=>c.uid===${uid})`),`${lang} placement: a real tap moved card ${uid} from the hand to lane 2`);
     const s=same(e1,p1);ok(s.ok,`${lang} placement: state = expected transition exactly (all bindings, identity, RNG, storage)${s.ok?'':' — '+s.text}`);
-    await sleep(1200);const s2=same(await E.obs(),await P.obs());ok(s2.ok,`${lang} placement: after 1.2 s still = expected transition${s2.ok?'':' — '+s2.text}`);
-    await E.close();
+    await sleep(1200);const s2=same(await E.obs(),await A.obs());ok(s2.ok,`${lang} placement: after 1.2 s still = expected transition${s2.ok?'':' — '+s2.text}`);
+    await A.close();await E.close();
    });
    // open choice: view board → tap a status → nothing; return → the same choice
    await probe(`${lang} choice`,async()=>{
@@ -115,7 +116,8 @@ const OWN=['__RNG','__OBS','__INTR','__intr','__ids','__nid'];
    await P.close();
   }
  }catch(e){ok(false,'browser run failed: '+(e&&e.message));}
- finally{ch.kill('SIGKILL');server.close();fs.rmSync(ud,{recursive:true,force:true});}
+ finally{const exited=new Promise(r=>ch.once('exit',r));ch.kill('SIGKILL');server.close();await Promise.race([exited,sleep(3000)]);
+  try{fs.rmSync(ud,{recursive:true,force:true,maxRetries:5,retryDelay:200});}catch{/* a browser profile left in the temp dir does not change the result */}}
  for(const [st,m] of rows)console.log(`  ${st} ${m}`);
  const bad=rows.filter(r=>r[0]==='FAIL').length;
  if(bad||!rows.length){console.error(`FAIL: ${bad} browser check(s)`);process.exit(1);}
