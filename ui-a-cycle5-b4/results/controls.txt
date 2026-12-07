@@ -1,0 +1,21 @@
+ka fails 4032 of 5376 | blocked/44/h0/hint/none treasury,forge,waste: lane 0 status not shown; lane 1 status not shown; lane 2 status not shown
+kb fails 2688 of 5376 | blocked/44/h0/hint/none treasury,forge,waste: lane 0 status mark «⛔▾» instead of «⛔▴»; lane 1 status mark «⛔▾» instead of «⛔▴»; lane 2 status mark «⛔▾
+kc fails 2688 of 5376 | none/44/h7/hint/none treasury,forge,waste: hand name under a badge; hand name under a badge; hand name under a badge
+kd fails 2688 of 5376 | none/44/h0/hint/long treasury,forge,waste: journal cannot be scrolled
+ke fails 2352 of 5376 | none/44/h0/longest/long treasury,forge,waste: description cannot be scrolled
+kf fails 1456 of 5376 | none/44/h7/hint/long treasury,forge,waste: hand outside safe area 12.3; clipped text in nm; clipped text in nm
+b4 fails 0 of 5376 | 
+== inspect kg
+  lane 0 tap 93×44: state same; info has status false
+  lane 0 Enter: state same
+  lane 1 tap 93×44: state CHANGED {"b":[[],[],[]],"h":[3,8,9,4],"sel":3,"sp":0,"t":4,"ph":"plan","ac":false,"rnd":0} → {"b":[[],["3p"],[]],"h":[8,9,4],"
+  lane 1 Enter: state CHANGED
+  lane 2: no status control
+  rule-text tap on playable lane 1 with a selected card places: false
+== inspect b4
+  lane 0 tap 93×44: state same; info has status true
+  lane 0 Enter: state same
+  lane 1 tap 93×44: state same; info has status true
+  lane 1 Enter: state same
+  lane 2: no status control
+  rule-text tap on playable lane 1 with a selected card places: true

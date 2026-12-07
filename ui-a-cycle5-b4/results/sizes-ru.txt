@@ -1,0 +1,12 @@
+ru 390x844 sa=59,0,34,0 n 6048 fails 0 scroll 336 | 
+ru 430x932 sa=59,0,34,0 n 6048 fails 0 scroll 0 | 
+ru 375x667 sa=20,0,0,0 n 6048 fails 0 scroll 0 | 
+ru 360x740 sa=24,0,0,0 n 6048 fails 0 scroll 0 | 
+ru 844x390 sa=0,59,21,59 n 6048 fails 0 scroll 1008 | 
+ru 932x430 sa=0,59,21,59 n 6048 fails 0 scroll 0 | 
+ru 667x375 sa=0,0,0,0 n 6048 fails 0 scroll 1008 | 
+ru 568x320 sa=0,0,0,0 n 6048 fails 0 scroll 6046 | 
+ru 740x360 sa=0,0,0,0 n 6048 fails 0 scroll 3024 | 
+ru 768x1024 sa=24,0,20,0 n 6048 fails 0 scroll 0 | 
+ru 1024x768 sa=24,0,20,0 n 6048 fails 0 scroll 0 | 
+ru 1440x900 sa=0,0,0,0 n 6048 fails 0 scroll 0 | 
