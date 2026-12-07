@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+// UI-A (#94) cycle 5, MAJOR-4 / MINOR-5 (SI 7462756771, Architect 7484342949): the ordinary match fits the screen.
+// Real headless Chrome over CDP; read-only for the repository; not in CI (long browser run). Additive to
+// scripts/check-ui-a-visual.cjs and the P1 matrix (both unchanged in their oracles).
+//
+// MATCH (A-FIT): every ordered triple of distinct locations (504) at 320×568, RU and EN, safe area 0 and top 20 px —
+// or a sample of the triples on the other sizes (--sizes) — × statuses (none / own blocked / opponent blocked / rule
+// off / all three mixed) × board density (4+4 in every lane = stress, reachable 3+3 in one lane, empty, player 4/0,
+// opponent 0/4, asymmetric) × hand 0/7 × description (hint / the longest card text) × journal (empty / the two longest
+// entries). Each state is measured as rendered, not assumed:
+//   document: no vertical or horizontal scroll extent, and a real scroll attempt does not move it;
+//   safe viewport: bar, opponent, board, description, journal, buttons, hand, deck inside the safe-area bounds;
+//   text: every functional text ≥ 13 px and every text line inside its clipping ancestors and the safe viewport
+//     (hand names: inside their card, never under a badge; the hand scrolls sideways and its last card is reachable);
+//   targets: bar buttons, End turn, status controls, hand cards ≥ 44×44, and the element hit at their centre is them;
+//   statuses: the lane's own mark (⛔▾ own, ⛔▴ opponent, ⏸ rule off) and a control whose accessible name is the
+//     location name and the full historical status text (texts verified against base 7934730 / UI_HIST en.js by
+//     scripts/ui-status-markup.cjs, not taken from the code under test); no mark without a status;
+//   journal: when it has text its last line is in view, it scrolls (overflow) and its first line is reachable;
+//   description: when it scrolls — ≥ 2 visible lines, overflow scrolling, the CSS edge affordance, last line reachable.
+// INSPECT: on every size a real touch on each status control with a playable card selected: the description shows
+//   the location and its full status; board, hands, decks, selection, energy and the random stream are unchanged.
+// CHOICE (MINOR-5): list choices of 1–7 options with the longest descriptions, optional and mandatory, RU/EN, every
+//   size: every option wholly visible when scrolled to (none taller than the list), all text ≥ 13 px and unclipped,
+//   option hit at its centre, the refusal present only when optional and on screen, «View game board» ≥ 44×44, a
+//   scrolling list has overflow and its CSS affordance, no document scroll, the choice stays pending while measured.
+// Exit: 0 PASS; 1 a check fails or the run is incomplete; 2 NOT RUN (no browser / missing source); 3 diagnostic
+// subset passed (--quick, --only). Options: --root=<dir> --sizes --quick (a sample of the triples, DIAGNOSTIC)
+// --only=<lang>:<w>x<h>[:<t,r,b,l>] --inject-css=<css> --controls (each control in its own run, must FAIL for its
+// stated reason; positive run first) --parts=<n> (split the 504-triple run, default 9).
+'use strict';
+const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),{spawn,execFileSync}=require('child_process');
+const M=require('./ui-status-markup.cjs');
+const REPO=path.join(__dirname,'..');
+const args=process.argv.slice(2),arg=(k,d)=>{const a=args.find(x=>x.startsWith(`--${k}=`));return a?a.slice(k.length+3):d;},flag=k=>args.includes('--'+k);
+const CHROME=process.env.CHROME_BIN||['/usr/bin/google-chrome','/usr/bin/google-chrome-stable'].find(f=>fs.existsSync(f));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SIZES_PORTRAIT=[[390,844],[375,667],[360,740],[430,932],[768,1024],[1440,900]],SIZES_LAND=[[844,390],[667,375],[568,320],[740,360],[932,430],[1024,768]];
+const INSETS_P=[[0,0,0,0],[20,0,0,0],[47,0,34,0]],INSETS_L=[[0,0,0,0],[0,47,21,47],[0,0,21,47]];
+
+const FIT=String.raw`(async(P)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);await W(300);
+ const sa=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left);right:env(safe-area-inset-right);visibility:hidden';document.body.appendChild(d);const r=d.getBoundingClientRect();d.remove();return {top:r.top,bottom:innerHeight-r.bottom,left:r.left,right:innerWidth-r.right};})();
+ const ids=LOCS.map(L=>L.id);const triples=[];for(const a of ids)for(const b of ids)for(const c of ids)if(a!==b&&b!==c&&a!==c)triples.push([a,b,c]);
+ const deckP=[...G.deck.p,...G.hand.p],deckE=[...G.deck.e,...G.hand.e];
+ const vis=e=>{for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.display==='none'||s.visibility==='hidden')return false;}const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+ const textRects=e=>{const out=[];const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(q.width>0.5)out.push(q);}return out;};
+ const clipOf=e=>{let c={top:-1e9,bottom:1e9,left:-1e9,right:1e9};for(let a=e.parentElement;a&&a!==document.documentElement;a=a.parentElement){const s=getComputedStyle(a);if(s.overflowX!=='visible'||s.overflowY!=='visible'){const r=a.getBoundingClientRect();c={top:Math.max(c.top,r.top),bottom:Math.min(c.bottom,r.bottom),left:Math.max(c.left,r.left),right:Math.min(c.right,r.right)};}}return c;};
+ const nm=e=>e.id||String(e.className).split(' ')[0];
+ const SIDE=l=>G.blockedUntil.p[l]===G.turn?['⛔▾','lane.blocked.p']:G.blockedUntil.e[l]===G.turn?['⛔▴','lane.blocked.e']:locationRuleDisabled(l)?['⏸','lane.suppressed']:null;
+ const check=()=>{const bad=[];const vb={top:sa.top-0.5,bottom:innerHeight-sa.bottom+0.5,left:sa.left-0.5,right:innerWidth-sa.right+0.5};
+  const de=document.scrollingElement;const doc=Math.max(de.scrollHeight-innerHeight,de.scrollWidth-innerWidth);if(doc>0)bad.push('document scroll extent '+doc);
+  scrollTo(9999,9999);if(scrollY>0||scrollX>0)bad.push('document scrolled to '+scrollX+','+scrollY);scrollTo(0,0);
+  for(const e of document.querySelectorAll('.bar button,#turn,#eWho,#opponentReserve>*,#board,#info,#bottom>*,#hand,#playerDeck,#log')){if(!vis(e))continue;const r=e.getBoundingClientRect();const o=Math.max(r.bottom-vb.bottom,vb.top-r.top,r.right-vb.right,vb.left-r.left);if(o>0)bad.push(nm(e)+' outside the safe viewport by '+o.toFixed(1));}
+  for(const e of document.querySelectorAll('.loc .ln,.loc .lt,.loc .sc,#hand .hc .nm,#hand>div,#eWho b,.bar button,#turn,#energy,#end,.mc .pw,.mc .cost,#opponentReserve,#info,#log')){if(!vis(e)||e.matches('#hand>div.hc'))continue;
+   const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<12.95&&!e.matches('.mc .pw,.mc .cost'))bad.push('text '+fs+' px in '+nm(e));
+   if(e.id==='info'||e.id==='log')continue;let c=clipOf(e);if(e.closest('#hand')){const h=e.closest('.hc')||e;const hr=h.getBoundingClientRect();c={top:Math.max(c.top,hr.top),bottom:Math.min(c.bottom,hr.bottom),left:hr.left,right:hr.right};}
+   const inH=!!e.closest('#hand');for(const q of textRects(e)){if(q.top<c.top-1||q.bottom>c.bottom+1||q.left<c.left-1||q.right>c.right+1){bad.push('clipped text in '+nm(e));break;}if(q.bottom>vb.bottom||q.top<vb.top||(!inH&&(q.left<vb.left||q.right>vb.right))){bad.push('text outside the safe viewport in '+nm(e));break;}}}
+  for(const h of document.querySelectorAll('#hand .hc')){const n=h.querySelector('.nm');if(!n)continue;const hr=h.getBoundingClientRect();const bs=[...h.querySelectorAll('.cost,.pw')].map(b=>b.getBoundingClientRect());
+   for(const q of textRects(n)){if(q.top<hr.top-0.5||q.bottom>hr.bottom+0.5){bad.push('hand name outside its card');break;}if(bs.some(b=>q.left<b.right&&q.right>b.left&&q.top<b.bottom&&q.bottom>b.top)){bad.push('hand name under a badge');break;}}}
+  {const hd=document.getElementById('hand');if(vis(hd)){const hr=hd.getBoundingClientRect();for(const h of hd.querySelectorAll('.hc')){const r=h.getBoundingClientRect();if(r.height<43.5||r.width<43.5)bad.push('hand card '+Math.round(r.width)+'×'+Math.round(r.height));}
+   if(hd.scrollWidth>hd.clientWidth+1){if(!/auto|scroll/.test(getComputedStyle(hd).overflowX))bad.push('hand cannot be scrolled');else{const s0=hd.scrollLeft;hd.scrollLeft=1e6;const cs=hd.querySelectorAll('.hc'),lc=cs[cs.length-1];if(lc){const r=lc.getBoundingClientRect(),h2=hd.getBoundingClientRect();if(r.right>Math.min(h2.right,vb.right)+1||r.left<h2.left-1)bad.push('last hand card not reachable');}hd.scrollLeft=s0;}}
+   const pd=document.getElementById('playerDeck');if(pd&&vis(pd)){const dr=pd.getBoundingClientRect();if(dr.left<hr.right-0.5&&dr.top<hr.bottom&&dr.bottom>hr.top)bad.push('deck overlaps the hand');}}}
+  for(const b of document.querySelectorAll('.bar button,#end,.loc .ln.loc-status')){if(!vis(b))continue;const r=b.getBoundingClientRect();if(r.width<43.5||r.height<43.5)bad.push('target '+nm(b)+' '+Math.round(r.width)+'×'+Math.round(r.height));
+   const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!hit||!(hit===b||b.contains(hit)))bad.push('target '+nm(b)+' covered by '+(hit?nm(hit):'nothing'));}
+  for(let l=0;l<3;l++){const s=SIDE(l),ln=document.querySelector('.lane[data-l="'+l+'"] .ln.loc-status'),mk=document.querySelector('.lane[data-l="'+l+'"] .st-mark');
+   if(s){if(!ln||!vis(ln)||!mk||!vis(mk))bad.push('lane '+l+' status not shown');else{if(mk.textContent.trim()!==s[0])bad.push('lane '+l+' status mark «'+mk.textContent+'» instead of «'+s[0]+'»');if(ln.getAttribute('aria-label')!==locName(loc(l))+'. '+P.texts[s[1]])bad.push('lane '+l+' status control without the full status text');if(ln.textContent.trim()!==locName(loc(l)))bad.push('lane '+l+' status control without the location name');}}
+   else if(ln||mk)bad.push('lane '+l+' status shown without a status');}
+  let lgFull=null;{const g=document.getElementById('log');if(logLines.length){if(!vis(g))bad.push('journal not shown');else{const gr=g.getBoundingClientRect();const tr=textRects(g);const last=tr.reduce((a,q)=>!a||q.bottom>a.bottom?q:a,null);
+   if(!last||last.top<gr.top-1||last.bottom>gr.bottom+1||last.bottom>vb.bottom||last.top<vb.top)bad.push('last journal line not in view');
+   if(g.scrollHeight>g.clientHeight+1){if(!/auto|scroll/.test(getComputedStyle(g).overflowY))bad.push('journal cannot be scrolled');else{const s0=g.scrollTop;g.scrollTop=-1e6;g.scrollTop=g.scrollTop<0?g.scrollTop:0;if(g.scrollTop===s0)g.scrollTop=0;const t2=textRects(g),first=t2.reduce((a,q)=>!a||q.top<a.top?q:a,null),r2=g.getBoundingClientRect();if(!first||first.top<r2.top-1)bad.push('first journal line not reachable');g.scrollTop=s0;}}
+   {const t=g.textContent,i=t.lastIndexOf(' · ')>=0?t.lastIndexOf(' · ')+3:0,n=g.firstChild;if(n&&n.nodeType===3){const rr=document.createRange();rr.setStart(n,i);rr.setEnd(n,t.length);lgFull=[...rr.getClientRects()].filter(q=>q.width>0.5).every(q=>q.top>=gr.top-1&&q.bottom<=gr.bottom+1);}}}}}
+  const inf=document.getElementById('info');let scrolls=false;if(vis(inf)&&inf.scrollHeight>inf.clientHeight+1){scrolls=true;const ics=getComputedStyle(inf);
+   if(!/auto|scroll/.test(ics.overflowY))bad.push('description cannot be scrolled');
+   if((ics.backgroundImage.match(/linear-gradient/g)||[]).length<4)bad.push('description scrolls without the affordance');
+   const lines=Math.floor((inf.clientHeight-parseFloat(ics.paddingTop)-parseFloat(ics.paddingBottom)+0.5)/parseFloat(ics.lineHeight));if(lines<2)bad.push('description shows '+lines+' line(s)');
+   inf.scrollTop=inf.scrollHeight;const r=inf.getBoundingClientRect(),tr=textRects(inf),last=tr[tr.length-1];if(!last||last.bottom>r.bottom+1||last.top<r.top-1)bad.push('last line of the description not reachable');inf.scrollTop=0;}
+  return {bad,scrolls,lgFull};};
+ const longestCard=[...CARDS].sort((a,b)=>cardText(b).length-cardText(a).length)[0];
+ const STAT={none:[[0,0,0],[0,0,0],[0,0,0]],own:[[4,4,4],[0,0,0],[0,0,0]],foe:[[0,0,0],[4,4,4],[0,0,0]],off:[[0,0,0],[0,0,0],[4,4,4]],mixed:[[4,0,0],[0,4,0],[0,0,4]]};
+ const DENS={'44':[[4,4],[4,4],[4,4]],'33L':[[3,3],[0,0],[0,0]],'00':[[0,0],[0,0],[0,0]],'p4e0':[[4,0],[4,0],[4,0]],'p0e4':[[0,4],[0,4],[0,4]],'asym':[[1,3],[4,2],[0,4]]};
+ let n=0,fails=0,scrollN=0,lgPart=0,lgN=0;const ex=[];const shown=new Set();
+ for(const t of triples.filter((t,i)=>i%P.mod===P.part))for(const st of Object.keys(STAT))for(const dens of Object.keys(DENS))for(const hand of [0,7])for(const info of ['hint','longest'])for(const lg of ['none','long']){
+  G.turn=4;G.phase='plan';G.locs=t.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];const S=STAT[st];G.blockedUntil={p:S[0].slice(),e:S[1].slice()};G.locDisabledUntil=S[2].slice();
+  let u=20000;for(let l=0;l<3;l++)G.board[l]=[];const per=DENS[dens];
+  for(let l=0;l<3;l++){for(let i=0;i<per[l][1];i++)G.board[l].push({uid:u++,def:deckE[(l*4+i)%deckE.length].def,owner:'e',revealed:true,lane:l,pending:false,buff:0,paid:0});for(let i=0;i<per[l][0];i++)G.board[l].push({uid:u++,def:deckP[(l*4+i)%deckP.length].def,owner:'p',revealed:true,lane:l,pending:false,buff:0,paid:0});}
+  G.hand.p=deckP.slice(0,hand).map((c,i)=>({...c,uid:30000+i}));G.hand.e=deckE.slice(0,7).map((c,i)=>({...c,uid:31000+i}));G.sel=null;
+  G.info=info==='longest'?cardInfo({def:longestCard,revealed:true}):null;logLines.length=0;if(lg==='long'){say(P.log[0]);say(P.log[1]);}
+  render();n++;const m=check();if(m.scrolls)scrollN++;if(m.lgFull!==null){lgN++;if(!m.lgFull)lgPart++;}
+  if(m.bad.length){fails++;const k=st+'/'+dens+'/h'+hand+'/'+info+'/'+lg+' '+t.join(',');for(const b of m.bad){const key=b.replace(/[0-9.]+/g,'#');if(!shown.has(key)&&ex.length<16){shown.add(key);ex.push(k+': '+b);}}}}
+ return {sa,vw:[innerWidth,innerHeight],n,fails,scrollN,journal:{withLog:lgN,latestEntryNotWhollyInView:lgPart},ex};})`;
+const CHOICE=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='ast';heroPick();startMatch(false);await W(300);
+ const sa=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left);right:env(safe-area-inset-right);visibility:hidden';document.body.appendChild(d);const r=d.getBoundingClientRect();d.remove();return {top:r.top,bottom:innerHeight-r.bottom,left:r.left,right:innerWidth-r.right};})();
+ const vb={top:sa.top-0.5,bottom:innerHeight-sa.bottom+0.5,left:sa.left-0.5,right:innerWidth-sa.right+0.5};
+ const byLen=[...CARDS].sort((a,b)=>cardText(b).length-cardText(a).length);
+ const textRects=e=>{const out=[];const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(q.width>0.5)out.push(q);}return out;};
+ let fails=0;const ex=[],rows=[];
+ for(const N of [1,2,3,4,5,6,7])for(const optional of [true,false]){
+  if(astroChoice)finishAstroChoice(null);G.info=null;render();await W(20);
+  const cards=byLen.slice(0,N).map((d,i)=>({uid:50000+i,def:d,owner:'p',revealed:false}));const tok={};window.__tok=tok;window.__res='pending';
+  matchView.chooseCard('list-card','Астромантка: выбери карту',cards,optional).then(v=>{if(window.__tok===tok)window.__res=v?v.uid:null;});await W(120);
+  const bad=[];const de=document.scrollingElement;if(de.scrollHeight>innerHeight||de.scrollWidth>innerWidth)bad.push('document scroll');
+  const list=document.querySelector('#info .astro-inline-options'),opts=[...document.querySelectorAll('#info .astro-inline-option')];
+  if(!list||opts.length!==N)bad.push('options shown '+opts.length+' of '+N);else{
+   const lr=list.getBoundingClientRect(),cs=getComputedStyle(list);
+   if(lr.top<vb.top||lr.bottom>vb.bottom||lr.left<vb.left||lr.right>vb.right)bad.push('list outside the safe viewport');
+   const scrolls=list.scrollHeight>list.clientHeight+1;
+   if(scrolls&&!/auto|scroll/.test(cs.overflowY))bad.push('list cannot scroll — last option unreachable');
+   if(scrolls&&(cs.backgroundImage.match(/gradient/g)||[]).length<4)bad.push('scrolling list without the affordance');
+   for(const [i,o] of opts.entries()){const r=o.getBoundingClientRect();if(r.height>list.clientHeight+0.5)bad.push('option '+(i+1)+' taller than the list ('+Math.round(r.height)+' > '+list.clientHeight+')');
+    for(const e of o.querySelectorAll('b,span,small')){if(parseFloat(getComputedStyle(e).fontSize)<12.95){bad.push('option text below 13 px');break;}}
+    o.scrollIntoView({block:'nearest'});await W(15);const r2=o.getBoundingClientRect(),l2=list.getBoundingClientRect();
+    if(r2.top<l2.top-0.5||r2.bottom>l2.bottom+0.5)bad.push('option '+(i+1)+' not wholly visible');
+    for(const q of textRects(o))if(q.top<l2.top-0.5||q.bottom>l2.bottom+0.5||q.right>l2.right+0.5||q.left<l2.left-0.5||q.right>r2.right+0.5){bad.push('option '+(i+1)+' text clipped');break;}
+    const hit=document.elementFromPoint(r2.left+r2.width/2,(Math.max(r2.top,l2.top)+Math.min(r2.bottom,l2.bottom))/2);if(!hit||!o.contains(hit))bad.push('option '+(i+1)+' covered');
+    if(r2.height<43.5||r2.width<43.5)bad.push('option '+(i+1)+' smaller than 44 px');}
+   list.scrollTop=0;}
+  const skip=document.querySelector('#info .astro-skip');
+  if(optional){if(!skip||!skip.getClientRects().length)bad.push('refusal missing');else{const r=skip.getBoundingClientRect();if(r.top<vb.top||r.bottom>vb.bottom||r.left<vb.left||r.right>vb.right||r.height<43.5||r.width<43.5)bad.push('refusal '+Math.round(r.width)+'×'+Math.round(r.height)+' at '+Math.round(r.top)+'..'+Math.round(r.bottom));const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!h||!skip.contains(h))bad.push('refusal covered');}}
+  else if(skip)bad.push('refusal shown for a mandatory choice');
+  for(const b of [document.querySelector('#viewBoardBtn'),skip]){if(!b||!b.getClientRects().length)continue;const r=b.getBoundingClientRect();if(r.width<43.5||r.height<43.5)bad.push((b.id||b.className)+' '+Math.round(r.width)+'×'+Math.round(r.height));for(const q of textRects(b))if(q.top<r.top-0.5||q.bottom>r.bottom+0.5||q.left<r.left-0.5||q.right>r.right+0.5){bad.push('text clipped in '+(b.id||b.className));break;}if(parseFloat(getComputedStyle(b).fontSize)<12.95)bad.push('text below 13 px in '+(b.id||b.className));}
+  if(window.__res!=='pending'||!astroChoice)bad.push('choice resolved while measuring');
+  rows.push(N+(optional?'o':'m')+' list '+(list?list.clientHeight:0)+'/'+(list?list.scrollHeight:0)+' max option '+Math.round(Math.max(0,...opts.map(o=>o.getBoundingClientRect().height))));
+  if(bad.length){fails++;if(ex.length<10)ex.push(N+(optional?' optional':' mandatory')+': '+bad.slice(0,3).join('; '));}}
+ if(astroChoice)finishAstroChoice(null);
+ return {fails,ex,rows};})()`;
+// INSPECT: a real touch on each status control with a playable card selected
+const INSPECT_SETUP=String.raw`(async()=>{try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);await new Promise(r=>setTimeout(r,300));
+ G.turn=4;G.phase='plan';G.locs=['treasury','arena','observatory'].map(id=>LOCS.find(l=>l.id===id));G.locRev=[true,true,true];
+ for(let l=0;l<3;l++)for(let k=0;k<3;k++)for(const s of ['p','e']){const c=G.deck[s].shift();if(c){c.lane=l;c.revealed=true;c.pending=false;G.board[l].push(c);}}
+ G.blockedUntil={p:[4,0,0],e:[0,4,0]};G.locDisabledUntil=[0,0,4];G.spent={p:0,e:0};G.sel=G.hand.p[0].uid;G.info=null;render();return true;})()`;
+const SNAP=`JSON.stringify({b:G.board.map(l=>l.map(c=>[c.uid,c.owner,c.pending,c.buff])),h:G.hand.p.map(c=>c.uid),he:G.hand.e.map(c=>c.uid),d:[G.deck.p.map(c=>c.uid),G.deck.e.map(c=>c.uid)],s:G.sel,sp:G.spent,uid:UID,rng:window.__RNG})`;
+
+function cdp(wr,rd){let id=0,buf='';const pend=new Map();rd.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\0'))>=0){const m=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);if(m.id&&pend.has(m.id)){const p=pend.get(m.id);pend.delete(m.id);m.error?p.rej(Error(m.error.message)):p.res(m.result);}}});
+ return (method,params={},s)=>new Promise((res,rej)=>{const i=++id;pend.set(i,{res,rej});wr.write(JSON.stringify({id:i,method,params,...(s?{sessionId:s}:{})})+'\0');});}
+function serve(root){const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.json':'application/json','.ttf':'font/ttf','.txt':'text/plain'};
+ const s=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);if(p.endsWith('/'))p+='index.html';const f=path.join(root,p);
+  if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return;}res.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(f).pipe(res);});
+ return new Promise(r=>s.listen(0,'127.0.0.1',()=>r(s)));}
+async function browser(){const ud=fs.mkdtempSync(path.join(os.tmpdir(),'uia-fit-'));
+ const ch=spawn(CHROME,['--headless=new','--disable-gpu','--no-first-run','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',`--user-data-dir=${ud}`,'--remote-debugging-pipe','about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+ return {send:cdp(ch.stdio[3],ch.stdio[4]),async close(){const e=new Promise(r=>ch.once('exit',r));ch.kill('SIGKILL');await Promise.race([e,sleep(3000)]);try{fs.rmSync(ud,{recursive:true,force:true,maxRetries:5,retryDelay:200});}catch{}}};}
+async function page(B,port,lang,[w,h],sa,css){const send=B.send;const {targetId}=await send('Target.createTarget',{url:'about:blank'});const {sessionId:s}=await send('Target.attachToTarget',{targetId,flatten:true});
+ await send('Page.enable',{},s);await send('Runtime.enable',{},s);
+ await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:2,mobile:w<900||h<500},s);
+ await send('Emulation.setSafeAreaInsetsOverride',{insets:{top:sa[0],right:sa[1],bottom:sa[2],left:sa[3]}},s).catch(()=>{});
+ await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5},s);
+ await send('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{let x=20261204,d=0;Math.random=()=>{d++;return (x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296;};Object.defineProperty(window,'__RNG',{get:()=>({x,d}),configurable:true});try{localStorage.setItem('gifted-lang',${JSON.stringify(lang)});}catch{}})();`},s);
+ const ev=async e=>{const r=await send('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true},s);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ await send('Page.navigate',{url:`http://127.0.0.1:${port}/index.html`},s);
+ for(let i=0;i<100&&!(await ev("typeof newGame==='function'&&!!document.getElementById('splashPlay')").catch(()=>false));i++)await sleep(100);
+ await ev("document.fonts.ready.then(()=>1)");
+ if(css)await ev(`(()=>{const st=document.createElement('style');st.textContent=${JSON.stringify(css)};document.head.appendChild(st);return 1;})()`);
+ const tap=async(x,y)=>{await send('Page.bringToFront',{},s);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1,radiusX:2,radiusY:2}]},s);await sleep(40);await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]},s);await sleep(200);};
+ return {ev,tap,close:()=>send('Target.closeTarget',{targetId})};}
+const LOGS={ru:['⛓ Первая карта соперника на следующем ходу стоит на +1 энергию','⏸ Правило локации «Сокровищница» отключено на следующем ходу'],
+ en:['⛓ The opponent’s first card next turn costs +1 energy','⏸ The rule of «Treasury» is disabled next turn']};
+async function inspectRun(P,lang){const rows=[];
+ await P.ev(INSPECT_SETUP);
+ for(const l of [0,1,2]){const r=await P.ev(`(()=>{const b=document.querySelector('#board button.loc-status[data-l="${l}"]');if(!b)return null;b.scrollIntoView({block:'nearest'});const q=b.getBoundingClientRect();return {x:q.left+q.width/2,y:q.top+q.height/2,name:b.textContent.trim()};})()`);
+  if(!r){rows.push(`lane ${l}: no status control`);continue;}const before=await P.ev(SNAP);await P.tap(r.x,r.y);const after=await P.ev(SNAP),info=await P.ev('G.info||""');
+  const key=['lane.blocked.p','lane.blocked.e','lane.suppressed'][l];const want=M.TEXTS[lang][key];
+  if(before!==after)rows.push(`lane ${l}: a tap on the status changed the game (accidental play)`);
+  if(!info.includes(want)||!info.includes(r.name))rows.push(`lane ${l}: inspection without «${r.name}» and «${want}»`);
+  await P.ev('G.info=null;render();1');}
+ return rows;}
+async function runMatrix(root,{sizes,quick,only,css,parts=9}){
+ const server=await serve(root),B=await browser();const out=[];let incomplete=0;
+ try{const texts=(lang)=>M.TEXTS[lang];
+  let plan=[];
+  if(only)plan=only.split(';').map(x=>{const [l,wh,sa]=x.split(':');const [w,h]=wh.split('x').map(Number);return {lang:l,wh:[w,h],sa:sa?sa.split(',').map(Number):[0,0,0,0],mod:quick?63:1};});
+  else if(sizes){for(const lang of ['ru','en']){for(const wh of SIZES_PORTRAIT)for(const sa of INSETS_P)plan.push({lang,wh,sa,mod:21});for(const wh of SIZES_LAND)for(const sa of INSETS_L)plan.push({lang,wh,sa,mod:21});}}
+  else for(const lang of ['ru','en'])for(const sa of [[0,0,0,0],[20,0,0,0]])plan.push({lang,wh:[320,568],sa,mod:quick?63:1});
+  for(const it of plan){const tag=`${it.lang} ${it.wh.join('x')} inset ${it.sa.join(',')}`;
+   const mod=it.mod===1?parts:it.mod;const pieces=it.mod===1?[...Array(parts).keys()]:[0];let agg={n:0,fails:0,ex:[],scrollN:0,lg:0,lgN:0};
+   for(const part of pieces){const P=await page(B,server.address().port,it.lang,it.wh,it.sa,css);
+    try{const r=await P.ev(`${FIT}(${JSON.stringify({part,mod,texts:texts(it.lang),log:LOGS[it.lang]})})`);agg.n+=r.n;agg.fails+=r.fails;agg.scrollN+=r.scrollN;agg.lg+=r.journal.latestEntryNotWhollyInView;agg.lgN+=r.journal.withLog;for(const e of r.ex)if(agg.ex.length<8)agg.ex.push(e);}
+    catch(e){incomplete++;agg.ex.push('run failed: '+e.message.split('\n')[0]);agg.fails++;}finally{await P.close();}}
+   out.push({tag,check:'A-FIT',ok:!agg.fails&&agg.n>0,detail:`${agg.n} states, ${agg.fails} failing; description scrolls in ${agg.scrollN}; journal: whole latest entry in view in ${agg.lgN-agg.lg}/${agg.lgN}`,ex:agg.ex});
+   if(it.mod!==1||sizes||only){const P=await page(B,server.address().port,it.lang,it.wh,it.sa,css);
+    try{const c=await P.ev(CHOICE);out.push({tag,check:'CHOICE',ok:!c.fails,detail:`${c.fails} failing of 14 (1–7 options, optional/mandatory); ${c.rows[c.rows.length-1]}`,ex:c.ex});
+     const ins=await inspectRun(P,it.lang);out.push({tag,check:'INSPECT',ok:!ins.length,detail:ins.length?ins.join('; '):'3 real touches on the status controls: description shows the full status; game unchanged',ex:ins});}
+    catch(e){incomplete++;out.push({tag,check:'CHOICE/INSPECT',ok:false,detail:'run failed: '+e.message.split('\n')[0],ex:[]});}finally{await P.close();}}
+   if(process.env.FIT_TRACE)console.error(tag,out.slice(-3).map(x=>x.check+':'+(x.ok?'ok':'FAIL')).join(' '));}
+ }finally{await B.close();server.close();}
+ return {rows:out,incomplete};}
+function print(r){for(const x of r.rows){console.log(`  ${x.ok?'PASS':'FAIL'} ${x.check.padEnd(8)} ${x.tag}: ${x.detail}`);if(!x.ok)for(const e of x.ex.slice(0,4))console.log('       '+e);}}
+const CONTROLS=[
+ // [name, css or {mutate(dir)}, reason, matrix]
+ ['masked overflow: the frame clips content that no longer fits','#app{overflow:hidden!important;max-height:100vh}#hand{margin-top:60px!important}','outside the safe viewport'],
+ ['long rules pushed down by a taller board','.loc .lt{line-height:1.9!important}','outside the safe viewport'],
+ ['status mark hidden','.st-mark{display:none!important}','status not shown'],
+ ['status control hidden','.loc .ln.loc-status{visibility:hidden!important}','status not shown'],
+ ['clipped hand names','#hand .hc .nm{white-space:nowrap!important;overflow:hidden!important}','clipped text'],
+ ['description cannot scroll','body:not(.first-battle) #app>#info{overflow:hidden!important}','description cannot be scrolled'],
+ ['description scroll without affordance','body:not(.first-battle) #app>#info{background:#2e2016!important}','without the affordance'],
+ ['journal cannot scroll','#app #log{overflow:hidden!important}','journal cannot be scrolled'],
+ ['journal shows its start instead of its last line','#app #log{flex-direction:column!important}','last journal line not in view'],
+ ['journal text below 13 px','#app #log{font-size:11px!important}','px in log'],
+ ['status control below 44 px','.loc .ln.loc-status{min-height:30px!important;height:30px!important}','target'],
+ ['last list option unreachable','#info .astro-inline-options{overflow:hidden!important}','unreachable'],
+ ['refusal hidden','#info .astro-skip{display:none!important}','refusal missing'],
+ ['option text clipped','#info .astro-inline-option small{white-space:nowrap!important}','text clipped'],
+ ['scrolling list without affordance','#info .astro-inline-options{background:none!important}','without the affordance'],
+ ['wrong status side (mark of the opponent for an own block)',{from:"${blocked?'⛔▾':foeBlocked?'⛔▴':'⏸'}",to:"${blocked?'⛔▴':foeBlocked?'⛔▴':'⏸'}"},'status mark'],
+ ['wrong status duration in the accessible name',{from:"tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.')",to:"tx('lane.blocked.p','⛔ Ты не можешь играть здесь на следующем ходу.')"},'without the full status text'],
+ ['accidental play: the status tap plays the selected card',{from:"const st=e.target.closest('.loc-status');if(st){G.info=locInspect(+st.dataset.l);render();return;}",to:''},'accidental play'],
+ ['old HEAD 321481d (MAJOR-4 as found by SI)',{ref:'321481dfc7a581e84720bb90f1bd97e2752c1ac4'},'outside the safe viewport'],
+];
+async function controls(){
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'uia-fit-ctl-'));const rows=[];
+ const ONLY='ru:320x568:20,0,0,0;ru:568x320:0,0,0,0';
+ try{
+  const pos=await runMatrix(REPO,{only:ONLY,quick:true});const pf=pos.rows.filter(x=>!x.ok);
+  rows.push(['positive: the repository (quick sample 320×568 top 20, 568×320)',!pf.length&&!pos.incomplete?'PASS':'FAIL',pf.length?pf[0].check+': '+(pf[0].ex[0]||pf[0].detail):`${pos.rows.length} rows pass`]);
+  for(const [name,c,reason] of CONTROLS){let root=REPO,css=null;
+   if(typeof c==='string')css=c;
+   else{root=path.join(tmp,'c'+rows.length);fs.mkdirSync(root,{recursive:true});
+    if(c.ref){execFileSync('bash',['-c',`git -C "${REPO}" archive ${c.ref} | tar -x -C "${root}"`]);}
+    else{execFileSync('bash',['-c',`git -C "${REPO}" ls-files -co --exclude-standard | grep -v '^\\.' | tar -C "${REPO}" -cf - -T - | tar -x -C "${root}"`]);
+     const f=path.join(root,'game.js'),g=fs.readFileSync(f,'utf8');if(g.split(c.from).length!==2){rows.push([name,'FAIL','anchor not found']);continue;}fs.writeFileSync(f,g.replace(c.from,()=>c.to));}}
+   const r=await runMatrix(root,{only:ONLY,quick:true,css});const f=r.rows.filter(x=>!x.ok);
+   const hit=f.some(x=>x.ex.some(e=>e.includes(reason))||x.detail.includes(reason));
+   rows.push([name,hit?'DETECTED':'FAIL',f.length?(hit?'':'missing reason «'+reason+'» — got: ')+(f[0].ex[0]||f[0].detail).slice(0,160):'passed']);}
+ }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+ console.log('| Control | Result | Reason |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${String(r[2]).replace(/\|/g,'\\|')} |`);
+ const bad=rows.filter((r,i)=>i===0?r[1]!=='PASS':r[1]!=='DETECTED');
+ if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
+ console.log(`PASS: positive and ${rows.length-1}/${CONTROLS.length} negative controls detected for their stated reasons`);process.exit(0);}
+(async()=>{
+ if(!CHROME){console.log('NOT RUN: no Chrome (set CHROME_BIN)');process.exit(2);}
+ for(const f of ['index.html','game.js','styles.css','locales/en.js'])if(!fs.existsSync(path.join(path.resolve(arg('root',REPO)),f))){console.log('NOT RUN: missing '+f);process.exit(2);}
+ if(flag('controls'))return controls();
+ const r=await runMatrix(path.resolve(arg('root',REPO)),{sizes:flag('sizes'),quick:flag('quick'),only:arg('only',null),css:arg('inject-css',null),parts:+arg('parts',9)});
+ print(r);const bad=r.rows.filter(x=>!x.ok).length;
+ if(bad||r.incomplete||!r.rows.length){console.error(`FAIL: ${bad} row(s) failing${r.incomplete?', '+r.incomplete+' incomplete run(s)':''}`);process.exit(1);}
+ if(flag('quick')||arg('only',null)){console.log(`DIAGNOSTIC ONLY: ${r.rows.length} rows pass (subset)`);process.exit(3);}
+ console.log(`PASS: A-FIT ${flag('sizes')?'all sizes (triple sample)':'504 triples × RU/EN × safe area 0/top 20 at 320×568'} — ${r.rows.length} rows`);process.exit(0);
+})().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});

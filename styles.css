@@ -782,7 +782,8 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--gg-stat
 @media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:56px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:62px}
+ #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:2px;padding-bottom:16px}
  #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:30px}
  #app:has(.slots>.mc:nth-child(3)) .card-back{height:28px;width:19px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:28px;width:20px}
  #app:has(.slots>.mc:nth-child(3)) .sc{font-size:14px;line-height:1}
@@ -852,14 +853,10 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 /* crowded board on the smallest portrait phones: the last pixels */
 @media (orientation:portrait) and (max-height:700px){
  #app:has(.slots>.mc:nth-child(3)){gap:0}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc{height:52px}
- #app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding-top:1px;padding-bottom:14px}
- #app:has(.slots>.mc:nth-child(3)) #info{line-height:1.05;padding-top:1px;padding-bottom:1px}
+ #app:has(.slots>.mc:nth-child(3)) #info{padding-top:1px;padding-bottom:1px}
  #app:has(.slots>.mc:nth-child(3)) #hand{padding-top:0}
  #app:has(.slots>.mc:nth-child(3)) .reserve,#app:has(.slots>.mc:nth-child(3)) .opponent-fan{height:26px}
  #app:has(.slots>.mc:nth-child(3)) .card-back{height:25px;width:17px}#app:has(.slots>.mc:nth-child(3)) .table-deck{height:25px;width:18px}
- /* the log box keeps one line (it still scrolls, as the two-line box does elsewhere) */
- #app:has(.slots>.mc:nth-child(3)) #log{line-height:1.05;max-height:1.05em}
 }
 @media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 6px + 2.6em + env(safe-area-inset-top))}
@@ -935,4 +932,135 @@ body.gg-view-board #app:has(#info .astro-inline) .lane>.slots:last-child>.mc{min
 @media (min-width:375px) and (max-width:389px) and (orientation:portrait){
  #eWho{padding:0 3px;gap:3px}
  #eWho .av{width:24px;height:24px}
+}
+
+/* ---------- UI-A cycle 5 (Architect 7463242425, variant B of BG 7463208131) ---------- */
+/* The info panel adapts: on a screen tall enough it shows the whole description; when the board, the hand and the
+   controls leave it less room, it keeps at least three lines and the rest of the description scrolls inside the
+   panel (the board, the hand, the bar and the buttons never shrink). A persistent track and thumb on the right edge
+   (drawn by the panel's own background, positioned by the adapter) show that it scrolls and where the reader is. */
+body:not(.first-battle) #app>*{flex-shrink:0}
+body:not(.first-battle) #app>#info{flex-shrink:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* scroll affordance in CSS only (no script, no class, the same DOM everywhere): the panel's own background draws a
+   gold edge shadow at the top or bottom whenever text continues beyond that edge (local covers move with the text and
+   hide the shadow when the edge is reached) — visible with overlay scrollbars too */
+body:not(.first-battle) #app>#info{background:
+ linear-gradient(#35251a 4px,#35251a00) top / 100% 18px no-repeat local,linear-gradient(#27190f00,#27190f 14px) bottom / 100% 18px no-repeat local,
+ linear-gradient(#f2c46e,#e6b35a00) top / 100% 9px no-repeat scroll,linear-gradient(#e6b35a00,#f2c46e) bottom / 100% 9px no-repeat scroll,
+ #2e2016}
+/* landscape side column: the panel has a fixed box there, the same scrolling applies */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body:not(.first-battle) #app:not(:has(#info .astro-inline)) #info{overflow-y:auto;overscroll-behavior:contain}
+}
+/* compact location heading on short portrait screens: the two scores stand left and right of the name, as in
+   landscape (the rule text keeps the full width) */
+@media (orientation:portrait) and (max-height:760px){
+ .loc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:2px}
+ .loc .sc:first-child{grid-column:1;grid-row:1}.loc .ln{grid-column:2;grid-row:1}.loc .sc:last-child{grid-column:3;grid-row:1}
+ .loc .lt{grid-column:1 / 4;grid-row:2}
+ #info .tag{margin-left:3px;padding:0 3px}
+}
+/* the empty-hand line: 13 px and no 30-px padding (the hand row kept 77 px for it) */
+#hand>div:not(.hc){padding:var(--gg-sp-3) var(--gg-sp-2)!important;font-size:var(--gg-fs-s)!important;align-self:center}
+/* ---------- cycle 5, #53 UI-04 compact presentation (Architect 7465313046): prototype ---------- */
+/* status indicator: in a lane with a temporary status the location name is an inspection control (at least 44 px
+   high) carrying the status mark — ⛔▾ you cannot play here, ⛔▴ the opponent cannot, ⏸ the rule is disabled (the
+   arrow points at the affected side; not colour alone); a tap shows the location with the full status text */
+.loc .ln.loc-status{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:var(--gg-tap);width:100%;margin:0;padding:0 2px;
+ border:1px solid #f5e7cd80;border-radius:var(--gg-r-s);background:#120b07aa;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.loc .ln.loc-status.st-foe{border-style:dashed}.loc .ln.loc-status.st-off{border-style:dotted}
+.loc .ln.loc-status .st{white-space:nowrap;margin-left:2px}
+/* the journal box keeps its end in view: a column-reverse box starts scrolled to its last line (CSS only — the text
+   node is the same as before); older text scrolls in from above, with the same edge-shadow affordance */
+#app #log{display:flex;flex-direction:column-reverse}
+@media (orientation:portrait) and (max-height:700px),(orientation:landscape) and (max-height:600px){
+ #app #log{max-height:calc(1.15em + 2px);line-height:1.15;overflow-y:auto;overscroll-behavior:contain}
+}
+#app #log{border-radius:var(--gg-r-s);background:
+ linear-gradient(#1d140c,#1d140c00) top / 100% 8px no-repeat local,linear-gradient(#1d140c00,#1d140c) bottom / 100% 8px no-repeat local,
+ linear-gradient(#e6b35acc,#e6b35a00) top / 100% 4px no-repeat scroll,linear-gradient(#e6b35a00,#e6b35acc) bottom / 100% 4px no-repeat scroll,#1d140ccc}
+/* full hand names on short screens: wider, lower hand cards (every one of the 36 names fits two lines at 74 px) */
+@media (orientation:portrait) and (max-height:760px),(orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app #hand .hc,#app:has(.slots>.mc:nth-child(3)) #hand .hc{width:74px;min-width:74px;height:50px}
+ #app #hand .hc .nm,#app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding:2px 1px 18px}
+}
+/* in a lane with a status the scores share the top line and the name control takes the full width under them */
+@media (orientation:portrait) and (max-height:760px){
+ .loc:has(.loc-status) .sc:first-child{grid-column:1;grid-row:1}.loc:has(.loc-status) .sc:last-child{grid-column:3;grid-row:1}
+ .loc:has(.loc-status) .ln{grid-column:1 / 4;grid-row:2}.loc:has(.loc-status) .lt{grid-column:1 / 4;grid-row:3}
+ /* the description panel keeps two lines at least when it has to scroll */
+ body:not(.first-battle) #app>#info{min-height:calc(2 * 1.25em + 6px)}
+}
+@media (orientation:portrait) and (max-height:760px){
+ .loc .st-mark{grid-column:2;grid-row:1;justify-self:center;font-size:14px;line-height:1;white-space:nowrap}
+}
+.loc .st-mark{display:block;text-align:center;font-weight:700;cursor:pointer}
+/* hand cards: the cost and the power stand in the top corners and the full name below them — no badge covers a
+   letter, and the name never reaches above the card (on short screens the card is 74 × 54: two lines for each of
+   the 36 names) */
+#hand .hc .pw{top:2px;bottom:auto}
+#hand .hc .nm{padding-top:2px;padding-bottom:2px}
+#hand .hc{min-height:calc(22px + 2 * 1.1em + 4px)}
+@media (orientation:portrait) and (max-height:760px),(orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app #hand .hc,#app:has(.slots>.mc:nth-child(3)) #hand .hc{width:74px;min-width:74px;height:58px}
+ #app #hand .hc .nm,#app:has(.slots>.mc:nth-child(3)) #hand .hc .nm{padding:2px 1px 2px}
+}
+@media (orientation:portrait) and (max-height:760px){
+ #app #hand,#app:has(.slots>.mc:nth-child(3)) #hand{padding-top:1px;padding-bottom:0}
+ #app #hand .hc,#app:has(.slots>.mc:nth-child(3)) #hand .hc{height:53px;min-height:53px}
+ #app #log{max-height:1.15em;padding-top:0;padding-bottom:0}
+}
+@media (orientation:portrait) and (max-height:760px){
+ #app #hand .hc,#app:has(.slots>.mc:nth-child(3)) #hand .hc{height:58px;min-height:58px}
+ .loc .lt{line-height:1.05}
+ body:not(.first-battle) #app>#info,#app:has(.slots>.mc:nth-child(3)) #info{padding-top:1px;padding-bottom:1px;min-height:calc(2 * 1.25em + 2px)}
+}
+#hand .hc{min-height:0}
+@media (orientation:portrait) and (max-height:700px),(orientation:landscape) and (max-height:600px){
+ #app #log{line-height:1.25;max-height:1.25em}
+}
+@media (orientation:portrait) and (max-height:760px){
+ body:not(.first-battle) #app>#info,#app:has(.slots>.mc:nth-child(3)) #info{min-height:calc(2 * 1.25em + 4px)}
+}
+@media (orientation:portrait) and (max-height:760px){
+ #app:has(.slots>.mc:nth-child(3)) .lane{padding:0 1px;gap:0}
+}
+/* every hand card, every size: the name (two lines for each of the 36 names from 74 px wide) starts below the two
+   badges — never under them, never above the card */
+#hand .hc{min-width:74px;width:74px}
+#app #hand .hc{min-height:calc(24px + 2 * 1.1 * var(--gg-fs-s) + 6px)}
+/* the journal: text lines as tall as their letters (no clipped ascenders when it scrolls) */
+#log{line-height:1.25}
+@media (orientation:portrait) and (max-height:760px){
+ #app #log{line-height:1.25;max-height:1.25em;overflow-y:auto;overscroll-behavior:contain}
+}
+/* landscape phones: the same arrangement of a lane with a status (scores and mark on the top line, the name control
+   under them, the rule below) */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ .loc:has(.loc-status){display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ .loc:has(.loc-status) .sc:first-child{grid-column:1;grid-row:1}.loc:has(.loc-status) .sc:last-child{grid-column:3;grid-row:1}
+ .loc:has(.loc-status) .st-mark{grid-column:2;grid-row:1;justify-self:center;font-size:14px;line-height:1;white-space:nowrap}
+ .loc:has(.loc-status) .ln{grid-column:1 / 4;grid-row:2}.loc:has(.loc-status) .lt{grid-column:1 / 4;grid-row:3}
+}
+/* the hand's horizontal scroll ends before the player's deck (it used to run under the deck counter, which then
+   covered the last letters of a card name) */
+body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
+/* ---------- UI-A cycle 5, MINOR-5 (SI 7462756771, Architect 7484342949): the list choice on landscape phones ----------
+   every option fits the visible list (no option is taller than its viewport): the name and the cost/power share the
+   first line, the description takes the full width; the refusal stands beside «View game board» in the top row
+   (fixed to the same safe-area offsets, so the panel's clipping does not apply), which gives the list that row */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #info .astro-inline-option{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:var(--gg-sp-3);row-gap:0}
+ #info .astro-inline-option small{flex-basis:100%}
+ body:not(.gg-view-board) #app:has(#info .astro-skip):has(#info .astro-inline-options) #choiceTools{width:125px;right:calc(var(--gg-frame-pad) + 6px + 95px + env(safe-area-inset-right))}
+ body:not(.gg-view-board) #app:has(#info .astro-skip):has(#info .astro-inline-options) #viewBoardBtn{min-width:0;width:100%;height:var(--gg-tap);white-space:normal;font-size:var(--gg-fs-s);line-height:1.15;padding:0 var(--gg-sp-2)}
+ #info .astro-inline-option{padding-top:3px;padding-bottom:3px}
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #info .astro-skip{position:fixed;z-index:4;margin:0;
+  top:calc(var(--gg-frame-pad) + 4px + 32px + env(safe-area-inset-top));right:calc(var(--gg-frame-pad) + 6px + env(safe-area-inset-right));width:89px;height:var(--gg-tap);padding:0 var(--gg-sp-1);font-size:var(--gg-fs-s);line-height:1.15}
+}
+/* the journal box takes a second line when the screen has room for it (it gives that line up before the description
+   panel shrinks): on roomy screens the whole latest entry is in view, on the tightest at least its last line */
+@media (orientation:portrait) and (max-height:760px){
+ body:not(.first-battle) #app>#log{max-height:calc(2 * 1.25em + 2px);min-height:calc(1.25em + 2px);flex-shrink:40}
+ body:not(.first-battle) #app>#log:empty{min-height:0}
 }

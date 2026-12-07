@@ -567,7 +567,7 @@ async function pwaFrom(oldRef){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'u
   ok(await ev("!!document.getElementById('splashPlay')&&typeof installChoiceTools==='function'"),'offline: the menu and the new script render');
  }finally{B.kill&&B.kill();server.close();try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}}
  return res;}
-async function pwa(){const refs=(arg('pwa-old','f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef,988d54033db22a376195ff39625461beebe39ff6,e648bedf3b600aa85ab12a792fe8e6a0c810fa88')).split(',');const res=[];
+async function pwa(){const refs=(arg('pwa-old','72f3afb36450a09c767b0d60980b5873e8803bfa,f07b0d2e90e5aa1432c0bf98764f6ab5ad2ca604,4247a32f6306fb27bbffeb59ba69abcb33e929ef,988d54033db22a376195ff39625461beebe39ff6,e648bedf3b600aa85ab12a792fe8e6a0c810fa88,321481dfc7a581e84720bb90f1bd97e2752c1ac4')).split(',');const res=[];
  for(const r of refs)res.push(...await pwaFrom(r));
  for(const r of res)console.log((r.ok?'PASS ':'FAIL ')+r.m);const bad=res.filter(r=>!r.ok).length;console.log(bad?`FAIL: PWA ${bad} of ${res.length}`:`PASS: PWA ${res.length}/${res.length} (upgrade from ${refs.map(r=>r.slice(0,7)).join(', ')}, offline)`);return bad?1:0;}
 
