@@ -7,176 +7,298 @@
   "PO 7471664431",
   "Issue #96"
  ],
- "note": "Map of the historical assertions whose RAW evidence differs on code with the authorised compact lane status (fixture: WIP bb04ba6). No ledger status is changed (no REPLACE, no RETIRE): every entry keeps its historical evidence, which is still checked raw on UI_HIST, and gets one verifiable current-mode check. The ledger itself (docs/ui-2.0/assertion-ledger.json, build-ui-ledger.cjs rules) is not modified.",
+ "note": "Map of the 17 historical assertions whose RAW evidence differs on code with the authorised compact lane status (fixture: WIP bb04ba6d0babe9f0f10ee5cc845f5010068ac6eb; 9 of 70 B0 v1 ui steps, 122 of 730 RU layer-2 steps, only #board.innerHTML). steps: B0 = hero|tag|index of the B0 v1 ui scenario; RU = hero|step name, each in both current configurations; * = every RU step. No ledger status is changed (no REPLACE, no RETIRE): each entry keeps its historical evidence (raw, on UI_HIST) and gets one current-mode check. Checked against an explicit expected set by scripts/status-assertion-map.cjs (and by check-status-contract.cjs).",
  "mapping": "scripts/ui-status-markup.cjs toHistorical()",
  "entries": [
   {
    "id": "B0-ui#15:525b63e9c8c8",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "eng t3-turn",
-   "rawDiffOnFixture": "eng|turn3|14",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|turn3|14"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "B0-ui#16:6bdd238d1052",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "eng t4-planned",
-   "rawDiffOnFixture": "eng|planned|15",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|planned|15"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "B0-ui#38:f34323b6212e",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "ast t3-turn",
-   "rawDiffOnFixture": "ast|turn3|15",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "ast|turn3|15"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "B0-ui#39:8dea06e99a47",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "ast t4-planned",
-   "rawDiffOnFixture": "ast|planned|16",
-   "field": "#board.innerHTML (lane status only)",
-   "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
-   "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
-  },
-  {
-   "id": "B0-ui#46:5cf726d130de",
-   "ledgerStatus": "MOVE-S",
-   "ledgerTarget": "ui-S",
-   "assertion": "ast choice (dynamic)",
-   "rawDiffOnFixture": "ast|choice|17, ast|choice|20, ast|choice|21",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "ast|planned|16"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "B0-ui#40:c784d2499722",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "ast t4-turn",
-   "rawDiffOnFixture": "ast|turn4|18",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "ast|turn4|18"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "B0-ui#41:043ec121c58e",
+   "kind": "B0",
    "ledgerStatus": "MOVE-S",
    "ledgerTarget": "ui-S",
    "assertion": "ast t5-planned",
-   "rawDiffOnFixture": "ast|planned|19",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "ast|planned|19"
+   ],
+   "rawDiffCount": 1,
+   "field": "#board.innerHTML",
+   "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
+   "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
+  },
+  {
+   "id": "B0-ui#46:5cf726d130de",
+   "kind": "B0",
+   "ledgerStatus": "MOVE-S",
+   "ledgerTarget": "ui-S",
+   "assertion": "ast choice (dynamic)",
+   "steps": [
+    "ast|choice|17",
+    "ast|choice|20",
+    "ast|choice|21"
+   ],
+   "rawDiffCount": 3,
+   "field": "#board.innerHTML",
    "historical": "node scripts/behaviour-semantic.cjs --dual → HISTORICAL MODE: raw B0 v1 ui = approved fd611c27 on UI_HIST 81e3413",
    "current": "node scripts/behaviour-semantic.cjs --dual → CURRENT MODE: B0 v1 ui after the authorised status mapping = approved fd611c27, mapped steps ≠ UI_HIST: 0; B0-S ui-S unchanged (dual = port, full --check 7/7)"
   },
   {
    "id": "check-ru-preservation-L2#1:4a740902e8ac",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "steps.push([name,c.snap()])",
-   "rawDiffOnFixture": "every step (the snapshot itself)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "*"
+   ],
+   "rawDiffCount": 122,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#9:6c5b5ce5a66e",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('board: cannot play')",
-   "rawDiffOnFixture": "board: cannot play (eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|board: cannot play",
+    "ast|board: cannot play",
+    "kee|board: cannot play"
+   ],
+   "rawDiffCount": 6,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#19:eed57aa71fb9",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('turn '+t+' planned')",
-   "rawDiffOnFixture": "turn 4 planned, turn 5 planned (kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "kee|turn 4 planned",
+    "kee|turn 5 planned"
+   ],
+   "rawDiffCount": 4,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#21:2441173be504",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('turn '+t+' revealed')",
-   "rawDiffOnFixture": "turn 3 revealed, turn 4 revealed (kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "kee|turn 3 revealed",
+    "kee|turn 4 revealed"
+   ],
+   "rawDiffCount": 4,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#25:948fe5441872",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('lane states')",
-   "rawDiffOnFixture": "lane states (eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|lane states",
+    "ast|lane states",
+    "kee|lane states"
+   ],
+   "rawDiffCount": 6,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#26:47754abf4d39",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('unknown lane, empty hand')",
-   "rawDiffOnFixture": "unknown lane, empty hand (eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|unknown lane, empty hand",
+    "ast|unknown lane, empty hand",
+    "kee|unknown lane, empty hand"
+   ],
+   "rawDiffCount": 6,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#27:355b2c84d8f8",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('choice '+title)",
-   "rawDiffOnFixture": "choice … (7 titles × eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|choice Лунная сова: выбери локацию для блока",
+    "ast|choice Лунная сова: выбери локацию для блока",
+    "kee|choice Лунная сова: выбери локацию для блока",
+    "eng|choice Галактика: выбери правило для отключения",
+    "ast|choice Галактика: выбери правило для отключения",
+    "kee|choice Галактика: выбери правило для отключения",
+    "eng|choice Сверхновая: выбери новую локацию",
+    "ast|choice Сверхновая: выбери новую локацию",
+    "kee|choice Сверхновая: выбери новую локацию",
+    "eng|choice Астромантка: выбери карту",
+    "ast|choice Астромантка: выбери карту",
+    "kee|choice Астромантка: выбери карту",
+    "eng|choice Астромантка: выбери карту соперника для сброса",
+    "ast|choice Астромантка: выбери карту соперника для сброса",
+    "kee|choice Астромантка: выбери карту соперника для сброса",
+    "eng|choice Сверхновая: выбери свою карту для перемещения",
+    "ast|choice Сверхновая: выбери свою карту для перемещения",
+    "kee|choice Сверхновая: выбери свою карту для перемещения",
+    "eng|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "ast|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»",
+    "kee|choice Колесо судьбы: выбери карту в локации «${G.locs[0].name}»"
+   ],
+   "rawDiffCount": 42,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#28:64331c08fbd5",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step(`coach ${ph} ${st} ${sel}`)",
-   "rawDiffOnFixture": "coach … (7 states × eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|coach over 0 0",
+    "ast|coach over 0 0",
+    "kee|coach over 0 0",
+    "eng|coach reveal 0 0",
+    "ast|coach reveal 0 0",
+    "kee|coach reveal 0 0",
+    "eng|coach plan 4 0",
+    "ast|coach plan 4 0",
+    "kee|coach plan 4 0",
+    "eng|coach plan 2 0",
+    "ast|coach plan 2 0",
+    "kee|coach plan 2 0",
+    "eng|coach plan 3 0",
+    "ast|coach plan 3 0",
+    "kee|coach plan 3 0",
+    "eng|coach plan 0 1",
+    "ast|coach plan 0 1",
+    "kee|coach plan 0 1",
+    "eng|coach plan 0 0",
+    "ast|coach plan 0 0",
+    "kee|coach plan 0 0"
+   ],
+   "rawDiffCount": 42,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#29:fb93d7a6324d",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('coach no card')",
-   "rawDiffOnFixture": "coach no card (eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|coach no card",
+    "ast|coach no card",
+    "kee|coach no card"
+   ],
+   "rawDiffCount": 6,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   },
   {
    "id": "check-ru-preservation-L2#30:303530f1abe0",
+   "kind": "RU",
    "ledgerStatus": "KEEP",
    "ledgerTarget": "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
    "assertion": "step('lesson intro')",
-   "rawDiffOnFixture": "lesson intro (eng, ast, kee)",
-   "field": "#board.innerHTML (lane status only)",
+   "steps": [
+    "eng|lesson intro",
+    "ast|lesson intro",
+    "kee|lesson intro"
+   ],
+   "rawDiffCount": 6,
+   "field": "#board.innerHTML",
    "historical": "node scripts/check-ru-preservation.cjs --historical: UI_HIST 81e3413 raw = main 7934730, 730 steps",
    "current": "node scripts/check-ru-preservation.cjs [root]: every step of the 6 configurations = main 7934730 after the authorised status mapping; all differences reported"
   }

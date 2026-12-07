@@ -54,25 +54,25 @@ async function contract(dir,hist){
  // inspection: the complete-state proof (scripts/check-status-inspection.cjs — PI #7472962820, Architect #7472998086)
  // applicability: the inspection probes are REQUIRED as soon as the authorised markup appears anywhere, or with --expect-status
  for(const [st,msg] of await INSP.inspection(dir,hist,{expectStatus:anyMapped||args.includes('--expect-status')}))res.push([st,'inspection: '+msg]);
- return res;
+ res.anyMapped=anyMapped;return res;
 }
-// The assertion map (docs/ui-2.0/status-mapping-assertion-map.json): every entry names a ledger entry that exists with
-// the same status and target (the ledger is not changed: no REPLACE / RETIRE), and both its checks name existing modes.
-function validateMap(){
- const e=[];let map,L;
- try{map=JSON.parse(fs.readFileSync(path.join(REPO,'docs/ui-2.0/status-mapping-assertion-map.json'),'utf8'));L=JSON.parse(fs.readFileSync(path.join(REPO,'docs/ui-2.0/assertion-ledger.json'),'utf8'));}catch(x){return ['map or ledger not readable: '+x.message];}
- const by=new Map(L.entries.map(x=>[x.id,x]));
- if(map.kind!=='gifted-status-mapping-assertion-map'||!Array.isArray(map.entries)||!map.entries.length)e.push('map kind/entries');
- for(const x of map.entries||[]){const l=by.get(x.id);
-  if(!l){e.push(x.id+': not in the ledger');continue;}
-  if(l.status!==x.ledgerStatus||l.target!==x.ledgerTarget||l.text!==x.assertion)e.push(x.id+': status/target/assertion differ from the ledger');
-  if(['REPLACE','RETIRE'].includes(x.ledgerStatus))e.push(x.id+': '+x.ledgerStatus);
-  if(!/behaviour-semantic\.cjs --dual → HISTORICAL MODE|check-ru-preservation\.cjs --historical/.test(x.historical||''))e.push(x.id+': no historical check');
-  if(!/behaviour-semantic\.cjs --dual → CURRENT MODE|check-ru-preservation\.cjs \[root\]/.test(x.current||''))e.push(x.id+': no current check');}
- if(L.summary&&(L.summary.REPLACE||L.summary.RETIRE))e.push('ledger has REPLACE/RETIRE');
- return e;
+// The assertion map: checked against the explicit expected set of 17 assertions (scripts/status-assertion-map.cjs) —
+// set equality, uniqueness, exact metadata and raw steps; on a tree with the authorised markup also the step-by-step
+// trace of the raw differences. --map=<file> / --ledger=<file> check copies (controls); the canonical files are default.
+const SAM=require('./status-assertion-map.cjs');
+const optFile=(k,d)=>{const a=args.find(x=>x.startsWith(`--${k}=`));return a?path.resolve(a.slice(k.length+3)):d;};
+async function mapChecks(dir,anyMapped){
+ const out=[];const e=SAM.validateFiles(optFile('map',SAM.MAP_FILE),optFile('ledger',SAM.LEDGER_FILE));
+ out.push(['assertion map',!e.length,e.length?`${e.length} error(s): ${e.slice(0,3).join(' | ')}`:'exactly the 17 expected assertions (7 B0, 10 RU), unique, exact ledger metadata, checks, raw steps and field']);
+ try{const t=await SAM.trace(dir);
+  if(anyMapped){const a=SAM.attribute(t);out.push(['assertion map trace on this tree',!a.errors.length,a.errors.length?`${a.errors.length} error(s): ${a.errors.slice(0,3).join(' | ')}`:`B0 ${a.b0} and RU ${a.ru} raw differing steps, each attributed to exactly its expected assertion`]);}
+  else{const n=t.b0.length+t.ru.length+t.errors.length;out.push(['assertion map trace on this tree',!n,n?`no authorised markup, but ${t.b0.length} B0 / ${t.ru.length} RU raw differences${t.errors.length?' — '+t.errors[0]:''}`:'no authorised markup and no raw difference (historical presentation)']);}}
+ catch(x){out.push(['assertion map trace on this tree',false,'trace failed: '+x.message]);}
+ return out;
 }
 function histFiles(){const h={};for(const f of ['game.js','tutorial.js','locales/en.js'])h[f]=M.gitShow(REPO,M.UI_HIST,f);return h;}
+const WIP95_LABELS=['layer 1: game.js: new Russian text «Посмотреть игровой стол» 1× is neither historical nor in ALLOWED_NEW',
+ 'layer 1: game.js: new Russian text «Вернуться к выбору» 1× is neither historical nor in ALLOWED_NEW'];
 async function currentModes(dir,base){
  const out=[];
  const map=d=>M.mapSnapshot(d,'ru');const {ref}=(()=>{const B=require('./behaviour-baseline.cjs');return {ref:JSON.parse(fs.readFileSync(path.join(REPO,'docs/refactor-baseline/behaviour-baseline.json'),'utf8')),B};})();
@@ -82,8 +82,10 @@ async function currentModes(dir,base){
  catch(x){out.push(['B0 dual current',false,'run failed: '+x.message]);}
  try{const r=await RU.check(dir,base,'current');const l2=r.fails.filter(f=>f.startsWith('layer 2'));
   out.push(['RU layer 2 current',!l2.length,l2[0]||`${r.info.rawDiff} raw steps explained`]);
-  const l1=r.fails.filter(f=>f.startsWith('layer 1')&&!/Посмотреть игровой стол|Вернуться к выбору/.test(f));
-  out.push(['RU layer 1 (except the two #95 labels)',!l1.length,l1[0]||'ok']);}
+  // WIP-only diagnostic exception: EXACTLY these two layer-1 messages (game.js, 1× each), the two UI-06 labels that only
+  // the #95 branch adds to ALLOWED_NEW (PO 7431361803). Any other layer-1 failure — another count, file, text — stays.
+  const l1=r.fails.filter(f=>f.startsWith('layer 1')),exc=l1.filter(f=>WIP95_LABELS.includes(f)),other=l1.filter(f=>!WIP95_LABELS.includes(f));
+  out.push(['RU layer 1 (diagnostic: only the two #95 labels, exactly)',!other.length,other.length?other[0]:exc.length?`ordinary RU gate FAILS on exactly ${exc.length} #95 label message(s): ${exc.map(f=>(/«[^»]*»/.exec(f)||[''])[0]+' 1×').join(', ')}`:'no layer-1 failure']);}
  catch(x){out.push(['RU layer 2 current',false,'run failed: '+x.message]);}
  return out;
 }
@@ -134,6 +136,29 @@ function integrity(fixture){
   t('RU current: current code whose run fails',run('check-ru-preservation.cjs',[brk,...(baseDir?[`--base-dir=${baseDir}`]:[])]),1);
   t('RU current: wrong status glyph',run('check-ru-preservation.cjs',[gly,...(baseDir?[`--base-dir=${baseDir}`]:[])]),1);
   t('status contract: UI_HIST absent from git objects',run('check-status-contract.cjs',[fixture,...(baseDir?[`--base-dir=${baseDir}`]:[])],{GIT_DIR:emptyGit}),2);
+  // assertion map (PI #7477705579): the real contract CLI on copies of the map/ledger, and the trace on fixture mutants
+  {const MAP=JSON.parse(fs.readFileSync(SAM.MAP_FILE,'utf8')),LED=JSON.parse(fs.readFileSync(SAM.LEDGER_FILE,'utf8'));
+   const w=(n,o)=>{const f=path.join(tmp,n);fs.writeFileSync(f,typeof o==='string'?o:JSON.stringify(o,null,1));return f;};const cp=x=>JSON.parse(JSON.stringify(x));const bd=baseDir?[`--base-dir=${baseDir}`]:[];
+   const tm=(name,args,want,reason)=>{const r=spawnSync(process.execPath,[path.join(__dirname,'check-status-contract.cjs'),...args,...bd],{encoding:'utf8',maxBuffer:1<<28,timeout:600000});
+    const out=(r.stdout||'')+(r.stderr||'');rows.push([name,r.status===want&&(!reason||out.includes(reason))?'OK':'WRONG',`exit ${r.status}${reason?(out.includes(reason)?' — '+reason:' — reason «'+reason+'» not found'):''}`]);};
+   {const m=cp(MAP);m.entries.pop();tm('full contract CLI: map with the last of 17 entries removed (PI case 1)',[fixture,`--map=${w('m-del.json',m)}`],1,'expected assertion check-ru-preservation-L2#30:303530f1abe0 missing');}
+   {const m=cp(MAP);m.entries.push(cp(m.entries[0]));tm('full contract CLI: map with the first entry duplicated (PI case 2)',[fixture,`--map=${w('m-dup.json',m)}`],1,'appears 2× (duplicate)');}
+   tm('full contract CLI: unmodified copy of the map, entries reversed',[fixture,`--map=${w('m-rev.json',{...cp(MAP),entries:cp(MAP).entries.reverse()})}`],0,'exactly the 17 expected assertions');
+   {const m=cp(MAP);m.entries[16]=cp(m.entries[3]);tm('map-only CLI: duplicate + deletion keeping 17 entries',[fixture,'--map-only','--expect-status',`--map=${w('m-dd.json',m)}`],1,'(duplicate)');}
+   tm('map-only CLI: map file missing',[fixture,'--map-only','--expect-status',`--map=${path.join(tmp,'nope.json')}`],1,'missing');
+   tm('map-only CLI: map not JSON',[fixture,'--map-only','--expect-status',`--map=${w('m-bad.json','{"kind":')}`],1,'not JSON');
+   {const l=cp(LED);l.entries.push(cp(l.entries[0]));tm('map-only CLI: duplicated ledger ID',[fixture,'--map-only','--expect-status',`--ledger=${w('l-dup.json',l)}`],1,'appears 2×');}
+   tm('map-only CLI: ledger missing',[fixture,'--map-only','--expect-status',`--ledger=${path.join(tmp,'nol.json')}`],1,'missing');
+   const mt=(n,...pairs)=>{const d=path.join(tmp,n);copyTree(fixture,d);let g=fs.readFileSync(path.join(d,'game.js'),'utf8');for(let i=0;i<pairs.length;i+=2){if(g.split(pairs[i]).length!==2)throw Error('anchor '+n);g=g.replace(pairs[i],()=>pairs[i+1]);}fs.writeFileSync(path.join(d,'game.js'),g);return d;};
+   tm('trace: an extra raw difference outside the status (attribute on every rule)',[mt('t-lt','<div class="lt">${L?locText(L)','<div class="lt" title="">${L?locText(L)'),'--map-only','--expect-status'],1,'raw difference not attributed to any expected assertion');
+   tm('trace: opponent-blocked lanes keep the historical markup (expected raw steps missing)',[mt('t-foe',"${status?`<span class=\"st-mark","${status&&!foeBlocked?`<span class=\"st-mark",'<div class="lt">${L?locText(L)','<div class="lt">${L?locText(L)+(foeBlocked&&status?\'<br>\'+status:\'\')'),'--map-only','--expect-status'],1,'raw differing steps on the fixture, expected');
+   tm('trace: unmodified fixture',[fixture,'--map-only','--expect-status'],0,'each attributed to exactly its expected assertion');
+   // the WIP-only RU layer-1 exception is exact
+   tm('RU layer-1 exception: a #95 label copied a second time is not hidden',[mt('l1-2x',"tx('choice.viewBoard','Посмотреть игровой стол')","tx('choice.viewBoard','Посмотреть игровой стол')+(0?'Посмотреть игровой стол':'')")],1,'«Посмотреть игровой стол» 2×');
+   tm('RU layer-1 exception: another new Russian text is not hidden',[mt('l1-new',"tx('choice.back','Вернуться к выбору')","tx('choice.back','Вернуться назад')")],1,'«Вернуться назад»');
+   {const d=path.join(tmp,'l1-tut');copyTree(fixture,d);fs.appendFileSync(path.join(d,'tutorial.js'),"\nconst __wip95label='Посмотреть игровой стол';\n");
+    tm('RU layer-1 exception: a #95 label in another file is not hidden',[d],1,'tutorial.js: new Russian text «Посмотреть игровой стол»');}
+  }
   {const src=RU.readBase(REPO,baseDir)['game.js'];const e=M.verifyTexts({ruBaseGame:src.replace("'⏸ Правило отключено на этот ход.'","'⏸ Правило выключено.'"),enHist:M.gitShow(REPO,M.UI_HIST,'locales/en.js').replace('The rule is disabled this turn.','Rule off.')});
    rows.push(['expected texts: a source without them is refused (not taken from the code under test)',e.length===2?'OK':'WRONG',e.join('; ').slice(0,200)]);}
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
@@ -148,10 +173,12 @@ function integrity(fixture){
  {const ve=M.verifyTexts({ruBaseGame:base['game.js'],enHist:hist['locales/en.js']}),bad=M.selfTest().filter(r=>!r[2]);
   if(ve.length||bad.length){console.error('INTEGRITY FAIL: '+[...ve,...bad.map(r=>'self-test '+r[0])].join('; '));process.exit(2);}}
  if(args.includes('--integrity'))return integrity(root);
+ if(args.includes('--map-only')){const rows=await mapChecks(root,args.includes('--expect-status'));for(const x of rows)console.log(`  ${x[1]?'PASS':'FAIL'} ${x[0]}: ${x[2]}`);
+  if(rows.some(x=>!x[1])){console.error('FAIL: assertion map');process.exit(1);}console.log('PASS: assertion map');return;}
  if(!args.includes('--controls')){
   const r=await contract(root,hist);console.log(`Status contract on ${root}`);for(const [s,m] of r)console.log(`  ${s} ${m}`);
   const cm=await currentModes(root,base);for(const [n,okk,d] of cm)console.log(`  ${okk?'PASS':'FAIL'} ${n}: ${d}`);
-  const vm_=validateMap();cm.push(['assertion map',!vm_.length,vm_[0]||'17 entries match the ledger, each with a historical and a current check']);console.log(`  ${vm_.length?'FAIL':'PASS'} assertion map: ${vm_[0]||'entries match the ledger (no REPLACE/RETIRE), each with a historical and a current check'}`);
+  for(const x of await mapChecks(root,r.anyMapped)){cm.push(x);console.log(`  ${x[1]?'PASS':'FAIL'} ${x[0]}: ${x[2]}`);}
   const bad=r.filter(x=>x[0]==='FAIL').length+cm.filter(x=>!x[1]).length;
   if(bad){console.error(`FAIL: ${bad} check(s)`);process.exit(1);}console.log('PASS: status contract (diagnostic — not UI-A acceptance)');return;}
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'status-contract-'));const rows=[];
@@ -170,8 +197,10 @@ function integrity(fixture){
    rows.push([name,hit?'DETECTED':'FAIL',fails.length?(hit?'':'missing reason ['+reasons.join(' | ')+'] — got: ')+fails.slice(0,2).join(' || '):'mutation passed']);
   }
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+ // assertion-map validator controls (copies only; the canonical map and ledger are not touched)
+ const mapRows=SAM.controls();for(const [n,okk,d] of mapRows)rows.push(['map: '+n,okk?(n.startsWith('positive')?'MAP-OK':'DETECTED'):'FAIL',d]);
  console.log('| Control | Result | Reason |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,'\\|').replace(/\n/g,' ').slice(0,260)} |`);
- const bad=rows.filter((r,i)=>i===0?r[1]!=='PASS':r[1]!=='DETECTED');
+ const bad=rows.filter((r,i)=>i===0?r[1]!=='PASS':!['DETECTED','MAP-OK'].includes(r[1]));
  if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
- console.log(`PASS: positive fixture and ${rows.length-1}/${MUT.length} mutations refused for the stated reasons`);
+ console.log(`PASS: positive fixture and ${MUT.length}/${MUT.length} code mutations refused; assertion map ${mapRows.filter(r=>r[0].startsWith('positive')).length} positive accepted, ${mapRows.length-mapRows.filter(r=>r[0].startsWith('positive')).length} corruptions refused`);
 })().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});
