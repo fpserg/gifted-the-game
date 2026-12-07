@@ -35,12 +35,12 @@ function boardRun(src,lang){
 }
 const board=c=>c.run("document.getElementById('board').innerHTML");
 async function contract(dir,hist){
- const res=[];const ok=(c,m)=>res.push([c?'PASS':'FAIL',m]);
+ const res=[];let anyMapped=false;const ok=(c,m)=>res.push([c?'PASS':'FAIL',m]);
  for(const lang of ['ru','en']){
   const src=(LANGS[lang].withEn?read(dir,'locales/en.js')+'\n':'')+read(dir,'tutorial.js')+'\n'+read(dir,'game.js');
   const hsrc=(LANGS[lang].withEn?hist['locales/en.js']+'\n':'')+hist['tutorial.js']+'\n'+hist['game.js'];
   let c,h;try{c=boardRun(src,lang);h=boardRun(hsrc,lang);}catch(e){ok(false,`${lang}: session failed: ${e.message}`);continue;}
-  const m=M.toHistorical(board(c),lang),want=board(h);
+  const m=M.toHistorical(board(c),lang),want=board(h);if(m.mapped.length)anyMapped=true;
   ok(!m.errors.length,`${lang}: status markup accepted by the mapping${m.errors.length?' — '+m.errors[0]:''} (fragments: ${m.mapped.map(x=>x.lane+':'+x.side).join(', ')||'none — historical presentation'})`);
   ok(m.html===want,`${lang}: mapped board = board of the unchanged UI_HIST in the same state and language${m.html===want?'':' — differs'}`);
   ok(m.mapped.length===0||JSON.stringify(m.mapped.map(x=>x.lane+':'+x.side))===JSON.stringify(['0:own','1:foe','2:off']),`${lang}: sides on the real lanes (0 own, 1 foe, 2 off)`);
@@ -52,7 +52,8 @@ async function contract(dir,hist){
    }
  }
  // inspection: the complete-state proof (scripts/check-status-inspection.cjs — PI #7472962820, Architect #7472998086)
- for(const [st,msg] of await INSP.inspection(dir,hist))res.push([st,'inspection: '+msg]);
+ // applicability: the inspection probes are REQUIRED as soon as the authorised markup appears anywhere, or with --expect-status
+ for(const [st,msg] of await INSP.inspection(dir,hist,{expectStatus:anyMapped||args.includes('--expect-status')}))res.push([st,'inspection: '+msg]);
  return res;
 }
 // The assertion map (docs/ui-2.0/status-mapping-assertion-map.json): every entry names a ledger entry that exists with
