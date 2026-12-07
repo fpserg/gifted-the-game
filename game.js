@@ -1078,13 +1078,13 @@ function render(){
   const L=loc(l),wp=laneWinner(l),blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=L&&locationRuleDisabled(l);
   const astroLaneTarget=astroChoice&&astroChoice.kind==='lane'&&astroChoice.lanes.includes(l);
   const can=sel&&G.phase==='plan'&&canPlay('p',l)&&effCost('p',sel)<=G.turn-G.spent.p;
-  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';
+  const status=laneStatusText(l);
   b+=`<div class="lane${can?' can':''}${blocked?' locked':''}${astroLaneTarget?' astro-lane-target':''}" data-l="${l}">${slots(l,'e')}
    <div class="loc${L?'':' hidden'}${blocked?' blocked':''}${suppressed?' suppressed':''}" data-l="${l}" style="${L?`background:linear-gradient(#160f0950,#160f09bb),url(${IMG[LOCIMG[L.id]]}) center/cover`:''}"><div class="sc${wp==='e'?' win':''}">${laneTotal(l,'e')}</div>
-   <div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div><div class="lt">${L?locText(L)+(status?'<br>'+status:''):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
+   ${status?`<span class="st-mark loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-hidden="true">${blocked?'⛔▾':foeBlocked?'⛔▴':'⏸'}</span><button type="button" class="ln loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-label="${locName(L)}. ${status}">${locName(L)}</button>`:`<div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div>`}<div class="lt">${L?locText(L):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
    <div class="sc${wp==='p'?' win':''}">${laneTotal(l,'p')}</div></div>${slots(l,'p')}</div>`;}
  $('board').innerHTML=b;
- $('log').textContent=logLines.join(' · ');
+ {const lg=$('log');if(typeof lg.replaceChildren==='function'&&typeof document.createElement==='function'){lg.replaceChildren(...logLines.map((t,i)=>{const s=document.createElement('span');s.className='log-line';s.textContent=(i?' · ':'')+t;return s;}));}else lg.textContent=logLines.join(' · ');}
  const left=G.turn-G.spent.p;
  $('energy').textContent=tx('energy',`Энергия ${left}/${G.turn}`,{left,turn:G.turn})+(surchargeOf('p')?tx('energy.surcharge',' · +1 к следующей карте'):'');
  $('end').disabled=G.phase!=='plan';
@@ -1094,17 +1094,24 @@ function render(){
  const ic=G.info;
  $('info').innerHTML=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?tx('info.plan','Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.'):tx('info.reveal','Карты раскрываются…'));
  renderCoach();
- infoScrollState(true);
+ infoScrollState(true);logScrollState(true);
 }
 // Architect 7463242425 (variant B): on short screens a long card description scrolls inside the info panel; the panel
 // draws a persistent scroll track and thumb (CSS variables) whenever its text is taller than the panel
 let infoLastHtml='';
+function logScrollState(fromRender){if(!HAS_DOM||typeof document.querySelector!=='function')return;const g=document.querySelector('#log');if(!g||!g.classList)return;
+ const last=g.lastElementChild;if(fromRender&&last){g.scrollTop=0;g.scrollTop=Math.max(0,last.getBoundingClientRect().top-g.getBoundingClientRect().top-(g.clientTop||0));}
+ const can=g.scrollHeight>g.clientHeight+1;g.classList.toggle('gg-log-scroll',can);
+ if(can){const h=g.clientHeight/g.scrollHeight,range=g.scrollHeight-g.clientHeight,t=range>0?g.scrollTop/range:0;g.style.setProperty('--gg-info-th-n',h.toFixed(4));g.style.setProperty('--gg-info-tt-n',(t*(1-h)).toFixed(4));}}
 function infoScrollState(fromRender){if(!HAS_DOM||typeof document.querySelector!=='function')return;const i=document.querySelector('#info');if(!i||!i.classList)return;
  if(fromRender&&i.innerHTML!==infoLastHtml){infoLastHtml=i.innerHTML;i.scrollTop=0;}
  const can=!astroChoice&&i.scrollHeight>i.clientHeight+1;i.classList.toggle('gg-info-scroll',can);
  if(can){const h=i.clientHeight/i.scrollHeight,range=i.scrollHeight-i.clientHeight,t=range>0?i.scrollTop/range:0;
   i.style.setProperty('--gg-info-th-n',h.toFixed(4));i.style.setProperty('--gg-info-tt-n',(t*(1-h)).toFixed(4));
   i.classList.toggle('gg-info-more',t<0.999);}else i.classList.remove('gg-info-more');}
+function laneStatusText(l){const L=loc(l);if(!L||!G)return '';const blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=locationRuleDisabled(l);
+ return blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';}
+function locInspect(l){const L=loc(l);if(!L)return tx('info.locLater','Локация откроется позже.');const st=laneStatusText(l);return `<b>${L.icon} ${locName(L)}</b><br>${locText(L)}${st?'<br>'+st:''}`;}
 function findCard(uid){for(const l of G.board)for(const c of l)if(c.uid===uid)return c;return G.hand.p.find(c=>c.uid===uid);}
 
 if(HAS_DOM){
@@ -1117,6 +1124,9 @@ if(HAS_DOM){
    if(astroChoice.kind==='lane'&&lane&&astroChoice.lanes.includes(l)){finishAstroChoice(l);return;}
    return;
   }
+  // #53 UI-04 (compact status): the status indicator is an inspection control — it shows the location with its
+  // full status text and never plays a card, changes the selection, energy, a pending choice or the RNG
+  const st=e.target.closest('.loc-status');if(st){G.info=locInspect(+st.dataset.l);render();return;}
   const sel=G.sel&&G.hand.p.find(c=>c.uid===G.sel);
   if(sel&&l>=0&&G.phase==='plan'){
    if(!canPlay('p',l)){G.info=tx('info.cantPlay','Сюда сейчас нельзя сыграть карту.');render();return;}
@@ -1125,7 +1135,7 @@ if(HAS_DOM){
   if(mc){const c=findCard(+mc.dataset.uid);if(!c)return;
    if(c.owner==='p'&&c.pending&&G.phase==='plan'){unplace(c);tutorialEvent('undo');G.info=tx('info.returned',`«${c.def.name}» возвращена в руку.`,{card:cardName(c.def)});render();return;}
    G.info=(c.owner==='e'&&!c.revealed)?tx('info.enemyHidden','Карта врага ещё не раскрыта.'):cardInfo(c);render();return;}
-  const lc=e.target.closest('.loc');if(lc){const L=loc(+lc.dataset.l);G.info=L?`<b>${L.icon} ${locName(L)}</b><br>${locText(L)}`:tx('info.locLater','Локация откроется позже.');render();}
+  const lc=e.target.closest('.loc');if(lc){G.info=locInspect(+lc.dataset.l);render();}
  });
  $('info').addEventListener('click',e=>{if(!astroChoice)return;const skip=e.target.closest('.astro-skip');if(skip&&astroChoice.optional){finishAstroChoice(null);return;}const option=e.target.closest('.astro-inline-option');if(option&&astroChoice.kind==='list-card'){const card=astroChoice.cards[+option.dataset.i];if(card)finishAstroChoice(card);}});
  $('end').onclick=()=>{tutorialEvent('end');G.info=null;endTurn();};
@@ -1286,6 +1296,6 @@ function renderSettings(){
 if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
 if(HAS_DOM&&LOCALE)applyStaticTexts();
 if(HAS_DOM)installChoiceTools();
-if(HAS_DOM&&typeof document.querySelector==='function'&&document.querySelector('#info')){document.querySelector('#info').addEventListener('scroll',()=>infoScrollState(false),{passive:true});if(typeof addEventListener==='function')addEventListener('resize',()=>infoScrollState(false));}
+if(HAS_DOM&&typeof document.querySelector==='function'&&document.querySelector('#info')){document.querySelector('#info').addEventListener('scroll',()=>infoScrollState(false),{passive:true});if(document.querySelector('#log'))document.querySelector('#log').addEventListener('scroll',()=>logScrollState(false),{passive:true});if(typeof addEventListener==='function')addEventListener('resize',()=>infoScrollState(false));}
 if(HAS_DOM){installGestures();splashScreen();}
 
