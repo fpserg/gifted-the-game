@@ -26,13 +26,20 @@
 //  card: every field except  def  (replaced by the stable id; names/texts are the text contract; numbers are in
 //     the `data` part), flash and revAt (animation markers from the clock).
 //
-// The dual run (--dual, on the unchanged UI_HIST) executes the historical B0 scenarios of rules/tutorial/ui in one
-// process and hashes every step twice: the B0 v1 formula (must reproduce the approved B0 component hashes — proof
-// that it is the same experiment) and the B0-S projection (the candidate); a separate port-only run must give the
-// same B0-S hashes. B0 v1 itself is never declared a PASS on changed UI code (UI-00 §6.1).
+// The dual run (--dual) executes the historical B0 scenarios of rules/tutorial/ui in one process and hashes every step
+// twice: the B0 v1 formula and the B0-S projection; a separate port-only run must give the same B0-S hashes.
+// #96: it has two explicitly separated modes, both always run, each with its own table and verdict:
+//  HISTORICAL  on the unchanged UI_HIST 81e3413 read from git objects (or --hist-root, verified byte for byte against
+//              them): the raw B0 v1 hashes must reproduce the approved B0 component hashes (proof that it is the same
+//              experiment), B0-S dual = port-only. This is the only place where B0 v1 can PASS (UI-00 §6.1).
+//  CURRENT     on the code under test (--root, default this checkout): B0-S dual = port-only, navigation and journal
+//              guards; the raw B0 v1 hashes are reported (a raw difference is listed per step and never called a
+//              historical PASS); B0 v1 must equal the approved hashes after the ONE authorised mapping of the lane
+//              status presentation (scripts/ui-status-markup.cjs) — every other byte of every step must be historical.
+// A missing historical source, a failed mapping self-test or unverifiable expected texts: exit 2.
 //
 // Usage:
-//   node scripts/behaviour-semantic.cjs --dual [--root=<dir>]                 dual run on UI_HIST (also checks the bridge)
+//   node scripts/behaviour-semantic.cjs --dual [--root=<dir>] [--hist-root=<UI_HIST copy>]  historical + current mode (#96)
 //   node scripts/behaviour-semantic.cjs --write=<new file> [--root=<dir>]     write a candidate baseline (never over the approved one)
 //   node scripts/behaviour-semantic.cjs --check=<file> [--only=...] [--root=<dir>]
 // Exit codes: 0 GATE PASS — ONLY in approved mode (all three APPROVED pins set after the Architect decision) with all
@@ -124,13 +131,15 @@ async function rulesComponent(root){
 
 // ---------- tutorial ----------
 // mode 'dual': the B0 steps with the B0 render calls; mode 'port': the same actions through the port only.
-async function tutorialComponent(root,mode){
+async function tutorialComponent(root,mode,opts={}){
  const {uiContext}=b0Factory(root);
- const v1=[],s=[],probes=[];
+ const v1=[],s=[],probes=[],v1m=[],mapErr=[],mapped=[];
  for(const lot of [.1,.9]){
   const u=uiContext(1);let n=0;u.run(`Math.random=()=>{${''}return ${lot};}`);u.run(INSTRUMENT);
   const snap=tag=>{const i=n++;
-   if(mode==='dual')v1.push(`${lot}|${tag}|${i}|`+sha(JSON.stringify([u.run('JSON.stringify(G)'),u.run('JSON.stringify(tutorialState)'),u.snapshot(),u.storage])));
+   if(mode==='dual'){const g=u.run('JSON.stringify(G)'),t=u.run('JSON.stringify(tutorialState)'),d=u.snapshot();
+    v1.push(`${lot}|${tag}|${i}|`+sha(JSON.stringify([g,t,d,u.storage])));
+    if(opts.map){const m=opts.map(d);mapErr.push(...m.errors.map(x=>`tutorial ${lot}|${tag}|${i}: ${x}`));mapped.push(...m.mapped);v1m.push(`${lot}|${tag}|${i}|`+sha(JSON.stringify([g,t,m.snap,u.storage])));}}
    s.push(`${lot}|${tag}|${i}|`+sha(JSON.stringify([u.run('__S()'),u.storage])));};
   const R=mode==='dual'?';render()':'';
   u.run('FAST=true;Tutorial.intro()');u.flush();snap('intro');
@@ -153,19 +162,21 @@ async function tutorialComponent(root,mode){
    probes.push(sha(JSON.stringify([lot,before,refused,twice])));
   }
  }
- return {v1:mode==='dual'?sha(v1.join('\n')):null,S:{sha256:sha(s.join('\n')+'\n'+probes.join('\n')),detail:{steps:s.length,probes:probes.length}}};
+ return {v1:mode==='dual'?sha(v1.join('\n')):null,v1Steps:v1,...(opts.map?{v1m:sha(v1m.join('\n')),v1mSteps:v1m,mapErr,mapped}:{}),S:{sha256:sha(s.join('\n')+'\n'+probes.join('\n')),detail:{steps:s.length,probes:probes.length}}};
 }
 
 // ---------- ui ----------
-async function uiComponent(root,mode){
+async function uiComponent(root,mode,opts={}){
  const {uiContext}=b0Factory(root);
- const v1=[],s=[],invariant=[];
+ const v1=[],s=[],invariant=[],v1m=[],mapErr=[],mapped=[];
  for(const [i,hero] of ['eng','ast','kee'].entries()){
   const u=uiContext(4800+i);let n=0;u.run(INSTRUMENT);
   const S=()=>JSON.stringify([u.run('__S()'),u.storage,u.rng()]);
   let last=null;
   const snap=(tag,semantic)=>{const k=n++;
-   if(mode==='dual')v1.push(`${hero}|${tag}|${k}|`+sha(JSON.stringify([u.run('JSON.stringify(G)'),u.snapshot(),u.storage,u.rng()])));
+   if(mode==='dual'){const g=u.run('JSON.stringify(G)'),d=u.snapshot();
+    v1.push(`${hero}|${tag}|${k}|`+sha(JSON.stringify([g,d,u.storage,u.rng()])));
+    if(opts.map){const m=opts.map(d);mapErr.push(...m.errors.map(x=>`ui ${hero}|${tag}|${k}: ${x}`));mapped.push(...m.mapped);v1m.push(`${hero}|${tag}|${k}|`+sha(JSON.stringify([g,m.snap,u.storage,u.rng()])));}}
    const cur=S();
    if(semantic)s.push(`${hero}|${tag}|`+sha(cur));
    else if(last!==null&&cur!==last)invariant.push(`${hero}|${tag}: a navigation step changed the semantic state`);
@@ -187,7 +198,7 @@ async function uiComponent(root,mode){
   }
   u.flush();snap('result',true);
  }
- return {v1:mode==='dual'?sha(v1.join('\n')):null,S:{sha256:sha(s.join('\n')),detail:{steps:s.length}},invariant};
+ return {v1:mode==='dual'?sha(v1.join('\n')):null,v1Steps:v1,...(opts.map?{v1m:sha(v1m.join('\n')),v1mSteps:v1m,mapErr,mapped}:{}),S:{sha256:sha(s.join('\n')),detail:{steps:s.length}},invariant};
 }
 
 // ---------- progress ----------
@@ -319,26 +330,69 @@ function verdict({only,computed,ref,approved=APPROVED}){
  if(c!==approved.combinedSha256)return {code:1,line:'DIFFERENT: combined '+c.slice(0,16)+' is not the approved '+approved.combinedSha256.slice(0,16)};
  return {code:0,line:`GATE PASS: all ${ORDER.length} B0-S components identical to the approved B0-S (combined ${c.slice(0,16)}, base ${approved.baseCommit.slice(0,7)})`};
 }
-module.exports={approvedMode,verdict,integrity,ORDER,INSTRUMENT,b0Factory,rulesComponent,tutorialComponent,uiComponent,progressComponent,bridge,computeS,combined,validate,APPROVED,sha};
+// #96: the unchanged UI_HIST tree for the historical mode. Read from git objects of the fixed commit (CI fetches it);
+// --hist-root=<dir> is accepted only if every file equals the git object byte for byte. No source: an error.
+const UI_HIST='81e3413110d6fe7ba5def69cf3ea8c97e549d89f',HIST_FILES=['game.js','tutorial.js','index.html','manifest.json','locales/en.js','styles.css'];
+function historicalTree(dir){
+ const os=require('os'),{execFileSync}=require('child_process');
+ const show=f=>execFileSync('git',['-C',REPO,'show',`${UI_HIST}:${f}`],{maxBuffer:64<<20,stdio:['ignore','pipe','pipe']});
+ let objs;try{objs=HIST_FILES.map(f=>[f,show(f)]);}catch(e){throw Error(`UI_HIST ${UI_HIST} is not available in git objects (git fetch origin ${UI_HIST}): ${String(e.message).split('\n')[0]}`);}
+ if(dir){dir=path.resolve(dir);
+  for(const [f,b] of objs){const p=path.join(dir,f);if(!fs.existsSync(p))throw Error(`--hist-root: ${f} missing`);if(!fs.readFileSync(p).equals(b))throw Error(`--hist-root: ${f} is not the UI_HIST ${UI_HIST.slice(0,7)} file (tampered historical reference)`);}
+  return {dir,how:'--hist-root verified against git objects',cleanup(){}};}
+ const t=fs.mkdtempSync(path.join(os.tmpdir(),'ui-hist-'));
+ for(const [f,b] of objs){fs.mkdirSync(path.dirname(path.join(t,f)),{recursive:true});fs.writeFileSync(path.join(t,f),b);}
+ return {dir:t,how:'read from git objects',cleanup(){fs.rmSync(t,{recursive:true,force:true});}};
+}
+module.exports={historicalTree,UI_HIST,approvedMode,verdict,integrity,ORDER,INSTRUMENT,b0Factory,rulesComponent,tutorialComponent,uiComponent,progressComponent,bridge,computeS,combined,validate,APPROVED,sha};
 
 if(require.main===module)(async()=>{
  const root=path.resolve(arg('root',REPO));
  if(flag('dual')){
-  const {ref}=b0Approved();const rows=[];let ok=true;
-  const t0=Date.now();
-  const r=await rulesComponent(root);rows.push(['rules',r.v1===ref.components.rules.sha256,r.v1,ref.components.rules.sha256,r.S.sha256,null]);
-  const td=await tutorialComponent(root,'dual'),tp=await tutorialComponent(root,'port');
-  rows.push(['tutorial',td.v1===ref.components.tutorial.sha256,td.v1,ref.components.tutorial.sha256,td.S.sha256,tp.S.sha256]);
-  const ud=await uiComponent(root,'dual'),up=await uiComponent(root,'port');
-  rows.push(['ui',ud.v1===ref.components.ui.sha256,ud.v1,ref.components.ui.sha256,ud.S.sha256,up.S.sha256]);
-  console.log('| B0 component | v1 hash reproduced (= approved B0) | B0-S dual | B0-S port-only | equal |\n|---|---|---|---|---|');
-  for(const [k,eq,v1,ref1,sd,sp] of rows){const same=sp===null||sd===sp;ok=ok&&eq&&same;
-   console.log(`| ${k} | ${eq?'yes':'NO'} ${v1.slice(0,16)} / ${ref1.slice(0,16)} | ${sd.slice(0,16)} | ${sp?sp.slice(0,16):'— (rules is port-only already)'} | ${same?'yes':'NO'} |`);}
-  if(ud.invariant.length){ok=false;console.log('navigation changed semantics: '+ud.invariant.join('; '));}
-  console.log(`rules-S journal events without a key: ${r.S.detail.untrackedEvents}`);if(r.S.detail.untrackedEvents)ok=false;
+  // #96: two explicitly separated modes. HISTORICAL — the original dual run on the unchanged UI_HIST, read from git
+  // objects (or --hist-root, verified byte for byte against them): raw B0 v1 must be reproduced. CURRENT — the code
+  // under test (--root): B0-S dual = port-only, navigation and journal guards as before; B0 v1 raw is reported, and
+  // B0 v1 must equal the approved hashes after the ONE authorised mapping (scripts/ui-status-markup.cjs). A raw
+  // difference is never called a historical PASS. Missing sources, a failed self-test or any error: exit 2.
+  let H;try{H=historicalTree(arg('hist-root',null));}catch(e){console.error('INTEGRITY FAIL (historical source): '+e.message);process.exit(2);}
+  const M=require('./ui-status-markup.cjs');
+  {const bad=M.selfTest().filter(r=>!r[2]);if(bad.length){console.error('INTEGRITY FAIL: status mapping self-test: '+bad.map(r=>r[0]).join('; '));process.exit(2);}
+   let src;try{src={ruBaseGame:M.gitShow(REPO,'7934730eef32777f11c5a6008b7ab80338d0ad3b','game.js')};}catch(e){console.error('INTEGRITY FAIL: RU base 7934730 not readable from git objects: '+e.message.split('\n')[0]);process.exit(2);}
+   const ve=M.verifyTexts(src);if(ve.length){console.error('INTEGRITY FAIL: '+ve.join('; '));process.exit(2);}}
+  const {ref}=b0Approved();const t0=Date.now();
+  // ---- HISTORICAL MODE ----
+  console.log(`## HISTORICAL MODE — UI_HIST ${UI_HIST.slice(0,7)} (${H.how})`);
+  const hr=await rulesComponent(H.dir),htd=await tutorialComponent(H.dir,'dual'),htp=await tutorialComponent(H.dir,'port'),hud=await uiComponent(H.dir,'dual'),hup=await uiComponent(H.dir,'port');
+  let hok=true;
+  console.log('| B0 component | raw B0 v1 reproduced (= approved B0) | B0-S dual | B0-S port-only | equal |\n|---|---|---|---|---|');
+  for(const [k,eq,v1,ref1,sd,sp] of [['rules',hr.v1===ref.components.rules.sha256,hr.v1,ref.components.rules.sha256,hr.S.sha256,null],['tutorial',htd.v1===ref.components.tutorial.sha256,htd.v1,ref.components.tutorial.sha256,htd.S.sha256,htp.S.sha256],['ui',hud.v1===ref.components.ui.sha256,hud.v1,ref.components.ui.sha256,hud.S.sha256,hup.S.sha256]]){
+   const same=sp===null||sd===sp;hok=hok&&eq&&same;console.log(`| ${k} | ${eq?'yes':'NO'} ${v1.slice(0,16)} / ${ref1.slice(0,16)} | ${sd.slice(0,16)} | ${sp?sp.slice(0,16):'— (rules is port-only already)'} | ${same?'yes':'NO'} |`);}
+  if(hud.invariant.length){hok=false;console.log('navigation changed semantics: '+hud.invariant.join('; '));}
+  if(hr.S.detail.untrackedEvents){hok=false;console.log(`rules-S journal events without a key: ${hr.S.detail.untrackedEvents}`);}
+  console.log(hok?'HISTORICAL PASS: raw B0 v1 rules/tutorial/ui reproduced on UI_HIST; B0-S dual = port-only':'HISTORICAL FAIL');
+  // ---- CURRENT MODE ----
+  const root=path.resolve(arg('root',REPO));
+  let head='(not a git checkout)';try{head=require('child_process').execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{}
+  console.log(`\n## CURRENT MODE — ${root} (HEAD ${head})`);
+  const map=d=>M.mapSnapshot(d,'ru');
+  const r=await rulesComponent(root),td=await tutorialComponent(root,'dual',{map}),tp=await tutorialComponent(root,'port'),ud=await uiComponent(root,'dual',{map}),up=await uiComponent(root,'port');
+  let cok=true;const stepDiff=(a,b)=>a.map((x,i)=>x===b[i]?null:x.split('|').slice(0,3).join('|')).filter(Boolean);
+  console.log('| B0 component | raw B0 v1 (= approved?) | raw steps ≠ UI_HIST | after the authorised status mapping (= approved?) | mapped steps ≠ UI_HIST | B0-S dual = port-only |\n|---|---|---|---|---|---|');
+  {const eq=r.v1===ref.components.rules.sha256;cok=cok&&eq;console.log(`| rules | ${eq?'yes':'NO'} ${r.v1.slice(0,16)} | — | — (no DOM; raw must equal) | — | — (port-only already) |`);}
+  for(const [k,d,p,h] of [['tutorial',td,tp,htd],['ui',ud,up,hud]]){
+   const want=ref.components[k].sha256,rawEq=d.v1===want,mEq=d.v1m===want,same=d.S.sha256===p.S.sha256;
+   const rawSteps=stepDiff(d.v1Steps,h.v1Steps),mSteps=stepDiff(d.v1mSteps,h.v1Steps);
+   cok=cok&&mEq&&same&&!d.mapErr.length&&d.v1Steps.length===h.v1Steps.length&&!mSteps.length;
+   const by=['own','foe','off'].map(x=>`${x} ${d.mapped.filter(m=>m.side===x).length}`).join(', ');
+   console.log(`| ${k} | ${rawEq?'yes (raw identical)':'NO — raw differs, not a historical PASS'} ${d.v1.slice(0,16)} | ${rawSteps.length}${rawSteps.length?': '+rawSteps.join(', '):''} | ${mEq?'yes':'NO'} ${d.v1m.slice(0,16)} (fragments mapped: ${by}) | ${mSteps.length}${mSteps.length?': '+mSteps.join(', '):''} | ${same?'yes':'NO'} |`);
+   for(const e of d.mapErr)console.log('mapping error: '+e);}
+  if(ud.invariant.length){cok=false;console.log('navigation changed semantics: '+ud.invariant.join('; '));}
+  if(r.S.detail.untrackedEvents){cok=false;}console.log(`rules-S journal events without a key: ${r.S.detail.untrackedEvents}`);
+  console.log(cok?'CURRENT PASS: B0-S dual = port-only; B0 v1 equals the approved hashes after the authorised status mapping only (raw differences, if any, are listed above and are not a historical PASS)':'CURRENT FAIL');
   console.log(`(${Math.round((Date.now()-t0)/1000)} s)`);
-  if(!ok){console.error('FAIL: the dual run did not reproduce B0 or the port-only run differs');process.exit(1);}
-  console.log('PASS: dual run — B0 v1 rules/tutorial/ui hashes reproduced in the same steps; B0-S identical in the dual and the port-only run; navigation does not change semantics');
+  H.cleanup();
+  if(!hok||!cok){console.error(`FAIL: ${hok?'':'historical mode'}${!hok&&!cok?' and ':''}${cok?'':'current mode'}`);process.exit(1);}
+  console.log('PASS: historical mode (raw B0 v1 on UI_HIST) and current mode (B0-S dual = port, B0 v1 after the authorised status mapping) — see both tables');
   process.exit(0);
  }
  const write=arg('write',null),check=arg('check',null);

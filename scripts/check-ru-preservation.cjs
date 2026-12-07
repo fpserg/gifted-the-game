@@ -15,8 +15,12 @@
 // log lines, lane states, choice titles, coach states, the empty hand and the whole lesson (errors, undo, exit
 // dialog, finish). Every step compares the DOM, the log, the state and the storage. The current code runs on a
 // Russian device with the English resource loaded and with no device language and no resource.
+// #96: layer 2 has two explicitly separated modes. --historical: the unchanged UI_HIST 81e3413 (git objects; a given
+// root must equal them) against main 7934730, raw. Default (current): the code under test; a raw difference is
+// accepted only where the ONE authorised lane status presentation maps back to the historical bytes
+// (scripts/ui-status-markup.cjs); every step of every configuration is compared and every difference is reported.
 // Controls (--controls): an unmodified copy must PASS; every mutation below must FAIL for its stated reason.
-// Usage: node scripts/check-ru-preservation.cjs [root] [--base-dir=<dir with the 4 base files>] [--controls]
+// Usage: node scripts/check-ru-preservation.cjs [root] [--base-dir=<dir with the 4 base files>] [--controls | --historical]
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),os=require('os'),crypto=require('crypto'),{execFileSync}=require('child_process');
 const BASE='7934730eef32777f11c5a6008b7ab80338d0ad3b';
@@ -202,8 +206,18 @@ async function session(c,hero){
  return steps;
 }
 function firstDiff(a,b){let i=0;while(i<a.length&&a[i]===b[i])i++;return `…${a.slice(Math.max(0,i-60),i+60)}… vs …${b.slice(Math.max(0,i-60),i+60)}…`;}
-async function layer2(baseSrc,curSrc,enSrc){
- const fails=[];let steps=0,seen='';
+// #96: two explicitly separated modes. 'historical' (--historical, on UI_HIST): the raw step equals main 7934730.
+// 'current' (default, the code under test): the step equals main 7934730 after the ONE authorised mapping of the lane
+// status presentation (scripts/ui-status-markup.cjs, expected texts verified against the pinned base); every other
+// byte of the DOM, the log, the state and the storage must still be equal. Every differing step is reported (all
+// configurations, all steps), raw differences of the current mode are counted and never reported as historical PASS.
+const STATUS=require('./ui-status-markup.cjs');
+function mapStep(json){let v;try{v=JSON.parse(json);}catch{return {json,mapped:[],errors:[]};}
+ if(!Array.isArray(v)||v.length!==4||!Array.isArray(v[1]))return {json,mapped:[],errors:[]};
+ const m=STATUS.mapSnapshot(v[1],'ru');if(!m.mapped.length&&!m.errors.length)return {json,mapped:[],errors:[]};
+ return {json:JSON.stringify([v[0],m.snap,v[2],v[3]]),mapped:m.mapped,errors:m.errors};}
+async function layer2(baseSrc,curSrc,enSrc,mode='current'){
+ const fails=[];let steps=0,seen='';const info={rawDiff:0,mapped:{own:0,foe:0,off:0},mode};
  for(const [i,hero] of ['eng','ast','kee'].entries()){
   const want=await session(context(baseSrc,{seed:4100+i,navigator:{language:'ru-RU',languages:['ru-RU']}}),hero);
   seen+=JSON.stringify(want);
@@ -211,13 +225,18 @@ async function layer2(baseSrc,curSrc,enSrc){
    let got;try{got=await session(context(src,{seed:4100+i,navigator:nav}),hero);}catch(e){fails.push(`layer 2: ${hero}, ${cfg}: session failed: ${e.message}`);continue;}
    steps+=got.length;
    if(got.length!==want.length){fails.push(`layer 2: ${hero}, ${cfg}: ${got.length} steps instead of ${want.length}`);continue;}
-   for(let k=0;k<want.length;k++)if(want[k][0]!==got[k][0]||want[k][1]!==got[k][1]){fails.push(`layer 2: ${hero}, ${cfg}: step «${want[k][0]}» differs from main ${BASE.slice(0,7)}: ${firstDiff(want[k][1],got[k][1])}`);break;}
+   for(let k=0;k<want.length;k++){
+    if(want[k][0]!==got[k][0]){fails.push(`layer 2: ${hero}, ${cfg}: step ${k} is «${got[k][0]}» instead of «${want[k][0]}»`);continue;}
+    let g=got[k][1];
+    if(g!==want[k][1]&&mode==='current'){info.rawDiff++;const m=mapStep(g);for(const x of m.mapped)info.mapped[x.side]++;
+     for(const e of m.errors)fails.push(`layer 2: ${hero}, ${cfg}: step «${want[k][0]}»: status mapping refused: ${e}`);g=m.json;}
+    if(g!==want[k][1])fails.push(`layer 2: ${hero}, ${cfg}: step «${want[k][0]}» differs from main ${BASE.slice(0,7)}${mode==='current'?' (after the authorised status mapping)':''}: ${firstDiff(want[k][1],g)}`);}
   }
  }
  // The session must reach the Russian messages outside the B0 scenarios (checked on the historical output).
  const decoded=seen.replace(/\\+u([0-9a-f]{4})/gi,(m,h)=>String.fromCharCode(parseInt(h,16)));
  for(const m of REACH)if(!decoded.includes(m))fails.push(`layer 2: the session does not reach «${m}» on main ${BASE.slice(0,7)}`);
- return {fails,steps};
+ return {fails,steps,info};
 }
 const REACH=['Сюда сейчас нельзя сыграть карту.','Не хватает энергии','возвращена в руку.','Карта врага ещё не раскрыта.','Локация откроется позже.','Сюда нельзя сыграть карту: проверь','Карта возвращена в руку.',
  'Рука пуста','Капкан!','Шпион скопировал','уничтожена','перемещена в','Соперник не сможет играть','отключено на следующем ходу','получила +2 силы','Первая карта соперника',
@@ -234,12 +253,27 @@ function readBase(root,baseDir){
  }
  return base;
 }
-async function check(root,base){
- const cur={};for(const f of FILES)cur[f]=fs.readFileSync(path.join(root,f),'utf8');
- const en=fs.existsSync(path.join(root,'locales/en.js'))?fs.readFileSync(path.join(root,'locales/en.js'),'utf8'):'';
+// UI_HIST files for the historical mode: from git objects of the fixed commit; a given root must equal them byte for byte.
+const UI_HIST=STATUS.UI_HIST;
+function historicalFiles(root){
+ const out={};
+ for(const f of [...FILES,'locales/en.js']){
+  try{out[f]=execFileSync('git',['-C',path.join(__dirname,'..'),'show',`${UI_HIST}:${f}`],{encoding:'utf8',maxBuffer:64<<20,stdio:['ignore','pipe','pipe']});}
+  catch(e){throw Error(`historical mode: UI_HIST ${UI_HIST} not available in git objects (${f})`);}
+  if(root){const p=path.join(root,f);if(!fs.existsSync(p)||fs.readFileSync(p,'utf8')!==out[f])throw Error(`historical mode: ${f} in ${root} is not the UI_HIST ${UI_HIST.slice(0,7)} file`);}
+ }
+ return out;
+}
+async function check(root,base,mode='current'){
+ const cur={};let en;
+ if(mode==='historical'){const h=historicalFiles(root);for(const f of FILES)cur[f]=h[f];en=h['locales/en.js'];}
+ else{for(const f of FILES)cur[f]=fs.readFileSync(path.join(root,f),'utf8');
+  en=fs.existsSync(path.join(root,'locales/en.js'))?fs.readFileSync(path.join(root,'locales/en.js'),'utf8'):'';
+  const ve=STATUS.verifyTexts({ruBaseGame:base['game.js']}),bad=STATUS.selfTest().filter(r=>!r[2]);
+  if(ve.length||bad.length)throw Error('status mapping not usable: '+[...ve,...bad.map(r=>'self-test '+r[0])].join('; '));}
  const l1=layer1(base,cur);
- const l2=await layer2(base['tutorial.js']+'\n'+base['game.js'],cur['tutorial.js']+'\n'+cur['game.js'],en);
- return {fails:[...l1.fails,...l2.fails],stats:l1.stats,steps:l2.steps};
+ const l2=await layer2(base['tutorial.js']+'\n'+base['game.js'],cur['tutorial.js']+'\n'+cur['game.js'],en,mode);
+ return {fails:[...l1.fails,...l2.fails],stats:l1.stats,steps:l2.steps,info:l2.info};
 }
 // ---------- controls ----------
 const CONTROLS=[
@@ -278,13 +312,17 @@ async function controls(root,base){
  if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
  console.log(`PASS: positive control and ${rows.length-1}/${CONTROLS.length} mutations detected for the stated reasons`);
 }
-(async()=>{
- const args=process.argv.slice(2),root=path.resolve(args.find(a=>!a.startsWith('--'))||path.join(__dirname,'..'));
+module.exports={check,readBase,layer2,mapStep,context,makeDom,target,session,historicalFiles,BASE,UI_HIST,FILES};
+if(require.main===module)(async()=>{
+ const args=process.argv.slice(2),rootArg=args.find(a=>!a.startsWith('--')),root=path.resolve(rootArg||path.join(__dirname,'..'));
+ const mode=args.includes('--historical')?'historical':'current';
  const baseDir=(args.find(a=>a.startsWith('--base-dir='))||'').slice(11)||null;
  const base=readBase(root,baseDir);
  if(args.includes('--controls'))return controls(root,base);
- const r=await check(root,base);
- if(r.fails.length){console.error(`FAIL: Russian text differs from main ${BASE.slice(0,7)} (${r.fails.length}):\n- `+r.fails.slice(0,40).join('\n- '));process.exit(1);}
+ let r;try{r=await check(mode==='historical'?(rootArg?root:null):root,base,mode);}catch(e){console.error('INTEGRITY FAIL: '+e.message);process.exit(2);}
+ const how=mode==='historical'?`HISTORICAL MODE (UI_HIST ${UI_HIST.slice(0,7)}, raw)`:`CURRENT MODE (${root}; raw differing steps ${r.info.rawDiff}, authorised status fragments mapped: own ${r.info.mapped.own}, foe ${r.info.mapped.foe}, off ${r.info.mapped.off})`;
+ if(r.fails.length){console.error(`FAIL [${how}]: Russian text differs from main ${BASE.slice(0,7)} (${r.fails.length}):\n- `+r.fails.join('\n- '));process.exit(1);}
+ console.log(how);
  const seg=Object.entries(r.stats).map(([f,s])=>`${f} ${s.segments}/${s.distinct}`).join(', ');
- console.log(`PASS: Russian texts preserved against main ${BASE.slice(0,7)} (pinned SHA-256): layer 1 historical segments/distinct ${seg}, plus ${Object.values(ALLOWED_NEW).reduce((a,l)=>a+l.reduce((x,e)=>x+e[1],0),0)} allowed new copies; layer 2 ${r.steps} rendered steps (3 heroes × 2 current configurations) identical to main`);
+ console.log(`PASS: Russian texts preserved against main ${BASE.slice(0,7)} (pinned SHA-256): layer 1 historical segments/distinct ${seg}, plus ${Object.values(ALLOWED_NEW).reduce((a,l)=>a+l.reduce((x,e)=>x+e[1],0),0)} allowed new copies; layer 2 ${r.steps} rendered steps (3 heroes × 2 current configurations) identical to main${mode==='current'?(r.info.rawDiff?` after the authorised status mapping (${r.info.rawDiff} raw steps differ — not a historical PASS)`:' (raw identical)'):' (raw, historical mode)'}`);
 })().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});
