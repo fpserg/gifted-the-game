@@ -85,7 +85,7 @@ async function currentModes(dir,base){
   // WIP-only diagnostic exception: EXACTLY these two layer-1 messages (game.js, 1× each), the two UI-06 labels that only
   // the #95 branch adds to ALLOWED_NEW (PO 7431361803). Any other layer-1 failure — another count, file, text — stays.
   const l1=r.fails.filter(f=>f.startsWith('layer 1')),exc=l1.filter(f=>WIP95_LABELS.includes(f)),other=l1.filter(f=>!WIP95_LABELS.includes(f));
-  out.push(['RU layer 1 (diagnostic: only the two #95 labels, exactly)',!other.length,other.length?other[0]:exc.length?`ordinary RU gate FAILS on exactly ${exc.length} #95 label message(s): ${exc.map(f=>(/«[^»]*»/.exec(f)||[''])[0]+' 1×').join(', ')}`:'no layer-1 failure']);}
+  out.push(['RU layer 1 (diagnostic: only the two #95 labels, exactly)',!other.length,other.length?other.join(' | '):exc.length?`ordinary RU gate FAILS on exactly ${exc.length} #95 label message(s): ${exc.map(f=>(/«[^»]*»/.exec(f)||[''])[0]+' 1×').join(', ')}`:'no layer-1 failure']);}
  catch(x){out.push(['RU layer 2 current',false,'run failed: '+x.message]);}
  return out;
 }
