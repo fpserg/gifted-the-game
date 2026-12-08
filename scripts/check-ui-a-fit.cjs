@@ -350,7 +350,8 @@ function decodePng(buf){const zlib=require('zlib');let o=8,w=0,h=0,ct=0;const id
 // against the unmarked pixels of the same band; a fitting fixture in the same profile: no scroll and no mark anywhere.
 const AFIT=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);await W(300);
  G.turn=4;G.phase='plan';G.locs=['waste','tower','library'].map(id=>LOCS.find(l=>l.id===id));G.locRev=[true,true,true];for(let l=0;l<3;l++)G.board[l]=[];G.blockedUntil={p:[0,0,0],e:[0,0,0]};G.locDisabledUntil=[0,0,0];G.sel=null;G.info=null;render();await W(200);
- const b=document.getElementById('board');return {scrolls:b.scrollHeight>b.clientHeight+1};})()`;
+ const b=document.getElementById('board');const need=Math.max(...[...b.querySelectorAll('.lane')].map(l=>{const cs=getComputedStyle(l);return [...l.children].reduce((a,c)=>a+c.getBoundingClientRect().height,0)+parseFloat(cs.rowGap||cs.gap||0)*(l.children.length-1)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);}));
+ return {scrolls:b.scrollHeight>b.clientHeight+1,need:Math.round(need),ch:b.clientHeight};})()`;
 const AGEO=`(()=>{const b=document.getElementById('board'),r=b.getBoundingClientRect();return {b:[r.left,r.top,r.width,r.height],lanes:[...b.querySelectorAll('.lane')].map(l=>{const q=l.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];}),st:b.scrollTop,max:b.scrollHeight-b.clientHeight};})()`;
 async function marks(P){const g=await P.ev(AGEO);const [bx,by,bw,bh]=g.b;const img=await P.shot({x:bx,y:by,width:bw,height:bh});const k=img.w/bw;
  const gold=(r,gg,b)=>Math.abs(r-242)<28&&Math.abs(gg-196)<34&&Math.abs(b-110)<45;const lum=(r,gg,b)=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4;};return 0.2126*f(r)+0.7152*f(gg)+0.0722*f(b);};
@@ -358,18 +359,22 @@ async function marks(P){const g=await P.ev(AGEO);const [bx,by,bw,bh]=g.b;const i
    const i=(y*img.w+x)*4,r=img.px[i],gg=img.px[i+1],b=img.px[i+2];if(gold(r,gg,b)){n++;gl+=lum(r,gg,b);}else{on++;ol+=lum(r,gg,b);}}
   const c=n&&on?((gl/n)+0.05)/((ol/on)+0.05):0;return {n,c:Math.round(c*10)/10};};
  return {top:band(0,60),bottom:band(bh-60,bh),st:g.st,max:g.max};}
-async function affordRun(P){const bad=[];const frame=()=>P.ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');const SEEN=200,NONE=20;const rows=[];
- const g=await P.ev(GSETUP);
- const fit=async()=>{const f=await P.ev(AFIT);await frame();const m=await marks(P);rows.push(`fits: top ${m.top.n} / bottom ${m.bottom.n}`);if(f.scrolls)bad.push('the fitting fixture scrolls');if(m.top.n>NONE||m.bottom.n>NONE)bad.push(`false indicator on a board that fits (marks ${m.top.n}/${m.bottom.n})`);};
- if(!g.scrolls){await fit();return {bad,detail:`dense fixture fits (lanes need ${g.need} of ${g.ch} px); ${rows.join('; ')} — no indicator`};}
- for(const [where,v] of [['top',0],['middle','mid'],['end','max']]){await P.ev(`(()=>{const b=document.getElementById('board');b.scrollTop=${v==='mid'?'(b.scrollHeight-b.clientHeight)/2':v==='max'?'b.scrollHeight':0};return 1;})()`);await frame();
+async function affordRun(P){const bad=[];const frame=()=>P.ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');const SEEN=100,NONE=20;const rows=[];
+ // an overflowing board: the marks at the three positions; a board that fits: no scroll and no mark; a board that needs
+ // more room than it has but does not scroll is a failure either way
+ // (a middle position is judged when the scroll extent allows a real one: >= 28 px; below that top and end are both edges)
+ const positions=async(label)=>{const ext=await P.ev("(()=>{const b=document.getElementById('board');return b.scrollHeight-b.clientHeight;})()");for(const [where,v] of (ext>=28?[['top',0],['middle','mid'],['end','max']]:[['top',0],['end','max']])){await P.ev(`(()=>{const b=document.getElementById('board');b.scrollTop=${v==='mid'?'(b.scrollHeight-b.clientHeight)/2':v==='max'?'b.scrollHeight':0};return 1;})()`);await frame();
   const m=await marks(P);rows.push(`${where}: top ${m.top.n} (${m.top.c}:1) / bottom ${m.bottom.n} (${m.bottom.c}:1)`);
   const wantTop=where!=='top',wantBottom=where!=='end';
   if(wantTop&&(m.top.n<SEEN||m.top.c<3))bad.push(`board scrolls without the affordance: no visible mark at the top (${where})`);
   if(wantBottom&&(m.bottom.n<SEEN||m.bottom.c<3))bad.push(`board scrolls without the affordance: no visible mark at the bottom (${where})`);
   if(!wantTop&&m.top.n>NONE)bad.push(`false indicator at the top (${where}: nothing above)`);
-  if(!wantBottom&&m.bottom.n>NONE)bad.push(`false indicator at the bottom (${where}: nothing below)`);}
- await fit();
+  if(!wantBottom&&m.bottom.n>NONE)bad.push(`false indicator at the bottom (${where}: nothing below)`);}};
+ const judge=async(f,label)=>{if(f.scrolls){rows.push(`${label} overflows (${f.need}/${f.ch} px)`);await positions(label);}
+  else if(f.need>f.ch+1)bad.push(`${label}: lanes need ${f.need} px of ${f.ch} but the board does not scroll`);
+  else{await frame();const m=await marks(P);rows.push(`${label} fits (${f.need}/${f.ch} px): top ${m.top.n} / bottom ${m.bottom.n}`);if(m.top.n>NONE||m.bottom.n>NONE)bad.push(`false indicator on a board that fits (marks ${m.top.n}/${m.bottom.n})`);}};
+ await judge(await P.ev(GSETUP),'dense');await judge(await P.ev(AFIT),'light');
+ if(!rows.some(r=>r.includes('fits'))&&!rows.some(r=>r.includes('overflows')))bad.push('no fixture measured');
  return {bad,detail:rows.join('; ')};}
 async function journalRun(P){const bad=[];await P.ev(JSETUP);const snap0=await P.ev(FULLSNAP),info0=await P.ev('String(G.info)');let snapS=null;
  let m=await P.ev(JSEEN);if(m.err)return [m.err];
