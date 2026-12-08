@@ -1076,8 +1076,14 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
 /* ---------- UI-A cycle 5, D (Architect 7490353546): landscape phones from 700 px — the command column gives way so that
    four placed cards (44 px each) stand in one row per side: a lane's slot row needs 4 × 44 + 3 = 179 px, i.e. a board of
    3 × 185 + 2 × 4 = 563 px. The column takes what is left inside the safe area, between 150 and 184 px. ---------- */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px) and (max-width:699px){
+ /* below 700 px the column stays 184 px unless side cut-outs leave less than 534 px of safe width (D, Architect 7501261854) */
+ :root{--gg-cmdw:clamp(150px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 360px),184px)}
+}
 @media (orientation:landscape) and (max-height:600px) and (min-width:700px){
  :root{--gg-cmdw:clamp(150px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 575px),184px)}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  #app,#app:not(.x){grid-template-columns:minmax(0,1fr) var(--gg-cmdw)}
  #info,#log,#coach{width:calc(var(--gg-cmdw) - 12px)}
  #playerDeck{right:calc(var(--gg-cmdw) + var(--gg-frame-pad) + 8px + env(safe-area-inset-right))}
@@ -1087,7 +1093,7 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
 }
 /* D: in the top bar the opponent's fan and deck end before the four buttons (they were painted over by «Меню» on
    667×375 and narrower bars); the backs overlap more when the room is short — 100cqw is the room left for deck + fan */
-@media (orientation:landscape) and (max-height:600px) and (min-width:600px){
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
  #app #opponentReserve{padding-right:236px;container-type:inline-size}
  #app .opponent-fan{flex:0 1 auto;min-width:0}#app .reserve>.table-deck{flex:none}
  #app .opponent-fan .card-back{width:22px;margin-right:clamp(-21px,calc((100cqw - 36px - 16px - 22px) / max(var(--n) - 1,1) - 22px),-8px)}
@@ -1095,4 +1101,55 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
 /* E: landscape bars from 600 px — the journal shows two lines (its top row has room for 2.6 lines above the panel) */
 @media (orientation:landscape) and (max-height:600px) and (min-width:600px){
  #app #log{max-height:calc(2 * 1.25em)}
+}
+/* ---------- UI-A D (PO 7501249834, Architect 7501261854): landscape up to 375 px high — the board scrolls on its own when
+   its lanes genuinely do not fit (e.g. four placed cards per side on 568×320). The board row keeps the room it had; the
+   lanes take their natural height (cards 44 px, the whole rule), so nothing overlaps; only #board scrolls, the header,
+   hand and command column stay put. When everything fits the row is simply filled (1fr) and nothing scrolls. ---------- */
+@property --gg-more-above{syntax:'<number>';inherits:true;initial-value:0}
+@property --gg-more-below{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes gg-board-scroll{0%{--gg-more-above:0;--gg-more-below:1}4%{--gg-more-above:1}96%{--gg-more-below:1}100%{--gg-more-above:1;--gg-more-below:0}}
+@media (orientation:landscape) and (max-height:375px){
+ body:not(.first-battle) #app>#board{min-height:0;grid-template-rows:minmax(max-content,1fr);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ body:not(.first-battle) #app>#board>.lane{grid-row:1;min-height:max-content}
+ body:not(.first-battle) #app>#board>.lane:nth-child(1){grid-column:1}
+ body:not(.first-battle) #app>#board>.lane:nth-child(2){grid-column:2}
+ body:not(.first-battle) #app>#board>.lane:nth-child(3){grid-column:3}
+ /* the visible affordance: gold edges inside the board that show only where more of it lies beyond the edge (they
+    follow the board's own scroll position) and take no touches; without overflow the timeline is inactive: none */
+ body:not(.first-battle) #app>#board::before,body:not(.first-battle) #app>#board::after{content:'';grid-column:1 / -1;grid-row:1;position:sticky;height:12px;z-index:4;pointer-events:none}
+ body:not(.first-battle) #app>#board::before{top:0;align-self:start;opacity:var(--gg-more-above);background:linear-gradient(#f2c46e,#f2c46e00)}
+ body:not(.first-battle) #app>#board::after{bottom:0;align-self:end;opacity:var(--gg-more-below);background:linear-gradient(#f2c46e00,#f2c46e)}
+ @supports (animation-timeline:scroll()){body:not(.first-battle) #app>#board{animation:gg-board-scroll linear both;animation-timeline:scroll(self block)}}
+}
+/* D (Architect 7501261854), header: what decides between the two top-bar arrangements is the width left inside the safe
+   area, not the viewport width (a 667-px phone with side cut-outs has the room of a 568-px one). #app is the size
+   container; from 600-px viewports whose #app is narrower than 624 px (deck, gap and a readable fan need 60 px between
+   the 142–156-px name area and the 236-px buttons) the 568×320 arrangement applies: the opponent's
+   name box goes to the top of the command column, the fan and deck start at the left of the bar. */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #app{container:gg-app / inline-size}
+ @container gg-app (max-width:623px){
+  .bar{display:contents}
+  #eWho{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:start;justify-self:center;margin-top:4px;max-width:138px;min-height:0;height:28px}
+  #eWho .av{width:22px;height:22px}
+  .bar>div{grid-column:1;grid-row:1;justify-self:end;align-self:start;position:relative;z-index:1}
+  #app #opponentReserve{padding-left:4px;gap:4px}
+  #log{top:calc(var(--gg-frame-pad) + 4px + 32px + env(safe-area-inset-top))}
+  #app #log{line-height:1.25;max-height:1.25em}
+  #info{top:calc(var(--gg-frame-pad) + 4px + 32px + 1.3em + env(safe-area-inset-top));bottom:calc(var(--gg-frame-pad) + 2 * var(--gg-tap) + 18px + env(safe-area-inset-bottom));padding-top:2px;padding-bottom:2px}
+  body:not(.gg-view-board) #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 4px + 32px + env(safe-area-inset-top))}
+  body:not(.gg-view-board) #app:has(#info .astro-inline) #info{top:calc(var(--gg-frame-pad) + 4px + 32px + var(--gg-tap) + 4px + env(safe-area-inset-top))}
+  body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 4px + 32px + 1.3em + env(safe-area-inset-top))}
+ }
+}
+/* D, start hand on the narrowest safe width (a 568-px phone with side cut-outs: 466 px inside the safe area): the command
+   column is 150 px (--gg-cmdw), the player's deck counter moves into the command column between the avatar and the energy, and the
+   hand gets its whole row — the four starting cards (74 px, full names) fit without scrolling. */
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ @container gg-app (max-width:520px){
+  body:not(.first-battle) #app#app #hand{padding-left:2px;padding-right:2px;gap:2px;margin-right:0}
+  #bottom>#energy{margin-left:30px}
+  body:not(.first-battle) #app#app #playerDeck#playerDeck{right:calc(env(safe-area-inset-right) + var(--gg-frame-pad) + var(--gg-cmdw) - 63px);bottom:calc(env(safe-area-inset-bottom) + var(--gg-frame-pad) + 60px);left:auto;top:auto}
+ }
 }

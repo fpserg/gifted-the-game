@@ -55,31 +55,44 @@ const FIT=String.raw`(async(P)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));tr
   for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim()){const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom)return true;}
   return false;};
  const painterAbove=(e,x,y)=>{for(const t of document.elementsFromPoint(x,y)){if(t===e||e.contains(t))return undefined;if(t.contains(e))continue;if(paintsAt(t,x,y))return t;}return null;};
+ // D (Architect 7501261854): on landscape <= 375 px the board may scroll on its own. An element inside a scrolling
+ // board is judged where the player brings it: the board is scrolled to centre it (centred so that the edge affordance
+ // of a side with more content does not lie over it), checked, and put back.
+ const BD=document.getElementById('board');const bdScroll=()=>!!BD&&BD.scrollHeight>BD.clientHeight+1;
+ const inView=(e,f)=>{if(!bdScroll()||!BD.contains(e))return f();const s0=BD.scrollTop,r=e.getBoundingClientRect(),br=BD.getBoundingClientRect();BD.scrollTop=s0+((r.top+r.bottom)/2-(br.top+br.bottom)/2);try{return f();}finally{BD.scrollTop=s0;}};
  const check=()=>{const bad=[];const vb={top:sa.top-0.5,bottom:innerHeight-sa.bottom+0.5,left:sa.left-0.5,right:innerWidth-sa.right+0.5};
   const de=document.scrollingElement;const doc=Math.max(de.scrollHeight-innerHeight,de.scrollWidth-innerWidth);if(doc>0)bad.push('document scroll extent '+doc);
   scrollTo(9999,9999);if(scrollY>0||scrollX>0)bad.push('document scrolled to '+scrollX+','+scrollY);scrollTo(0,0);
+  if(bdScroll()){const land=innerWidth>innerHeight;const bcs=getComputedStyle(BD);
+   if(!land||innerHeight>375)bad.push('board scrolls outside landscape <= 375 px');
+   if(!/auto|scroll/.test(bcs.overflowY))bad.push('board content overflows without a board scroll');
+   if(!BD.getAnimations().some(a=>a.timeline&&a.timeline.constructor.name==='ScrollTimeline')||getComputedStyle(BD,'::after').content==='none'||getComputedStyle(BD,'::before').content==='none')bad.push('board scrolls without the affordance');
+   const fixed=['.bar','#hand','#bottom','#info','#playerDeck','#opponentReserve'].map(q=>document.querySelector(q)).filter(Boolean),pos=()=>fixed.map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round).join(',')}).join(';');
+   const p0=pos(),s0=BD.scrollTop;BD.scrollTop=1e6;if(BD.scrollTop<1)bad.push('board does not move when it must scroll');const p1=pos();BD.scrollTop=s0;if(p0!==p1)bad.push('a fixed control moved with the board scroll');
+   if(document.scrollingElement.scrollTop||scrollY)bad.push('board scroll moved the document');
+   for(const l of BD.querySelectorAll('.lane')){if(l.scrollHeight>l.clientHeight+1)bad.push('lane content overflows its lane');}}
   for(const e of document.querySelectorAll('.bar button,#turn,#eWho,#opponentReserve>*,#board,#info,#bottom>*,#hand,#playerDeck,#log')){if(!vis(e))continue;const r=e.getBoundingClientRect();const o=Math.max(r.bottom-vb.bottom,vb.top-r.top,r.right-vb.right,vb.left-r.left);if(o>0)bad.push(nm(e)+' outside the safe viewport by '+o.toFixed(1));}
-  for(const e of document.querySelectorAll('.loc .ln,.loc .lt,.loc .sc,#hand .hc .nm,#hand>div,#eWho b,.bar button,#turn,#energy,#end,.mc .pw,.mc .cost,#opponentReserve,#info,#log')){if(!vis(e)||e.matches('#hand>div.hc'))continue;
+  for(const e of document.querySelectorAll('.loc .ln,.loc .lt,.loc .sc,#hand .hc .nm,#hand>div,#eWho b,.bar button,#turn,#energy,#end,.mc .pw,.mc .cost,#opponentReserve,#info,#log')){if(!vis(e)||e.matches('#hand>div.hc'))continue;inView(e,()=>{
    const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<12.95&&!e.matches('.mc .pw,.mc .cost'))bad.push('text '+fs+' px in '+nm(e));
-   if(e.id==='info'||e.id==='log')continue;let c=clipOf(e);if(e.closest('#hand')){const h=e.closest('.hc')||e;const hr=h.getBoundingClientRect();c={top:Math.max(c.top,hr.top),bottom:Math.min(c.bottom,hr.bottom),left:hr.left,right:hr.right};}
-   const inH=!!e.closest('#hand');for(const q of textRects(e)){if(q.top<c.top-1||q.bottom>c.bottom+1||q.left<c.left-1||q.right>c.right+1){bad.push('clipped text in '+nm(e));break;}if(q.bottom>vb.bottom||q.top<vb.top||(!inH&&(q.left<vb.left||q.right>vb.right))){bad.push('text outside the safe viewport in '+nm(e));break;}}}
+   if(e.id==='info'||e.id==='log')return;let c=clipOf(e);if(e.closest('#hand')){const h=e.closest('.hc')||e;const hr=h.getBoundingClientRect();c={top:Math.max(c.top,hr.top),bottom:Math.min(c.bottom,hr.bottom),left:hr.left,right:hr.right};}
+   const inH=!!e.closest('#hand');for(const q of textRects(e)){if(q.top<c.top-1||q.bottom>c.bottom+1||q.left<c.left-1||q.right>c.right+1){bad.push('clipped text in '+nm(e));break;}if(q.bottom>vb.bottom||q.top<vb.top||(!inH&&(q.left<vb.left||q.right>vb.right))){bad.push('text outside the safe viewport in '+nm(e));break;}}});}
   // cycle 5 (Architect 7490353546, C/D): text must not be painted over by another element (e.g. a card overflowing its slot
   // row onto the location name). Three points on every visible text line (inside its clip and the viewport) must hit the
   // element itself.
-  for(const e of document.querySelectorAll('.loc .ln,.loc .lt,.loc .sc,.loc .st-mark,#hand .hc .nm,#hand>div,#eWho b,.bar button,#turn,#energy,#end,#pWho,.mc .pw,.mc .cost,#info,#log,#playerDeck,#opponentReserve>*')){if(!vis(e)||e.matches('#hand>div.hc'))continue;
+  for(const e of document.querySelectorAll('.loc .ln,.loc .lt,.loc .sc,.loc .st-mark,#hand .hc .nm,#hand>div,#eWho b,.bar button,#turn,#energy,#end,#pWho,.mc .pw,.mc .cost,#info,#log,#playerDeck,#opponentReserve>*')){if(!vis(e)||e.matches('#hand>div.hc'))continue;inView(e,()=>{
    let c=clipOf(e);if(e.id==='info'||e.id==='log'){const r=e.getBoundingClientRect();c={top:Math.max(c.top,r.top),bottom:Math.min(c.bottom,r.bottom),left:Math.max(c.left,r.left),right:Math.min(c.right,r.right)};}
    const tr=textRects(e);const box=e.getBoundingClientRect();const rects=tr.length?tr:(e.matches('#playerDeck,#opponentReserve>*')?[box]:[]);let hitBad=null;
    for(const q of rects){const y=(q.top+q.bottom)/2;if(y<Math.max(c.top,vb.top)+1||y>Math.min(c.bottom,vb.bottom)-1)continue;
     for(const x of [q.left+Math.min(3,q.width/4),(q.left+q.right)/2,q.right-Math.min(3,q.width/4)]){if(x<Math.max(c.left,0)+0.5||x>Math.min(c.right,innerWidth)-0.5)continue;const t=painterAbove(e,x,y);if(t!==undefined){hitBad=t;break;}}
     if(hitBad!==null)break;}
-   if(hitBad!==null)bad.push('text in '+nm(e)+' covered by '+(hitBad?nm(hitBad):'nothing'));}
+   if(hitBad!==null)bad.push('text in '+nm(e)+' covered by '+(hitBad?nm(hitBad):'nothing'));});}
   for(const h of document.querySelectorAll('#hand .hc')){const n=h.querySelector('.nm');if(!n)continue;const hr=h.getBoundingClientRect();const bs=[...h.querySelectorAll('.cost,.pw')].map(b=>b.getBoundingClientRect());
    for(const q of textRects(n)){if(q.top<hr.top-0.5||q.bottom>hr.bottom+0.5){bad.push('hand name outside its card');break;}if(bs.some(b=>q.left<b.right&&q.right>b.left&&q.top<b.bottom&&q.bottom>b.top)){bad.push('hand name under a badge');break;}}}
   {const hd=document.getElementById('hand');if(vis(hd)){const hr=hd.getBoundingClientRect();for(const h of hd.querySelectorAll('.hc')){const r=h.getBoundingClientRect();if(r.height<43.5||r.width<43.5)bad.push('hand card '+Math.round(r.width)+'×'+Math.round(r.height));}
    if(hd.scrollWidth>hd.clientWidth+1){if(!/auto|scroll/.test(getComputedStyle(hd).overflowX))bad.push('hand cannot be scrolled');else{const s0=hd.scrollLeft;hd.scrollLeft=1e6;const cs=hd.querySelectorAll('.hc'),lc=cs[cs.length-1];if(lc){const r=lc.getBoundingClientRect(),h2=hd.getBoundingClientRect();if(r.right>Math.min(h2.right,vb.right)+1||r.left<h2.left-1)bad.push('last hand card not reachable');}hd.scrollLeft=s0;}}
    const pd=document.getElementById('playerDeck');if(pd&&vis(pd)){const dr=pd.getBoundingClientRect();if(dr.left<hr.right-0.5&&dr.top<hr.bottom&&dr.bottom>hr.top)bad.push('deck overlaps the hand');}}}
-  for(const b of document.querySelectorAll('.bar button,#end,.loc .ln.loc-status')){if(!vis(b))continue;const r=b.getBoundingClientRect();if(r.width<43.5||r.height<43.5)bad.push('target '+nm(b)+' '+Math.round(r.width)+'×'+Math.round(r.height));
-   const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!hit||!(hit===b||b.contains(hit)))bad.push('target '+nm(b)+' covered by '+(hit?nm(hit):'nothing'));}
+  for(const b of document.querySelectorAll('.bar button,#end,.loc .ln.loc-status')){if(!vis(b))continue;inView(b,()=>{const r=b.getBoundingClientRect();if(r.width<43.5||r.height<43.5)bad.push('target '+nm(b)+' '+Math.round(r.width)+'×'+Math.round(r.height));
+   const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(!hit||!(hit===b||b.contains(hit)))bad.push('target '+nm(b)+' covered by '+(hit?nm(hit):'nothing'));});}
   for(let l=0;l<3;l++){const s=SIDE(l),ln=document.querySelector('.lane[data-l="'+l+'"] .ln.loc-status'),mk=document.querySelector('.lane[data-l="'+l+'"] .st-mark');
    if(s){if(!ln||!vis(ln)||!mk||!vis(mk))bad.push('lane '+l+' status not shown');else{if(mk.textContent.trim()!==s[0])bad.push('lane '+l+' status mark «'+mk.textContent+'» instead of «'+s[0]+'»');if(ln.getAttribute('aria-label')!==locName(loc(l))+'. '+P.texts[s[1]])bad.push('lane '+l+' status control without the full status text');if(ln.textContent.trim()!==locName(loc(l)))bad.push('lane '+l+' status control without the location name');}}
    else if(ln||mk)bad.push('lane '+l+' status shown without a status');}
@@ -124,11 +137,16 @@ const CHOICE=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));
    const scrolls=list.scrollHeight>list.clientHeight+1;
    if(scrolls&&!/auto|scroll/.test(cs.overflowY))bad.push('list cannot scroll — last option unreachable');
    if(scrolls&&(cs.backgroundImage.match(/gradient/g)||[]).length<4)bad.push('scrolling list without the affordance');
-   for(const [i,o] of opts.entries()){const r=o.getBoundingClientRect();if(r.height>list.clientHeight+0.5)bad.push('option '+(i+1)+' taller than the list ('+Math.round(r.height)+' > '+list.clientHeight+')');
+   for(const [i,o] of opts.entries()){const r=o.getBoundingClientRect();const tall=r.height>list.clientHeight+0.5;
     for(const e of o.querySelectorAll('b,span,small')){if(parseFloat(getComputedStyle(e).fontSize)<12.95){bad.push('option text below 13 px');break;}}
-    o.scrollIntoView({block:'nearest'});await W(15);const r2=o.getBoundingClientRect(),l2=list.getBoundingClientRect();
-    if(r2.top<l2.top-0.5||r2.bottom>l2.bottom+0.5)bad.push('option '+(i+1)+' not wholly visible');
-    for(const q of textRects(o))if(q.top<l2.top-0.5||q.bottom>l2.bottom+0.5||q.right>l2.right+0.5||q.left<l2.left-0.5||q.right>r2.right+0.5){bad.push('option '+(i+1)+' text clipped');break;}
+    o.scrollIntoView({block:'nearest'});await W(15);let r2=o.getBoundingClientRect(),l2=list.getBoundingClientRect();
+    if(!tall){if(r2.top<l2.top-0.5||r2.bottom>l2.bottom+0.5)bad.push('option '+(i+1)+' not wholly visible');
+     for(const q of textRects(o))if(q.top<l2.top-0.5||q.bottom>l2.bottom+0.5||q.right>l2.right+0.5||q.left<l2.left-0.5||q.right>r2.right+0.5){bad.push('option '+(i+1)+' text clipped');break;}}
+    else{// Architect 7501261854: an option taller than the list is not a failure by itself when every one of its lines can
+     // be brought wholly into the list by scrolling the list (first to last line, nothing cut sideways)
+     const n=textRects(o).length;for(let k=0;k<n;k++){const q0=textRects(o)[k];list.scrollTop+=q0.top-list.getBoundingClientRect().top-2;await W(5);const q=textRects(o)[k];l2=list.getBoundingClientRect();r2=o.getBoundingClientRect();
+      if(q.height>list.clientHeight||q.top<l2.top-0.5||q.bottom>l2.bottom+0.5||q.right>l2.right+0.5||q.left<l2.left-0.5||q.right>r2.right+0.5){bad.push('option '+(i+1)+' line '+(k+1)+' of '+n+' not reachable whole');break;}}
+     o.scrollIntoView({block:'nearest'});await W(15);r2=o.getBoundingClientRect();l2=list.getBoundingClientRect();}
     const hit=document.elementFromPoint(r2.left+r2.width/2,(Math.max(r2.top,l2.top)+Math.min(r2.bottom,l2.bottom))/2);if(!hit||!o.contains(hit))bad.push('option '+(i+1)+' covered');
     if(r2.height<43.5||r2.width<43.5)bad.push('option '+(i+1)+' smaller than 44 px');}
    list.scrollTop=0;}
@@ -169,10 +187,14 @@ async function page(B,port,lang,[w,h],sa,css){const send=B.send;const {targetId}
  await ev("document.fonts.ready.then(()=>1)");
  if(css)await ev(`(()=>{const st=document.createElement('style');st.textContent=${JSON.stringify(css)};document.head.appendChild(st);return 1;})()`);
  const tap=async(x,y)=>{await send('Page.bringToFront',{},s);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1,radiusX:2,radiusY:2}]},s);await sleep(40);await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]},s);await sleep(200);};
- const swipe=async(x,y0,y1,steps=6)=>{await send('Page.bringToFront',{},s);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y0,id:1,radiusX:2,radiusY:2}]},s);
-  for(let i=1;i<=steps;i++){await sleep(16);await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y0+(y1-y0)*i/steps,id:1,radiusX:2,radiusY:2}]},s);}
+ const swipe=async(x,y0,y1,steps=6,x1=x)=>{await send('Page.bringToFront',{},s);await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y0,id:1,radiusX:2,radiusY:2}]},s);
+  for(let i=1;i<=steps;i++){await sleep(16);await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(x1-x)*i/steps,y:y0+(y1-y0)*i/steps,id:1,radiusX:2,radiusY:2}]},s);}
   await sleep(200);await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]},s);await sleep(250);};
- return {ev,tap,swipe,close:()=>send('Target.closeTarget',{targetId})};}
+ const raw=(m,p)=>send(m,p||{},s);
+ const key=async k=>{await send('Page.bringToFront',{},s);for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:k,code:k,windowsVirtualKeyCode:k==='Enter'?13:0,text:type==='keyDown'&&k==='Enter'?'\r':undefined},s);await sleep(150);};
+ const touch=async(type,x,y)=>{await send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y,id:1,radiusX:2,radiusY:2}]},s);};
+ const rotate=async(w2,h2)=>{await send('Emulation.setDeviceMetricsOverride',{width:w2,height:h2,deviceScaleFactor:2,mobile:true},s);await sleep(300);};
+ return {ev,tap,swipe,key,touch,rotate,raw,size:[w,h],close:()=>send('Target.closeTarget',{targetId})};}
 const LOGS={ru:['⛓ Первая карта соперника на следующем ходу стоит на +1 энергию','⏸ Правило локации «Сокровищница» отключено на следующем ходу'],
  en:['⛓ The opponent’s first card next turn costs +1 energy','⏸ The rule of «Treasury» is disabled next turn']};
 async function inspectRun(P,lang){const rows=[];
@@ -215,6 +237,79 @@ const START=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));c
   const pd=document.getElementById('playerDeck'),dr=pd.getBoundingClientRect();if(!(dr.width>0&&dr.height>0)||!/\d/.test(pd.textContent))bad.push(hero+': deck counter not shown');
   else if(cs.some(c=>{const r=c.getBoundingClientRect();return dr.left<r.right&&dr.right>r.left&&dr.top<r.bottom&&dr.bottom>r.top;}))bad.push(hero+': deck counter over a hand card');}
  return {bad,cards};})()`;
+// GESTURE (D, Architect 7501261854) — only where the board scrolls (landscape <= 375 px with a dense board): real touches
+// and Enter on the centre and edges of each status control at the top, middle and bottom board positions, with and
+// without a selected card; real scroll drags starting on a card, an empty slot row, a status control and a rule; a
+// cancelled gesture; a drag that is interrupted by a rotation and by an opening choice (the choice stays pending with
+// its options, view board / return works); fixed controls measured before and after (after a frame); intentional play
+// by tap and by drag from the hand, and return of the placed card by drag, still work.
+const GSETUP=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);await W(300);
+ G.turn=4;G.phase='plan';G.locs=['treasury','arena','observatory'].map(id=>LOCS.find(l=>l.id===id));G.locRev=[true,true,true];
+ const deckP=[...G.deck.p,...G.hand.p],deckE=[...G.deck.e,...G.hand.e];let u=20000;
+ for(let l=0;l<3;l++){G.board[l]=[];for(let i=0;i<4;i++)G.board[l].push({uid:u++,def:deckE[(l*4+i)%deckE.length].def,owner:'e',revealed:true,lane:l,pending:false,buff:0,paid:0});for(let i=0;i<(l===2?1:4);i++)G.board[l].push({uid:u++,def:deckP[(l*4+i)%deckP.length].def,owner:'p',revealed:true,lane:l,pending:false,buff:0,paid:0});}
+ G.hand.p=deckP.filter(c=>c.def.cost<=2).slice(0,4).map((c,i)=>({...c,uid:30000+i,lane:-1,pending:false}));
+ G.blockedUntil={p:[4,0,0],e:[0,4,0]};G.locDisabledUntil=[0,0,0];G.spent={p:0,e:0};G.sel=null;G.info=null;logLines.length=0;render();await W(200);
+ const b=document.getElementById('board');return {scrolls:b.scrollHeight>b.clientHeight+1,sh:b.scrollHeight,ch:b.clientHeight};})()`;
+const GPOS=`(()=>{const q=s=>{const e=document.querySelector(s);if(!e)return '';const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round).join(',')};return ['.bar','#menuBtn','#end','#hand','#bottom','#info','#playerDeck','#opponentReserve'].map(q).join(';')+'|'+Math.max(scrollY,document.scrollingElement.scrollTop);})()`;
+async function gestureRun(P,lang){const bad=[];const W=ms=>sleep(ms);
+ // a finger dragging a card: first straight along the card's free axis (up from the hand, down from the board), then to the target
+ const drag=async(x0,y0,x1,y1,first)=>{await P.raw('Page.bringToFront');await P.touch('touchStart',x0,y0);await W(30);
+  for(let i=1;i<=4;i++){await P.touch('touchMove',x0,y0+first*i/4);await W(16);}const ya=y0+first;
+  for(let i=1;i<=10;i++){await P.touch('touchMove',x0+(x1-x0)*i/10,ya+(y1-ya)*i/10);await W(16);}await W(150);await P.touch('touchEnd');await W(250);};
+ const g=await P.ev(GSETUP);if(!g.scrolls)return {bad:[],detail:'board fits — no board scroll (GESTURE not applicable)',na:true};
+ const frame=()=>P.ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');
+ const st=()=>P.ev(SNAP),info=()=>P.ev('String(G.info)'),bst=()=>P.ev("document.getElementById('board').scrollTop");
+ const setScroll=async v=>{await P.ev(`(()=>{const b=document.getElementById('board');b.scrollTop=${v}==='max'?b.scrollHeight:${v}==='mid'?(b.scrollHeight-b.clientHeight)/2:0;return b.scrollTop;})()`);await frame();};
+ const pos0=await P.ev(GPOS);const key=M.TEXTS[lang];
+ // 1. status inspection by touch (centre and 4 edges) and by Enter, at three board positions, with and without a selection
+ let touches=0,enters=0;
+ for(const where of ['top','mid','max'])for(const sel of [false,true]){
+  await setScroll(where==='top'?0:`'${where}'`);await P.ev(`G.sel=${sel?'G.hand.p[0].uid':'null'};G.info=null;render();1`);await frame();
+  const pts=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect();return [...document.querySelectorAll('#board button.loc-status')].map(e=>{const q=e.getBoundingClientRect();if(q.top<b.top+13||q.bottom>b.bottom-13)return null;return {l:+e.dataset.l,name:e.textContent.trim(),p:[[q.left+q.width/2,q.top+q.height/2],[q.left+4,q.top+q.height/2],[q.right-4,q.top+q.height/2],[q.left+q.width/2,q.top+4],[q.left+q.width/2,q.bottom-4]]};}).filter(Boolean);})()`);
+  for(const s of pts){const want=key[['lane.blocked.p','lane.blocked.e'][s.l]];
+   for(const [x,y] of s.p){const a=await st();await P.tap(x,y);touches++;const b2=await st(),i2=await info();
+    if(a!==b2){bad.push(`${where}/${sel?'selected':'none'}: touch on status ${s.l} changed the game`);break;}if(!i2.includes(want)||!i2.includes(s.name)){bad.push(`${where}: touch on status ${s.l} did not inspect`);break;}await P.ev('G.info=null;render();1');}
+   const a=await st();await P.ev(`(()=>{document.querySelector('#board button.loc-status[data-l="${s.l}"]').focus();return 1;})()`);await P.key('Enter');enters++;const b2=await st(),i2=await info();
+   if(a!==b2)bad.push(`${where}: Enter on status ${s.l} changed the game`);if(!i2.includes(want))bad.push(`${where}: Enter on status ${s.l} did not inspect`);await P.ev('G.info=null;render();1');}}
+ if(!touches)bad.push('no status control fully inside the board at any position');
+ // 2. scroll drags starting on a card, an empty slot row, a status control and a rule — the board moves, nothing else
+ await P.ev('G.sel=G.hand.p[0].uid;G.info=null;render();1');
+ const starts=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect(),c=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left+q.width/2,Math.min(Math.max(q.top+q.height/2,b.top+16),b.bottom-16)]};
+  const empty=(()=>{const s=document.querySelector('.lane[data-l="2"] .slots:last-child');if(!s)return null;const q=s.getBoundingClientRect(),last=[...s.querySelectorAll('.mc')].pop();const x=last?last.getBoundingClientRect().right+12:q.left+12;return x<q.right-4?[x,Math.min(q.top+q.height/2,b.bottom-16)]:null;})();
+  return {card:c(document.querySelector('.lane[data-l="0"] .mc')),empty,status:c(document.querySelector('#board button.loc-status')),rule:c(document.querySelector('.lane[data-l="1"] .lt'))};})()`);
+ for(const [k,p0] of Object.entries(starts)){if(!p0){bad.push('no start point on '+k);continue;}
+  for(const dir of [1,-1]){await setScroll(dir>0?0:"'max'");const a=await st(),i1=await info(),s0=await bst();const dy=dir>0?-60:60;
+   await P.swipe(p0[0],p0[1],p0[1]+dy,10);await frame();const s1=await bst(),b2=await st(),i2=await info(),pos=await P.ev(GPOS);
+   if(Math.abs(s1-s0)<1)bad.push(`a drag from the ${k} did not move the board`);if(a!==b2)bad.push(`a scroll drag from the ${k} changed the game`);if(i1!==i2)bad.push(`a scroll drag from the ${k} changed the description`);if(pos!==pos0)bad.push(`a fixed control moved with the board (drag from the ${k})`);}}
+ // 3. a cancelled gesture
+ {const p0=starts.card;await setScroll(0);const a=await st();await P.touch('touchStart',p0[0],p0[1]);await W(30);await P.touch('touchMove',p0[0],p0[1]-30);await W(30);await P.touch('touchCancel');await W(300);if(a!==await st())bad.push('a cancelled gesture changed the game');}
+ // 4. a drag interrupted by a rotation, then back
+ {const p0=starts.card;const [w,h]=P.size;await setScroll(0);const a=await st();await P.touch('touchStart',p0[0],p0[1]);await W(30);await P.touch('touchMove',p0[0],p0[1]-20);await P.rotate(h,w);await P.touch('touchEnd');await W(200);await P.rotate(w,h);await frame();
+  if(a!==await st())bad.push('a drag interrupted by rotation changed the game');if(await P.ev(GPOS)!==pos0)bad.push('fixed controls not back after the rotation');}
+ // 5. a choice opening in the middle of a drag stays pending with its options; view board and return
+ {const p0=starts.card;await setScroll(0);await P.touch('touchStart',p0[0],p0[1]);await W(30);await P.touch('touchMove',p0[0],p0[1]-20);
+  await P.ev(`(()=>{const cards=G.hand.p.slice(0,3);window.__tok={};const t=window.__tok;window.__res='pending';matchView.chooseCard('list-card','Астромантка: выбери карту',cards,true).then(v=>{if(window.__tok===t)window.__res=v?v.uid:null;});return 1;})()`);
+  await W(150);await P.touch('touchMove',p0[0],p0[1]-60);await P.touch('touchEnd');await W(300);
+  const c1=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length})`);
+  if(c1!==JSON.stringify({res:'pending',open:true,n:3}))bad.push('a choice opened during a drag did not stay pending: '+c1);
+  const vb=await P.ev(`(()=>{const b=document.getElementById('viewBoardBtn');if(!b||!b.getClientRects().length)return null;const q=b.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2];})()`);
+  if(!vb)bad.push('no «view game board» during the choice');else{await P.tap(vb[0],vb[1]);const back=await P.ev(`(()=>{const b=document.getElementById('backToChoiceBtn');if(!b||!b.getClientRects().length)return null;const q=b.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2];})()`);
+   if(!back)bad.push('view board did not open');else{const bb=await P.ev("(()=>{const b=document.getElementById('board');return b.scrollHeight>b.clientHeight+1?1:0;})()");await P.tap(back[0],back[1]);}
+   const c2=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length})`);if(c2!==c1)bad.push('view board / return changed the choice: '+c2);}
+  await P.ev('if(astroChoice)finishAstroChoice(null);G.info=null;render();1');await frame();}
+ // 6. intentional play still works: tap a card, then the lane (scrolled into reach); drag a hand card onto a lane; drag the placed card back
+ {await setScroll(0);await P.ev(`G.blockedUntil={p:[0,0,0],e:[0,4,0]};G.sel=null;G.info=null;render();1`);await frame();
+  const h0=await P.ev(`(()=>{const e=document.querySelector('#hand .hc');const q=e.getBoundingClientRect();return {uid:+e.dataset.uid,x:q.left+q.width/2,y:q.top+q.height/2};})()`);
+  await P.tap(h0.x,h0.y);const lane=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect(),s=document.querySelector('.lane[data-l="2"] .slots:last-child');s.scrollIntoView({block:'nearest'});const q=s.getBoundingClientRect();const last=[...s.querySelectorAll('.mc')].pop();const x=last?last.getBoundingClientRect().right+12:q.left+12;return [x,Math.min(Math.max(q.top+q.height/2,b.top+16),b.bottom-16)];})()`);
+  await frame();await P.tap(lane[0],lane[1]);const placed=await P.ev(`G.board[2].some(c=>c.uid===${h0.uid}&&c.pending)`);if(!placed)bad.push('a tap on a legal lane no longer plays the selected card');
+  else{const back=await P.ev(`(()=>{const e=document.querySelector('#board .mc[data-uid="${h0.uid}"]');e.scrollIntoView({block:'nearest'});const q=e.getBoundingClientRect(),h=document.getElementById('hand').getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2,h.top+h.height/2,h.left+Math.min(h.width/2,120)];})()`);
+   await frame();await drag(back[0],back[1],back[3],back[2],30);const ret=await P.ev(`G.hand.p.some(c=>c.uid===${h0.uid})`);if(!ret)bad.push('a drag of the placed card to the hand no longer returns it');}
+  const h1=await P.ev(`(()=>{const e=document.querySelectorAll('#hand .hc')[1];const q=e.getBoundingClientRect();return {uid:+e.dataset.uid,x:q.left+q.width/2,y:q.top+q.height/2};})()`);
+  const tgt=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect(),s=document.querySelector('.lane[data-l="2"] .slots:last-child');const q=s.getBoundingClientRect(),last=[...s.querySelectorAll('.mc')].pop();const x=last?last.getBoundingClientRect().right+12:q.left+12;return [Math.min(x,q.right-4),Math.min(Math.max(q.top+q.height/2,b.top+16),b.bottom-16)];})()`);
+  if(process.env.FIT_TRACE)await P.ev(`window.__pe=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel'])window.addEventListener(t,e=>window.__pe.push(t[7]+Math.round(e.clientX)+','+Math.round(e.clientY)),true);1`);
+  await drag(h1.x,h1.y,tgt[0],tgt[1],-40);if(process.env.FIT_TRACE)console.error('drag',JSON.stringify(h1),JSON.stringify(tgt),await P.ev(`JSON.stringify({pe:window.__pe.slice(0,4).concat(window.__pe.slice(-3)),info:String(G.info),spent:G.spent.p,turn:G.turn})`));const placed2=await P.ev(`G.board.some(l=>l.some(c=>c.uid===${h1.uid}))`);if(!placed2)bad.push('a drag from the hand onto a legal lane no longer plays the card');}
+ if(await P.ev('Math.max(scrollY,document.scrollingElement.scrollTop)'))bad.push('the document scrolled');
+ return {bad,detail:`board ${g.ch}/${g.sh} px: ${touches} status touches + ${enters} Enter at top/middle/bottom, with/without selection; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag`};}
 async function journalRun(P){const bad=[];await P.ev(JSETUP);const snap0=await P.ev(SNAP),info0=await P.ev('String(G.info)');
  let m=await P.ev(JSEEN);if(m.err)return [m.err];
  if(!m.latest)bad.push('latest line not in view at rest');
@@ -249,6 +344,7 @@ async function runMatrix(root,{sizes,quick,only,css,parts=9}){
     catch(e){incomplete++;out.push({tag,check:'CHOICE/INSPECT',ok:false,detail:'run failed: '+e.message.split('\n')[0],ex:[]});}finally{await P.close();}}
    {const P=await page(B,server.address().port,it.lang,it.wh,it.sa,css);
     try{const st=await P.ev(START);out.push({tag,check:'START',ok:!st.bad.length,detail:st.bad.length?st.bad.slice(0,3).join('; '):`3 heroes: all ${st.cards} starting cards in view and hit, deck counter clear of the hand`,ex:st.bad});
+     const gr=await gestureRun(P,it.lang);out.push({tag,check:'GESTURE',ok:!gr.bad.length,detail:gr.bad.length?gr.bad.slice(0,3).join('; '):gr.detail,ex:gr.bad});
      const j=await journalRun(P);const b=Array.isArray(j)?j:j.bad;out.push({tag,check:'JOURNAL',ok:!b.length,detail:b.length?b.join('; '):j.detail,ex:b});}
     catch(e){incomplete++;out.push({tag,check:'JOURNAL',ok:false,detail:'run failed: '+e.message.split('\n')[0],ex:[]});}finally{await P.close();}}
    if(process.env.FIT_TRACE)console.error(tag,out.slice(-3).map(x=>x.check+':'+(x.ok?'ok':'FAIL')).join(' '));}
@@ -280,15 +376,26 @@ const CONTROLS=[
  ['location text painted over by placed cards','.lane>.loc{margin-top:-30px!important}','covered by'],
  ['fourth starting card behind the hand edge (deck row reserved, fa09f980)','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #hand{margin-right:48px}}','starting card 4'],
  ['deck counter over the fourth starting card','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #playerDeck#playerDeck{top:auto;left:auto;right:8px;bottom:14px;z-index:9}}','deck counter over a hand card'],
+ // D (Architect 7501261854): the board scroll and gesture safety
+ ['status edge under a placed card (cross-hit)','#board .lane>.slots:first-child{margin-bottom:-24px!important;position:relative;z-index:3}','covered'],
+ ['a board touch that ends a scroll plays the selected card',{from:"$('board').addEventListener('click',e=>{",to:"$('board').addEventListener('pointerup',e=>{"},'changed the game'],
+ ['board content masked instead of scrolled','body:not(.first-battle) #app>#board{overflow-y:hidden!important}','board content overflows without a board scroll'],
+ ['board scroll without its affordance','#app>#board::before,#app>#board::after{content:none!important}','without the affordance'],
+ ['board scrolls in portrait','@media (orientation:portrait){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
+ ['board scrolls on a tall landscape','@media (orientation:landscape) and (min-height:376px){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
+ ['a fixed control moves with the board scroll','#app{timeline-scope:--gctl}#app>#board{scroll-timeline:--gctl block}#app #hand{animation:gg-ctl-mv linear both;animation-timeline:--gctl}@keyframes gg-ctl-mv{to{transform:translateY(-20px)}}','fixed control moved'],
+ ['an open choice is lost when the board is touched',{from:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice)return;",to:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice){finishAstroChoice(null);return;}"},'did not stay pending'],
+ ['board does not move under a finger','#app>#board,#app>#board *{touch-action:none!important}','did not move the board'],
+ ['lanes cut instead of scrolled','body:not(.first-battle) #app>#board>.lane{min-height:0!important;max-height:100%!important;overflow:hidden!important}','clipped text'],
  ['old HEAD 321481d (MAJOR-4 as found by SI)',{ref:'321481dfc7a581e84720bb90f1bd97e2752c1ac4'},'outside the safe viewport'],
 ];
 async function controls(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'uia-fit-ctl-'));const rows=[];
- // positive and negatives on the two profiles that pass on the candidate (568×320 dense boards fail — D, reported)
- const ONLY='ru:320x568:20,0,0,0;en:844x390:0,47,21,47';
+ // positive and negatives: portrait 320×568 (top 20), a notch landscape and 568×320 where the board scrolls (D)
+ const ONLY='ru:320x568:20,0,0,0;en:844x390:0,47,21,47;ru:568x320:0,0,0,0';
  try{
   const pos=await runMatrix(REPO,{only:ONLY,quick:true});const pf=pos.rows.filter(x=>!x.ok);
-  rows.push(['positive: the repository (quick sample 320×568 top 20, 844×390 notch insets)',!pf.length&&!pos.incomplete?'PASS':'FAIL',pf.length?pf[0].check+': '+(pf[0].ex[0]||pf[0].detail):`${pos.rows.length} rows pass`]);
+  rows.push(['positive: the repository (quick sample 320×568 top 20, 844×390 notch insets, 568×320)',!pf.length&&!pos.incomplete?'PASS':'FAIL',pf.length?pf[0].check+': '+(pf[0].ex[0]||pf[0].detail):`${pos.rows.length} rows pass`]);
   for(const [name,c,reason] of CONTROLS){let root=REPO,css=null;
    if(typeof c==='string')css=c;
    else{root=path.join(tmp,'c'+rows.length);fs.mkdirSync(root,{recursive:true});
