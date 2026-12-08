@@ -169,7 +169,7 @@ const INSPECT_SETUP=String.raw`(async()=>{try{closeOv()}catch{};pickedHero='eng'
 // storage, the random stream and the UID counter.
 const FULLSNAP=String.raw`(()=>{const seen=new WeakSet();const rep=(k,v)=>{if(k==='info')return undefined;if(v&&typeof v==='object'){if(seen.has(v))return '[ref]';seen.add(v);}return v;};
  const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls[k]=localStorage.getItem(k);}}catch{}
- const ac=(typeof astroChoice!=='undefined'&&astroChoice)?{k:astroChoice.kind,t:astroChoice.title,o:!!astroChoice.optional,n:document.querySelectorAll('#info .astro-inline-option,#info [data-choice]').length}:null;
+ const ac=(typeof astroChoice!=='undefined'&&astroChoice)?{k:astroChoice.kind,t:astroChoice.title,o:!!astroChoice.optional,ids:(astroChoice.cards||astroChoice.lanes||[]).map(c=>c&&c.uid!==undefined?c.uid:c),n:document.querySelectorAll('#info .astro-inline-option,#info [data-choice]').length}:null;
  return JSON.stringify({G:JSON.stringify(G,rep),log:logLines,ac,res:window.__res===undefined?null:window.__res,ls,rng:window.__RNG,uid:typeof UID!=='undefined'?UID:null});})()`;
 const SNAP=`JSON.stringify({b:G.board.map(l=>l.map(c=>[c.uid,c.owner,c.pending,c.buff])),h:G.hand.p.map(c=>c.uid),he:G.hand.e.map(c=>c.uid),d:[G.deck.p.map(c=>c.uid),G.deck.e.map(c=>c.uid)],s:G.sel,sp:G.spent,uid:UID,rng:window.__RNG})`;
 
@@ -313,13 +313,16 @@ async function gestureRun(P,lang){const bad=[];const W=ms=>sleep(ms);
  // 5. a choice opening in the middle of a drag stays pending with its options; view board and return
  {const p0=starts.card;await setScroll(0);await P.touch('touchStart',p0[0],p0[1]);await W(30);await P.touch('touchMove',p0[0],p0[1]-20);
   await P.ev(`(()=>{const cards=G.hand.p.slice(0,3);window.__tok={};const t=window.__tok;window.__res='pending';matchView.chooseCard('list-card','Астромантка: выбери карту',cards,true).then(v=>{if(window.__tok===t)window.__res=v?v.uid:null;});return 1;})()`);
-  await W(150);await P.touch('touchMove',p0[0],p0[1]-60);await P.touch('touchEnd');await W(300);
-  const c1=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length})`);
-  if(c1!==JSON.stringify({res:'pending',open:true,n:3}))bad.push('a choice opened during a drag did not stay pending: '+c1);
+  await W(150);await P.ev(`(()=>{window.__ac0=astroChoice;window.__ac0o=JSON.stringify((astroChoice.cards||astroChoice.lanes||[]).map(c=>c&&c.uid!==undefined?c.uid:c));return 1;})()`);
+  await P.touch('touchMove',p0[0],p0[1]-60);await P.touch('touchEnd');await W(300);
+  // the pending choice is the same object, with the same options in the same order, and its promise is unresolved
+  const same=`(astroChoice===window.__ac0&&JSON.stringify((astroChoice.cards||astroChoice.lanes||[]).map(c=>c&&c.uid!==undefined?c.uid:c))===window.__ac0o)`;
+  const c1=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length,same:${same}})`);
+  if(c1!==JSON.stringify({res:'pending',open:true,n:3,same:true}))bad.push('a choice opened during a drag did not stay pending (same object, options, order): '+c1);
   const vb=await P.ev(`(()=>{const b=document.getElementById('viewBoardBtn');if(!b||!b.getClientRects().length)return null;const q=b.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2];})()`);
   if(!vb)bad.push('no «view game board» during the choice');else{await P.tap(vb[0],vb[1]);const back=await P.ev(`(()=>{const b=document.getElementById('backToChoiceBtn');if(!b||!b.getClientRects().length)return null;const q=b.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2];})()`);
    if(!back)bad.push('view board did not open');else{const bb=await P.ev("(()=>{const b=document.getElementById('board');return b.scrollHeight>b.clientHeight+1?1:0;})()");await P.tap(back[0],back[1]);}
-   const c2=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length})`);if(c2!==c1)bad.push('view board / return changed the choice: '+c2);}
+   const c2=await P.ev(`JSON.stringify({res:window.__res,open:!!astroChoice,n:document.querySelectorAll('#info .astro-inline-option').length,same:${same}})`);if(c2!==c1)bad.push('view board / return changed the choice (object, options, order or promise): '+c2);}
   await P.ev('if(astroChoice)finishAstroChoice(null);G.info=null;render();1');await frame();}
  // 6. intentional play still works: tap a card, then the lane (scrolled into reach); drag a hand card onto a lane; drag the placed card back
  {await setScroll(0);await P.ev(`G.blockedUntil={p:[0,0,0],e:[0,4,0]};G.sel=null;G.info=null;render();1`);await frame();
@@ -460,6 +463,7 @@ const CONTROLS=[
  ['an open choice is lost when the board area is touched (view board then has nothing to open)',{from:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice)return;",to:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice){finishAstroChoice(null);return;}"},'view board did not open'],
  ['board does not move under a finger','#app>#board,#app>#board *{touch-action:none!important}','did not move the board'],
  ['lanes cut instead of scrolled','body:not(.first-battle) #app>#board{grid-template-rows:minmax(0,1fr)!important}body:not(.first-battle) #app>#board>.lane{min-height:0!important;overflow:hidden!important}','clipped text'],
+ ['the pending choice is rebuilt (same options) when the board area is touched',{from:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice)return;",to:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice){astroChoice=Object.assign({},astroChoice);return;}"},'changed the choice (object'],
  ['old HEAD 321481d (MAJOR-4 as found by SI)',{ref:'321481dfc7a581e84720bb90f1bd97e2752c1ac4'},'outside the safe viewport'],
 ];
 async function controls(){
