@@ -49,9 +49,6 @@ const ALLOWED_NEW={
   ['Сверхновая: выбери свою карту для перемещения',1,'CHOICE_TITLES'],
   ['Сверхновая: выбери новую локацию',1,'CHOICE_TITLES'],
   ['Колесо судьбы:',1,'choiceTitle: recognises the Wheel of Fortune title'],
-  // UI-A (#94): the two UI-06 labels, authorised by PO 7431361803 (Architect 7430308795), exactly once each
-  ['Посмотреть игровой стол',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #viewBoardBtn'],
-  ['Вернуться к выбору',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #backToChoiceBtn'],
  ],
  'tutorial.js':[
   ['Кузня увеличит её силу на 1 при раскрытии.',1,'tut.place: the hint is also passed as the {hint} parameter for other languages'],
@@ -90,11 +87,23 @@ function inventory(file,text){
  return segmentsOf(text.replace(/<!--[\s\S]*?-->/g,''));
 }
 const count=list=>{const m=new Map();for(const x of list)m.set(x,(m.get(x)||0)+1);return m;};
-function layer1(base,cur){
+// UI-A (#94, PO 7525770490; Architect 7490353546/7500698842/7525790375): the allowance depends on the mode.
+// The historical mode checks the unchanged UI_HIST against exactly the ALLOWED_NEW of main 72f3afb above. The current
+// mode (the default) requires, in addition, the two UI-06 labels authorised by PO 7431361803 (Architect 7430308795),
+// exactly once each and in game.js only (EN: «View game board», «Return to selection» — locales/en.js, unchanged).
+const ALLOWED_NEW_CURRENT={
+ 'game.js':[
+  ['Посмотреть игровой стол',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #viewBoardBtn'],
+  ['Вернуться к выбору',1,'UI-06 minimum (#94, PO 7431361803): choiceToolsTexts, button #backToChoiceBtn'],
+ ],
+};
+function allowedFor(mode){if(mode!=='historical'&&mode!=='current')throw Error('unknown mode '+mode);
+ const out={};for(const f of FILES)out[f]=[...ALLOWED_NEW[f],...(mode==='current'?(ALLOWED_NEW_CURRENT[f]||[]):[])];return out;}
+function layer1(base,cur,mode='current'){
  const fails=[],stats={};
  for(const f of FILES){
   const H=count(inventory(f,base[f])),C=count(inventory(f,cur[f])),E=new Map(H);
-  for(const [seg,extra] of ALLOWED_NEW[f])E.set(seg,(E.get(seg)||0)+extra);
+  for(const [seg,extra] of allowedFor(mode)[f])E.set(seg,(E.get(seg)||0)+extra);
   for(const [seg,want] of E){const got=C.get(seg)||0;if(got<want)fails.push(`layer 1: ${f}: historical Russian text «${seg}» expected ${want}×, found ${got}×${H.has(seg)?'':' (allowed new text)'}`);
    else if(got>want)fails.push(`layer 1: ${f}: Russian text «${seg}» ${got}× instead of ${want}× (not in the history or ALLOWED_NEW)`);}
   for(const [seg,got] of C)if(!E.has(seg))fails.push(`layer 1: ${f}: new Russian text «${seg}» ${got}× is neither historical nor in ALLOWED_NEW`);
@@ -274,7 +283,7 @@ async function check(root,base,mode='current'){
   en=fs.existsSync(path.join(root,'locales/en.js'))?fs.readFileSync(path.join(root,'locales/en.js'),'utf8'):'';
   const ve=STATUS.verifyTexts({ruBaseGame:base['game.js']}),bad=STATUS.selfTest().filter(r=>!r[2]);
   if(ve.length||bad.length)throw Error('status mapping not usable: '+[...ve,...bad.map(r=>'self-test '+r[0])].join('; '));}
- const l1=layer1(base,cur);
+ const l1=layer1(base,cur,mode);
  const l2=await layer2(base['tutorial.js']+'\n'+base['game.js'],cur['tutorial.js']+'\n'+cur['game.js'],en,mode);
  return {fails:[...l1.fails,...l2.fails],stats:l1.stats,steps:l2.steps,info:l2.info};
 }
@@ -299,14 +308,57 @@ const CONTROLS=[
  ['UI-06: an unauthorised new phrase next to the authorised ones','game.js',"tx('choice.back','Вернуться к выбору')","tx('choice.back','Вернуться к выбору')+tx('choice.peek','Показать стол')",['new Russian text «Показать стол»']],
  ['UI-06: an authorised phrase used twice','game.js',"tx('choice.back','Вернуться к выбору')","tx('choice.back','Вернуться к выбору')+tx('choice.back2','Вернуться к выбору')",['«Вернуться к выбору» 2× instead of 1×']],
  ['UI-06: an authorised phrase reworded','game.js',"tx('choice.viewBoard','Посмотреть игровой стол')","tx('choice.viewBoard','Посмотреть стол')",['«Посмотреть игровой стол» expected 1×, found 0×','new Russian text «Посмотреть стол»']],
+ ['UI-06 (A): both labels absent (current invocation without the labels)','game.js',"tx('choice.viewBoard','Посмотреть игровой стол');if(b)b.textContent=tx('choice.back','Вернуться к выбору')","tx('choice.viewBoard','View game board');if(b)b.textContent=tx('choice.back','Return to selection')",['«Посмотреть игровой стол» expected 1×, found 0×','«Вернуться к выбору» expected 1×, found 0×']],
+ ['UI-06 (A): a label put into tutorial.js (wrong file)','tutorial.js',"'Последний ход!","'Последний ход! Вернуться к выбору",['layer 1: tutorial.js: new Russian text «Последний ход! Вернуться к выбору']],
  ['UI-06: an authorised phrase moved to the static page','index.html','<button id="viewBoardBtn" type="button"></button>','<button id="viewBoardBtn" type="button">Посмотреть игровой стол</button>',['layer 1: index.html: new Russian text «Посмотреть игровой стол»']],
 ];
+// A (PO 7525770490, Architect 7525790375): the two modes and their allowance. Historical rows run on the pinned UI_HIST
+// (git objects or a byte-exact copy); negatives use external copies only (git objects are never touched).
+async function modeControls(root,base,tmp,rows){
+ const {spawnSync}=require('child_process');const me=__filename;
+ const err=async f=>{try{await f();return null;}catch(e){return String(e.message||e);}};
+ // positives
+ {const r=await check(null,base,'historical');rows.push(['historical positive: UI_HIST from git objects',r.fails.length||r.steps!==730?'FAIL':'PASS',r.fails[0]||`${r.steps} steps, raw`]);}
+ const h=historicalFiles(null),hdir=path.join(tmp,'uihist');for(const f of [...FILES,'locales/en.js']){fs.mkdirSync(path.dirname(path.join(hdir,f)),{recursive:true});fs.writeFileSync(path.join(hdir,f),h[f]);}
+ {const r=await check(hdir,base,'historical');rows.push(['historical positive: byte-exact UI_HIST copy in another directory',r.fails.length||r.steps!==730?'FAIL':'PASS',r.fails[0]||`${r.steps} steps, raw`]);}
+ {const r=await check(root,base,'current');rows.push(['current positive: the candidate',r.fails.length||r.steps!==730?'FAIL':'PASS',r.fails[0]||`${r.steps} steps, raw differing ${r.info.rawDiff} (status mapping)`]);}
+ // the allowance sets: historical exactly main 72f3afb, current = historical + exactly the two UI-06 labels in game.js
+ {let main=null;try{const src=execFileSync('git',['-C',path.join(__dirname,'..'),'show','72f3afb36450a09c767b0d60980b5873e8803bfa:scripts/check-ru-preservation.cjs'],{encoding:'utf8',maxBuffer:64<<20});
+   const a=src.indexOf('const ALLOWED_NEW={'),b=src.indexOf('\n};',a);main=vm.runInNewContext('('+src.slice(a+'const ALLOWED_NEW='.length,b+2)+')');}catch(e){main=null;}
+  const same=main&&JSON.stringify(main)===JSON.stringify(ALLOWED_NEW);
+  const hist=allowedFor('historical'),cur=allowedFor('current');
+  const extra=FILES.flatMap(f=>cur[f].filter(e=>!hist[f].some(x=>x[0]===e[0]&&x[1]===e[1])).map(e=>f+': «'+e[0]+'» '+e[1]+'×'));
+  const ok2=extra.length===2&&extra.includes('game.js: «Посмотреть игровой стол» 1×')&&extra.includes('game.js: «Вернуться к выбору» 1×')&&FILES.every(f=>cur[f].length===hist[f].length+(f==='game.js'?2:0));
+  rows.push(['allowance: historical = ALLOWED_NEW of main 72f3afb (byte-for-byte as JSON)',same?'PASS':'FAIL',same?`${Object.values(hist).reduce((a,l)=>a+l.length,0)} entries`:'differs from main']);
+  rows.push(['allowance: current = historical + exactly the two UI-06 labels, game.js, once each',ok2?'PASS':'FAIL',extra.join('; ')]);}
+ // negatives
+ const neg=(name,ok,msg)=>rows.push([name,ok?'DETECTED':'FAIL',msg||'not detected']);
+ {const d=path.join(tmp,'uihist-ui06');fs.cpSync(hdir,d,{recursive:true});const g=path.join(d,'game.js');fs.appendFileSync(g,"\nconst __ui06=['Посмотреть игровой стол','Вернуться к выбору'];\n");
+  const e=await err(()=>check(d,base,'historical'));neg('historical: UI_HIST copy with the UI-06 labels added',e&&/is not the UI_HIST/.test(e),e);}
+ {const e=await err(()=>check(root,base,'historical'));neg('historical: the current candidate root passed as UI_HIST',e&&/is not the UI_HIST/.test(e),e);}
+ {const d=path.join(tmp,'uihist-noen');fs.cpSync(hdir,d,{recursive:true});fs.rmSync(path.join(d,'locales/en.js'));const e=await err(()=>check(d,base,'historical'));neg('historical: UI_HIST copy missing locales/en.js',e&&/is not the UI_HIST/.test(e),e);}
+ {const d=path.join(tmp,'base-mod');fs.mkdirSync(d,{recursive:true});for(const f of FILES)fs.writeFileSync(path.join(d,f),base[f]);fs.appendFileSync(path.join(d,'game.js'),'\n');const e=await err(()=>readBase(root,d));neg('pinned base modified (--base-dir copy)',e&&/is not the pinned/.test(e),e);}
+ {const r=layer1(base,h,'current');const two=r.fails.length===2&&r.fails.every(f=>/(Посмотреть игровой стол|Вернуться к выбору)» expected 1×, found 0×/.test(f));neg('pre-split allowance: the current allowance applied to UI_HIST fails on exactly the two labels',two,r.fails.join(' || '));}
+ // real CLI invocations (exit codes as before the split)
+ const cli=(args,env)=>spawnSync(process.execPath,[me,...args],{encoding:'utf8',env:{...process.env,...(env||{})},maxBuffer:64<<20});
+ {const r=cli([root]);rows.push(['CLI: current on the candidate',r.status===0&&/CURRENT MODE/.test(r.stdout)?'PASS':'FAIL','exit '+r.status]);}
+ {const r=cli(['--historical']);rows.push(['CLI: --historical (git objects)',r.status===0&&/HISTORICAL MODE/.test(r.stdout)?'PASS':'FAIL','exit '+r.status]);}
+ {const r=cli(['--historical',root]);neg('CLI: --historical with the candidate root (no bypass of the current check)',r.status===2&&/INTEGRITY FAIL/.test(r.stderr),'exit '+r.status+': '+(r.stderr.split('\n')[0]||''));}
+ {const d=path.join(tmp,'cand-nolabels');fs.mkdirSync(path.join(d,'locales'),{recursive:true});for(const f of [...FILES,'locales/en.js'])fs.copyFileSync(path.join(root,f),path.join(d,f));
+  const g=path.join(d,'game.js');fs.writeFileSync(g,fs.readFileSync(g,'utf8').replace("tx('choice.viewBoard','Посмотреть игровой стол')","tx('choice.viewBoard','View game board')").replace("tx('choice.back','Вернуться к выбору')","tx('choice.back','Return to selection')"));
+  const r=cli([d,'--base-dir='+path.join(tmp,'base-ok')],{});neg('CLI: current on a copy without the labels',r.status===1&&/Посмотреть игровой стол» expected 1×, found 0×/.test(r.stderr),'exit '+r.status);}
+ {const s=path.join(tmp,'noref');fs.mkdirSync(path.join(s,'scripts'),{recursive:true});for(const f of fs.readdirSync(__dirname))if(/\.cjs$/.test(f))fs.copyFileSync(path.join(__dirname,f),path.join(s,'scripts',f));
+  execFileSync('git',['init','-q',s]);const r=spawnSync(process.execPath,[path.join(s,'scripts/check-ru-preservation.cjs'),'--historical','--base-dir='+path.join(tmp,'base-ok')],{encoding:'utf8'});
+  neg('CLI: UI_HIST ref missing from the git objects',r.status===2&&/not available in git objects/.test(r.stderr),'exit '+r.status+': '+(r.stderr.split('\n')[0]||''));}
+}
 async function controls(root,base){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ru-preservation-'));const rows=[];
  const copy=dir=>{fs.mkdirSync(path.join(dir,'locales'),{recursive:true});for(const f of [...FILES,'locales/en.js'])fs.copyFileSync(path.join(root,f),path.join(dir,f));};
  try{
+  {const d=path.join(tmp,'base-ok');fs.mkdirSync(d,{recursive:true});for(const f of FILES)fs.writeFileSync(path.join(d,f),base[f]);}
   const pos=path.join(tmp,'positive');copy(pos);const p=await check(pos,base);
   rows.push(['positive: unmodified copy in another directory',p.fails.length?'FAIL':'PASS',p.fails.length?p.fails[0]:`${p.steps} steps`]);
+  await modeControls(root,base,tmp,rows);
   for(const [name,file,from,to,reasons] of CONTROLS){
    const dir=path.join(tmp,'m'+rows.length);copy(dir);const fp=path.join(dir,file),text=fs.readFileSync(fp,'utf8');
    const n=text.split(from).length-1;if(n!==1){rows.push([name,'FAIL',`mutation anchor found ${n}× in ${file}`]);continue;}
@@ -316,11 +368,11 @@ async function controls(root,base){
   }
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
  console.log('| Control | Result | Reason |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${r[2].replace(/\|/g,'\\|').slice(0,300)} |`);
- const bad=rows.filter((r,i)=>i===0?r[1]!=='PASS':r[1]!=='DETECTED');
+ const bad=rows.filter((r,i)=>i===0||/^(historical positive|current positive|allowance|CLI: current on the candidate|CLI: --historical \(git)/.test(r[0])?r[1]!=='PASS':r[1]!=='DETECTED');
  if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
- console.log(`PASS: positive control and ${rows.length-1}/${CONTROLS.length} mutations detected for the stated reasons`);
+ console.log(`PASS: positive control and ${CONTROLS.length}/${CONTROLS.length} mutations detected for the stated reasons; mode controls ${rows.length-1-CONTROLS.length} as expected (historical/current, allowance, CLI)`);
 }
-module.exports={check,readBase,layer2,mapStep,context,makeDom,target,session,historicalFiles,BASE,UI_HIST,FILES};
+module.exports={check,readBase,allowedFor,ALLOWED_NEW,ALLOWED_NEW_CURRENT,layer2,mapStep,context,makeDom,target,session,historicalFiles,BASE,UI_HIST,FILES};
 if(require.main===module)(async()=>{
  const args=process.argv.slice(2),rootArg=args.find(a=>!a.startsWith('--')),root=path.resolve(rootArg||path.join(__dirname,'..'));
  const mode=args.includes('--historical')?'historical':'current';
@@ -332,5 +384,5 @@ if(require.main===module)(async()=>{
  if(r.fails.length){console.error(`FAIL [${how}]: Russian text differs from main ${BASE.slice(0,7)} (${r.fails.length}):\n- `+r.fails.join('\n- '));process.exit(1);}
  console.log(how);
  const seg=Object.entries(r.stats).map(([f,s])=>`${f} ${s.segments}/${s.distinct}`).join(', ');
- console.log(`PASS: Russian texts preserved against main ${BASE.slice(0,7)} (pinned SHA-256): layer 1 historical segments/distinct ${seg}, plus ${Object.values(ALLOWED_NEW).reduce((a,l)=>a+l.reduce((x,e)=>x+e[1],0),0)} allowed new copies; layer 2 ${r.steps} rendered steps (3 heroes × 2 current configurations) identical to main${mode==='current'?(r.info.rawDiff?` after the authorised status mapping (${r.info.rawDiff} raw steps differ — not a historical PASS)`:' (raw identical)'):' (raw, historical mode)'}`);
+ console.log(`PASS: Russian texts preserved against main ${BASE.slice(0,7)} (pinned SHA-256): layer 1 historical segments/distinct ${seg}, plus ${Object.values(allowedFor(mode)).reduce((a,l)=>a+l.reduce((x,e)=>x+e[1],0),0)} allowed new copies (${mode} allowance); layer 2 ${r.steps} rendered steps (3 heroes × 2 current configurations) identical to main${mode==='current'?(r.info.rawDiff?` after the authorised status mapping (${r.info.rawDiff} raw steps differ — not a historical PASS)`:' (raw identical)'):' (raw, historical mode)'}`);
 })().catch(e=>{console.error('FAIL: '+(e&&e.stack||e));process.exit(1);});
