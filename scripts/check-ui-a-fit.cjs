@@ -26,8 +26,8 @@
 //   scrolling list has overflow and its CSS affordance, no document scroll, the choice stays pending while measured.
 // Exit: 0 PASS; 1 a check fails or the run is incomplete; 2 NOT RUN (no browser / missing source); 3 diagnostic
 // subset passed (--quick, --only). Options: --root=<dir> --sizes [--lang=ru|en] --quick (a sample of the triples, DIAGNOSTIC)
-// --only=<lang>:<w>x<h>[:<t,r,b,l>] --inject-css=<css> --controls (each control in its own run, must FAIL for its
-// stated reason; positive run first) --parts=<n> (split the 504-triple run, default 9).
+// --only=<lang>:<w>x<h>[:<t,r,b,l>] --inject-css=<css> --controls [--only-controls=<name part|…>, DIAGNOSTIC, exit 3]
+// (each control in its own run, must FAIL for its stated reason; positive run first) --parts=<n> (split the 504-triple run, default 9).
 'use strict';
 const fs=require('fs'),path=require('path'),os=require('os'),http=require('http'),{spawn,execFileSync}=require('child_process');
 const M=require('./ui-status-markup.cjs');
@@ -378,15 +378,15 @@ const CONTROLS=[
  ['deck counter over the fourth starting card','@media (orientation:portrait) and (max-width:374px){body:not(.first-battle) #app#app #playerDeck#playerDeck{top:auto;left:auto;right:8px;bottom:14px;z-index:9}}','deck counter over a hand card'],
  // D (Architect 7501261854): the board scroll and gesture safety
  ['status edge under a placed card (cross-hit)','#board .lane>.slots:first-child{margin-bottom:-24px!important;position:relative;z-index:3}','covered'],
- ['a board touch that ends a scroll plays the selected card',{from:"$('board').addEventListener('click',e=>{",to:"$('board').addEventListener('pointerup',e=>{"},'changed the game'],
+ ['a touch that ends a board scroll plays the selected card',{from:"$('board').addEventListener('click',e=>{",to:"$('board').addEventListener('touchend',e=>{const l=e.target.closest('.lane');const c=G.sel!=null&&findCard(G.sel);if(l&&c&&c.lane<0&&canPlay('p',+l.dataset.l)){place('p',c,+l.dataset.l);G.sel=null;render();}});$('board').addEventListener('click',e=>{"},'changed the game'],
  ['board content masked instead of scrolled','body:not(.first-battle) #app>#board{overflow-y:hidden!important}','board content overflows without a board scroll'],
  ['board scroll without its affordance','#app>#board::before,#app>#board::after{content:none!important}','without the affordance'],
  ['board scrolls in portrait','@media (orientation:portrait){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
  ['board scrolls on a tall landscape','@media (orientation:landscape) and (min-height:376px){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
  ['a fixed control moves with the board scroll','#app{timeline-scope:--gctl}#app>#board{scroll-timeline:--gctl block}#app #hand{animation:gg-ctl-mv linear both;animation-timeline:--gctl}@keyframes gg-ctl-mv{to{transform:translateY(-20px)}}','fixed control moved'],
- ['an open choice is lost when the board is touched',{from:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice)return;",to:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice){finishAstroChoice(null);return;}"},'did not stay pending'],
+ ['an open choice is lost when the board area is touched (view board then has nothing to open)',{from:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice)return;",to:"$('app').addEventListener('pointerdown',e=>{\n  if(astroChoice){finishAstroChoice(null);return;}"},'view board did not open'],
  ['board does not move under a finger','#app>#board,#app>#board *{touch-action:none!important}','did not move the board'],
- ['lanes cut instead of scrolled','body:not(.first-battle) #app>#board>.lane{min-height:0!important;max-height:100%!important;overflow:hidden!important}','clipped text'],
+ ['lanes cut instead of scrolled','body:not(.first-battle) #app>#board{grid-template-rows:minmax(0,1fr)!important}body:not(.first-battle) #app>#board>.lane{min-height:0!important;overflow:hidden!important}','clipped text'],
  ['old HEAD 321481d (MAJOR-4 as found by SI)',{ref:'321481dfc7a581e84720bb90f1bd97e2752c1ac4'},'outside the safe viewport'],
 ];
 async function controls(){
@@ -396,7 +396,8 @@ async function controls(){
  try{
   const pos=await runMatrix(REPO,{only:ONLY,quick:true});const pf=pos.rows.filter(x=>!x.ok);
   rows.push(['positive: the repository (quick sample 320×568 top 20, 844×390 notch insets, 568×320)',!pf.length&&!pos.incomplete?'PASS':'FAIL',pf.length?pf[0].check+': '+(pf[0].ex[0]||pf[0].detail):`${pos.rows.length} rows pass`]);
-  for(const [name,c,reason] of CONTROLS){let root=REPO,css=null;
+  const pick=arg('only-controls',null);
+  for(const [name,c,reason] of CONTROLS){if(pick&&!pick.split('|').some(k=>name.includes(k)))continue;let root=REPO,css=null;
    if(typeof c==='string')css=c;
    else{root=path.join(tmp,'c'+rows.length);fs.mkdirSync(root,{recursive:true});
     if(c.ref){execFileSync('bash',['-c',`git -C "${REPO}" archive ${c.ref} | tar -x -C "${root}"`]);}
@@ -409,6 +410,7 @@ async function controls(){
  console.log('| Control | Result | Reason |\n|---|---|---|');for(const r of rows)console.log(`| ${r[0]} | ${r[1]} | ${String(r[2]).replace(/\|/g,'\\|')} |`);
  const bad=rows.filter((r,i)=>i===0?r[1]!=='PASS':r[1]!=='DETECTED');
  if(bad.length){console.error(`FAIL: ${bad.length} control(s) not as expected`);process.exit(1);}
+ if(arg('only-controls',null)){console.log(`DIAGNOSTIC ONLY: positive and ${rows.length-1} selected negative controls detected for their stated reasons (--only-controls)`);process.exit(3);}
  console.log(`PASS: positive and ${rows.length-1}/${CONTROLS.length} negative controls detected for their stated reasons`);process.exit(0);}
 (async()=>{
  if(!CHROME){console.log('NOT RUN: no Chrome (set CHROME_BIN)');process.exit(2);}
