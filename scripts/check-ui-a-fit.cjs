@@ -66,7 +66,7 @@ const FIT=String.raw`(async(P)=>{const W=ms=>new Promise(r=>setTimeout(r,ms));tr
   if(bdScroll()){const land=innerWidth>innerHeight;const bcs=getComputedStyle(BD);
    if(!land||innerHeight>375)bad.push('board scrolls outside landscape <= 375 px');
    if(!/auto|scroll/.test(bcs.overflowY))bad.push('board content overflows without a board scroll');
-   if(!BD.getAnimations().some(a=>a.timeline&&a.timeline.constructor.name==='ScrollTimeline')||getComputedStyle(BD,'::after').content==='none'||getComputedStyle(BD,'::before').content==='none')bad.push('board scrolls without the affordance');
+   // the affordance itself is judged by its rendered pixels in AFFORD (mechanism-independent), not per state here
    const fixed=['.bar','#hand','#bottom','#info','#playerDeck','#opponentReserve'].map(q=>document.querySelector(q)).filter(Boolean),pos=()=>fixed.map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round).join(',')}).join(';');
    const p0=pos(),s0=BD.scrollTop;BD.scrollTop=1e6;if(BD.scrollTop<1)bad.push('board does not move when it must scroll');const p1=pos();BD.scrollTop=s0;if(p0!==p1)bad.push('a fixed control moved with the board scroll');
    if(document.scrollingElement.scrollTop||scrollY)bad.push('board scroll moved the document');
@@ -164,6 +164,13 @@ const INSPECT_SETUP=String.raw`(async()=>{try{closeOv()}catch{};pickedHero='eng'
  G.turn=4;G.phase='plan';G.locs=['treasury','arena','observatory'].map(id=>LOCS.find(l=>l.id===id));G.locRev=[true,true,true];
  for(let l=0;l<3;l++)for(let k=0;k<3;k++)for(const s of ['p','e']){const c=G.deck[s].shift();if(c){c.lane=l;c.revealed=true;c.pending=false;G.board[l].push(c);}}
  G.blockedUntil={p:[4,0,0],e:[0,4,0]};G.locDisabledUntil=[0,0,4];G.spent={p:0,e:0};G.sel=G.hand.p[0].uid;G.info=null;render();return true;})()`;
+// FULLSNAP (Architect 7512838012): the whole game object (G without the description G.info, which inspection is meant to
+// change), the journal lines, an open choice (kind, title, optional, number of options) and its promise result, local
+// storage, the random stream and the UID counter.
+const FULLSNAP=String.raw`(()=>{const seen=new WeakSet();const rep=(k,v)=>{if(k==='info')return undefined;if(v&&typeof v==='object'){if(seen.has(v))return '[ref]';seen.add(v);}return v;};
+ const ls={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls[k]=localStorage.getItem(k);}}catch{}
+ const ac=(typeof astroChoice!=='undefined'&&astroChoice)?{k:astroChoice.kind,t:astroChoice.title,o:!!astroChoice.optional,n:document.querySelectorAll('#info .astro-inline-option,#info [data-choice]').length}:null;
+ return JSON.stringify({G:JSON.stringify(G,rep),log:logLines,ac,res:window.__res===undefined?null:window.__res,ls,rng:window.__RNG,uid:typeof UID!=='undefined'?UID:null});})()`;
 const SNAP=`JSON.stringify({b:G.board.map(l=>l.map(c=>[c.uid,c.owner,c.pending,c.buff])),h:G.hand.p.map(c=>c.uid),he:G.hand.e.map(c=>c.uid),d:[G.deck.p.map(c=>c.uid),G.deck.e.map(c=>c.uid)],s:G.sel,sp:G.spent,uid:UID,rng:window.__RNG})`;
 
 function cdp(wr,rd){let id=0,buf='';const pend=new Map();rd.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\0'))>=0){const m=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);if(m.id&&pend.has(m.id)){const p=pend.get(m.id);pend.delete(m.id);m.error?p.rej(Error(m.error.message)):p.res(m.result);}}});
@@ -194,7 +201,8 @@ async function page(B,port,lang,[w,h],sa,css){const send=B.send;const {targetId}
  const key=async k=>{await send('Page.bringToFront',{},s);for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,key:k,code:k,windowsVirtualKeyCode:k==='Enter'?13:0,text:type==='keyDown'&&k==='Enter'?'\r':undefined},s);await sleep(150);};
  const touch=async(type,x,y)=>{await send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y,id:1,radiusX:2,radiusY:2}]},s);};
  const rotate=async(w2,h2)=>{await send('Emulation.setDeviceMetricsOverride',{width:w2,height:h2,deviceScaleFactor:2,mobile:true},s);await sleep(300);};
- return {ev,tap,swipe,key,touch,rotate,raw,size:[w,h],close:()=>send('Target.closeTarget',{targetId})};}
+ const shot=async clip=>{await send('Page.bringToFront',{},s);const r=await send('Page.captureScreenshot',{format:'png',clip:{...clip,scale:1}},s);return decodePng(Buffer.from(r.data,'base64'));};
+ return {ev,tap,swipe,key,touch,rotate,raw,shot,size:[w,h],close:()=>send('Target.closeTarget',{targetId})};}
 const LOGS={ru:['⛓ Первая карта соперника на следующем ходу стоит на +1 энергию','⏸ Правило локации «Сокровищница» отключено на следующем ходу'],
  en:['⛓ The opponent’s first card next turn costs +1 energy','⏸ The rule of «Treasury» is disabled next turn']};
 async function inspectRun(P,lang){const rows=[];
@@ -202,7 +210,7 @@ async function inspectRun(P,lang){const rows=[];
  for(const l of [0,1,2]){const r=await P.ev(`(()=>{const b=document.querySelector('#board button.loc-status[data-l="${l}"]');if(!b)return null;b.scrollIntoView({block:'nearest'});const q=b.getBoundingClientRect();return {pts:[[q.left+q.width/2,q.top+q.height/2,'centre'],[q.left+4,q.top+q.height/2,'left edge'],[q.right-4,q.top+q.height/2,'right edge'],[q.left+q.width/2,q.top+4,'top edge'],[q.left+q.width/2,q.bottom-4,'bottom edge']],name:b.textContent.trim()};})()`);
   if(!r){rows.push(`lane ${l}: no status control`);continue;}
   const key=['lane.blocked.p','lane.blocked.e','lane.suppressed'][l];const want=M.TEXTS[lang][key];
-  for(const [x,y,where] of r.pts){const before=await P.ev(SNAP);await P.tap(x,y);const after=await P.ev(SNAP),info=await P.ev('G.info||""');
+  for(const [x,y,where] of r.pts){const before=await P.ev(FULLSNAP);await P.tap(x,y);const after=await P.ev(FULLSNAP),info=await P.ev('G.info||""');
    if(before!==after)rows.push(`lane ${l}: a tap on the status (${where}) changed the game (accidental play)`);
    if(!info.includes(want)||!info.includes(r.name))rows.push(`lane ${l}: inspection (${where}) without «${r.name}» and «${want}»`);
    await P.ev('G.info=null;render();1');}}
@@ -248,30 +256,46 @@ const GSETUP=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));
  const deckP=[...G.deck.p,...G.hand.p],deckE=[...G.deck.e,...G.hand.e];let u=20000;
  for(let l=0;l<3;l++){G.board[l]=[];for(let i=0;i<4;i++)G.board[l].push({uid:u++,def:deckE[(l*4+i)%deckE.length].def,owner:'e',revealed:true,lane:l,pending:false,buff:0,paid:0});for(let i=0;i<(l===2?1:4);i++)G.board[l].push({uid:u++,def:deckP[(l*4+i)%deckP.length].def,owner:'p',revealed:true,lane:l,pending:false,buff:0,paid:0});}
  G.hand.p=deckP.filter(c=>c.def.cost<=2).slice(0,4).map((c,i)=>({...c,uid:30000+i,lane:-1,pending:false}));
- G.blockedUntil={p:[4,0,0],e:[0,4,0]};G.locDisabledUntil=[0,0,0];G.spent={p:0,e:0};G.sel=null;G.info=null;logLines.length=0;render();await W(200);
- const b=document.getElementById('board');return {scrolls:b.scrollHeight>b.clientHeight+1,sh:b.scrollHeight,ch:b.clientHeight};})()`;
+ G.blockedUntil={p:[4,0,0],e:[0,4,0]};G.locDisabledUntil=[0,0,4];G.spent={p:0,e:0};G.sel=null;G.info=null;logLines.length=0;render();await W(200);
+ // the height the lanes need, measured from their parts (independent of how the board treats overflow)
+ const b=document.getElementById('board');const need=Math.max(...[...b.querySelectorAll('.lane')].map(l=>{const cs=getComputedStyle(l);return [...l.children].reduce((a,c)=>a+c.getBoundingClientRect().height,0)+parseFloat(cs.rowGap||cs.gap||0)*(l.children.length-1)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);}));
+ return {scrolls:b.scrollHeight>b.clientHeight+1,sh:b.scrollHeight,ch:b.clientHeight,need:Math.round(need),low:innerWidth>innerHeight&&innerHeight<=375};})()`;
 const GPOS=`(()=>{const q=s=>{const e=document.querySelector(s);if(!e)return '';const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round).join(',')};return ['.bar','#menuBtn','#end','#hand','#bottom','#info','#playerDeck','#opponentReserve'].map(q).join(';')+'|'+Math.max(scrollY,document.scrollingElement.scrollTop);})()`;
 async function gestureRun(P,lang){const bad=[];const W=ms=>sleep(ms);
  // a finger dragging a card: first straight along the card's free axis (up from the hand, down from the board), then to the target
  const drag=async(x0,y0,x1,y1,first)=>{await P.raw('Page.bringToFront');await P.touch('touchStart',x0,y0);await W(30);
   for(let i=1;i<=4;i++){await P.touch('touchMove',x0,y0+first*i/4);await W(16);}const ya=y0+first;
   for(let i=1;i<=10;i++){await P.touch('touchMove',x0+(x1-x0)*i/10,ya+(y1-ya)*i/10);await W(16);}await W(150);await P.touch('touchEnd');await W(250);};
- const g=await P.ev(GSETUP);if(!g.scrolls)return {bad:[],detail:'board fits — no board scroll (GESTURE not applicable)',na:true};
+ const g=await P.ev(GSETUP);
+ if(!g.scrolls){if(g.need>g.ch+1)return {bad:[`the dense fixture needs ${g.need} px but the ${g.ch}-px board does not scroll`],detail:''};
+  return {bad:[],detail:`dense fixture fits: lanes need ${g.need} px of the ${g.ch}-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)`,na:true};}
+ if(!g.low)bad.push('board scrolls outside landscape <= 375 px');
  const frame=()=>P.ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');
- const st=()=>P.ev(SNAP),info=()=>P.ev('String(G.info)'),bst=()=>P.ev("document.getElementById('board').scrollTop");
+ const st=()=>P.ev(FULLSNAP),info=()=>P.ev('String(G.info)'),bst=()=>P.ev("document.getElementById('board').scrollTop");
  const setScroll=async v=>{await P.ev(`(()=>{const b=document.getElementById('board');b.scrollTop=${v}==='max'?b.scrollHeight:${v}==='mid'?(b.scrollHeight-b.clientHeight)/2:0;return b.scrollTop;})()`);await frame();};
  const pos0=await P.ev(GPOS);const key=M.TEXTS[lang];
  // 1. status inspection by touch (centre and 4 edges) and by Enter, at three board positions, with and without a selection
- let touches=0,enters=0;
+ let touches=0,enters=0;const tested=new Set();
  for(const where of ['top','mid','max'])for(const sel of [false,true]){
   await setScroll(where==='top'?0:`'${where}'`);await P.ev(`G.sel=${sel?'G.hand.p[0].uid':'null'};G.info=null;render();1`);await frame();
   const pts=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect();return [...document.querySelectorAll('#board button.loc-status')].map(e=>{const q=e.getBoundingClientRect();if(q.top<b.top+13||q.bottom>b.bottom-13)return null;return {l:+e.dataset.l,name:e.textContent.trim(),p:[[q.left+q.width/2,q.top+q.height/2],[q.left+4,q.top+q.height/2],[q.right-4,q.top+q.height/2],[q.left+q.width/2,q.top+4],[q.left+q.width/2,q.bottom-4]]};}).filter(Boolean);})()`);
-  for(const s of pts){const want=key[['lane.blocked.p','lane.blocked.e'][s.l]];
+  for(const s of pts){const want=key[['lane.blocked.p','lane.blocked.e','lane.suppressed'][s.l]];tested.add(s.l);
    for(const [x,y] of s.p){const a=await st();await P.tap(x,y);touches++;const b2=await st(),i2=await info();
     if(a!==b2){bad.push(`${where}/${sel?'selected':'none'}: touch on status ${s.l} changed the game`);break;}if(!i2.includes(want)||!i2.includes(s.name)){bad.push(`${where}: touch on status ${s.l} did not inspect`);break;}await P.ev('G.info=null;render();1');}
    const a=await st();await P.ev(`(()=>{document.querySelector('#board button.loc-status[data-l="${s.l}"]').focus();return 1;})()`);await P.key('Enter');enters++;const b2=await st(),i2=await info();
    if(a!==b2)bad.push(`${where}: Enter on status ${s.l} changed the game`);if(!i2.includes(want))bad.push(`${where}: Enter on status ${s.l} did not inspect`);await P.ev('G.info=null;render();1');}}
- if(!touches)bad.push('no status control fully inside the board at any position');
+ // every status control is tested: one that was never wholly inside the board at top/middle/bottom is scrolled to (centred)
+ for(const l of [0,1,2])if(!tested.has(l)){await P.ev(`(()=>{const b=document.getElementById('board'),e=document.querySelector('#board button.loc-status[data-l="${l}"]');if(!e)return 0;const q=e.getBoundingClientRect(),r=b.getBoundingClientRect();b.scrollTop+=(q.top+q.bottom)/2-(r.top+r.bottom)/2;return 1;})()`);await frame();
+  const q=await P.ev(`(()=>{const e=document.querySelector('#board button.loc-status[data-l="${l}"]');if(!e)return null;const q=e.getBoundingClientRect();return {name:e.textContent.trim(),p:[[q.left+q.width/2,q.top+q.height/2],[q.left+4,q.top+q.height/2],[q.right-4,q.top+q.height/2],[q.left+q.width/2,q.top+4],[q.left+q.width/2,q.bottom-4]]};})()`);
+  if(!q){bad.push('status '+l+' not rendered');continue;}const want=key[['lane.blocked.p','lane.blocked.e','lane.suppressed'][l]];tested.add(l);
+  for(const [x,y] of q.p){const a=await st();await P.tap(x,y);touches++;if(a!==await st()){bad.push(`touch on status ${l} (scrolled to) changed the game`);break;}const i2=await info();if(!i2.includes(want)||!i2.includes(q.name)){bad.push(`touch on status ${l} (scrolled to) did not inspect`);break;}await P.ev('G.info=null;render();1');}}
+ if(tested.size<3)bad.push('only '+tested.size+'/3 status controls tested');
+ // delayed gestures: a long press on a status (no movement) inspects only; a long press on a card that then moves scrolls only
+ {await setScroll(0);const q=await P.ev(`(()=>{const e=document.querySelector('#board button.loc-status');e.scrollIntoView({block:'nearest'});const q=e.getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2,+e.dataset.l];})()`);await frame();
+  const a=await st();await P.touch('touchStart',q[0],q[1]);await W(700);await P.touch('touchEnd');await W(300);if(a!==await st())bad.push('a long press on a status changed the game');
+  const c=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect(),e=document.querySelector('.lane[data-l="1"] .mc');const q=e.getBoundingClientRect();return [q.left+q.width/2,Math.min(Math.max(q.top+q.height/2,b.top+16),b.bottom-16)];})()`);
+  await setScroll(0);const a2=await st(),s0=await bst();await P.touch('touchStart',c[0],c[1]);await W(700);for(let i=1;i<=10;i++){await P.touch('touchMove',c[0],c[1]-6*i);await W(16);}await W(150);await P.touch('touchEnd');await W(300);
+  if(Math.abs(await bst()-s0)<1)bad.push('a delayed drag on a card did not move the board');if(a2!==await st())bad.push('a delayed drag on a card changed the game');}
  // 2. scroll drags starting on a card, an empty slot row, a status control and a rule — the board moves, nothing else
  await P.ev('G.sel=G.hand.p[0].uid;G.info=null;render();1');
  const starts=await P.ev(`(()=>{const b=document.getElementById('board').getBoundingClientRect(),c=e=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.left+q.width/2,Math.min(Math.max(q.top+q.height/2,b.top+16),b.bottom-16)]};
@@ -309,8 +333,45 @@ async function gestureRun(P,lang){const bad=[];const W=ms=>sleep(ms);
   if(process.env.FIT_TRACE)await P.ev(`window.__pe=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel'])window.addEventListener(t,e=>window.__pe.push(t[7]+Math.round(e.clientX)+','+Math.round(e.clientY)),true);1`);
   await drag(h1.x,h1.y,tgt[0],tgt[1],-40);if(process.env.FIT_TRACE)console.error('drag',JSON.stringify(h1),JSON.stringify(tgt),await P.ev(`JSON.stringify({pe:window.__pe.slice(0,4).concat(window.__pe.slice(-3)),info:String(G.info),spent:G.spent.p,turn:G.turn})`));const placed2=await P.ev(`G.board.some(l=>l.some(c=>c.uid===${h1.uid}))`);if(!placed2)bad.push('a drag from the hand onto a legal lane no longer plays the card');}
  if(await P.ev('Math.max(scrollY,document.scrollingElement.scrollTop)'))bad.push('the document scrolled');
- return {bad,detail:`board ${g.ch}/${g.sh} px: ${touches} status touches + ${enters} Enter at top/middle/bottom, with/without selection; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag`};}
-async function journalRun(P){const bad=[];await P.ev(JSETUP);const snap0=await P.ev(SNAP),info0=await P.ev('String(G.info)');
+ return {bad,detail:`board ${g.ch}/${g.sh} px (lanes need ${g.need}): ${touches} status touches + ${enters} Enter on ${tested.size}/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag`};}
+// PNG (8-bit RGB/RGBA, non-interlaced, as Chrome writes it) → {w,h,px:RGBA Uint8Array}
+function decodePng(buf){const zlib=require('zlib');let o=8,w=0,h=0,ct=0;const idat=[];
+ while(o<buf.length){const len=buf.readUInt32BE(o),type=buf.toString('ascii',o+4,o+8),data=buf.subarray(o+8,o+8+len);o+=12+len;
+  if(type==='IHDR'){w=data.readUInt32BE(0);h=data.readUInt32BE(4);if(data[8]!==8||data[12]!==0)throw Error('PNG: unsupported depth/interlace');ct=data[9];}else if(type==='IDAT')idat.push(data);else if(type==='IEND')break;}
+ const bpp=ct===6?4:ct===2?3:0;if(!bpp)throw Error('PNG: colour type '+ct);const raw=zlib.inflateSync(Buffer.concat(idat)),st=w*bpp,out=new Uint8Array(w*h*4),prev=new Uint8Array(st),cur=new Uint8Array(st);
+ for(let y=0;y<h;y++){const f=raw[y*(st+1)];for(let i=0;i<st;i++){const x=raw[y*(st+1)+1+i],a=i>=bpp?cur[i-bpp]:0,b=prev[i],c=i>=bpp?prev[i-bpp]:0;let v;
+   if(f===0)v=x;else if(f===1)v=x+a;else if(f===2)v=x+b;else if(f===3)v=x+((a+b)>>1);else{const pp=a+b-c,pa=Math.abs(pp-a),pb=Math.abs(pp-b),pc=Math.abs(pp-c);v=x+(pa<=pb&&pa<=pc?a:pb<=pc?b:c);}cur[i]=v&255;}
+  for(let x=0;x<w;x++){out[(y*w+x)*4]=cur[x*bpp];out[(y*w+x)*4+1]=cur[x*bpp+1];out[(y*w+x)*4+2]=cur[x*bpp+2];out[(y*w+x)*4+3]=bpp===4?cur[x*bpp+3]:255;}prev.set(cur);}
+ return {w,h,px:out};}
+// AFFORD (Architect 7512838012): the board's scroll affordance judged by what is painted, independent of how it is made.
+// Only the part of the board that no lane covers is looked at (an indicator must not lie over cards, rules or targets);
+// a "mark" is a pixel close to the gold of the design (#f2c46e) in the top or the bottom 60 px of the board. Overflowing
+// fixture: at the top a mark at the bottom only, in the middle both, at the end the top only, each with contrast >= 3:1
+// against the unmarked pixels of the same band; a fitting fixture in the same profile: no scroll and no mark anywhere.
+const AFIT=String.raw`(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);await W(300);
+ G.turn=4;G.phase='plan';G.locs=['waste','tower','library'].map(id=>LOCS.find(l=>l.id===id));G.locRev=[true,true,true];for(let l=0;l<3;l++)G.board[l]=[];G.blockedUntil={p:[0,0,0],e:[0,0,0]};G.locDisabledUntil=[0,0,0];G.sel=null;G.info=null;render();await W(200);
+ const b=document.getElementById('board');return {scrolls:b.scrollHeight>b.clientHeight+1};})()`;
+const AGEO=`(()=>{const b=document.getElementById('board'),r=b.getBoundingClientRect();return {b:[r.left,r.top,r.width,r.height],lanes:[...b.querySelectorAll('.lane')].map(l=>{const q=l.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];}),st:b.scrollTop,max:b.scrollHeight-b.clientHeight};})()`;
+async function marks(P){const g=await P.ev(AGEO);const [bx,by,bw,bh]=g.b;const img=await P.shot({x:bx,y:by,width:bw,height:bh});const k=img.w/bw;
+ const gold=(r,gg,b)=>Math.abs(r-242)<28&&Math.abs(gg-196)<34&&Math.abs(b-110)<45;const lum=(r,gg,b)=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4;};return 0.2126*f(r)+0.7152*f(gg)+0.0722*f(b);};
+ const band=(y0,y1)=>{let n=0,gl=0,ol=0,on=0;for(let y=Math.floor(y0*k);y<Math.min(img.h,Math.ceil(y1*k));y++)for(let x=0;x<img.w;x++){const cx=bx+x/k,cy=by+y/k;if(g.lanes.some(q=>cx>=q[0]-0.5&&cx<=q[2]+0.5&&cy>=q[1]-0.5&&cy<=q[3]+0.5))continue;
+   const i=(y*img.w+x)*4,r=img.px[i],gg=img.px[i+1],b=img.px[i+2];if(gold(r,gg,b)){n++;gl+=lum(r,gg,b);}else{on++;ol+=lum(r,gg,b);}}
+  const c=n&&on?((gl/n)+0.05)/((ol/on)+0.05):0;return {n,c:Math.round(c*10)/10};};
+ return {top:band(0,60),bottom:band(bh-60,bh),st:g.st,max:g.max};}
+async function affordRun(P){const bad=[];const frame=()=>P.ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');const SEEN=200,NONE=20;const rows=[];
+ const g=await P.ev(GSETUP);
+ const fit=async()=>{const f=await P.ev(AFIT);await frame();const m=await marks(P);rows.push(`fits: top ${m.top.n} / bottom ${m.bottom.n}`);if(f.scrolls)bad.push('the fitting fixture scrolls');if(m.top.n>NONE||m.bottom.n>NONE)bad.push(`false indicator on a board that fits (marks ${m.top.n}/${m.bottom.n})`);};
+ if(!g.scrolls){await fit();return {bad,detail:`dense fixture fits (lanes need ${g.need} of ${g.ch} px); ${rows.join('; ')} — no indicator`};}
+ for(const [where,v] of [['top',0],['middle','mid'],['end','max']]){await P.ev(`(()=>{const b=document.getElementById('board');b.scrollTop=${v==='mid'?'(b.scrollHeight-b.clientHeight)/2':v==='max'?'b.scrollHeight':0};return 1;})()`);await frame();
+  const m=await marks(P);rows.push(`${where}: top ${m.top.n} (${m.top.c}:1) / bottom ${m.bottom.n} (${m.bottom.c}:1)`);
+  const wantTop=where!=='top',wantBottom=where!=='end';
+  if(wantTop&&(m.top.n<SEEN||m.top.c<3))bad.push(`board scrolls without the affordance: no visible mark at the top (${where})`);
+  if(wantBottom&&(m.bottom.n<SEEN||m.bottom.c<3))bad.push(`board scrolls without the affordance: no visible mark at the bottom (${where})`);
+  if(!wantTop&&m.top.n>NONE)bad.push(`false indicator at the top (${where}: nothing above)`);
+  if(!wantBottom&&m.bottom.n>NONE)bad.push(`false indicator at the bottom (${where}: nothing below)`);}
+ await fit();
+ return {bad,detail:rows.join('; ')};}
+async function journalRun(P){const bad=[];await P.ev(JSETUP);const snap0=await P.ev(FULLSNAP),info0=await P.ev('String(G.info)');let snapS=null;
  let m=await P.ev(JSEEN);if(m.err)return [m.err];
  if(!m.latest)bad.push('latest line not in view at rest');
  const scrolls=m.sh>m.ch+1;if(scrolls&&m.aff<4)bad.push('scrolling journal without the affordance');
@@ -319,11 +380,12 @@ async function journalRun(P){const bad=[];await P.ev(JSETUP);const snap0=await P
   if(m.seen<m.total)bad.push(`only ${m.seen}/${m.total} characters of the journal shown by swiping`);
   prev=null;same=0;let back=0;while(back<60&&same<2){await P.swipe(cx,y+h/2,y+h/2-D,10);back++;m=await P.ev(JSEEN);if(m.doc>0){bad.push('document scrolled by a journal swipe');break;}if(prev!==null&&Math.abs(m.st-prev)<0.5)same++;else same=0;prev=m.st;}
   if(!m.latest)bad.push('latest line not back in view after swiping back');
+  snapS=await P.ev(FULLSNAP);if(snapS!==snap0)bad.push('a journal swipe changed the game');
   // scrolled away from the latest line, a new entry must show its own latest line
   for(let i=0;i<3;i++)await P.swipe(cx,y+h/2,y+h/2+D,10);await P.ev(`say(tx('log.surcharge','⛓ Первая карта соперника на следующем ходу стоит на +1 энергию'));render();1`);m=await P.ev(JSEEN);if(!m.latest)bad.push('a new entry is not shown at its latest line');}
  else if(m.seen<m.total)bad.push(`journal does not scroll and shows ${m.seen}/${m.total} characters`);
  if(m.doc>0)bad.push('document scrolled');
- const snap1=await P.ev(SNAP),info1=await P.ev('String(G.info)');if(snap0!==snap1)bad.push('a journal swipe changed the game');if(info0!==info1)bad.push('a journal swipe changed the description');
+ const info1=await P.ev('String(G.info)');if(snapS===null&&snap0!==await P.ev(FULLSNAP))bad.push('a journal swipe changed the game');if(info0!==info1)bad.push('a journal swipe changed the description');
  return {bad,detail:scrolls?`${sw} swipes to the oldest text, all ${m.total} characters shown, latest line back, new entry shown`:`all ${m.total} characters in view without scrolling`};}
 async function runMatrix(root,{sizes,quick,only,css,parts=9}){
  const server=await serve(root),B=await browser();const out=[];let incomplete=0;
@@ -344,6 +406,7 @@ async function runMatrix(root,{sizes,quick,only,css,parts=9}){
     catch(e){incomplete++;out.push({tag,check:'CHOICE/INSPECT',ok:false,detail:'run failed: '+e.message.split('\n')[0],ex:[]});}finally{await P.close();}}
    {const P=await page(B,server.address().port,it.lang,it.wh,it.sa,css);
     try{const st=await P.ev(START);out.push({tag,check:'START',ok:!st.bad.length,detail:st.bad.length?st.bad.slice(0,3).join('; '):`3 heroes: all ${st.cards} starting cards in view and hit, deck counter clear of the hand`,ex:st.bad});
+     if(it.wh[0]>it.wh[1]&&it.wh[1]<=375){const af=await affordRun(P);out.push({tag,check:'AFFORD',ok:!af.bad.length,detail:af.bad.length?af.bad.slice(0,3).join('; '):af.detail,ex:af.bad});}
      const gr=await gestureRun(P,it.lang);out.push({tag,check:'GESTURE',ok:!gr.bad.length,detail:gr.bad.length?gr.bad.slice(0,3).join('; '):gr.detail,ex:gr.bad});
      const j=await journalRun(P);const b=Array.isArray(j)?j:j.bad;out.push({tag,check:'JOURNAL',ok:!b.length,detail:b.length?b.join('; '):j.detail,ex:b});}
     catch(e){incomplete++;out.push({tag,check:'JOURNAL',ok:false,detail:'run failed: '+e.message.split('\n')[0],ex:[]});}finally{await P.close();}}
@@ -380,7 +443,12 @@ const CONTROLS=[
  ['status edge under a placed card (cross-hit)','#board .lane>.slots:first-child{margin-bottom:-24px!important;position:relative;z-index:3}','covered'],
  ['a touch that ends a board scroll plays the selected card',{from:"$('board').addEventListener('click',e=>{",to:"$('board').addEventListener('touchend',e=>{const l=e.target.closest('.lane');const c=G.sel!=null&&findCard(G.sel);if(l&&c&&c.lane<0&&canPlay('p',+l.dataset.l)){place('p',c,+l.dataset.l);G.sel=null;render();}});$('board').addEventListener('click',e=>{"},'changed the game'],
  ['board content masked instead of scrolled','body:not(.first-battle) #app>#board{overflow-y:hidden!important}','board content overflows without a board scroll'],
- ['board scroll without its affordance','#app>#board::before,#app>#board::after{content:none!important}','without the affordance'],
+ ['board scroll without its affordance (the marks switched off)','body:not(.first-battle) #app>#board{background-image:none!important}','without the affordance'],
+ ['transparent board indicator','body:not(.first-battle) #app>#board{background:linear-gradient(#1d140c,#1d140c) right top/10px 14px no-repeat local,linear-gradient(#1d140c,#1d140c) right bottom/10px 14px no-repeat local,linear-gradient(#f2c46e00,#f2c46e00) right top/10px 14px no-repeat scroll,linear-gradient(#f2c46e00,#f2c46e00) right bottom/10px 14px no-repeat scroll,linear-gradient(#1d140c,#1d140c) right top/10px 100% no-repeat scroll!important}','without the affordance'],
+ ['board indicator covered by a lane','body:not(.first-battle) #app>#board>.lane:nth-child(3){margin-right:-10px!important;position:relative;z-index:1}','without the affordance'],
+ ['indicator only over the cards (a sticky overlay instead of the free rail)',"body:not(.first-battle) #app>#board{background-image:none!important}body:not(.first-battle) #app>#board::after{content:'';position:sticky;bottom:0;grid-column:1 / -1;grid-row:1;align-self:end;height:12px;background:#f2c46e;z-index:4;pointer-events:none}",'without the affordance'],
+ ['false indicator on a board that fits (a permanent gold rail)','body:not(.first-battle) #app>#board{background:linear-gradient(#f2c46e,#f2c46e) right top/10px 100% no-repeat!important}','false indicator'],
+ ['a board scroll writes the journal (state outside the old snapshot)',{from:"$('board').addEventListener('click',e=>{",to:"$('board').addEventListener('scroll',()=>{logLines.push('·');});$('board').addEventListener('click',e=>{"},'changed the game'],
  ['board scrolls in portrait','@media (orientation:portrait){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
  ['board scrolls on a tall landscape','@media (orientation:landscape) and (min-height:376px){body:not(.first-battle) #app>#board{min-height:0!important;grid-template-rows:minmax(max-content,1fr)!important;overflow-y:auto!important}body:not(.first-battle) #app>#board>.lane{min-height:700px!important}}','board scrolls outside landscape'],
  ['a fixed control moves with the board scroll','#app{timeline-scope:--gctl}#app>#board{scroll-timeline:--gctl block}#app #hand{animation:gg-ctl-mv linear both;animation-timeline:--gctl}@keyframes gg-ctl-mv{to{transform:translateY(-20px)}}','fixed control moved'],
