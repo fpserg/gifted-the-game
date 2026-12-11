@@ -1172,3 +1172,14 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
  body:not(.gg-view-board) #app:has(#info .astro-skip):has(#info .astro-inline-options) #info>.astro-inline{margin-top:calc(var(--gg-tap) + 4px)}
  body:not(.gg-view-board) #app:has(#info .astro-inline-options) #info .astro-skip{position:absolute;top:0;right:0}
 }
+/* ---------- UI-A (PO 7628280363, Architect 7628299718): D, landscape phones up to 375 px high, two card rows on each
+   side of a lane (4 cards per side) ----------
+   the board's natural height was 8 px more than its row, so at the initial scroll position the lower row of own cards
+   ran under the hand. The unused space goes instead: the 2-px gaps of the page grid, the location box's 2-px top and
+   bottom padding and the score line's extra leading (16-px digits on a 16-px line); text sizes and the 44-px card rows
+   stay, and the board still scrolls by itself if a longer rule ever needs it. */
+@media (orientation:landscape) and (max-height:375px){
+ body:not(.first-battle) #app#app:has(.slots>.mc:nth-child(4)){row-gap:0}
+ body:not(.first-battle) #app:has(.slots>.mc:nth-child(4)) #board .loc{padding-top:0;padding-bottom:0}
+ body:not(.first-battle) #app:has(.slots>.mc:nth-child(4)) #board .loc .sc{line-height:1}
+}
