@@ -1023,7 +1023,7 @@ body:not(.first-battle) #app>#info{background:
  body:not(.first-battle) #app>#info,#app:has(.slots>.mc:nth-child(3)) #info{min-height:calc(2 * 1.25em + 4px)}
 }
 @media (orientation:portrait) and (max-height:760px){
- #app:has(.slots>.mc:nth-child(3)) .lane{padding:0 1px;gap:0}
+ #app:has(.slots>.mc:nth-child(3)) .lane{padding:0 1px;gap:2px}
 }
 /* every hand card, every size: the name (two lines for each of the 36 names from 74 px wide) starts below the two
    badges — never under them, never above the card */
@@ -1156,4 +1156,19 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
   #bottom>#energy{margin-left:30px}
   body:not(.first-battle) #app#app #playerDeck#playerDeck{right:calc(env(safe-area-inset-right) + var(--gg-frame-pad) + var(--gg-cmdw) - 63px);bottom:calc(env(safe-area-inset-bottom) + var(--gg-frame-pad) + 60px);left:auto;top:auto}
  }
+}
+/* ---------- UI-A (PO 7625306467, Architect 7625325269): three CSS corrections (BG 7543434487 §3) ----------
+   (a) portrait phones up to 760 px high, a list choice open: the location rules give the options their room, but each
+   location keeps an effective touch height of 44 px. (b) the dense-board lane gap above is 2 px again (it was 0 since
+   fa09f980, so the location's edge met the card rows). (c) landscape phones: the optional refusal stands in the row of
+   «View game board», beside it, not below it over the choice title: the panel's box starts at that row (the choice
+   starts one row lower, as before) and the refusal takes the row's right end inside the panel, so the panel's
+   clipping keeps it whole. */
+@media (orientation:portrait) and (max-height:760px){
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) .loc{min-height:var(--gg-tap)}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:560px){
+ body:not(.gg-view-board) #app:has(#info .astro-skip):has(#info .astro-inline-options) #info{margin-top:calc(-1 * (var(--gg-tap) + 4px))}
+ body:not(.gg-view-board) #app:has(#info .astro-skip):has(#info .astro-inline-options) #info>.astro-inline{margin-top:calc(var(--gg-tap) + 4px)}
+ body:not(.gg-view-board) #app:has(#info .astro-inline-options) #info .astro-skip{position:absolute;top:0;right:0}
 }
