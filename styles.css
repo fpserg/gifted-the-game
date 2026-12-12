@@ -1183,3 +1183,14 @@ body:not(.first-battle) #app #hand{margin-right:48px;padding-right:2px}
  body:not(.first-battle) #app:has(.slots>.mc:nth-child(4)) #board .loc{padding-top:0;padding-bottom:0}
  body:not(.first-battle) #app:has(.slots>.mc:nth-child(4)) #board .loc .sc{line-height:1}
 }
+/* ---------- UI-A MAJOR-6 (SI 7649549082; PO 7649639787, Architect 7649651293): the journal in the 568×320 top-bar
+   arrangement on phones up to 375 px high (568×320, or a wider phone whose safe width is that narrow, e.g. 667×375 with
+   side cut-outs) showed one line (16 px of a 16.25-px line), so whether a line could be read at all depended on where a
+   swipe stopped. It now shows two whole lines; the panel under it starts one line lower. ---------- */
+@media (orientation:landscape) and (max-height:375px) and (min-width:560px){
+ @container gg-app (max-width:623px){
+  #app #log{max-height:calc(2 * 1.25em)}
+  #info{top:calc(var(--gg-frame-pad) + 4px + 32px + 2.5 * var(--gg-fs-s) + 3px + env(safe-area-inset-top))}
+  body.gg-view-board #app:has(#info .astro-inline) #choiceTools{top:calc(var(--gg-frame-pad) + 4px + 32px + 2.5 * var(--gg-fs-s) + 3px + env(safe-area-inset-top))}
+ }
+}
