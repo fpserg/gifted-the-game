@@ -1,0 +1,34 @@
+{
+ "installed": {
+  "caches": [
+   "game-of-gifts-v12-l1b"
+  ],
+  "css": [
+   "styles.css?v=l1b-1"
+  ],
+  "cssSha": "6b19acd5d51d242a",
+  "rule": "",
+  "controller": true
+ },
+ "afterUpdate": {
+  "caches": [
+   "game-of-gifts-v18-ui-a9"
+  ],
+  "css": [
+   "styles.css?v=ui-a-9"
+  ],
+  "cssSha": "94c16f9deb7a0791",
+  "rule": "#app:has(.slots > .mc:nth-child(3)) .lane { padding: 0px 1px; gap: 1px; }",
+  "controller": true,
+  "waiting": false,
+  "installing": false
+ },
+ "files": {
+  "A_css": "6b19acd5d51d242a",
+  "B_css": "94c16f9deb7a0791",
+  "A_sw": "26aba3e4fc8dafa6",
+  "B_sw": "e7916b94cea25b8e"
+ },
+ "usesNewCss": true,
+ "staleOldCss": false
+}

@@ -1,0 +1,89 @@
+{
+ "setup": {
+  "log": 106,
+  "vis": {
+   "st": 0,
+   "sh": 81,
+   "ch": 16,
+   "seen": 36,
+   "total": 106,
+   "box": [
+    438,
+    40,
+    172,
+    16.25
+   ],
+   "doc": 0
+  }
+ },
+ "after": {
+  "seen": 90,
+  "total": 106,
+  "log": [
+   [
+    -10,
+    36
+   ],
+   [
+    -21,
+    36
+   ],
+   [
+    -31,
+    51
+   ],
+   [
+    -41,
+    51
+   ],
+   [
+    -51,
+    73
+   ],
+   [
+    -62,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ],
+   [
+    -65,
+    90
+   ]
+  ],
+  "miss": {
+   "idx": [
+    69,
+    86
+   ],
+   "text": "“CrookedArena”is",
+   "full": "⛔ The opponent can’t play in Crooked Arena next turn · ⏸ The rule of “Crooked Arena” is disabled next turn"
+  }
+ }
+}

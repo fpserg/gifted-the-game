@@ -1,0 +1,1 @@
+(()=>{const q=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom].map(v=>+v.toFixed(1));};return {deck:q('#playerDeck'),deckInner:q('#playerDeck .table-deck'),board:q('#board'),hand:q('#hand'),bottom:q('#bottom'),end:q('#end')};})()

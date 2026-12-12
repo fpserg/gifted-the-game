@@ -1,0 +1,20 @@
+ru-667x375-0_47_21_47 16 states; <44: 4 long/444/r0:43px@st13(max13) L2 long/444/r1:43px@st13(max13) L2 twf/444/r0:40px@st0(max0) L2 twf/444/r1:40px@st0(max0) L2
+ru-667x375-0_0_0_0 16 states; <44: 0 
+ru-667x375-0_44_21_44 16 states; <44: 4 long/444/r0:40px@st0(max0) L2 long/444/r1:40px@st0(max0) L2 twf/444/r0:40px@st0(max0) L2 twf/444/r1:40px@st0(max0) L2
+ru-812x375-0_44_21_44 16 states; <44: 0 
+ru-812x375-0_50_21_50 16 states; <44: 0 
+ru-780x360-0_50_21_50 16 states; <44: 0 
+ru-740x360-0_47_21_47 16 states; <44: 0 
+ru-640x360-0_0_0_0 16 states; <44: 6 long/344/r0:43px@st0(max0) L1 long/344/r1:43px@st0(max0) L1 twf/344/r0:43px@st0(max11) L1 twf/344/r1:43px@st0(max11) L1 twf/443/r0:43px@st0(max0) L1 twf/443/r1:43px@st0(max11) L1
+ru-568x320-0_0_0_0 16 states; <44: 0 
+ru-568x320-0_47_21_47 16 states; <44: 0 
+en-667x375-0_47_21_47 16 states; <44: 4 long/444/r0:40px@st0(max0) L2 long/444/r1:40px@st0(max0) L2 twf/444/r0:43px@st0(max0) L2 twf/444/r1:40px@st0(max0) L2
+en-667x375-0_0_0_0 16 states; <44: 0 
+en-667x375-0_44_21_44 16 states; <44: 4 long/444/r0:40px@st0(max0) L2 long/444/r1:40px@st0(max0) L2 twf/444/r0:43px@st0(max0) L2 twf/444/r1:40px@st0(max0) L2
+en-812x375-0_44_21_44 16 states; <44: 0 
+en-812x375-0_50_21_50 16 states; <44: 0 
+en-780x360-0_50_21_50 16 states; <44: 0 
+en-740x360-0_47_21_47 16 states; <44: 0 
+en-640x360-0_0_0_0 16 states; <44: 4 twf/344/r0:43px@st0(max0) L1 twf/344/r1:43px@st0(max0) L1 twf/443/r0:43px@st0(max0) L1 twf/443/r1:43px@st0(max0) L1
+en-568x320-0_0_0_0 16 states; <44: 0 
+en-568x320-0_47_21_47 16 states; <44: 0 

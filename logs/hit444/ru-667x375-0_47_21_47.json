@@ -1,0 +1,74 @@
+{
+ "vw": 667,
+ "vh": 375,
+ "lang": "ru",
+ "bad": [
+  {
+   "set": "long",
+   "d": "444",
+   "opp": "full",
+   "rev": 0,
+   "max": 13,
+   "worst": {
+    "s": 43,
+    "st": 13,
+    "uid": "11",
+    "lane": "2",
+    "own": "p"
+   },
+   "docH": 0
+  },
+  {
+   "set": "long",
+   "d": "444",
+   "opp": "full",
+   "rev": 1,
+   "max": 13,
+   "worst": {
+    "s": 43,
+    "st": 13,
+    "uid": "29",
+    "lane": "2",
+    "own": "p"
+   },
+   "docH": 0
+  },
+  {
+   "set": "twf",
+   "d": "444",
+   "opp": "full",
+   "rev": 0,
+   "max": 0,
+   "worst": {
+    "s": 40,
+    "st": 0,
+    "uid": "197",
+    "lane": "2",
+    "own": "p"
+   },
+   "docH": 0
+  },
+  {
+   "set": "twf",
+   "d": "444",
+   "opp": "full",
+   "rev": 1,
+   "max": 0,
+   "worst": {
+    "s": 40,
+    "st": 0,
+    "uid": "228",
+    "lane": "2",
+    "own": "p"
+   },
+   "docH": 0
+  }
+ ],
+ "n": 16,
+ "maxes": [
+  0,
+  13,
+  31,
+  44
+ ]
+}

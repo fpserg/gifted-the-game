@@ -1,0 +1,22 @@
+drag {"uid":30002,"x":168,"y":318.703125} [371.328125,250.8984375] {"pe":["d168,319","m168,309","m168,299","m168,289","m351,254","m371,251","u371,251"],"info":"<b>🎁 Подарочный ящик</b><span class=\"tag\" style=\"background:#f59e0b33;color:#f59e0b\">Инженер</span>\n <span class=\"tag\" style=\"background:#2563eb33;color:#93b4ff\">⚡1</span><span class=\"tag\" style=\"background:#ffffff1a\">⚔ 3</span><br>Без эффекта.","spent":1,"turn":4}
+jswipe 1 -10 114 16 13 438,40,172,16
+jswipe 2 -19 114 16 24 438,40,172,16
+jswipe 3 -29 114 16 39 438,40,172,16
+jswipe 4 -39 114 16 39 438,40,172,16
+jswipe 5 -49 114 16 53 438,40,172,16
+jswipe 6 -58 114 16 53 438,40,172,16
+jswipe 7 -68 114 16 70 438,40,172,16
+jswipe 8 -78 114 16 90 438,40,172,16
+jswipe 9 -88 114 16 90 438,40,172,16
+jswipe 10 -97 114 16 107 438,40,172,16
+jswipe 11 -97 114 16 107 438,40,172,16
+jswipe 12 -97 114 16 107 438,40,172,16
+ru 667x375 inset 0,47,21,47 AFFORD:ok GESTURE:ok JOURNAL:ok
+  PASS A-FIT    ru 667x375 inset 0,47,21,47: 1920 states, 0 failing; description scrolls in 960; journal: whole latest entry in view in 0/960
+  PASS CHOICE   ru 667x375 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 202/835 max option 171
+  PASS INSPECT  ru 667x375 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 667x375 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 667x375 inset 0,47,21,47: dense overflows (316/239 px); top: top 0 (0:1) / bottom 485 (10.3:1); middle: top 485 (8.8:1) / bottom 485 (9:1); end: top 485 (10.2:1) / bottom 0 (0:1); light fits (223/223 px): top 0 / bottom 0
+  PASS GESTURE  ru 667x375 inset 0,47,21,47: board 239/316 px (lanes need 316): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+DIAGNOSTIC ONLY: 7 rows pass (subset)

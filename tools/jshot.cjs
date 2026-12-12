@@ -1,0 +1,2 @@
+module.exports=async({ev,shot,sleep})=>{const out=[];for(const st of [0,-8,-30,-40,-49,-60]){await ev(`(()=>{const g=document.getElementById('log');g.scrollTop=${st};return g.scrollTop})()`);await sleep(150);
+ const v=await ev(`(()=>{__seen=new Set();const r=__vis();const g=document.getElementById('log');const b=g.getBoundingClientRect();return {st:g.scrollTop,seenNow:r.seen,box:[b.left,b.top,b.width,b.height].map(Math.round)};})()`);await shot('st'+(-st));out.push(v);}return out;};

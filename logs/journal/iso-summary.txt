@@ -1,0 +1,6 @@
+1   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,
+2   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,
+3   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,
+4   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,
+5   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,
+6   PASS JOURNAL  ru 667x375 inset 0,47,21,47: 12 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown :: -10,-19,-29,-39,-49,-58,-68,-78,-88,-97,-97,-97,

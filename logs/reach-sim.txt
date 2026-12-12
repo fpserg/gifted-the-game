@@ -1,0 +1,6 @@
+{"plans":18000,"emptyHand":0,"emptyHandLane2Own4":0,"lane2Own4":569,"anyLaneOwn4":1980,"maxOwn":8,"ownHist":{"0":1491,"1":3396,"2":3096,"3":3000,"4":2941,"5":2428,"6":1370,"7":273,"8":5},"emptyHandOwnHist":{},"examples":[]}
+ [novice novice]
+{"plans":18000,"emptyHand":0,"emptyHandLane2Own4":0,"lane2Own4":453,"anyLaneOwn4":2668,"maxOwn":8,"ownHist":{"0":1453,"1":3402,"2":2923,"3":2650,"4":2458,"5":2379,"6":1877,"7":776,"8":82},"emptyHandOwnHist":{},"examples":[]}
+ [tactician tactician]
+
+[exited with code 144]

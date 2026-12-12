@@ -1,0 +1,591 @@
+en-320x568-0_0_0_0 long L0 K3 h7 pe: HAND 3
+en-320x568-0_0_0_0 long L0 K3 h7 peR: HAND 3
+en-320x568-0_0_0_0 long L0 K3 h7 p: HAND 3
+en-320x568-0_0_0_0 long L0 K4 h7 pe: HAND 3
+en-320x568-0_0_0_0 long L0 K4 h7 peR: HAND 3
+en-320x568-0_0_0_0 long L0 K4 h7 p: HAND 3
+en-320x568-0_0_0_0 long L2 K3 h7 pe: HAND 3
+en-320x568-0_0_0_0 long L2 K3 h7 peR: HAND 3
+en-320x568-0_0_0_0 long L2 K3 h7 p: HAND 3
+en-320x568-0_0_0_0 long L2 K4 h7 pe: HAND 3
+en-320x568-0_0_0_0 long L2 K4 h7 peR: HAND 3
+en-320x568-0_0_0_0 long L2 K4 h7 p: HAND 3
+en-320x568-0_0_0_0 twf L0 K3 h7 pe: HAND 3
+en-320x568-0_0_0_0 twf L0 K3 h7 peR: HAND 3
+en-320x568-0_0_0_0 twf L0 K3 h7 p: HAND 3
+en-320x568-0_0_0_0 twf L0 K4 h7 pe: HAND 3
+en-320x568-0_0_0_0 twf L0 K4 h7 peR: HAND 3
+en-320x568-0_0_0_0 twf L0 K4 h7 p: HAND 3
+en-320x568-0_0_0_0 twf L2 K3 h7 pe: HAND 3
+en-320x568-0_0_0_0 twf L2 K3 h7 peR: HAND 3
+en-320x568-0_0_0_0 twf L2 K3 h7 p: HAND 3
+en-320x568-0_0_0_0 twf L2 K4 h7 pe: HAND 3
+en-320x568-0_0_0_0 twf L2 K4 h7 peR: HAND 3
+en-320x568-0_0_0_0 twf L2 K4 h7 p: HAND 3
+# en-320x568-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+en-320x568-20_0_0_0 long L0 K3 h7 pe: HAND 3
+en-320x568-20_0_0_0 long L0 K3 h7 peR: HAND 3
+en-320x568-20_0_0_0 long L0 K3 h7 p: HAND 3
+en-320x568-20_0_0_0 long L0 K4 h7 pe: HAND 3
+en-320x568-20_0_0_0 long L0 K4 h7 peR: HAND 3
+en-320x568-20_0_0_0 long L0 K4 h7 p: HAND 3
+en-320x568-20_0_0_0 long L2 K3 h7 pe: HAND 3
+en-320x568-20_0_0_0 long L2 K3 h7 peR: HAND 3
+en-320x568-20_0_0_0 long L2 K3 h7 p: HAND 3
+en-320x568-20_0_0_0 long L2 K4 h7 pe: HAND 3
+en-320x568-20_0_0_0 long L2 K4 h7 peR: HAND 3
+en-320x568-20_0_0_0 long L2 K4 h7 p: HAND 3
+en-320x568-20_0_0_0 twf L0 K3 h7 pe: HAND 3
+en-320x568-20_0_0_0 twf L0 K3 h7 peR: HAND 3
+en-320x568-20_0_0_0 twf L0 K3 h7 p: HAND 3
+en-320x568-20_0_0_0 twf L0 K4 h7 pe: HAND 3
+en-320x568-20_0_0_0 twf L0 K4 h7 peR: HAND 3
+en-320x568-20_0_0_0 twf L0 K4 h7 p: HAND 3
+en-320x568-20_0_0_0 twf L2 K3 h7 pe: HAND 3
+en-320x568-20_0_0_0 twf L2 K3 h7 peR: HAND 3
+en-320x568-20_0_0_0 twf L2 K3 h7 p: HAND 3
+en-320x568-20_0_0_0 twf L2 K4 h7 pe: HAND 3
+en-320x568-20_0_0_0 twf L2 K4 h7 peR: HAND 3
+en-320x568-20_0_0_0 twf L2 K4 h7 p: HAND 3
+# en-320x568-20_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+en-320x568-47_0_34_0 long L0 K3 h3 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L0 K3 h3 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L0 K3 h7 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L0 K3 h7 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L0 K3 h7 p: HAND 3
+en-320x568-47_0_34_0 long L0 K4 h3 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L0 K4 h3 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L0 K4 h7 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L0 K4 h7 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L0 K4 h7 p: HAND 3
+en-320x568-47_0_34_0 long L2 K3 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L2 K3 h3 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L2 K3 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L2 K3 h7 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L2 K3 h7 p: HAND 3
+en-320x568-47_0_34_0 long L2 K4 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L2 K4 h3 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L2 K4 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L2 K4 h7 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 long L2 K4 h7 p: HAND 3
+en-320x568-47_0_34_0 long L012 K3 h3 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L012 K3 h3 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L012 K3 h7 pe: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 long L012 K3 h7 peR: FIXED [["hand",{"top":492.3,"bottom":551.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L0 K3 h7 pe: HAND 3
+en-320x568-47_0_34_0 twf L0 K3 h7 peR: HAND 3
+en-320x568-47_0_34_0 twf L0 K3 h7 p: HAND 3
+en-320x568-47_0_34_0 twf L0 K4 h7 pe: HAND 3
+en-320x568-47_0_34_0 twf L0 K4 h7 peR: HAND 3
+en-320x568-47_0_34_0 twf L0 K4 h7 p: HAND 3
+en-320x568-47_0_34_0 twf L2 K3 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L2 K3 h3 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L2 K3 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 twf L2 K3 h7 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 twf L2 K3 h7 p: HAND 3
+en-320x568-47_0_34_0 twf L2 K4 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L2 K4 h3 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L2 K4 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 twf L2 K4 h7 peR: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+en-320x568-47_0_34_0 twf L2 K4 h7 p: HAND 3
+en-320x568-47_0_34_0 twf L012 K3 h3 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L012 K3 h3 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L012 K3 h7 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+en-320x568-47_0_34_0 twf L012 K3 h7 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+# en-320x568-47_0_34_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+en-568x320-0_0_0_0 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_0_0_0 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_0_0_0 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# en-568x320-0_0_0_0.json: 72 states, board scroll states 60, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+en-568x320-0_47_21_47 long L0 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K3 h7 peR: HAND 1
+en-568x320-0_47_21_47 long L0 K3 h7 p: HAND 1
+en-568x320-0_47_21_47 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K4 h7 peR: HAND 1; CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L0 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L2 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L2 K3 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L2 K3 h7 p: HAND 1
+en-568x320-0_47_21_47 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L2 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L2 K4 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L2 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-568x320-0_47_21_47 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K3 h7 pe: HAND 1
+en-568x320-0_47_21_47 twf L0 K3 h7 peR: HAND 1
+en-568x320-0_47_21_47 twf L0 K3 h7 p: HAND 1
+en-568x320-0_47_21_47 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K4 h7 peR: HAND 1; CLIP sc win:0,sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L0 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L2 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L2 K3 h7 peR: HAND 1
+en-568x320-0_47_21_47 twf L2 K3 h7 p: HAND 1
+en-568x320-0_47_21_47 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L2 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L2 K4 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 twf L2 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-568x320-0_47_21_47 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# en-568x320-0_47_21_47.json: 72 states, board scroll states 72, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+en-667x375-0_0_0_0 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_0_0_0 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_0_0_0 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# en-667x375-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+en-667x375-0_47_21_47 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2; HIT 40 2#752/bot
+en-667x375-0_47_21_47 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+en-667x375-0_47_21_47 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+en-667x375-0_47_21_47 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# en-667x375-0_47_21_47.json: 72 states, board scroll states 36, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+# en-844x390-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+# en-844x390-0_47_21_47.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+ru-320x568-0_0_0_0 long L0 K3 h7 pe: HAND 3
+ru-320x568-0_0_0_0 long L0 K3 h7 peR: HAND 3
+ru-320x568-0_0_0_0 long L0 K3 h7 p: HAND 3
+ru-320x568-0_0_0_0 long L0 K4 h7 pe: HAND 3
+ru-320x568-0_0_0_0 long L0 K4 h7 peR: HAND 3
+ru-320x568-0_0_0_0 long L0 K4 h7 p: HAND 3
+ru-320x568-0_0_0_0 long L2 K3 h7 pe: HAND 3
+ru-320x568-0_0_0_0 long L2 K3 h7 peR: HAND 3
+ru-320x568-0_0_0_0 long L2 K3 h7 p: HAND 3
+ru-320x568-0_0_0_0 long L2 K4 h7 pe: HAND 3
+ru-320x568-0_0_0_0 long L2 K4 h7 peR: HAND 3
+ru-320x568-0_0_0_0 long L2 K4 h7 p: HAND 3
+ru-320x568-0_0_0_0 twf L0 K3 h7 pe: HAND 3
+ru-320x568-0_0_0_0 twf L0 K3 h7 peR: HAND 3
+ru-320x568-0_0_0_0 twf L0 K3 h7 p: HAND 3
+ru-320x568-0_0_0_0 twf L0 K4 h7 pe: HAND 3
+ru-320x568-0_0_0_0 twf L0 K4 h7 peR: HAND 3
+ru-320x568-0_0_0_0 twf L0 K4 h7 p: HAND 3
+ru-320x568-0_0_0_0 twf L2 K3 h7 pe: HAND 3
+ru-320x568-0_0_0_0 twf L2 K3 h7 peR: HAND 3
+ru-320x568-0_0_0_0 twf L2 K3 h7 p: HAND 3
+ru-320x568-0_0_0_0 twf L2 K4 h7 pe: HAND 3
+ru-320x568-0_0_0_0 twf L2 K4 h7 peR: HAND 3
+ru-320x568-0_0_0_0 twf L2 K4 h7 p: HAND 3
+# ru-320x568-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+ru-320x568-47_0_34_0 long L0 K3 h3 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L0 K3 h3 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L0 K3 h7 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L0 K3 h7 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L0 K3 h7 p: HAND 3
+ru-320x568-47_0_34_0 long L0 K4 h3 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L0 K4 h3 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L0 K4 h7 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L0 K4 h7 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L0 K4 h7 p: HAND 3
+ru-320x568-47_0_34_0 long L2 K3 h3 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L2 K3 h3 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L2 K3 h7 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L2 K3 h7 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L2 K3 h7 p: HAND 3
+ru-320x568-47_0_34_0 long L2 K4 h3 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L2 K4 h3 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L2 K4 h7 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L2 K4 h7 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 long L2 K4 h7 p: HAND 3
+ru-320x568-47_0_34_0 long L012 K3 h3 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L012 K3 h3 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L012 K3 h7 pe: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L012 K3 h7 peR: FIXED [["hand",{"top":506.5,"bottom":565.5,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 long L012 K4 h3 pe: FIXED [["hand",{"top":506.5,"bottom":535.5,"left":4,"right":316}]]
+ru-320x568-47_0_34_0 long L012 K4 h3 peR: FIXED [["hand",{"top":506.5,"bottom":535.5,"left":4,"right":316}]]
+ru-320x568-47_0_34_0 long L012 K4 h7 pe: FIXED [["hand",{"top":506.5,"bottom":535.5,"left":4,"right":316}]]
+ru-320x568-47_0_34_0 long L012 K4 h7 peR: FIXED [["hand",{"top":506.5,"bottom":535.5,"left":4,"right":316}]]
+ru-320x568-47_0_34_0 twf L0 K3 h7 pe: HAND 3
+ru-320x568-47_0_34_0 twf L0 K3 h7 peR: HAND 3
+ru-320x568-47_0_34_0 twf L0 K3 h7 p: HAND 3
+ru-320x568-47_0_34_0 twf L0 K4 h7 pe: HAND 3
+ru-320x568-47_0_34_0 twf L0 K4 h7 peR: HAND 3
+ru-320x568-47_0_34_0 twf L0 K4 h7 p: HAND 3
+ru-320x568-47_0_34_0 twf L2 K3 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L2 K3 h3 peR: FIXED [["hand",{"top":493.6,"bottom":552.6,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L2 K3 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 twf L2 K3 h7 peR: FIXED [["hand",{"top":493.6,"bottom":552.6,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 twf L2 K3 h7 p: HAND 3
+ru-320x568-47_0_34_0 twf L2 K4 h3 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L2 K4 h3 peR: FIXED [["hand",{"top":493.6,"bottom":552.6,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L2 K4 h7 pe: FIXED [["hand",{"top":479.3,"bottom":538.3,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 twf L2 K4 h7 peR: FIXED [["hand",{"top":493.6,"bottom":552.6,"left":4,"right":316}]]; HAND 7
+ru-320x568-47_0_34_0 twf L2 K4 h7 p: HAND 3
+ru-320x568-47_0_34_0 twf L012 K3 h3 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L012 K3 h3 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L012 K3 h7 pe: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+ru-320x568-47_0_34_0 twf L012 K3 h7 peR: FIXED [["hand",{"top":492.9,"bottom":551.9,"left":4,"right":316}]]; HAND 3
+# ru-320x568-47_0_34_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+ru-568x320-0_0_0_0 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_0_0_0 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# ru-568x320-0_0_0_0.json: 72 states, board scroll states 68, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+ru-568x320-0_47_21_47 long L0 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K3 h7 peR: HAND 1
+ru-568x320-0_47_21_47 long L0 K3 h7 p: HAND 1
+ru-568x320-0_47_21_47 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K4 h7 peR: HAND 1; CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L0 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L2 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L2 K3 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L2 K3 h7 p: HAND 1
+ru-568x320-0_47_21_47 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L2 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L2 K4 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L2 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K3 h7 pe: HAND 1
+ru-568x320-0_47_21_47 twf L0 K3 h7 peR: HAND 1
+ru-568x320-0_47_21_47 twf L0 K3 h7 p: HAND 1
+ru-568x320-0_47_21_47 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K4 h7 peR: HAND 1; CLIP sc win:0,sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L0 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L2 K3 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L2 K3 h7 peR: HAND 1
+ru-568x320-0_47_21_47 twf L2 K3 h7 p: HAND 1
+ru-568x320-0_47_21_47 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L2 K4 h7 pe: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L2 K4 h7 peR: HAND 1; CLIP sc:0,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 twf L2 K4 h7 p: HAND 1; CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-568x320-0_47_21_47 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# ru-568x320-0_47_21_47.json: 72 states, board scroll states 72, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+ru-667x375-0_0_0_0 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-667x375-0_0_0_0 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# ru-667x375-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+ru-667x375-0_47_21_47 long L0 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L2 K3 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L2 K3 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L012 K3 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L012 K3 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 long L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2; HIT 40 2#722/bot
+ru-667x375-0_47_21_47 long L012 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2; HIT 40 2#752/bot
+ru-667x375-0_47_21_47 long L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 long L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2; HIT 40 2#794/bot
+ru-667x375-0_47_21_47 long L012 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc win:1,sc win:2,sc:2; HIT 40 2#820/bot
+ru-667x375-0_47_21_47 long L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h3 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h7 peR: CLIP sc win:0,sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L0 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L2 K3 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h3 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h7 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h7 peR: CLIP sc:0,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 twf L2 K4 h7 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L012 K3 h3 pe: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L012 K3 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2
+ru-667x375-0_47_21_47 twf L012 K4 h3 pe: CLIP sc:0,sc:1,sc:2; HIT 40 2#1590/bot
+ru-667x375-0_47_21_47 twf L012 K4 h3 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2; HIT 40 2#1618/bot
+ru-667x375-0_47_21_47 twf L012 K4 h3 p: CLIP sc:0,sc:1,sc:2
+ru-667x375-0_47_21_47 twf L012 K4 h7 pe: CLIP sc:0,sc:1,sc:2; HIT 40 2#1668/bot
+ru-667x375-0_47_21_47 twf L012 K4 h7 peR: CLIP sc win:0,sc:0,sc win:1,sc:1,sc win:2,sc:2; HIT 40 2#1681/bot
+ru-667x375-0_47_21_47 twf L012 K4 h7 p: CLIP sc:0,sc:1,sc:2
+# ru-667x375-0_47_21_47.json: 72 states, board scroll states 48, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+# ru-844x390-0_0_0_0.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+# ru-844x390-0_47_21_47.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":16,"nm":13,"log":13,"info":13}
+t-ru-320x568-20 long L0 K3 h7 pe: HAND 3
+t-ru-320x568-20 long L0 K3 h7 peR: HAND 3
+t-ru-320x568-20 long L0 K3 h7 p: HAND 3
+t-ru-320x568-20 long L0 K4 h7 pe: HAND 3
+t-ru-320x568-20 long L0 K4 h7 peR: HAND 3
+t-ru-320x568-20 long L0 K4 h7 p: HAND 3
+t-ru-320x568-20 long L2 K3 h7 pe: HAND 3
+t-ru-320x568-20 long L2 K3 h7 peR: HAND 3
+t-ru-320x568-20 long L2 K3 h7 p: HAND 3
+t-ru-320x568-20 long L2 K4 h7 pe: HAND 3
+t-ru-320x568-20 long L2 K4 h7 peR: HAND 3
+t-ru-320x568-20 long L2 K4 h7 p: HAND 3
+t-ru-320x568-20 twf L0 K3 h7 pe: HAND 3
+t-ru-320x568-20 twf L0 K3 h7 peR: HAND 3
+t-ru-320x568-20 twf L0 K3 h7 p: HAND 3
+t-ru-320x568-20 twf L0 K4 h7 pe: HAND 3
+t-ru-320x568-20 twf L0 K4 h7 peR: HAND 3
+t-ru-320x568-20 twf L0 K4 h7 p: HAND 3
+t-ru-320x568-20 twf L2 K3 h7 pe: HAND 3
+t-ru-320x568-20 twf L2 K3 h7 peR: HAND 3
+t-ru-320x568-20 twf L2 K3 h7 p: HAND 3
+t-ru-320x568-20 twf L2 K4 h7 pe: HAND 3
+t-ru-320x568-20 twf L2 K4 h7 peR: HAND 3
+t-ru-320x568-20 twf L2 K4 h7 p: HAND 3
+# t-ru-320x568-20.json: 72 states, board scroll states 0, min fonts {"lt":13,"ln":13,"sc":14,"nm":13,"log":13,"info":13}
+TOTAL 1296 states, flagged 572

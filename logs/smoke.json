@@ -1,0 +1,22 @@
+{
+ "setup": {
+  "lanes": 3,
+  "hand": 4,
+  "docH": 844,
+  "vh": 844,
+  "css": [
+   "styles.css?v=ui-a-9"
+  ],
+  "font": "system-ui, -apple-system, \"Segoe UI\", Ro"
+ },
+ "after": {
+  "tapAt": {
+   "x": 47,
+   "y": 782.203125,
+   "uid": "3"
+  },
+  "selBefore": null,
+  "selAfter": 3,
+  "touchSelected": true
+ }
+}
