@@ -104,6 +104,8 @@ GIFTED_LOCALES.en = {
   'choice.a9': 'Wheel of Fortune: choose a card in “{loc}”',
   'choice.a10.pick': 'Astromancer: choose a card',
   'choice.a10.discard': 'Astromancer: choose an opponent’s card to discard',
+  'choice.viewBoard': 'View game board',
+  'choice.back': 'Return to selection',
   'choice.a12.card': 'Supernova: choose your card to move',
   'choice.a12.lane': 'Supernova: choose a new location',
   'choice.prompt.board': 'Tap a highlighted card on the table.',

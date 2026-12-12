@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <title>Game of Gifts</title>
-<link rel="stylesheet" href="styles.css?v=l1b-1">
+<link rel="stylesheet" href="styles.css?v=ui-a-10">
 </head>
 <body>
 <div id="app">
@@ -21,15 +21,16 @@
   <div id="board"></div>
   <div id="log" aria-live="polite"></div>
   <div id="info" aria-live="polite"></div>
+  <div id="choiceTools" class="choice-tools"><button id="viewBoardBtn" type="button"></button><button id="backToChoiceBtn" type="button"></button></div>
   <aside id="coach" class="hide" aria-live="polite"></aside>
   <div id="bottom"><div class="who" id="pWho"></div><div id="energy"></div><button id="end">Завершить ход</button></div>
   <div id="playerDeck"></div>
   <div id="hand"></div>
 </div>
 <div id="ov"><div class="box" id="ovbox"></div><button class="lang-btn" id="langBtn" type="button" aria-label="Настройки и язык"><span aria-hidden="true">🌐</span> <span class="lang-code">RU</span></button></div>
-<script src="locales/en.js?v=l10n-1" defer></script>
+<script src="locales/en.js?v=ui-a-2" defer></script>
 <script src="tutorial.js?v=l10n-1" defer></script>
-<script src="game.js?v=l1b-1" defer></script>
+<script src="game.js?v=ui-a-5" defer></script>
 <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));</script>
 </body>
 </html>

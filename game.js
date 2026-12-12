@@ -1004,11 +1004,30 @@ function tableReserves(){
 }
 /* ================= ПОРТ ОТОБРАЖЕНИЯ (UI) ================= */
 // The browser implementation of matchView (GIFTED-004E B2): redraw, result dialog, the human seat's choices.
-let astroChoice=null;
+let astroChoice=null,cancelDrag=()=>{};
 function finishAstroChoice(value){
  if(!astroChoice)return;
- const resolve=astroChoice.resolve;astroChoice=null;G.info=null;render();resolve(value);
+ const resolve=astroChoice.resolve;astroChoice=null;G.info=null;endBoardView();render();resolve(value);
 }
+// UI-A (#94): the minimum of UI-06 (#53), moved into A by Architect 7430221987 / 7430308795 and PO 7431361803.
+// While a choice of the human seat is open, «View game board» shows the board, the location rules and the own hand;
+// «Return to selection» brings back the same panel. Pure view state (a class on <body>): astroChoice and its promise
+// are not touched, nothing is drawn or executed again; while viewing every other tap, press and drag on the table is
+// swallowed, so no game action can happen. UI adapter only: no engine, rule, RNG or hidden-information change.
+function endBoardView(){if(HAS_DOM&&document.body&&document.body.classList)document.body.classList.remove('gg-view-board');}
+function choiceToolsTexts(){if(!HAS_DOM||typeof document.querySelector!=='function')return;
+ const v=document.querySelector('#viewBoardBtn'),b=document.querySelector('#backToChoiceBtn');
+ if(v)v.textContent=tx('choice.viewBoard','Посмотреть игровой стол');if(b)b.textContent=tx('choice.back','Вернуться к выбору');}
+function installChoiceTools(){if(!HAS_DOM||typeof document.addEventListener!=='function'||typeof document.querySelector!=='function'||!document.querySelector('#viewBoardBtn'))return;
+ const viewing=()=>document.body.classList.contains('gg-view-board');
+ const swallow=e=>{if(!viewing())return;if(!astroChoice){endBoardView();return;}
+  const t=e.target;if(t&&t.closest&&t.closest('#backToChoiceBtn'))return;
+  if(t&&t.closest&&t.closest('#app')){e.stopPropagation();if(e.type==='click')e.preventDefault();}};
+ for(const type of ['click','pointerdown','mousedown','touchstart','dragstart'])document.addEventListener(type,swallow,true);
+ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#viewBoardBtn')){if(astroChoice)document.body.classList.add('gg-view-board');}
+  else if(t.closest('#backToChoiceBtn'))endBoardView();},true);
+ choiceToolsTexts();}
 function astroChoiceHtml(){
  if(!astroChoice)return '';
  const c=astroChoice,title=escapeHtml(choiceTitle(c));
@@ -1035,11 +1054,11 @@ const UI_VIEW=Object.freeze({
  result:showMatchResult,
  chooseCard:(kind,title,cards,optional)=>new Promise(resolve=>{
   astroChoice={kind,title,cards,resolve,optional};
-  G.info=null;render();
+  cancelDrag();G.info=null;render();
  }),
  chooseLane:(title,lanes,optional)=>new Promise(resolve=>{
   astroChoice={kind:'lane',title,lanes,resolve,optional};
-  G.info=null;render();
+  cancelDrag();G.info=null;render();
  }),
 });
 if(HAS_DOM)matchView=UI_VIEW;
@@ -1059,13 +1078,13 @@ function render(){
   const L=loc(l),wp=laneWinner(l),blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=L&&locationRuleDisabled(l);
   const astroLaneTarget=astroChoice&&astroChoice.kind==='lane'&&astroChoice.lanes.includes(l);
   const can=sel&&G.phase==='plan'&&canPlay('p',l)&&effCost('p',sel)<=G.turn-G.spent.p;
-  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';
+  const status=laneStatusText(l);
   b+=`<div class="lane${can?' can':''}${blocked?' locked':''}${astroLaneTarget?' astro-lane-target':''}" data-l="${l}">${slots(l,'e')}
    <div class="loc${L?'':' hidden'}${blocked?' blocked':''}${suppressed?' suppressed':''}" data-l="${l}" style="${L?`background:linear-gradient(#160f0950,#160f09bb),url(${IMG[LOCIMG[L.id]]}) center/cover`:''}"><div class="sc${wp==='e'?' win':''}">${laneTotal(l,'e')}</div>
-   <div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div><div class="lt">${L?locText(L)+(status?'<br>'+status:''):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
+   ${status?`<span class="st-mark loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-hidden="true">${blocked?'⛔▾':foeBlocked?'⛔▴':'⏸'}</span><button type="button" class="ln loc-status ${blocked?'st-own':foeBlocked?'st-foe':'st-off'}" data-l="${l}" aria-label="${locName(L)}. ${status}">${locName(L)}</button>`:`<div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div>`}<div class="lt">${L?locText(L):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>
    <div class="sc${wp==='p'?' win':''}">${laneTotal(l,'p')}</div></div>${slots(l,'p')}</div>`;}
  $('board').innerHTML=b;
- $('log').textContent=logLines.join(' · ');
+ {const lg=$('log'),lt=logLines.join(' · ');if(lg.textContent!==lt){lg.textContent=lt;lg.scrollTop=0;}}
  const left=G.turn-G.spent.p;
  $('energy').textContent=tx('energy',`Энергия ${left}/${G.turn}`,{left,turn:G.turn})+(surchargeOf('p')?tx('energy.surcharge',' · +1 к следующей карте'):'');
  $('end').disabled=G.phase!=='plan';
@@ -1073,9 +1092,15 @@ function render(){
  $('hand').innerHTML=G.hand.p.map(c=>{const ec=effCost('p',c);
   return `<div role="button" tabindex="0" aria-label="${tx('hand.aria',`${c.def.name}, энергия ${ec}, сила ${c.def.power}`,{name:cardName(c.def),cost:ec,power:c.def.power})}" class="hc f-${c.def.f}${G.sel===c.uid?' sel':''}${ec>left?' dim':''}" data-uid="${c.uid}">${face(c.def)}<span class="cost${ec<c.def.cost?' cheap':ec>c.def.cost?' taxed':''}">${ec}</span><div class="nm">${cardName(c.def)}</div><span class="pw">${c.def.power}</span></div>`;}).join('')||'<div style="color:var(--mut);font-size:12px;padding:30px 6px">'+tx('hand.empty','Рука пуста')+'</div>';
  const ic=G.info;
- $('info').innerHTML=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?tx('info.plan','Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.'):tx('info.reveal','Карты раскрываются…'));
+ // UI-A (#94, Architect 7484342949): a new description starts at its top (the panel scrolls on short screens). Same
+ // DOM in every environment: the same HTML is written as before; only the scroll position of the panel is reset.
+ {const inf=$('info'),ih=astroChoice?astroChoiceHtml():ic?ic:(G.phase==='plan'?tx('info.plan','Выбери карту в руке, затем нажми на локацию. Нажми на свою выложенную карту, чтобы вернуть её в руку. Карты раскрываются в конце хода.'):tx('info.reveal','Карты раскрываются…'));
+  if(inf.innerHTML!==ih){inf.innerHTML=ih;inf.scrollTop=0;}}
  renderCoach();
 }
+function laneStatusText(l){const L=loc(l);if(!L||!G)return '';const blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=locationRuleDisabled(l);
+ return blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';}
+function locInspect(l){const L=loc(l);if(!L)return tx('info.locLater','Локация откроется позже.');const st=laneStatusText(l);return `<b>${L.icon} ${locName(L)}</b><br>${locText(L)}${st?'<br>'+st:''}`;}
 function findCard(uid){for(const l of G.board)for(const c of l)if(c.uid===uid)return c;return G.hand.p.find(c=>c.uid===uid);}
 
 if(HAS_DOM){
@@ -1088,6 +1113,9 @@ if(HAS_DOM){
    if(astroChoice.kind==='lane'&&lane&&astroChoice.lanes.includes(l)){finishAstroChoice(l);return;}
    return;
   }
+  // #53 UI-04 (compact status): the status indicator is an inspection control — it shows the location with its
+  // full status text and never plays a card, changes the selection, energy, a pending choice or the RNG
+  const st=e.target.closest('.loc-status');if(st){G.info=locInspect(+st.dataset.l);render();return;}
   const sel=G.sel&&G.hand.p.find(c=>c.uid===G.sel);
   if(sel&&l>=0&&G.phase==='plan'){
    if(!canPlay('p',l)){G.info=tx('info.cantPlay','Сюда сейчас нельзя сыграть карту.');render();return;}
@@ -1096,7 +1124,7 @@ if(HAS_DOM){
   if(mc){const c=findCard(+mc.dataset.uid);if(!c)return;
    if(c.owner==='p'&&c.pending&&G.phase==='plan'){unplace(c);tutorialEvent('undo');G.info=tx('info.returned',`«${c.def.name}» возвращена в руку.`,{card:cardName(c.def)});render();return;}
    G.info=(c.owner==='e'&&!c.revealed)?tx('info.enemyHidden','Карта врага ещё не раскрыта.'):cardInfo(c);render();return;}
-  const lc=e.target.closest('.loc');if(lc){const L=loc(+lc.dataset.l);G.info=L?`<b>${L.icon} ${locName(L)}</b><br>${locText(L)}`:tx('info.locLater','Локация откроется позже.');render();}
+  const lc=e.target.closest('.loc');if(lc){G.info=locInspect(+lc.dataset.l);render();}
  });
  $('info').addEventListener('click',e=>{if(!astroChoice)return;const skip=e.target.closest('.astro-skip');if(skip&&astroChoice.optional){finishAstroChoice(null);return;}const option=e.target.closest('.astro-inline-option');if(option&&astroChoice.kind==='list-card'){const card=astroChoice.cards[+option.dataset.i];if(card)finishAstroChoice(card);}});
  $('end').onclick=()=>{tutorialEvent('end');G.info=null;endTurn();};
@@ -1188,7 +1216,10 @@ function heroPick(){
 function installGestures(){
  let drag=null;
  function clear(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;document.querySelectorAll('.drop-target').forEach(e=>e.classList.remove('drop-target'));}
+ // a pending player choice (#53 UI-06) is modal: no ordinary drag starts, moves or commits while it is open
+ cancelDrag=()=>{if(drag&&drag.ghost)suppressClickUntil=Date.now()+500;clear();};
  $('app').addEventListener('pointerdown',e=>{
+  if(astroChoice)return;
   if(!G||G.phase!=='plan'||!e.isPrimary||e.button!==0||!$('ov').classList.contains('hide'))return;
   const card=e.target.closest('#hand .hc, #board .mc');if(!card)return;
   const c=findCard(+card.dataset.uid);if(!c||c.owner!=='p'||(c.lane>=0&&!c.pending))return;
@@ -1196,6 +1227,7 @@ function installGestures(){
  });
  window.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(astroChoice){cancelDrag();return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.ghost){
    if(Math.abs(dx)>18&&Math.abs(dx)>Math.abs(dy)){clear();return;}
@@ -1213,6 +1245,7 @@ function installGestures(){
  },{passive:true});
  window.addEventListener('pointerup',e=>{
   if(!drag||drag.id!==e.pointerId)return;
+  if(astroChoice){cancelDrag();return;}
   if(drag.ghost){
    suppressClickUntil=Date.now()+500;
    const c=drag.c,target=document.elementFromPoint(e.clientX,e.clientY),lane=target&&target.closest('.lane');
@@ -1233,6 +1266,7 @@ function applyStaticTexts(){
  const help=q('#helpBtn');if(help)help.setAttribute('aria-label',tx('static.helpAria','Обучение'));
  if(!G)set('#end',tx('end.turn','Завершить ход'));
  const lb=q('#langBtn');if(lb){lb.setAttribute('aria-label',tx('settings.btnAria','Настройки и язык'));set('#langBtn .lang-code',LANG.toUpperCase());}
+ choiceToolsTexts();
 }
 // A minimal settings screen with the language choice, reachable before the match (splash and hero choice).
 let settingsFrom='splash';
@@ -1250,5 +1284,6 @@ function renderSettings(){
 }
 if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
 if(HAS_DOM&&LOCALE)applyStaticTexts();
+if(HAS_DOM)installChoiceTools();
 if(HAS_DOM){installGestures();splashScreen();}
 
