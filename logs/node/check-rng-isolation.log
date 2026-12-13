@@ -1,0 +1,53 @@
+DETECTED sandbox shares the match stream — full: structure: the current stream is assigned 2 times (expected 3: declaration, install and restore in runAiSandbox); behaviour: streams: the sandbox drew from the match stream
+DETECTED sandbox does not restore the stream — full: structure: the current stream is assigned 2 times (expected 3: declaration, install and restore in runAiSandbox); behaviour: streams: random stream not restored after a sandbox
+DETECTED restore skipped on exceptions — full: structure: runAiSandbox does not restore the stream in finally; behaviour: exceptions: random stream not restored after an exception
+DETECTED sandbox replaces Math.random (design before B3) — full: structure: Math.random is assigned; behaviour: streams: the sandbox replaced Math.random
+DETECTED Novice reads the global Math — full: novice: the Novice drew from the match stream inside a sandbox; behaviour: novice: the Novice drew from the match stream inside a sandbox
+DETECTED Strategist sampling from Math.random — full: structure: Math.random read outside MATCH_RNG and the frozen Novice body (3 reads); behaviour: future: tactician/strategist planning drew from the match stream
+DETECTED Strategist world seed from the match stream — full: future: tactician/strategist planning drew from the match stream; behaviour: future: tactician/strategist planning drew from the match stream
+DETECTED streams share one state — full: nested: the inner world moved the outer stream
++ actual - expected
+
+  [
+    0.2659095097333193,
++   0.9253070978447795,
++   0.033108054427430034
+-   0.2627568261232227,
+-   0.5420707301236689
+  ]
+; behaviour: nested: the inner world moved the outer stream
++ actual - expected
+
+  [
+    0.2659095097333193,
++   0.9253070978447795,
++   0.033108054427430034
+-   0.2627568261232227,
+-   0.5420707301236689
+  ]
+
+DETECTED stream exposes its state — full: streams: a stream exposes more than next(); behaviour: streams: a stream exposes more than next()
+DETECTED match draw replaced in rand() — full: streams: rand() in the match does not return the platform source
++ actual - expected
+
+  [
++   0.5,
++   0.5,
++   0.5
+-   0.8800653687212616,
+-   0.04393873084336519,
+-   0.35202502529136837
+  ]
+; behaviour: streams: rand() in the match does not return the platform source
++ actual - expected
+
+  [
++   0.5,
++   0.5,
++   0.5
+-   0.8800653687212616,
+-   0.04393873084336519,
+-   0.35202502529136837
+  ]
+
+PASS: RNG isolation (structure; match stream = platform source; sandbox streams seeded, independent and restored in nested worlds, on exceptions and early exits; Novice bound to the current stream; Tactician/Strategist plans make no match draw and ignore the upcoming match stream; same seed reproducible; no stream in the observation); 10/10 negative controls detected

@@ -1,0 +1,11 @@
+| Control | Result | Reason |
+|---|---|---|
+| positive: unmodified copy | PASS | labels, EN values, texts and handlers as authorised |
+| RU labels swapped between the buttons | DETECTED | ru: #viewBoardBtn shows «Вернуться к выбору» (want «Посмотреть игровой стол») |
+| keys swapped between the buttons | DETECTED | en: #viewBoardBtn shows «Return to selection» (want «View game board») |
+| EN values swapped | DETECTED | en: choice.viewBoard = "Return to selection" (want «View game board») |
+| handlers swapped (view closes, back opens) | DETECTED | a click on #viewBoardBtn does not open the board view |
+| label moved to tutorial.js | DETECTED | tutorial.js holds «Посмотреть игровой стол» (only game.js may) |
+| label duplicated in game.js | DETECTED | game.js holds «Вернуться к выбору» 2× (want 1×) |
+| label missing | DETECTED | game.js holds «Посмотреть игровой стол» 0× (want 1×) |
+PASS: positive and 7/7 negative controls detected for their stated reasons

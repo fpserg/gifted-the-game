@@ -1,0 +1,44 @@
+| Control | Result | Reason |
+|---|---|---|
+| positive: the repository (quick sample 320×568 top 20, 844×390 notch insets, 568×320) | PASS | 19 rows pass |
+| masked overflow: the frame clips content that no longer fits | DETECTED | none/44/h7/hint/long forge,waste,library: hand outside the safe viewport by 2.8 |
+| long rules pushed down by a taller board | DETECTED | own/44/h0/hint/long forge,waste,library: document scroll extent 1 |
+| status mark hidden | DETECTED | own/44/h0/hint/none forge,waste,library: lane 0 status not shown |
+| status control hidden | DETECTED | own/44/h0/hint/none forge,waste,library: lane 0 status not shown |
+| clipped hand names | DETECTED | none/44/h7/hint/none forge,waste,library: clipped text in nm |
+| description cannot scroll | DETECTED | none/44/h7/longest/long forge,waste,library: description cannot be scrolled |
+| description scroll without affordance | DETECTED | none/44/h7/longest/long forge,waste,library: description scrolls without the affordance |
+| journal cannot scroll | DETECTED | none/44/h0/hint/long forge,waste,library: journal cannot be scrolled |
+| journal shows its start instead of its last line | DETECTED | none/44/h0/hint/long forge,waste,library: last journal line not in view |
+| journal text below 13 px | DETECTED | none/44/h0/hint/long forge,waste,library: text 11 px in log |
+| status control below 44 px | DETECTED | own/44/h0/hint/none forge,waste,library: text in ln covered by lt |
+| last list option unreachable | DETECTED | 2 optional: list cannot scroll — last option unreachable |
+| refusal hidden | DETECTED | 1 optional: refusal missing |
+| option text clipped | DETECTED | 1 optional: option 1 text clipped |
+| scrolling list without affordance | DETECTED | 2 optional: scrolling list without the affordance |
+| wrong status side (mark of the opponent for an own block) | DETECTED | own/44/h0/hint/none forge,waste,library: lane 0 status mark «⛔▴» instead of «⛔▾» |
+| wrong status duration in the accessible name | DETECTED | own/44/h0/hint/none forge,waste,library: lane 0 status control without the full status text |
+| accidental play: the status tap plays the selected card | DETECTED | lane 0: inspection (centre) without «Сокровищница» and «⛔ Ты не можешь играть здесь в этом ходу.» |
+| journal not scrollable by touch | DETECTED | only 39/107 characters of the journal shown by swiping |
+| a new entry keeps the scrolled journal position | DETECTED | a new entry is not shown at its latest line |
+| location text painted over by placed cards | DETECTED | none/44/h0/hint/none forge,waste,library: text in sc covered by art |
+| fourth starting card behind the hand edge (deck row reserved, fa09f980) | DETECTED | eng: starting card 4 not wholly in view |
+| deck counter over the fourth starting card | DETECTED | none/44/h0/hint/none forge,waste,library: deck overlaps the hand |
+| status edge under a placed card (cross-hit) | DETECTED | none/44/h0/hint/none forge,waste,library: text in sc covered by art |
+| a touch that ends a board scroll plays the selected card | DETECTED | lane 1: a tap on the status (centre) changed the game (accidental play) |
+| board content masked instead of scrolled | DETECTED | none/44/h0/hint/none forge,waste,library: board content overflows without a board scroll |
+| board scroll without its affordance (the marks switched off) | DETECTED | board scrolls without the affordance: no visible mark at the bottom (top) |
+| transparent board indicator | DETECTED | board scrolls without the affordance: no visible mark at the bottom (top) |
+| board indicator covered by a lane | DETECTED | none/44/h0/hint/none forge,waste,library: clipped text in sc |
+| indicator only over the cards (a sticky overlay instead of the free rail) | DETECTED | own/44/h7/hint/long forge,waste,library: document scroll extent 2 |
+| false indicator on a board that fits (a permanent gold rail) | DETECTED | false indicator at the top (top: nothing above) |
+| a board scroll writes the journal (state outside the old snapshot) | DETECTED | a delayed drag on a card changed the game |
+| board scrolls in portrait | DETECTED | none/44/h0/hint/none forge,waste,library: board scrolls outside landscape <= 375 px |
+| board scrolls on a tall landscape | DETECTED | none/44/h0/hint/none forge,waste,library: board scrolls outside landscape <= 375 px |
+| a fixed control moves with the board scroll | DETECTED | false indicator on a board that fits (marks 0/46) |
+| an open choice is lost when the board area is touched (view board then has nothing to open) | DETECTED | view board did not open |
+| board does not move under a finger | DETECTED | a delayed drag on a card did not move the board |
+| lanes cut instead of scrolled | DETECTED | none/44/h0/hint/none forge,waste,library: clipped text in pw |
+| the pending choice is rebuilt (same options) when the board area is touched | DETECTED | view board / return changed the choice (object, options, order or promise): {"res":"pending","open":true,"n":3,"same":false} |
+| old HEAD 321481d (MAJOR-4 as found by SI) | DETECTED | none/44/h0/hint/none forge,waste,library: text 12 px in  |
+PASS: positive and 40/40 negative controls detected for their stated reasons

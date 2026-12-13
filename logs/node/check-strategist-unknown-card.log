@@ -1,0 +1,9 @@
+  unit: tacticianState accepts unknown own cards; modelled answer with an unknown card runs and is restored
+  {"run":"S/T pve","seed":2047396970,"p":"tactician","e":"strategist","pf":"kee","ef":"kee","mode":"pve","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":6}
+  {"run":"S/T pve","seed":2048505630,"p":"tactician","e":"strategist","pf":"kee","ef":"kee","mode":"pve","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":6}
+  {"run":"S/T symmetric","seed":2052850952,"p":"strategist","e":"tactician","pf":"kee","ef":"kee","mode":"symmetric","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":6}
+  {"run":"S/T symmetric","seed":2047396970,"p":"tactician","e":"strategist","pf":"kee","ef":"kee","mode":"symmetric","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":6}
+  {"run":"S/T symmetric","seed":2048505630,"p":"tactician","e":"strategist","pf":"kee","ef":"kee","mode":"symmetric","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":6}
+  {"run":"S/S symmetric","seed":2047133444,"p":"strategist","e":"strategist","pf":"kee","ef":"kee","mode":"symmetric","result":"p","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":12}
+  {"run":"S/S symmetric","seed":2045266769,"p":"strategist","e":"strategist","pf":"kee","ef":"kee","mode":"symmetric","result":"e","fallbacks":0,"causes":{},"violations":0,"legalRefused":0,"unknownInReal":0,"draws":0,"unrestored":0,"plans":12}
+PASS: #63 unknown card in the Strategist forecast (unit; 7 historical 004D games without fallback, Strategist on both seats, legal, no match draw, restored)

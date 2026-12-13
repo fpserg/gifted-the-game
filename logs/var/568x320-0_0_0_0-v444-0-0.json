@@ -1,0 +1,25 @@
+{
+ "dist": "444",
+ "hand": 0,
+ "deck": 0,
+ "deckRect": [
+  354,
+  286,
+  372,
+  312
+ ],
+ "handRect": [
+  4,
+  284,
+  330,
+  316
+ ],
+ "bOver": 47,
+ "deckOverOwn": [
+  {
+   "st": 0,
+   "uid": "11",
+   "deckHits": 307
+  }
+ ]
+}

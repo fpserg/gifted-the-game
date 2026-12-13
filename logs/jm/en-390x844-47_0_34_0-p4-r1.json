@@ -1,0 +1,103 @@
+{
+ "setup": {
+  "vis": {
+   "worstBestClip": 2.61,
+   "nLines": 2,
+   "st": 0,
+   "sh": 33,
+   "ch": 30,
+   "strict": 41,
+   "loose": 86,
+   "total": 86,
+   "box": [
+    8,
+    543.765625,
+    374,
+    29.890625
+   ],
+   "doc": 0,
+   "docX": 0,
+   "board": 0,
+   "fp": "[null,[[23,3,17,8,20,9,16,4],[15,5,13,2,24,1,19,7],[22,12,21,6,18,10,14,11]],[50003,50008,50009,50004,60004,60005,60006],{\"p\":0,\"e\":0},0]"
+  }
+ },
+ "after": {
+  "phase": 4,
+  "ch": 30,
+  "sh": 33,
+  "docMax": 0,
+  "boardMax": 0,
+  "fpChanged": false,
+  "fwd": {
+   "clip": 0.61,
+   "lines": 2,
+   "strict": 41,
+   "loose": 86,
+   "total": 86,
+   "missStrict": "⛔Theopponentcan’tplayinCrookedArenanextturn·⏸",
+   "path": [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ]
+  },
+  "back": {
+   "clip": 0.61,
+   "lines": 2,
+   "strict": 41,
+   "loose": 86,
+   "total": 86,
+   "missStrict": "⛔Theopponentcan’tplayinCrookedArenanextturn·⏸",
+   "path": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "endSt": 0
+  },
+  "newEntry": {
+   "stBefore": -2,
+   "st": 0,
+   "newVisible": false
+  },
+  "geom": {
+   "log": [
+    543.8,
+    573.7
+   ],
+   "info": [
+    577.7,
+    638.4
+   ],
+   "infoHidden": false,
+   "gap": 4
+  },
+  "ok": false
+ }
+}

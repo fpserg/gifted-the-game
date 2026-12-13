@@ -1,0 +1,10 @@
+baseline origin/main (72f3afb): raw differences 0/90 (winner changed in 0) — expected, initiative rule; control with previous rule: 90/90 differences
+AssertionError [ERR_ASSERTION]: Unexpected normal-mode differences not explained by initiative: eng#1 eng#2 eng#3 eng#4 eng#5 eng#6 eng#7 eng#8 eng#9 eng#10 eng#11 eng#12 eng#13 eng#14 eng#15 eng#16 eng#17 eng#18 eng#19 eng#20 eng#21 eng#22 eng#23 eng#24 eng#25 eng#26 eng#27 eng#28 eng#29 eng#30 ast#1 ast#2 ast#3 ast#4 ast#5 ast#6 ast#7 ast#8 ast#9 ast#10 ast#11 ast#12 ast#13 ast#14 ast#15 ast#16 ast#17 ast#18 ast#19 ast#20 ast#21 ast#22 ast#23 ast#24 ast#25 ast#26 ast#27 ast#28 ast#29 ast#30 kee#1 kee#2 kee#3 kee#4 kee#5 kee#6 kee#7 kee#8 kee#9 kee#10 kee#11 kee#12 kee#13 kee#14 kee#15 kee#16 kee#17 kee#18 kee#19 kee#20 kee#21 kee#22 kee#23 kee#24 kee#25 kee#26 kee#27 kee#28 kee#29 kee#30
+    at /home/claude/pr95f/scripts/check-initiative-regression.cjs:32:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 90,
+  expected: 0,
+  operator: '==',
+  diff: 'simple'
+}

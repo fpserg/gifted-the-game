@@ -1,0 +1,19 @@
+PASS T1 HTTP 200 caches successful entry HTML and returns network
+PASS T2 HTTP 503 preserves fallback
+PASS T3 HTTP 404 preserves fallback
+PASS T4 network exception uses cached valid HTML
+PASS T5 no cache returns HTTP failure or Response.error without poisoning
+PASS T6 offline after server error still returns unchanged valid shell
+PASS T7 new cache install and activation discard poisoned v9
+PASS T8 ordinary non-navigation assets retain cache-first behavior
+PASS T9 unrelated navigation cannot overwrite entry HTML
+PASS T10 reject cached 200 non-HTML and network 200 non-HTML for entry
+PASS T11 image menu network-first HTTP fallback unchanged
+PASS T12 reject HTTP 200 HTML error bodies, including poisoned cache
+PASS T13 valid upgrade installs both fetched HTML entries and activates safely
+PASS T14 HTTP 200 error document rejects install, keeps v9 intact
+PASS T15 valid index but invalid root rejects installation
+PASS T16 valid root but invalid index rejects installation
+PASS T17 partial installation failure deletes v10 without touching v9
+PASS T18 rejected update leaves previous offline app available
+PASS: 18 PWA navigation/cache regression cases

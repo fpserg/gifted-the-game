@@ -1,0 +1,4 @@
+module.exports=async({ev,shot,sleep})=>{const out=[];for(const st of [0,-25,-46,-68,-81]){await ev(`(()=>{const g=document.getElementById('log');g.scrollTop=${st};return 1})()`);await sleep(150);
+ out.push(await ev(`(()=>{const g=document.getElementById('log');const gb=g.getBoundingClientRect();const n=[...g.childNodes].find(x=>x.nodeType===3);const t=n.textContent;const rg=document.createRange();const L={};
+ for(let i=0;i<t.length;i++){if(!t[i].trim())continue;rg.setStart(n,i);rg.setEnd(n,i+1);const r=rg.getBoundingClientRect();const k=Math.round(r.top);(L[k]=L[k]||{a:1e9,b:-1e9,s:''});L[k].a=Math.min(L[k].a,r.top);L[k].b=Math.max(L[k].b,r.bottom);L[k].s+=t[i];}
+ return {st:g.scrollTop,box:[gb.top,gb.bottom],lines:Object.values(L).filter(l=>l.b>gb.top&&l.a<gb.bottom).map(l=>({clipTop:+Math.max(0,gb.top-l.a).toFixed(2),clipBot:+Math.max(0,l.b-gb.bottom).toFixed(2),s:l.s.slice(0,16)}))};})()`));await shot('j'+(-st));}return out;};

@@ -1,0 +1,103 @@
+{
+ "setup": {
+  "vis": {
+   "worstBestClip": 48.75,
+   "nLines": 5,
+   "st": 0,
+   "sh": 81,
+   "ch": 33,
+   "strict": 32,
+   "loose": 32,
+   "total": 86,
+   "box": [
+    378,
+    40,
+    172,
+    32.5
+   ],
+   "doc": 0,
+   "docX": 0,
+   "board": 0,
+   "fp": "[null,[[23,3,17,8,20,9,16,4],[15,5,13,2,24,1,19,7],[22,12,21,6,18,10,14,11]],[50003,50008,50009,50004,60004,60005,60006],{\"p\":0,\"e\":0},0]"
+  }
+ },
+ "after": {
+  "phase": 4,
+  "ch": 33,
+  "sh": 81,
+  "docMax": 0,
+  "boardMax": 0,
+  "fpChanged": false,
+  "fwd": {
+   "clip": 0.75,
+   "lines": 5,
+   "strict": 69,
+   "loose": 86,
+   "total": 86,
+   "missStrict": "⛔Theopponentcan’t",
+   "path": [
+    -27,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48,
+    -48
+   ]
+  },
+  "back": {
+   "clip": 0.75,
+   "lines": 5,
+   "strict": 69,
+   "loose": 86,
+   "total": 86,
+   "missStrict": "⛔Theopponentcan’t",
+   "path": [
+    -27,
+    -5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "endSt": 0
+  },
+  "newEntry": {
+   "stBefore": -48,
+   "st": 0,
+   "newVisible": true
+  },
+  "geom": {
+   "log": [
+    40,
+    72.5
+   ],
+   "info": [
+    75.5,
+    210
+   ],
+   "infoHidden": false,
+   "gap": 3
+  },
+  "ok": true
+ }
+}

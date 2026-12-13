@@ -1,0 +1,34 @@
+| C0 positive: unchanged UI | expected: PASS | got: PASS | 2011 s | PASS |
+| C1 M11: a text shrunk by transform (turn counter scale .5) | expected: FAIL on A-TEXT | got: FAIL on A-TEXT | 144 s | PASS |
+| C2 small font: hand card names 11 px | expected: FAIL on A-TEXT | got: FAIL on A-TEXT | 143 s | PASS |
+| C3 M12: transparent text on a visible button | expected: FAIL on A-INK | got: FAIL on A-INK | 144 s | PASS |
+| C4 M12: text painted like its background | expected: FAIL on A-INK | got: FAIL on A-INK | 150 s | PASS |
+| C5 low contrast: grey text on the dark panel | expected: FAIL on A-INK | got: FAIL on A-INK | 144 s | PASS |
+| C6 control smaller than 44 px | expected: FAIL on A-HIT | got: FAIL on A-HIT | 145 s | PASS |
+| C7 text runs under a control | expected: FAIL on A-OVERLAP | got: FAIL on A-HIT,A-OVERLAP | 146 s | PASS |
+| C8 vertical scroll on the match: a taller hand row | expected: FAIL on A-NOSCROLL | got: FAIL on A-HIT,A-NOSCROLL | 128 s | PASS |
+| C9 library header off screen | expected: FAIL on A-LIBHEAD | got: FAIL on A-LIBHEAD | 143 s | PASS |
+| K1 last option unreachable: the list clips instead of scrolling | expected: FAIL on A-CHOICE | got: FAIL on A-HIT,A-INK,A-CHOICE,A-VIEWBOARD | 604 s | PASS |
+| K2 hidden refusal | expected: FAIL on A-CHOICE | got: FAIL on A-CHOICE | 623 s | PASS |
+| K3 option description cut | expected: FAIL on A-CHOICE | got: FAIL on A-CHOICE | 593 s | PASS |
+| K4 scroll without a visible sign | expected: FAIL on A-CHOICE | got: FAIL on A-CHOICE | 615 s | PASS |
+| K5 scroll trap: the list ignores the finger | expected: FAIL on A-CHOICE | got: FAIL on A-CHOICE,A-VIEWBOARD | 600 s | PASS |
+| K6 refusal laid over the last options | expected: FAIL on A-CHOICE | got: FAIL on A-HIT,A-INK,A-OVERLAP,A-CHOICE | 605 s | PASS |
+| K7 the document scrolls instead of the list | expected: FAIL on A-CHOICE | got: FAIL on A-NOSCROLL,A-CHOICE,A-VIEWBOARD,A-DRAG | 495 s | PASS |
+| K8 refusal smaller than 44 px | expected: FAIL on A-CHOICE | got: FAIL on A-HIT,A-CHOICE | 624 s | PASS |
+| K9 the board hidden during a choice | expected: FAIL on A-CHOICE | got: FAIL on A-CHOICE,A-VIEWBOARD,A-DRAG | 532 s | PASS |
+| K10 info panel hides part of a description | expected: FAIL on A-INFO | got: FAIL on A-INFO,A-CHOICE,A-VIEWBOARD | 755 s | PASS |
+| K11 location rules hidden on the board | expected: FAIL on A-LOCRULE | got: FAIL on A-LOCRULE,A-INFO,A-HIT,A-VIEWBOARD | 643 s | PASS |
+| K12 opponent hand count removed | expected: FAIL on A-HANDCOUNT | got: FAIL on A-HANDCOUNT | 614 s | PASS |
+| K13 placed cards shorter than 44 px | expected: FAIL on A-PLACED | got: FAIL on A-LOCRULE,A-INFO,A-HIT,A-CHOICE,A-PLACED | 516 s | PASS |
+| K14 neighbouring card areas overlap | expected: FAIL on A-PLACED | got: FAIL on A-LOCRULE,A-INFO,A-INK,A-OVERLAP,A-PLACED | 641 s | PASS |
+| K15 «View game board» missing | expected: FAIL on A-VIEWBOARD | got: FAIL on A-VIEWBOARD,A-DRAG | 559 s | PASS |
+| K16 «Return to selection» missing | expected: FAIL on A-VIEWBOARD | got: FAIL on A-VIEWBOARD | 608 s | PASS |
+| K17 the board view hides the rules | expected: FAIL on A-VIEWBOARD | got: FAIL on A-HIT,A-VIEWBOARD | 624 s | PASS |
+| K18 taps on the table are not swallowed while viewing (game.js mutation) | expected: FAIL on A-VIEWBOARD | got: FAIL on A-VIEWBOARD | 616 s | PASS |
+| K19 partial overlay on the opponent’s cards (the opponent’s row reaches into the board) | expected: FAIL on A-PLACED | got: FAIL on A-LOCRULE,A-INFO,A-HIT,A-INK,A-OVERLAP,A-PLACED,A-OPPNAME | 635 s | PASS |
+| K20 effective target below 44 px inside a box of 44 px or more (round cards) | expected: FAIL on A-PLACED | got: FAIL on A-HIT,A-PLACED | 661 s | PASS |
+| K21 ordinary drag not blocked during a choice (game.js: guards removed) | expected: FAIL on A-DRAG | got: FAIL on A-DRAG | 674 s | PASS |
+| K22 a choice opened mid-drag keeps the ghost (game.js: no cancelDrag when a choice opens) | expected: FAIL on A-DRAG | got: FAIL on A-DRAG | 630 s | PASS |
+| K23 the opponent’s faction name hidden | expected: FAIL on A-OPPNAME | got: FAIL on A-OPPNAME | 652 s | PASS |
+PASS: controls 33/33 (17420 s)

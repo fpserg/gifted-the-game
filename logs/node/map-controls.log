@@ -1,0 +1,45 @@
+  OK    positive: the committed map — accepted
+  OK    positive: same map, entries in reverse order — accepted
+  OK    positive: same map, entries sorted by ID descending — accepted
+  OK    entry 1/17 removed (B0-ui#15:525b63e9c8c8) — refused: map: expected assertion B0-ui#15:525b63e9c8c8 missing
+  OK    entry 2/17 removed (B0-ui#16:6bdd238d1052) — refused: map: expected assertion B0-ui#16:6bdd238d1052 missing
+  OK    entry 3/17 removed (B0-ui#38:f34323b6212e) — refused: map: expected assertion B0-ui#38:f34323b6212e missing
+  OK    entry 4/17 removed (B0-ui#39:8dea06e99a47) — refused: map: expected assertion B0-ui#39:8dea06e99a47 missing
+  OK    entry 5/17 removed (B0-ui#40:c784d2499722) — refused: map: expected assertion B0-ui#40:c784d2499722 missing
+  OK    entry 6/17 removed (B0-ui#41:043ec121c58e) — refused: map: expected assertion B0-ui#41:043ec121c58e missing
+  OK    entry 7/17 removed (B0-ui#46:5cf726d130de) — refused: map: expected assertion B0-ui#46:5cf726d130de missing
+  OK    entry 8/17 removed (check-ru-preservation-L2#1:4a740902e8ac) — refused: map: expected assertion check-ru-preservation-L2#1:4a740902e8ac missing
+  OK    entry 9/17 removed (check-ru-preservation-L2#9:6c5b5ce5a66e) — refused: map: expected assertion check-ru-preservation-L2#9:6c5b5ce5a66e missing
+  OK    entry 10/17 removed (check-ru-preservation-L2#19:eed57aa71fb9) — refused: map: expected assertion check-ru-preservation-L2#19:eed57aa71fb9 missing
+  OK    entry 11/17 removed (check-ru-preservation-L2#21:2441173be504) — refused: map: expected assertion check-ru-preservation-L2#21:2441173be504 missing
+  OK    entry 12/17 removed (check-ru-preservation-L2#25:948fe5441872) — refused: map: expected assertion check-ru-preservation-L2#25:948fe5441872 missing
+  OK    entry 13/17 removed (check-ru-preservation-L2#26:47754abf4d39) — refused: map: expected assertion check-ru-preservation-L2#26:47754abf4d39 missing
+  OK    entry 14/17 removed (check-ru-preservation-L2#27:355b2c84d8f8) — refused: map: expected assertion check-ru-preservation-L2#27:355b2c84d8f8 missing
+  OK    entry 15/17 removed (check-ru-preservation-L2#28:64331c08fbd5) — refused: map: expected assertion check-ru-preservation-L2#28:64331c08fbd5 missing
+  OK    entry 16/17 removed (check-ru-preservation-L2#29:fb93d7a6324d) — refused: map: expected assertion check-ru-preservation-L2#29:fb93d7a6324d missing
+  OK    entry 17/17 removed (check-ru-preservation-L2#30:303530f1abe0) — refused: map: expected assertion check-ru-preservation-L2#30:303530f1abe0 missing
+  OK    entry duplicated (18 entries) — refused: map: ID B0-ui#15:525b63e9c8c8 appears 2× (duplicate)
+  OK    one entry replaced by a duplicate of another (count stays 17) — refused: map: expected assertion check-ru-preservation-L2#30:303530f1abe0 missing
+  OK    entry replaced by a valid unrelated ledger entry with consistent metadata (B0-ui#7:953377fa4d96) — refused: map: ID B0-ui#7:953377fa4d96 is not one of the 17 expected assertions (a valid but unrelated ledger entry)
+  OK    extra unknown ID — refused: map: ID B0-ui#999:000000000000 is not one of the 17 expected assertions (unknown to the ledger)
+  OK    wrong ledgerStatus — refused: B0-ui#39:8dea06e99a47: ledgerStatus KEEP instead of MOVE-S
+  OK    wrong ledgerTarget — refused: check-ru-preservation-L2#9:6c5b5ce5a66e: ledgerTarget differs
+  OK    wrong assertion text — refused: check-ru-preservation-L2#19:eed57aa71fb9: assertion text differs
+  OK    historical check of the other kind — refused: B0-ui#15:525b63e9c8c8: historical check is not the B0 historical mode
+  OK    current check missing — refused: check-ru-preservation-L2#21:2441173be504: current check is not the RU current mode
+  OK    raw step missing — refused: B0-ui#46:5cf726d130de: raw steps differ from the fixture evidence
+  OK    wrong raw step — refused: B0-ui#15:525b63e9c8c8: raw steps differ from the fixture evidence
+  OK    raw step duplicated — refused: check-ru-preservation-L2#26:47754abf4d39: raw steps differ from the fixture evidence
+  OK    wrong raw count — refused: check-ru-preservation-L2#27:355b2c84d8f8: rawDiffCount 41 instead of 42
+  OK    wrong field — refused: check-ru-preservation-L2#28:64331c08fbd5: field #log.innerHTML instead of #board.innerHTML
+  OK    wrong kind — refused: B0-ui#38:f34323b6212e: kind RU instead of B0
+  OK    map empty (no entries) — refused: map entries missing or empty
+  OK    map malformed (not an object) — refused: map missing or malformed
+  OK    map of another kind — refused: map kind is not gifted-status-mapping-assertion-map
+  OK    malformed entry — refused: map: malformed entry
+  OK    ledger missing — refused: ledger missing or malformed
+  OK    duplicated ledger ID — refused: ledger: ID B0-ui#15:525b63e9c8c8 appears 2×
+  OK    ledger and map changed consistently (self-confirming) — refused: check-ru-preservation-L2#9:6c5b5ce5a66e: ledger entry (status/target/assertion) differs from the expected historical assertion
+  OK    ledger entry turned REPLACE — refused: B0-ui#16:6bdd238d1052: ledger status REPLACE (only KEEP/MOVE-S allowed)
+  OK    ledger entry deleted — refused: check-ru-preservation-L2#26:47754abf4d39: not in the ledger
+PASS: assertion-map controls — 3 positive, 41 refused for their own reason

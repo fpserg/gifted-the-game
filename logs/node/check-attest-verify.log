@@ -1,0 +1,61 @@
+fixture: attest-all.cjs --games=1 (12 runs x 18 games)
+  PASS complete fixture built and reported (exit 0)
+valid set
+  PASS verifySet accepts the 12 runs
+  PASS attest-all rerun: all 12 verified and kept, nothing recomputed
+  PASS CLI: summary regenerated equal, one replayed unit per run identical
+  PASS manifest written and verified
+  PASS gzip result and checkpoint accepted
+  PASS whole-configuration checkpoint (chunk 0) accepted
+Inspector reproduction and missing files
+  PASS forged result {"forged":true} → rejected: novice-novice-pve: result has no attestation structure (kind, identity, overall, byCombination, aggregate)
+  PASS attest-all with the forged result: exit 1, rejected (Inspector case)
+  PASS attest-all, forged result without checkpoint (exact Inspector command): exit 1
+  PASS checkpoint deleted → rejected: strategist-tactician-symmetric: checkpoint is missing (strategist-tactician-symmetric.ckpt); a result without its checkpoint is not accepted
+  PASS result not JSON → rejected: strategist-tactician-symmetric: result is not valid JSON
+  PASS attest-report refuses a set with a forged result
+stale code and parameters
+  PASS old game.js SHA → rejected: strategist-tactician-symmetric: game.js SHA-256 000000000000 is not the checked-out game.js ec7258255e91
+  PASS old tutorial.js SHA → rejected: strategist-tactician-symmetric: tutorial.js SHA-256 111111111111 is not the checked-out tutorial.js eb083aaa6dbc
+  PASS old attest-lib SHA → rejected: strategist-tactician-symmetric: attest-lib.cjs SHA-256 222222222222 is not the checked-out attest-lib.cjs 8ae74df13d9a
+  PASS unknown runner SHA → rejected: strategist-tactician-symmetric: runner SHA-256 333333333333 is neither scripts/attest-ai.cjs nor an archived runner in scripts/attest-runner
+  PASS other in-memory patches → rejected: strategist-tactician-symmetric: in-memory patches differ from attest-lib.cjs
+  PASS other configurations → rejected: strategist-tactician-symmetric: configurations differ from the 18 expected
+  PASS other seed (result and checkpoint consistent) → rejected: strategist-tactician-symmetric: result seed 1 differs from the schedule 2026112740
+  PASS result seed differs from identity → rejected: strategist-tactician-symmetric: result seed 2026112741 differs from the schedule 2026112740
+  PASS other games per configuration → rejected: strategist-tactician-symmetric: games per configuration 2, expected 1
+  PASS pve run stored as symmetric → rejected: strategist-tactician-symmetric: result mode "pve" differs from the schedule "symmetric"
+  PASS symmetric result with pve checkpoint → rejected: strategist-tactician-symmetric: checkpoint identity differs from the result identity ($.mode: "pve" vs "symmetric")
+  PASS other pair under this name → rejected: strategist-tactician-symmetric: result pair ["tactician","tactician"] differs from the schedule ["strategist","tactician"]
+distorted results
+  PASS overall wins +1 → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.overall.wins: 15 vs 14)
+  PASS one combination changed → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.byCombination.3.aWins: 2 vs 1)
+  PASS card statistics changed → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.aggregate.cards.strategist.eng.e5.plays: 5 vs 4)
+  PASS fallback count changed → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.strategistCounters.fallbacks: 1 vs 0)
+  PASS timings changed → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.aggregate.perf.strategist.p.eng.t1.maxMs: 1081.596458 vs 81.5964580000
+  PASS checkpoint unit counts inconsistent → rejected: strategist-tactician-symmetric: checkpoint line 6 has inconsistent counts
+  PASS checkpoint unit shifted consistently → rejected: strategist-tactician-symmetric: result differs from its checkpoint ($.overall.wins: 14 vs 15)
+  PASS checkpoint unit of another configuration → rejected: strategist-tactician-symmetric: checkpoint line 6 has factions/seat of another configuration
+  PASS duplicate unit → rejected: strategist-tactician-symmetric: checkpoint line 20 duplicates unit config 3 games 0-1
+  PASS missing unit → rejected: strategist-tactician-symmetric: checkpoint has 17 of 18 units
+  PASS extra unit (out of range) → rejected: strategist-tactician-symmetric: checkpoint line 20 is an unexpected unit (config 1, games 1-2)
+  PASS unit with a wrong range → rejected: strategist-tactician-symmetric: checkpoint line 3 is an unexpected unit (config 1, games 0-7)
+  PASS corrupt middle line → rejected: strategist-tactician-symmetric: checkpoint line 7 is not valid JSON
+  PASS partial last line → rejected: strategist-tactician-symmetric: checkpoint does not end with a complete line
+  PASS checkpoint without identity line → rejected: strategist-tactician-symmetric: checkpoint identity differs from the result identity ($.index: 0 vs undefined)
+set composition
+  PASS same file given twice → rejected: novice-novice-pve: given more than once (/tmp/check-attest-verify-YvDZ8A/fixture/novice-novice-pve.json and /tmp/check-attest-verify-YvDZ8A/
+  PASS same run from two directories → rejected: novice-novice-pve: given more than once (/tmp/check-attest-verify-YvDZ8A/fixture/novice-novice-pve.json and /tmp/check-attest-verify-YvDZ8A/
+  PASS run missing from the set → rejected: incomplete set: missing novice-novice-pve
+  PASS unscheduled run name → rejected: /tmp/check-attest-verify-YvDZ8A/extra-name/strategist-strategist-blitz.json: file name is not one of the scheduled runs (novice-novice-pve, 
+  PASS runs with different games per configuration → rejected: novice-novice-symmetric: games per configuration 1, expected 2
+  PASS attest-all rejects an existing run made with other --games
+consistent forgery of result and checkpoint
+  PASS consistent forgery passes the structural checks (expected: only replay and manifest can see it)
+  PASS replay of the forged unit → rejected: strategist-tactician-symmetric: replay of config 0 games 0-1 differs from the checkpoint ($.aWins: 1 vs 0)
+  PASS manifest of the original data → rejected: FAIL: manifest: strategist-tactician-symmetric.ckpt checksum or size differs
+  PASS unlisted file in the data directory → rejected
+  PASS tampered summary → rejected
+  PASS fixture unchanged by all checks
+
+52 PASS, 0 FAIL

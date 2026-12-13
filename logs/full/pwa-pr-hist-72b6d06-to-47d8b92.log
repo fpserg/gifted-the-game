@@ -1,0 +1,18 @@
+FAIL [from 72b6d06] unique versions: cache game-of-gifts-v18-ui-a9 → game-of-gifts-v18-ui-a9, styles.css?v=ui-a-9 → styles.css?v=ui-a-9
+FAIL [from 72b6d06] every changed shell resource has a new version: styles.css?v=ui-a-9
+PASS [from 72b6d06] index.html and the worker shell name the same versions
+PASS [from 72b6d06] previous build: its service worker controls the page
+PASS [from 72b6d06] previous build cache game-of-gifts-v18-ui-a9
+PASS [from 72b6d06] after the upgrade only the new cache exists: game-of-gifts-v18-ui-a9
+PASS [from 72b6d06] the new cache holds the versioned font
+FAIL [from 72b6d06] the new cache holds the new stylesheet and not the previous one
+PASS [from 72b6d06] the new cache holds exactly the new shell versions (no stale mixed shell)
+PASS [from 72b6d06] reloaded page uses the new stylesheet
+PASS [from 72b6d06] reloaded page loads only new script versions: locales/en.js?v=ui-a-2, tutorial.js?v=l10n-1, game.js?v=ui-a-5
+PASS [from 72b6d06] font loads online: {"loaded":true,"faces":["loaded"]}
+PASS [from 72b6d06] the new page and script are live (choice tools, modal drag guard)
+PASS [from 72b6d06] no network font request
+PASS [from 72b6d06] offline: the cached new build is served
+PASS [from 72b6d06] offline: font loads from the cache: {"loaded":true,"faces":["loaded"]}
+PASS [from 72b6d06] offline: the menu and the new script render
+FAIL: PWA 3 of 17

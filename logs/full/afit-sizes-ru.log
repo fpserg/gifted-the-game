@@ -1,0 +1,226 @@
+  PASS A-FIT    ru 390x844 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 390x844 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 370/724 max option 118
+  PASS INSPECT  ru 390x844 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 390x844 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 390x844 inset 0,0,0,0: dense fixture fits: lanes need 500 px of the 500-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 390x844 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 390x844 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 390x844 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 350/724 max option 118
+  PASS INSPECT  ru 390x844 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 390x844 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 390x844 inset 20,0,0,0: dense fixture fits: lanes need 480 px of the 480-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 390x844 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 390x844 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 96; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 390x844 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 289/724 max option 118
+  PASS INSPECT  ru 390x844 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 390x844 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 390x844 inset 47,0,34,0: dense fixture fits: lanes need 419 px of the 419-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 390x844 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 375x667 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 375x667 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 344/741 max option 118
+  PASS INSPECT  ru 375x667 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 375x667 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 375x667 inset 0,0,0,0: dense fixture fits: lanes need 425 px of the 425-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 375x667 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 375x667 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 375x667 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 324/741 max option 118
+  PASS INSPECT  ru 375x667 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 375x667 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 375x667 inset 20,0,0,0: dense fixture fits: lanes need 405 px of the 405-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 375x667 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 375x667 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 96; journal: whole latest entry in view in 2700/2880
+  PASS CHOICE   ru 375x667 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 263/741 max option 118
+  PASS INSPECT  ru 375x667 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 375x667 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 375x667 inset 47,0,34,0: dense fixture fits: lanes need 344 px of the 344-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 375x667 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 360x740 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 360x740 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 417/773 max option 134
+  PASS INSPECT  ru 360x740 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 360x740 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 360x740 inset 0,0,0,0: dense fixture fits: lanes need 440 px of the 440-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 360x740 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 360x740 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 360x740 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 397/773 max option 134
+  PASS INSPECT  ru 360x740 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 360x740 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 360x740 inset 20,0,0,0: dense fixture fits: lanes need 420 px of the 420-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 360x740 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 360x740 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 32; journal: whole latest entry in view in 2736/2880
+  PASS CHOICE   ru 360x740 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 336/773 max option 134
+  PASS INSPECT  ru 360x740 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 360x740 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 360x740 inset 47,0,34,0: dense fixture fits: lanes need 359 px of the 359-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 360x740 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 430x932 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 430x932 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 473/708 max option 118
+  PASS INSPECT  ru 430x932 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 430x932 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 430x932 inset 0,0,0,0: dense fixture fits: lanes need 588 px of the 588-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 430x932 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 430x932 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 430x932 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 453/708 max option 118
+  PASS INSPECT  ru 430x932 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 430x932 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 430x932 inset 20,0,0,0: dense fixture fits: lanes need 568 px of the 568-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 430x932 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 430x932 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 430x932 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 392/708 max option 118
+  PASS INSPECT  ru 430x932 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 430x932 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 430x932 inset 47,0,34,0: dense fixture fits: lanes need 507 px of the 507-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 430x932 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 768x1024 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 768x1024 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 423/423 max option 118
+  PASS INSPECT  ru 768x1024 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 768x1024 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 768x1024 inset 0,0,0,0: dense fixture fits: lanes need 682 px of the 682-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 768x1024 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 768x1024 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 768x1024 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 423/423 max option 118
+  PASS INSPECT  ru 768x1024 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 768x1024 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 768x1024 inset 20,0,0,0: dense fixture fits: lanes need 662 px of the 662-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 768x1024 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 768x1024 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 768x1024 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 423/423 max option 118
+  PASS INSPECT  ru 768x1024 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 768x1024 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 768x1024 inset 47,0,34,0: dense fixture fits: lanes need 601 px of the 601-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 768x1024 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1440x900 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 1440x900 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 374/374 max option 102
+  PASS INSPECT  ru 1440x900 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1440x900 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1440x900 inset 0,0,0,0: dense fixture fits: lanes need 558 px of the 558-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1440x900 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1440x900 inset 20,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 1440x900 inset 20,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 374/374 max option 102
+  PASS INSPECT  ru 1440x900 inset 20,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1440x900 inset 20,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1440x900 inset 20,0,0,0: dense fixture fits: lanes need 538 px of the 538-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1440x900 inset 20,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1440x900 inset 47,0,34,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 1440x900 inset 47,0,34,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 374/374 max option 102
+  PASS INSPECT  ru 1440x900 inset 47,0,34,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1440x900 inset 47,0,34,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1440x900 inset 47,0,34,0: dense fixture fits: lanes need 477 px of the 477-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1440x900 inset 47,0,34,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 844x390 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 844x390 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 264/835 max option 171
+  PASS INSPECT  ru 844x390 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 844x390 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 844x390 inset 0,0,0,0: dense fixture fits: lanes need 271 px of the 271-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 844x390 inset 0,0,0,0: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 844x390 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 2880; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 844x390 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 243/835 max option 171
+  PASS INSPECT  ru 844x390 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 844x390 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 844x390 inset 0,47,21,47: dense fixture fits: lanes need 250 px of the 250-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 844x390 inset 0,47,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 844x390 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 480; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 844x390 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 243/835 max option 171
+  PASS INSPECT  ru 844x390 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 844x390 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 844x390 inset 0,0,21,47: dense fixture fits: lanes need 250 px of the 250-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 844x390 inset 0,0,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 667x375 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 480; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 667x375 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 249/835 max option 171
+  PASS INSPECT  ru 667x375 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 667x375 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 667x375 inset 0,0,0,0: dense overflows (303/260 px); top: top 0 (0:1) / bottom 485 (9.4:1); middle: top 485 (8.2:1) / bottom 485 (8.7:1); end: top 485 (8.9:1) / bottom 0 (0:1); light fits (244/244 px): top 0 / bottom 0
+  PASS GESTURE  ru 667x375 inset 0,0,0,0: board 260/303 px (lanes need 303): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 667x375 inset 0,0,0,0: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 667x375 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 2880; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 667x375 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 202/835 max option 171
+  PASS INSPECT  ru 667x375 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 667x375 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 667x375 inset 0,47,21,47: dense overflows (316/239 px); top: top 0 (0:1) / bottom 485 (10.3:1); middle: top 485 (8.8:1) / bottom 485 (9:1); end: top 485 (10.2:1) / bottom 0 (0:1); light fits (223/223 px): top 0 / bottom 0
+  PASS GESTURE  ru 667x375 inset 0,47,21,47: board 239/316 px (lanes need 316): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 667x375 inset 0,47,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 667x375 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 2880; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 667x375 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 202/835 max option 171
+  PASS INSPECT  ru 667x375 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 667x375 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 667x375 inset 0,0,21,47: dense overflows (303/239 px); top: top 0 (0:1) / bottom 485 (9.9:1); middle: top 485 (8.6:1) / bottom 485 (8.7:1); end: top 485 (9.8:1) / bottom 0 (0:1); light fits (223/223 px): top 0 / bottom 0
+  PASS GESTURE  ru 667x375 inset 0,0,21,47: board 239/303 px (lanes need 303): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 667x375 inset 0,0,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 568x320 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 2880; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 568x320 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 176/835 max option 171
+  PASS INSPECT  ru 568x320 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 568x320 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 568x320 inset 0,0,0,0: dense overflows (316/205 px); top: top 0 (0:1) / bottom 513 (10.5:1); middle: top 513 (9.2:1) / bottom 513 (9.3:1); end: top 513 (10.3:1) / bottom 0 (0:1); light fits (201/201 px): top 0 / bottom 0
+  PASS GESTURE  ru 568x320 inset 0,0,0,0: board 205/316 px (lanes need 316): 70 status touches + 14 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 568x320 inset 0,0,0,0: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 568x320 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 5760; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 568x320 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 155/835 max option 171
+  PASS INSPECT  ru 568x320 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 568x320 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 568x320 inset 0,47,21,47: dense overflows (343/184 px); top: top 0 (0:1) / bottom 513 (10.4:1); middle: top 513 (9.4:1) / bottom 513 (9.5:1); end: top 513 (10.5:1) / bottom 0 (0:1); light overflows (186/180 px); top: top 0 (0:1) / bottom 132 (7.6:1); end: top 132 (7.7:1) / bottom 0 (0:1)
+  PASS GESTURE  ru 568x320 inset 0,47,21,47: board 184/343 px (lanes need 343): 40 status touches + 8 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 568x320 inset 0,47,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 568x320 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 5760; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 568x320 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 155/835 max option 171
+  PASS INSPECT  ru 568x320 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 568x320 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 568x320 inset 0,0,21,47: dense overflows (316/184 px); top: top 0 (0:1) / bottom 513 (10.3:1); middle: top 513 (9.2:1) / bottom 513 (9.3:1); end: top 513 (10.5:1) / bottom 0 (0:1); light fits (180/180 px): top 0 / bottom 0
+  PASS GESTURE  ru 568x320 inset 0,0,21,47: board 184/316 px (lanes need 316): 50 status touches + 10 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 568x320 inset 0,0,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 740x360 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 2880; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 740x360 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 234/835 max option 171
+  PASS INSPECT  ru 740x360 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 740x360 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 740x360 inset 0,0,0,0: dense fits (245/245 px): top 0 / bottom 0; light fits (229/229 px): top 0 / bottom 0
+  PASS GESTURE  ru 740x360 inset 0,0,0,0: dense fixture fits: lanes need 245 px of the 245-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 740x360 inset 0,0,0,0: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 740x360 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 3360; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 740x360 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 213/835 max option 171
+  PASS INSPECT  ru 740x360 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 740x360 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 740x360 inset 0,47,21,47: dense overflows (303/224 px); top: top 0 (0:1) / bottom 485 (10.3:1); middle: top 485 (8.7:1) / bottom 485 (8.9:1); end: top 485 (10.4:1) / bottom 0 (0:1); light fits (208/208 px): top 0 / bottom 0
+  PASS GESTURE  ru 740x360 inset 0,47,21,47: board 224/303 px (lanes need 303): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 740x360 inset 0,47,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 740x360 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 3360; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 740x360 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 213/835 max option 171
+  PASS INSPECT  ru 740x360 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 740x360 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS AFFORD   ru 740x360 inset 0,0,21,47: dense overflows (289/224 px); top: top 0 (0:1) / bottom 485 (9.9:1); middle: top 485 (8.4:1) / bottom 485 (8.8:1); end: top 485 (9.5:1) / bottom 0 (0:1); light fits (208/208 px): top 0 / bottom 0
+  PASS GESTURE  ru 740x360 inset 0,0,21,47: board 224/289 px (lanes need 289): 90 status touches + 18 Enter on 3/3 statuses at top/middle/bottom, with/without selection; long press; 8 scroll drags from card/empty row/status/rule, cancelled, rotated and choice-interrupted gestures; play by tap and drag, return by drag
+  PASS JOURNAL  ru 740x360 inset 0,0,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 932x430 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 932x430 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 304/835 max option 171
+  PASS INSPECT  ru 932x430 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 932x430 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 932x430 inset 0,0,0,0: dense fixture fits: lanes need 311 px of the 311-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 932x430 inset 0,0,0,0: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 932x430 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 932x430 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 283/835 max option 171
+  PASS INSPECT  ru 932x430 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 932x430 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 932x430 inset 0,47,21,47: dense fixture fits: lanes need 290 px of the 290-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 932x430 inset 0,47,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 932x430 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 932x430 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 283/835 max option 171
+  PASS INSPECT  ru 932x430 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 932x430 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 932x430 inset 0,0,21,47: dense fixture fits: lanes need 290 px of the 290-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 932x430 inset 0,0,21,47: 7 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1024x768 inset 0,0,0,0: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 2880/2880
+  PASS CHOICE   ru 1024x768 inset 0,0,0,0: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 324/374 max option 102
+  PASS INSPECT  ru 1024x768 inset 0,0,0,0: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1024x768 inset 0,0,0,0: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1024x768 inset 0,0,0,0: dense fixture fits: lanes need 426 px of the 426-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1024x768 inset 0,0,0,0: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1024x768 inset 0,47,21,47: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 1024x768 inset 0,47,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 303/407 max option 118
+  PASS INSPECT  ru 1024x768 inset 0,47,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1024x768 inset 0,47,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1024x768 inset 0,47,21,47: dense fixture fits: lanes need 405 px of the 405-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1024x768 inset 0,47,21,47: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+  PASS A-FIT    ru 1024x768 inset 0,0,21,47: 5760 states, 0 failing; description scrolls in 0; journal: whole latest entry in view in 0/2880
+  PASS CHOICE   ru 1024x768 inset 0,0,21,47: 0 failing of 14 (1–7 options, optional/mandatory); 7m list 303/407 max option 118
+  PASS INSPECT  ru 1024x768 inset 0,0,21,47: 15 real touches (centre and 4 edges of the 3 status controls): description shows the full status; game unchanged
+  PASS START    ru 1024x768 inset 0,0,21,47: 3 heroes: all 12 starting cards in view and hit, deck counter clear of the hand
+  PASS GESTURE  ru 1024x768 inset 0,0,21,47: dense fixture fits: lanes need 405 px of the 405-px board — no board scroll, nothing to scroll (GESTURE checks scrolling boards)
+  PASS JOURNAL  ru 1024x768 inset 0,0,21,47: 3 swipes to the oldest text, all 107 characters shown, latest line back, new entry shown
+PASS: A-FIT all sizes (triple sample) — 225 rows

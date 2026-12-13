@@ -1,0 +1,14 @@
+PASS RussoOne-Regular.ttf: SHA-256 bc0abcc660bd… (unmodified upstream file)
+PASS OFL.txt: SHA-256 3ac130154952… (unmodified upstream file)
+PASS FONTLOG.txt: SHA-256 9e60016bc61e… (unmodified upstream file)
+PASS METADATA.pb: SHA-256 5a78f574cb66… (unmodified upstream file)
+PASS OFL.txt: SIL OFL 1.1 text with the copyright notice and the Reserved Font Name
+PASS README.md: source, licence and pins recorded
+PASS Cyrillic: А–я, Ё, ё all present
+PASS Latin and digits all present
+PASS interface text characters covered (fallback only for symbols outside letters and digits): fallback for "−"
+PASS @font-face: local versioned URL, truetype, font-display:swap
+PASS service worker precaches exactly that font URL
+PASS no Google Fonts or other network font
+PASS display stack falls back to the functional face; functional face is system-ui
+PASS: font checks 13/13

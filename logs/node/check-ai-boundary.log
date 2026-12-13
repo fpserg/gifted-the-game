@@ -1,0 +1,72 @@
+  hook: unchanged code ignores the hook
+  structure: 5 sandbox sites; sync contract: async inventory resolveAstroCard, endTurn (direct calls outside worlds only), kernel pinned, 171 fragments of world code, 928 calls checked (lint E: direct targets known, locals traced to functions; parameters are not traced — the guard at the entry of every async function covers every call path)
+  boundary: 48 real-match plans and 6 target choices of non-legacy strategies; Tactician evaluations: own 629, modelled answers 30107 (1 sample)
+  foreign code: an async function injected from outside the repository and started in a world continues after it with the real G = true (outside the contract: trusted repository code only)
+DETECTED module-level flag reintroduced — full: structure: module-level mutable state in the AI sections: let tacticianFastSamples
+DETECTED Strategist bypasses the Tactician API — full: structure: the Strategist bypasses TACTICIAN_API: tacticianState
+DETECTED Tactician choice reads the real state — full: structure: Tactician/Strategist code reads engine state outside a world: observe( in «function tacticianChoose(ctx,req){; run-time: boundary: tactician/strategist read or wrote the real match state outside ctx.play()/ctx.observe(): read turn; read phas
+DETECTED Strategist samples the real face-down cards — full: structure: Tactician/Strategist code reads engine state outside a world: G in «strategistStats.calls++;globalThis.__real; run-time: boundary: strategist/tactician read or wrote the real match state outside ctx.play()/ctx.observe(): read board; read boa
+DETECTED world-only guards of the value model removed — full: structure: world-only function tacticianLane does not start with aiWorldOnly(); run-time: contract: world-only tacticianValue ran outside a world (returned 0.504)
+DETECTED world adapter registered as choose() — full: structure: the Tactician choose() is not the descriptor policy; run-time: AI world function called outside runAiSandbox
+DETECTED extra sandbox site with the real state — full: structure: runAiSandbox called outside the known AI sites: tacticianEvaluate, tacticianPlans, tacticianPlanWith, strateg; run-time: boundary: tactician/strategist read or wrote the real match state outside ctx.play()/ctx.observe(): read turn; read turn
+DETECTED async callbacks accepted — full: sync contract D: the kernel of the world contract changed (sha256 d5e1ca3745438c2a…); review it and update KERNEL_SHA256; run-time: contract: an async callback not refused (runAiSandbox: the world returned a thenable (asynchronous work))
+DETECTED deferred work not blocked — full: sync contract D: the kernel of the world contract changed (sha256 775ebfd7e0f311e6…); review it and update KERNEL_SHA256; run-time: contract: setTimeout not refused inside a world (returned scheduled)
+DETECTED blocked APIs not restored — full: sync contract D: the kernel of the world contract changed (sha256 5eebcb4e0435ae3d…); review it and update KERNEL_SHA256; run-time: contract: state not restored after setTimeout (G, stream, depth, blocked APIs, view/hooks: true,true,true,false,true)
+DETECTED world keeps the tutorial hooks and the view — full: sync contract D: the kernel of the world contract changed (sha256 1db9191c607f8d17…); review it and update KERNEL_SHA256; run-time: contract: a world sees the tutorial hooks or the view of the real match: [false,false,false]
+DETECTED depth left behind on exceptions — full: sync contract D: the kernel of the world contract changed (sha256 fe56d1ef2e82bf7c…); review it and update KERNEL_SHA256; run-time: contract: state not restored after setTimeout (G, stream, depth, blocked APIs, view/hooks: true,true,false,false,true)
+DETECTED async helper reachable from a world — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:704 «async function strategistNote(){await 
+DETECTED thenable result accepted — full: sync contract D: the kernel of the world contract changed (sha256 c4931c8e98d9c4d1…); review it and update KERNEL_SHA256; run-time: contract: a promise result accepted (returned [object Promise])
+DETECTED Strategist answers with the normal sample count — full: boundary: unexpected Tactician sample count in tactician/strategist: answer:2 ({"own:default":59,"answer:2":16969,"own:2; run-time: boundary: unexpected Tactician sample count in tactician/strategist: answer:2 ({"own:default":59,"answer:2":16969,"own:2
+DETECTED inspector: indirect globalThis call to an async helper — live: continuation started in a world ran after it with the real G ({"ran":true,"startedInWorld":true,"depth":0,"real":true,"phase":"plan"}); full: sync contract C: globalThis in game.js:705 «n){
+DETECTED inspector variant: async helper declared in game.js — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:65 «async function __inspectAsync(){await n
+DETECTED unknown call target (could be injected) — full: sync contract E: unknown call target __inspectAsync() in world code: strategistPlayout: «s,o,horizon){ aiWorldOnly(); __
+DETECTED computed call on a known object — full: sync contract E: computed call in world code: strategistPlayout: «' '];TACTICIAN_API[' '](obs); const choos»
+DETECTED call of a computed value — full: sync contract E: call of a computed value in world code: strategistPlayout: «aiWorldOnly(); rndOf([()=>0])(); const choo
+DETECTED async function as a value (alias) — full: sync contract B: async function endTurn used as a value in game.js:65 «ng.next();
+DETECTED async function passed to a built-in — full: sync contract B: async function resolveAstroCard used as a value in game.js:705 «iWorldOnly(); [].forEach(resolveAstroCa
+DETECTED async function via .call — full: sync contract B: async function endTurn used as a value in game.js:705 «orizon){
+DETECTED async function called directly from world code — full: sync contract B: async function resolveAstroCard called from strategistPlayout (game.js:705); reviewed callers: endTurn
+DETECTED async method in an object — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:65 «async()=>{await null;return G;}};
+DETECTED async card effect — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:114 «async c=>{await null;buff(c,1);}},
+DETECTED async closure inside a world function — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:705 «async()=>{await null;return G;})();
+DETECTED window lookup by name — full: sync contract C: window used other than for event listeners in game.js:705
+DETECTED self lookup by name — full: sync contract C: self in game.js:705 «n){
+DETECTED code from a string (Function) — full: sync contract C: Function in game.js:705 «n){
+DETECTED constructor of a function — full: sync contract C: constructor in game.js:705 «WorldOnly(); (()=>0).constructor('        ');
+DETECTED eval — full: sync contract C: eval in game.js:705 «n){
+DETECTED string timer in the UI — full: sync contract C: a string timer in game.js:1040
+DETECTED inline HTML event handler in the UI — full: sync contract C: an inline HTML event handler in game.js:51
+DETECTED this lookup by name in the tutorial — full: sync contract C: computed or async member of this in tutorial.js:40
+DETECTED inline script naming an async function — full: sync contract C: globalThis in index.html inline script:2 «istener('    ',()=>{globalThis.AI_X=endTurn;});»
+DETECTED accessor (implicit call) — full: sync contract C: accessor (implicit call on property access) in game.js:65
+DETECTED .bind in world code — full: sync contract E: .call/.apply/.bind in world code: strategistPlayout: «horizon){ aiWorldOnly(); tSig.bind(null); const»
+DETECTED unknown method in world code — full: sync contract E: unknown method __hook() in world code: strategistPlayout: «{ aiWorldOnly(); G.__hook&&G.__hook(); const
+DETECTED method defined only by the tutorial hooks — full: sync contract E: unknown method getElementById() in world code: $: «const $=id=>HAS_DOM?document.getElementById(id):n»
+DETECTED embedded document in the UI — full: sync contract C: an embedded document (iframe/srcdoc) in game.js:51
+DETECTED new Promise in world code — full: sync contract E: unknown constructor in world code: strategistPlayout: «horizon){ aiWorldOnly(); new Promise(r=>r(1)); c
+DETECTED promise reaction in world code — full: sync contract E: unknown method then() in world code: strategistPlayout: «WorldOnly(); G.ready&&G.ready.then(()=>0); con
+DETECTED async function in a shorthand property — full: sync contract B: async function endTurn used as a value in game.js:65 «>rng.next();
+DETECTED animation frame from world code — full: sync contract E: unknown call target requestAnimationFrame() in world code: strategistPlayout: «s,o,horizon){ aiWorldOnl
+DETECTED async call inside a template in world code — full: sync contract B: async function resolveAstroCard called from strategistPlayout (game.js:705); reviewed callers: endTurn
+DETECTED inspector: call of a world-data property through a local — run-time: the guard refused endTurn called through world data; real match untouched, no unhandled rejection; full: sync contract E: call through a value of unknown origin f() in world code: strategistPlayout: «Only(); const f=G.__hook;
+DETECTED inspector: call of a destructured world-data property — run-time: the guard refused endTurn called through world data; real match untouched, no unhandled rejection; full: sync contract E: call through a value of unknown origin f() in world code: strategistPlayout: «ly(); const {__hook:f}=G;
+DETECTED guard removed from endTurn — full: sync contract A: async function endTurn does not start with the guard if(aiWorldRefusesAsync())return;; run-time: contract: async function started inside a world (direct) not refused (returned started)
+DETECTED guard removed from resolveAstroCard — full: sync contract A: async function resolveAstroCard does not start with the guard if(aiWorldRefusesAsync())return;; run-time: contract: async function started inside a world (member read from world data) not refused (returned started)
+DETECTED guard not the first statement — full: sync contract A: async function endTurn does not start with the guard if(aiWorldRefusesAsync())return;
+DETECTED default parameter evaluated before the guard — full: sync contract A: async function resolveAstroCard has default parameters (evaluated before the guard)
+DETECTED guarded async helper outside the inventory — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:65 «async function aiLater(){if(aiWorldRefu
+DETECTED async arrow with an expression body — full: sync contract A: asynchronous code outside the reviewed inventory in game.js:65 «async()=>G;
+DETECTED kernel: refusal does not fail the world — full: sync contract D: the kernel of the world contract changed (sha256 5423500fd990f7d3…); review it and update KERNEL_SHA256; run-time: contract: async function started inside a world (direct) not refused (returned started)
+DETECTED kernel: guard never refuses — full: sync contract D: the kernel of the world contract changed (sha256 9dc8b1dd8895aa75…); review it and update KERNEL_SHA256; run-time: contract: async function started inside a world (direct) not refused (returned started)
+DETECTED kernel: refusal counter reset by a nested world — full: sync contract D: the kernel of the world contract changed (sha256 0f6a1f14428e495a…); review it and update KERNEL_SHA256; run-time: contract: async function started inside a world (direct) not refused (returned started)
+DETECTED kernel of the contract changed — full: sync contract D: the kernel of the world contract changed (sha256 d9abaddde17f240e…); review it and update KERNEL_SHA256; run-time: contract: world-only tacticianValue ran outside a world (returned 0.504)
+ACCEPTED local arrow helper in a world function
+ACCEPTED new synchronous helper declaration
+ACCEPTED synchronous object method dispatch
+ACCEPTED named synchronous callback to a built-in
+ACCEPTED synchronous IIFE
+ACCEPTED card effect with a local helper
+ACCEPTED local bound to a property that is always a function
+ACCEPTED local bound to a function or a literal fallback
+ACCEPTED generator used synchronously
+PASS: AI boundary (no AI module state; Strategist only through TACTICIAN_API; no engine state outside worlds; world-only guards; 5 known sandbox sites with plain callbacks; fail-closed synchronous contract (async inventory, no async values, no name lookup channels, pinned kernel, only known synchronous call targets in world code); run-time sandbox contract enforced and restored; real-match plans and choices read only ctx); 58/58 negative controls detected, 9/9 legitimate synchronous patterns accepted

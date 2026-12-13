@@ -1,0 +1,34 @@
+  ok  novice: opponent decision skipped: verification failed at 1x: decision count mismatch
+  ok  novice: extra plan call per turn: verification failed at 1x: decision count mismatch
+  ok  novice: plan called with the other side: verification failed at 1x: side of a call differs from the schedule
+  ok  novice: side passed as object with toString: verification failed at 1x: side of a call differs from the schedule
+  ok  novice: side passed as String wrapper object: verification failed at 1x: side of a call differs from the schedule
+  ok  novice: side passed as array: verification failed at 1x: side of a call differs from the schedule
+  ok  novice: side passed as object with Symbol.toPrimitive: verification failed at 1x: side of a call differs from the schedule
+  ok  novice: plan called around the wrapper: verification failed at 1x: strategy called outside the trusted wrapper; decision count mismatch
+  ok  forged log, strategy never executed: verification failed at 1x: decision count mismatch
+  ok  decision skipped on turn 6: verification failed at 1x: decision count mismatch
+  ok  extra decision per turn: verification failed at 1x: decision count mismatch
+  ok  strategy called around the measured wrapper: verification failed at 1x: strategy called outside the trusted wrapper; decision count mismatch
+  ok  plan replaced by a function outside the target: the strategy plan function is not defined by the target code
+  ok  asynchronous plan (deferred work): verification failed at 1x: plan returned an object (asynchronous or deferred work)
+  ok  forged performance.now: verification failed at 1x: builtins tampered by the target
+  ok  forged Reflect.apply / Function.prototype.call: verification failed at 1x: builtins tampered by the target
+  ok  debugger statement in the target: verification failed at 1x: unexpected pause
+  ok  iframe (fresh realm): verification failed at 1x: additional frame created
+  ok  dedicated worker: verification failed at 1x: additional worker target created; additional worker created
+  ok  shared worker: page error at 1x: SecurityError: Failed to construct 'SharedWorker': Access to shared workers is denied to origin 'null'.
+    at newGame (ta
+  ok  wrong SHA: SHA mismatch: target HEAD 6baeba3009130e981470fb7c0c180c2df1d130c9, expected abaeba3009130e981470fb7c0c180c2df1d130c9
+  ok  abbreviated SHA: --expect-sha must be a full 40-character lowercase commit SHA
+  ok  missing browser: browser not found: /nonexistent/chrome
+  ok  browser that does not start: browser exited with code 1: 
+  ok  strategy missing in target: page error at 1x: Error: strategy not registered in target: nosuchstrategy
+    at Object.install (inspector-bootstrap.js:17:52)
+    at Objec
+  ok  page error: page error at 1x: Error: injected
+    at endTurn (target.js:1006:46)
+    at eval (eval at <anonymous> (target.js:1375:17), <anonymous>:1:30)
+  ok  measurement timeout: measurement at 1x exceeded 0.1 min
+  ok  modified target: target checkout has local modifications
+PASS: inspector browser measurer, local mode (32: positive, novice positive (both seats confirmed, measured seat timed), novice: opponent decision skipped, novice: extra plan call per turn, novice: plan called with the other side, novice: side passed as object with toString, novice: side passed as String wrapper object, novice: side passed as array, novice: side passed as object with Symbol.toPrimitive, novice: plan called around the wrapper, forged log, strategy never executed, decision skipped on turn 6, extra decision per turn, strategy called around the measured wrapper, plan replaced by a function outside the target, asynchronous plan (deferred work), forged performance.now, forged Reflect.apply / Function.prototype.call, debugger statement in the target, iframe (fresh realm), dedicated worker, shared worker, popup blocked by the browser, network blocked, wrong SHA, abbreviated SHA, missing browser, browser that does not start, strategy missing in target, page error, measurement timeout, modified target)

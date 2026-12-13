@@ -1,0 +1,61 @@
+A. Novice contract: live code, not text
+  PASS dispatch disabled, original kept in a block comment (inspection case) → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiPlan (legacy dispatch) differs from the pinned text; dispatch probe 0: aiPlan('p') does not act as novice
+  PASS dispatch disabled, original kept in a line comment → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiPlan (legacy dispatch) differs from the pinned text; dispatch probe 0: aiPlan('p') does not act as novice
+  PASS dispatch disabled, original kept in a string → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiPlan (legacy dispatch) differs from the pinned text; dispatch probe 0: aiPlan('p') does not act as novice
+  PASS dispatch disabled, original kept in a template → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiPlan (legacy dispatch) differs from the pinned text; dispatch probe 0: aiPlan('p') does not act as novice
+  PASS second, later definition of noviceAiPlan (live one changed) → contract exit 1, gate exit 1: FAIL: Novice implementation contract: source scan failed (Identifier 'noviceAiPlan' has already been declared); the contract cannot be checked; functi
+  PASS earlier decoy definition of aiPlan (ambiguous) → contract exit 1, gate exit 1: FAIL: Novice implementation contract: function aiPlan(… declared 2 times in executable code (expected exactly 1)
+  PASS Novice constant changed, original body kept in a comment → contract exit 1, gate exit 1: FAIL: Novice implementation contract: source scan failed (unterminated regex); the contract cannot be checked; game.js does not load: Identifier 'TACT
+  PASS runtime reassignment of noviceAiPlan → contract exit 1, gate exit 1: FAIL: Novice implementation contract: game.js does not load: Assignment to constant variable.
+  PASS registration rewired to a wrapper, original line in a comment → contract exit 1, gate exit 1: FAIL: Novice implementation contract: registered novice entry is not the live noviceAiPlan as a frozen legacy strategy; dispatch probe 0: aiPlan('p') 
+  PASS registry entry replaced after registration → contract exit 1, gate exit 1: FAIL: Novice implementation contract: registered novice entry is not the live noviceAiPlan as a frozen legacy strategy; dispatch probe 0: aiPlan('p') 
+  PASS legacy choice reducer changed, original line in a comment → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiChoose differs from the pinned SHA-256
+  PASS aiStrategy redirected → contract exit 1, gate exit 1: FAIL: Novice implementation contract: live aiStrategy differs from the pinned text
+  PASS AI_BASELINE version changed → contract exit 1, gate exit 1: FAIL: Novice implementation contract: AI_BASELINE differs: {"id":"novice","version":"novice-2","baseCommit":"2923eafca24d8b23ec0b3de71306ca555919b782"
+  PASS default seat changed → contract exit 1, gate exit 1: FAIL: Novice implementation contract: default seats are not the Novice
+  PASS unchanged copy → contract PASS
+B. Baseline integrity (refused before computing)
+  PASS combinedSha256 replaced by zeros (inspection case) → exit 2: INTEGRITY FAIL: baseline file SHA-256 49c13978439387dc… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS balance component missing → exit 2: INTEGRITY FAIL: baseline file SHA-256 2341d302b737fdf0… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS extra component → exit 2: INTEGRITY FAIL: baseline file SHA-256 1dbf184dbf923886… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS games parameter changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 0d473541b508dc41… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS seed formula changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 9106019393429d9a… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS component hash changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 919db688d999560b… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS component hash changed and combined recomputed (consistent forgery) → exit 2: INTEGRITY FAIL: baseline file SHA-256 02873c53b0dc32f6… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS code.gameSha256 changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 f1abae3e0579ba5e… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS bound to another commit → exit 2: INTEGRITY FAIL: baseline file SHA-256 798972fb4c3a7e7d… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS ai series missing → exit 2: INTEGRITY FAIL: baseline file SHA-256 7fca94ea847c5105… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS ai configuration list shortened → exit 2: INTEGRITY FAIL: baseline file SHA-256 8e7efa6eed69ecc8… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS ai series hash changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 203f5babc7df4838… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS novice detail changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 329a78452527e304… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS rules case count changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 e4c9f83c008eda2c… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS kind changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 1083102b90846146… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS extra top-level field → exit 2: INTEGRITY FAIL: baseline file SHA-256 ac3b8839883bdd48… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS one AI configuration hash replaced (inspection case) → exit 2: INTEGRITY FAIL: baseline file SHA-256 29ca19f974ffa4d3… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS AI configuration hash replaced in a Strategist series → exit 2: INTEGRITY FAIL: baseline file SHA-256 bfb1e5b2418c78f7… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS two AI configuration hashes swapped → exit 2: INTEGRITY FAIL: baseline file SHA-256 ea19578361af3bf6… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS AI configuration, series, ai and combined hashes all changed consistently → exit 2: INTEGRITY FAIL: baseline file SHA-256 476c10c51a5b1779… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS rules.detail.first changed (inspection case) → exit 2: INTEGRITY FAIL: baseline file SHA-256 1679762b01a72635… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS novice detail changed with novice and combined hashes recomputed → exit 2: INTEGRITY FAIL: baseline file SHA-256 c3b07c4cbacd7f19… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS component timing (seconds) changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 85cc5bedcfb1c55a… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS elapsedSeconds changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 b74d5014de23b16d… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS scope text changed → exit 2: INTEGRITY FAIL: baseline file SHA-256 dc5c3c8fd33492ae… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS balance detail field added → exit 2: INTEGRITY FAIL: baseline file SHA-256 d9003df676d27d28… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS reformatted (same JSON value, other whitespace) → exit 2: INTEGRITY FAIL: baseline file SHA-256 dfe7174db956e9bc… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS trailing newline removed → exit 2: INTEGRITY FAIL: baseline file SHA-256 64e3e672d0b9df0a… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS extra trailing space → exit 2: INTEGRITY FAIL: baseline file SHA-256 5c3b737c1b75b9e8… is not the approved file 722737611f936811… (any change of its content is refused)
+  PASS (layers) schema/consistency layer alone refuses 16/16 of the structural and hash corruptions
+  PASS (layers) schema/consistency layer accepts the approved baseline
+  PASS (layers) schema/consistency layer alone accepts the nested substitution, so the whole-file pin is required and checked first
+  PASS approved file byte-exact → accepted (diagnostic run, exit 3)
+  PASS --write onto the approved baseline → refused, file unchanged (exit 2)
+  PASS --write onto a copy of the approved baseline → refused (exit 2)
+  PASS pinned file SHA-256 equals the committed approved file; it is a literal in the source and the tool never writes its own source
+  PASS not JSON → exit 2
+C. Partial runs are diagnostics, never a gate pass
+  PASS --only=novice on intact code → exit 3: novice: 223aa4d10c46b4de (0 s)
+  PASS fast components on intact code → exit 3
+  PASS --games override → exit 2
+  PASS unknown component → exit 2
+
+56 PASS, 0 FAIL

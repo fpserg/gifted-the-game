@@ -1,0 +1,20 @@
+ru-667x375-0_47_21_47 24 states; <44: 0 
+ru-667x375-0_59_21_59 24 states; <44: 0 
+ru-667x375-0_0_0_0 24 states; <44: 0 
+ru-568x320-0_0_0_0 24 states; <44: 0 
+ru-568x320-0_47_21_47 24 states; <44: 16 long/444/r0:43px@st140(max140) L0 long/344/r1:43px@st140(max140) L0 long/044/r0:43px@st99(max99) L2 long/044/r1:43px@st0(max99) L1 long/004/r0:43px@st99(max99) L2 long/224/r0:43px@st95(max95) L0 long/404/r0:43px@st140(max140) L0 long/404/r1:43px@st140(max140) L0 twf/444/r0:43px@st0(max99) L1 twf/344/r0:43px@st0(max99) L1 twf/044/r0:43px@st0(max99) L1 twf/044/r1:43px@st0(max99) L1 twf/004/r0:43px@st99(max99) L2 twf/224/r0:43px@st99(max99) L2 twf/404/r0:43px@st99(max99) L2 twf/404/r1:43px@st99(max99) L2
+ru-717x375-0_47_21_47 24 states; <44: 0 
+ru-812x375-0_44_21_44 24 states; <44: 0 
+ru-780x360-0_50_21_50 24 states; <44: 0 
+ru-640x360-0_0_0_0 24 states; <44: 18 long/444/r0:43px@st0(max25) L0 long/444/r1:43px@st0(max25) L0 long/344/r0:43px@st0(max0) L1 long/344/r1:43px@st0(max0) L1 long/044/r0:43px@st0(max0) L1 long/044/r1:43px@st0(max0) L1 long/404/r0:43px@st0(max25) L0 long/404/r1:43px@st0(max25) L0 twf/444/r0:43px@st0(max11) L1 twf/444/r1:43px@st0(max11) L1 twf/344/r0:43px@st0(max11) L2 twf/344/r1:43px@st0(max11) L1 twf/044/r0:43px@st0(max11) L1 twf/044/r1:43px@st0(max11) L1 twf/004/r1:43px@st0(max11) L2 twf/224/r1:43px@st0(max11) L2 twf/404/r0:43px@st0(max11) L2 twf/404/r1:43px@st0(max11) L2
+ru-740x360-0_0_0_0 24 states; <44: 0 
+en-667x375-0_47_21_47 24 states; <44: 0 
+en-667x375-0_59_21_59 24 states; <44: 0 
+en-667x375-0_0_0_0 24 states; <44: 0 
+en-568x320-0_0_0_0 24 states; <44: 0 
+en-568x320-0_47_21_47 24 states; <44: 15 long/444/r0:43px@st99(max99) L0 long/444/r1:43px@st99(max99) L0 long/344/r0:43px@st88(max88) L0 long/344/r1:43px@st99(max99) L0 long/044/r1:43px@st0(max86) L1 long/404/r0:43px@st99(max99) L0 long/404/r1:43px@st99(max99) L0 twf/444/r0:43px@st0(max86) L1 twf/444/r1:43px@st99(max99) L2 twf/344/r0:43px@st0(max86) L1 twf/344/r1:43px@st0(max99) L1 twf/044/r0:43px@st0(max86) L1 twf/044/r1:43px@st0(max86) L1 twf/004/r1:43px@st99(max99) L2 twf/224/r1:43px@st99(max99) L2
+en-717x375-0_47_21_47 24 states; <44: 0 
+en-812x375-0_44_21_44 24 states; <44: 0 
+en-780x360-0_50_21_50 24 states; <44: 0 
+en-640x360-0_0_0_0 24 states; <44: 14 long/444/r0:43px@st0(max14) L0 long/444/r1:43px@st0(max14) L0 long/404/r0:43px@st0(max14) L0 long/404/r1:43px@st0(max14) L0 twf/444/r0:43px@st0(max0) L1 twf/444/r1:43px@st0(max0) L1 twf/344/r0:43px@st0(max0) L1 twf/344/r1:43px@st0(max0) L1 twf/044/r0:43px@st0(max0) L1 twf/044/r1:43px@st0(max0) L1 twf/004/r1:43px@st0(max0) L2 twf/224/r1:43px@st0(max0) L2 twf/404/r0:43px@st0(max0) L2 twf/404/r1:43px@st0(max0) L2
+en-740x360-0_0_0_0 24 states; <44: 0 

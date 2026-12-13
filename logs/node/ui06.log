@@ -1,0 +1,1 @@
+PASS: UI-06 labels — «Посмотреть игровой стол» / «Вернуться к выбору» once each in game.js only; EN «View game board» / «Return to selection»; texts on #viewBoardBtn / #backToChoiceBtn in RU and EN; view opens, return ends the board view

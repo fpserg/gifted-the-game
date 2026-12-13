@@ -1,0 +1,56 @@
+{
+ "installed": {
+  "caches": [
+   "game-of-gifts-v12-l1b"
+  ],
+  "css": [
+   "styles.css?v=l1b-1"
+  ],
+  "cssSha": "6b19acd5d51d242a",
+  "rule": "",
+  "controller": true
+ },
+ "afterUpdate": {
+  "caches": [
+   "game-of-gifts-v19-ui-a10"
+  ],
+  "css": [
+   "styles.css?v=ui-a-10"
+  ],
+  "cssSha": "fc2e354ab7c9bd0c",
+  "rule": "#app:has(.slots > .mc:nth-child(3)) .lane { padding: 0px 1px; gap: 1px; }",
+  "controller": true,
+  "waiting": false,
+  "installing": false,
+  "scripts": [
+   "locales/en.js?v=ui-a-2",
+   "tutorial.js?v=l10n-1",
+   "game.js?v=ui-a-5"
+  ],
+  "mixed": [],
+  "nEntries": 64
+ },
+ "progress": {
+  "t1": "done",
+  "t2": "true",
+  "lang": "en",
+  "LANG": "en",
+  "splashEn": "Play",
+  "noRecommend": true
+ },
+ "offline": {
+  "css": [
+   "styles.css?v=ui-a-10"
+  ],
+  "cssSha": "fc2e354ab7c9bd0c",
+  "play": true
+ },
+ "files": {
+  "A_css": "6b19acd5d51d242a",
+  "B_css": "fc2e354ab7c9bd0c",
+  "A_sw": "26aba3e4fc8dafa6",
+  "B_sw": "62ebbd1acee37147"
+ },
+ "usesNewCss": true,
+ "staleOldCss": false
+}

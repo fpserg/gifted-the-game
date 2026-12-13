@@ -1,0 +1,16 @@
+control: unmodified copy passes
+DETECTED harness consumes randomness
+DETECTED symmetric: p plans on the real state
+DETECTED symmetric: snapshot taken after e planned
+DETECTED symmetric: Strategist does not model the answer
+DETECTED observation exposes the opponent hand
+DETECTED Novice counts the opponent face-down power
+DETECTED Tactician reads the opponent deck
+DETECTED Strategist samples the real face-down cards
+DETECTED sandbox does not restore UID
+DETECTED Novice ignores energy
+DETECTED fallback cause not recorded
+DETECTED attest-ai does not count fallbacks
+DETECTED tournament-ai does not count fallbacks
+DETECTED checkpoint resume recomputes finished configurations
+PASS: 14/14 attestation mutants detected

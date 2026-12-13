@@ -1,0 +1,1 @@
+PASS: tutorial isolation (engine functions free of scenario references; normal match without hooks, tutorial installs TUTORIAL_HOOKS, back to none; hooks called at their points with arguments; answers honoured)

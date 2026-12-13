@@ -1,0 +1,1 @@
+PASS: check-ai-attestation diagnostics (child failure: section, command, status, stderr tail and full log; in-process failure: section and assertion message; passing run writes no diagnostics)

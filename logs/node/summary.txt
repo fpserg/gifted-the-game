@@ -1,0 +1,71 @@
+pwa-progress-72b6d06 exit=0 10s :: }
+pwa-progress-47d8b92 exit=0 11s :: }
+pwa-progress-217f764 exit=0 11s :: }
+pwa-progress-56bfcce exit=0 12s :: }
+pwa-progress-f70cc4b exit=0 11s :: }
+pwa-progress-450abba exit=0 11s :: }
+pwa-progress-72f3afb exit=0 11s :: }
+syntax exit=0 2s :: syntax-ok
+check-menu-assets-smoke exit=0 0s :: PASS: both menu medallions are valid 1254x1254 extended WebP files
+check-first-battle exit=0 0s :: [[[4,2],[0,0],[0,0]],[[2,5],[2,0],[0,0]],[[2,5],[5,3],[0,0]],[[9,9],[6,3],[0,0]],[[11,9],[11,8],[0,0]],[[11,9],[12,8],[0,5]]]
+check-ui exit=0 0s :: PASS: Inline board/deck choices, Starfall/Gadalka effects, and next-card tax cost all work.
+check-menu-remediation exit=0 0s :: PASS: medallions, fallback, navigation, stale results, tutorial, 2 complete games and Astromancer initialization, SW HTTP fallback
+check-pwa-navigation-cache exit=0 0s :: PASS: 18 PWA navigation/cache regression cases
+check-tactician exit=0 7s :: PASS: tactician scenarios (eng synergy, kee destroy, ast effect, two lanes, skip/rules, unknown locations, opponent still to act, target choice, initiative branches) for both sides; 60 full matches vs
+check-ai-mutations exit=0 21s :: PASS: controls pass; all 16 mutants detected by check-ai-architecture.cjs / check-tactician.cjs with the expected message
+check-simulate-balance exit=0 3s :: PASS: simulator 3000 games/run (seed 20261118), 3 pairs x 2 seats, counters consistent, same seed identical, seed 20261119 differs; AI per seat (Novice default, independent p/e)
+check-semantic-gate-integrity exit=0 6s :: 100 PASS, 0 FAIL
+check-semantic-controls exit=0 25s :: PASS: positive control + 24/24 changes as expected (4 ai-only controls not run: --with-ai)
+check-semantic-reproducibility exit=0 7s :: 4 PASS, 0 FAIL
+check-behaviour-gate-integrity exit=1 6s :: 55 PASS, 1 FAIL
+check-behaviour-controls exit=1 10s :: FAIL: 5 control(s) not as expected
+check-behaviour-reproducibility exit=0 351s :: PASS: behaviour components reproducible across checkouts, working directories, time zones and locales
+check-ui-contract exit=0 1s :: PASS: UI-C level 1 — 474 checks, 10 contract items, RU and EN × 3 heroes; 3 known historical defect(s) reported, not counted as PASS
+check-localization exit=0 3s :: PASS: localization L1a (37153 checks): 150 message keys at 153 call sites = English keys, parameters match; 36 cards, 9 locations, 3 heroes, 3 AI names, 18 lesson texts complete; card/location numbers
+check-ai-boundary exit=0 20s :: PASS: AI boundary (no AI module state; Strategist only through TACTICIAN_API; no engine state outside worlds; world-only guards; 5 known sandbox sites with plain callbacks; fail-closed synchronous con
+check-ui-boundary exit=0 2s :: PASS: UI boundary (19 engine functions free of UI references; ports: NO_MATCH_VIEW headless, UI_VIEW in the browser; engine reports changes, result and human choices through the view; aiChoose fallbac
+check-rng-isolation exit=0 12s :: PASS: RNG isolation (structure; match stream = platform source; sandbox streams seeded, independent and restored in nested worlds, on exceptions and early exits; Novice bound to the current stream; Ta
+check-tutorial-isolation exit=0 0s :: PASS: tutorial isolation (engine functions free of scenario references; normal match without hooks, tutorial installs TUTORIAL_HOOKS, back to none; hooks called at their points with arguments; answers
+check-novice-contract exit=0 1s :: PASS: Novice implementation contract (live noviceAiPlan body = live aiPlan at 2923eaf, sha256 292745d4a0fc36b8; live dispatch, aiStrategy, aiChoose, registerAiStrategy, descriptor, registration, unamb
+check-strategist exit=0 131s :: PASS: strategist save card, give up a location, opponent answer forecast, 24 full matches, 72 hidden-state points, budget, fallback, initiative branches, target choice, memory/determinism, legal face-
+check-strategist-mutations exit=0 149s :: PASS: control passes; all 25 Strategist mutants detected by check-strategist.cjs with the expected message
+check-strategist-unknown-card exit=0 8s :: PASS: #63 unknown card in the Strategist forecast (unit; 7 historical 004D games without fallback, Strategist on both seats, legal, no match draw, restored)
+check-gadalka exit=0 0s :: PASS: Gadalka next-turn surcharge for both sides (N/N+1/N+2, skip, undo/replay, final turn), Black Cat persistence, discount+surcharge interaction
+check-gadalka-regression exit=0 1s :: PASS: 90 of 90 normal matches identical or differing only after an expired Gadalka surcharge
+check-initiative exit=0 0s :: PASS: initiative by total revealed power for both sides (beats lane count, hidden ignored, modifiers counted, order fixed), ties incl. empty turn 1 with both lot branches, seed reproducible, Black Mar
+check-normal-regression exit=0 1s :: PASS: 90 normal matches identical to baseline origin/main (72f3afb) (locations, lane power, winner); seed reproducible
+check-medallion-assets exit=0 0s :: PASS: two approved L1b WebP medallions (pinned SHA-256, alpha, provenance), visible localized label, menu CSS/DOM wiring, HTML/SW version alignment, image load/fallback, HTTP fallback, SW network-firs
+check-tournament-checkpoint exit=0 3s :: PASS: interrupted after 5/18 configurations and resumed = uninterrupted run; other seed/parameters/code refused; partial last line ignored; corrupt line rejected
+check-ai-attestation exit=0 179s :: PASS: AI attestation checks: rule identity vs tournament-ai (3 pairs × 18 configurations); symmetric mode (48 turn checks: snapshot fidelity, p independent of e's real plan; answer modelled 11880×);
+check-ai-attestation-mutations exit=0 237s :: PASS: 14/14 attestation mutants detected
+check-ai-attestation-diagnostics exit=0 9s :: PASS: check-ai-attestation diagnostics (child failure: section, command, status, stderr tail and full log; in-process failure: section and assertion message; passing run writes no diagnostics)
+check-attest-verify exit=0 134s :: 52 PASS, 0 FAIL
+ai-arch exit=0 5s :: PASS: 90 normal matches and the tutorial (both lots) keep baseline 2923eaf RNG order and state; strategy registry, per-side choice, legal actions and target choices; observe() unchanged by hidden stat
+initiative-regression-default exit=1 0s :: }
+initiative-regression-ba06a99 exit=0 1s :: PASS: every normal-mode difference is explained by the initiative rule; with the previous rule all 90 matches equal the baseline
+ledger exit=0 1s :: PASS: ledger complete and automatic, statuses by rule, KEEP targets present, MOVE-UI targets pass, MOVE-S on projected state only, 0 REPLACE/RETIRE
+ledger-controls exit=0 0s :: PASS: ledger controls — positive accepted, 11 corruptions refused
+b0s-check exit=0 1279s :: GATE PASS: all 7 B0-S components identical to the approved B0-S (combined 2713f7cb5e1fd53b, base 1a5e883)
+b0s-dual exit=0 2s :: PASS: historical mode (raw B0 v1 on UI_HIST) and current mode (B0-S dual = port, B0 v1 after the authorised status mapping) — see both tables
+b0v1-candidate exit=1 1206s :: DIFFERENT: ui: fd611c2766271aed → f6d88947ee47b931
+b0v1-hist exit=0 1486s :: GATE PASS: all 6 components (novice, rules, tutorial, ui, ai, balance) identical to the approved baseline a659fc5e4f3812ef… (this checkout; in the played scenarios only)
+b0v1-hist-controls exit=2 0s :: use --write=<file> or --check=<file>
+ru-historical exit=0 1s :: PASS: Russian texts preserved against main 7934730 (pinned SHA-256): layer 1 historical segments/distinct game.js 219/206, tutorial.js 56/54, index.html 4/4, manifest.json 1/1, plus 22 allowed new cop
+ru-current exit=0 1s :: PASS: Russian texts preserved against main 7934730 (pinned SHA-256): layer 1 historical segments/distinct game.js 219/206, tutorial.js 56/54, index.html 4/4, manifest.json 1/1, plus 24 allowed new cop
+ru-controls exit=0 18s :: PASS: positive control and 21/21 mutations detected for the stated reasons; mode controls 15 as expected (historical/current, allowance, CLI)
+ui06 exit=0 0s :: PASS: UI-06 labels — «Посмотреть игровой стол» / «Вернуться к выбору» once each in game.js only; EN «View game board» / «Return to selection»; texts on #
+ui06-controls exit=0 0s :: PASS: positive and 7/7 negative controls detected for their stated reasons
+state-compare exit=0 0s :: PASS: comparator/observer self-test 22/22
+markup exit=0 1s :: PASS: status mapping self-test 21/21; expected texts verified against base 7934730 (RU) and UI_HIST 81e3413 (EN)
+map-controls exit=0 0s :: PASS: assertion-map controls — 3 positive, 41 refused for their own reason
+contract-head exit=0 2s :: PASS: status contract (diagnostic — not UI-A acceptance)
+contract-controls exit=0 35s :: PASS: positive fixture and 16/16 code mutations refused; assertion map 3 positive accepted, 41 corruptions refused
+inspection-controls exit=0 102s :: PASS: 2 positive and 49/49 negative controls, each refused by the inspection/placement proof for its own reason
+contract-integrity-tmpinrepo exit=0 33s :: PASS: 28/28 integrity cases
+contract-integrity-defaulttmp exit=1 33s :: FAIL: 1 integrity case(s) wrong
+status-browser-head exit=0 59s :: PASS: status inspection and placement in Chrome — 126 checks, RU/EN, Enter and touch (diagnostic fixture; not UI-A acceptance)
+medallion-upgrade exit=0 40s :: PASS: exactly one visible caption on both medallions in 36 measurements, 8 scenarios (new=working tree old=ec3b9ba, browser Chrome/153.0.8010.12)
+phone-page exit=0 3s :: PASS: phone page (12 decisions per level, SHA-256 shown, missing SHA and wrong code reported)
+inspector-browser exit=0 39s :: PASS: inspector browser measurer, local mode (32: positive, novice positive (both seats confirmed, measured seat timed), novice: opponent decision skipped, novice: extra plan call per turn, novice: pl
+first-battle-ui exit=0 0s :: PASS: tutorial menu, tap/undo flow, six confirmations, final, repeat, exit confirmation and normal match
+ALLDONE

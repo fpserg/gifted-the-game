@@ -1,0 +1,2 @@
+(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));try{closeOv()}catch{};pickedHero='eng';heroPick();startMatch(false);render();await W(400);
+ return {lanes:document.querySelectorAll('#board .lane').length,hand:G.hand.p.length,docH:document.documentElement.scrollHeight,vh:innerHeight,css:[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')),font:getComputedStyle(document.body).fontFamily.slice(0,40)};})()

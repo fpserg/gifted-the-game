@@ -1,0 +1,2 @@
+baseline ba06a99 (ba06a99): raw differences 90/90 (winner changed in 35) — expected, initiative rule; control with previous rule: 0/90 differences
+PASS: every normal-mode difference is explained by the initiative rule; with the previous rule all 90 matches equal the baseline

@@ -1,0 +1,5 @@
+hist-behaviour-gate-integrity exit=0 5s :: 56 PASS, 0 FAIL
+hist-behaviour-controls exit=0 1410s :: PASS: positive control GATE PASS on all 6 components, 15/15 changes detected
+hist-behaviour-reproducibility exit=0 315s :: PASS: behaviour components reproducible across checkouts, working directories, time zones and locales
+p1-controls-uihist exit=0 11907s :: PASS: measurement controls 61/61, tool integrity 10/10, selection CLI 10/10, reproducibility 182/182
+ALLDONE

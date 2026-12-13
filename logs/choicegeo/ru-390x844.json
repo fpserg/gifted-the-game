@@ -1,0 +1,165 @@
+{
+ "setup": {
+  "lanes": 3,
+  "hand": 4,
+  "docH": 844,
+  "vh": 844,
+  "css": [
+   "styles.css?v=ui-a-10"
+  ],
+  "font": "system-ui, -apple-system, \"Segoe UI\", Ro"
+ },
+ "after": {
+  "bad": [],
+  "g0": {
+   "log": [
+    8,
+    334.9,
+    382,
+    334.9
+   ],
+   "info": [
+    8,
+    338.9,
+    382,
+    680
+   ],
+   "tools": [
+    8,
+    684,
+    382,
+    728
+   ],
+   "logInfo": 0,
+   "logTools": 0,
+   "doc": 0,
+   "view": false,
+   "btns": [
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 69.3,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 85.5,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 69.3,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-skip",
+     "w": 356,
+     "h": 44,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "viewBoardBtn",
+     "w": 374,
+     "h": 44,
+     "hitSelf": true,
+     "inVp": true
+    }
+   ]
+  },
+  "g1": {
+   "log": [
+    8,
+    638.4,
+    382,
+    638.4
+   ],
+   "info": null,
+   "tools": [
+    8,
+    642.4,
+    382,
+    686.4
+   ],
+   "logInfo": null,
+   "logTools": 0,
+   "doc": 0,
+   "view": true,
+   "btns": [
+    {
+     "id": "backToChoiceBtn",
+     "w": 374,
+     "h": 44,
+     "hitSelf": true,
+     "inVp": true
+    }
+   ]
+  },
+  "g2": {
+   "log": [
+    8,
+    334.9,
+    382,
+    334.9
+   ],
+   "info": [
+    8,
+    338.9,
+    382,
+    680
+   ],
+   "tools": [
+    8,
+    684,
+    382,
+    728
+   ],
+   "logInfo": 0,
+   "logTools": 0,
+   "doc": 0,
+   "view": false,
+   "btns": [
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 69.3,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 85.5,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-inline-option",
+     "w": 348,
+     "h": 69.3,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "astro-skip",
+     "w": 356,
+     "h": 44,
+     "hitSelf": true,
+     "inVp": true
+    },
+    {
+     "id": "viewBoardBtn",
+     "w": 374,
+     "h": 44,
+     "hitSelf": true,
+     "inVp": true
+    }
+   ]
+  }
+ }
+}

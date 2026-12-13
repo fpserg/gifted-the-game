@@ -1,0 +1,513 @@
+[
+ [
+  "check-medallion-assets#20:0b1d8cbbe30d",
+  "KEEP",
+  "scripts/check-medallion-assets.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#7:b60b898a08c1",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#21:6994d7986055",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-first-battle-ui#16:e8bba7ddb39b",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-first-battle-ui#4:b425df1738eb",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#31:d0da4951d8ae",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-localization§5-6#4:2fd67b473d56",
+  "KEEP",
+  "scripts/check-localization.cjs §5–6",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-REACH#50:785538e82ff3",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-ru-preservation-REACH#29:9f842a162a36",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-ui#44:f1206c618d7f",
+  "KEEP",
+  "scripts/check-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ui#13:d89bb12126f6",
+  "MOVE-UI",
+  "UIC-HINTS",
+  "ok@line",
+  "UI-C id present"
+ ],
+ [
+  "check-medallion-upgrade-browser#8:cd50e99f76de",
+  "KEEP",
+  "scripts/check-medallion-upgrade-browser.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-medallion-upgrade-browser#2:16ad0b04a008",
+  "KEEP",
+  "scripts/check-medallion-upgrade-browser.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#12:70c22c635128",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-tutorial#16:6a2f86b5d859",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-first-battle-ui#6:0f779adb2df1",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-L2#23:a7af3aa8d0d7",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-ui#28:da5cf7157ae7",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "check-localization§5-6#5:0ec821273541",
+  "KEEP",
+  "scripts/check-localization.cjs §5–6",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-medallion-upgrade-browser#17:cb47ef932fee",
+  "KEEP",
+  "scripts/check-medallion-upgrade-browser.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#13:69f869996899",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-tutorial#25:d8260eea7f4c",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-tutorial#35:8c5ab38ef273",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-medallion-assets#3:716bbf04fb3b",
+  "KEEP",
+  "scripts/check-medallion-assets.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-REACH#26:5bc81d5f3887",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-menu-assets-smoke#3:2130327d01d9",
+  "KEEP",
+  "scripts/check-menu-assets-smoke.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-REACH#8:a4aa82319064",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-ui#32:3a98c6a005e8",
+  "MOVE-UI",
+  "UIC-CHOICE",
+  "ok@line",
+  "UI-C id present"
+ ],
+ [
+  "B0-tutorial#22:7e740c5f7872",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#46:5cf726d130de",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#54:a4d6b5e451ac",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "check-medallion-assets#15:863b4ef2015b",
+  "KEEP",
+  "scripts/check-medallion-assets.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#52:298bb402f949",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-ui#31:150833c5381a",
+  "MOVE-UI",
+  "UIC-SELECT",
+  "ok@line",
+  "UI-C id present"
+ ],
+ [
+  "B0-ui#41:043ec121c58e",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-first-battle-ui#9:70b655db1784",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-first-battle-ui#3:189d47f3fa0b",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#3:5a6cb14963d6",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#58:28b6e955b262",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-ui#22:aa48bf7e2cb6",
+  "KEEP",
+  "scripts/check-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-ui#44:91e6ac476bc5",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#31:03cccd9ae30b",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "check-first-battle-ui#11:d55b4aacc942",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-ui#59:80d7c3b37510",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-ru-preservation-L2#36:13f94014f1b6",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-REACH#27:e0514a6e435e",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "B0-ui#61:9fac82ebe068",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-ru-preservation-REACH#16:d30c81ef4e5e",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "B0-tutorial#23:3014d2465872",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-ru-preservation-L2#24:17bba8f8c7be",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-REACH#4:e6926e6582cd",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-ru-preservation-L2#37:f3bec6a3cc09",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ru-preservation-L2#9:6c5b5ce5a66e",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-ui#8:9ac3ca2f621c",
+  "MOVE-UI",
+  "UIC-HIDDEN-HAND",
+  "ok@line",
+  "UI-C id present"
+ ],
+ [
+  "check-medallion-assets#8:760b8eec1c88",
+  "KEEP",
+  "scripts/check-medallion-assets.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#56:c4a3b04cf24a",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "check-ui#19:f6b1e2e7841f",
+  "KEEP",
+  "scripts/check-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-menu-assets-smoke#5:b7cbaab79f14",
+  "KEEP",
+  "scripts/check-menu-assets-smoke.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-ui#5:4f15c7f35e8b",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "B0-ui#7:953377fa4d96",
+  "MOVE-S",
+  "ui-S",
+  "B0 ui step",
+  "B0-S component present"
+ ],
+ [
+  "check-ru-preservation-REACH#21:4d649c6bc9e6",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-ui#6:403331a26da0",
+  "MOVE-UI",
+  "UIC-HIDDEN-HAND",
+  "ok@line",
+  "UI-C id present"
+ ],
+ [
+  "check-ru-preservation-REACH#32:e55df37b9815",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "check-first-battle-ui#10:235dab8b03e2",
+  "KEEP",
+  "scripts/check-first-battle-ui.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-ui#27:0459acd97ca8",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "check-ru-preservation-L2#19:eed57aa71fb9",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 (historical evidence on UI_HIST)",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-medallion-assets#12:2de9cbb2b081",
+  "KEEP",
+  "scripts/check-medallion-assets.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-localization§5-6#1:68fc076415ab",
+  "KEEP",
+  "scripts/check-localization.cjs §5–6",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "check-medallion-upgrade-browser#6:080e31abe71f",
+  "KEEP",
+  "scripts/check-medallion-upgrade-browser.cjs",
+  "ok@line",
+  "assertion kept verbatim"
+ ],
+ [
+  "B0-tutorial#20:3fce11a4bb02",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ],
+ [
+  "B0-ui#49:578bf533c46f",
+  "KEEP",
+  "B0 v1 ui (frozen historical evidence)",
+  "B0 ui step",
+  "B0 baseline pinned, unchanged"
+ ],
+ [
+  "check-ru-preservation-REACH#17:c4cf6f041768",
+  "KEEP",
+  "scripts/check-ru-preservation.cjs layer 2 REACH",
+  "ok(partial)",
+  "REACH message kept"
+ ],
+ [
+  "B0-tutorial#50:306cf0f78c31",
+  "MOVE-S",
+  "tutorial-S",
+  "B0 scenario present",
+  "B0-S component present"
+ ]
+]

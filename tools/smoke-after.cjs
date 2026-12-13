@@ -1,0 +1,2 @@
+module.exports=async({ev,tap,sleep,shot})=>{const r=await ev(`(()=>{const c=document.querySelector('#hand .hc');const b=c.getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2,uid:c.dataset.uid||null};})()`);
+ const before=await ev('G.sel');await tap(r.x,r.y);await sleep(400);const after=await ev('G.sel');await shot('smoke-after-tap');return {tapAt:r,selBefore:before,selAfter:after,touchSelected:after!=null&&after!==before};};

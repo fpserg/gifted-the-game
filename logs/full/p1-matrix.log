@@ -1,0 +1,202 @@
+Chrome/153.0.8010.12; root /home/claude/pr95f; 212 s; RNG seeded per scenario; compared with UI_HIST 81e3413 (P0 + P1 records, SHA-256 verified); replacement registry closed and empty
+| Где | Проверка | Экран | Статус | Измерение | UI_HIST |
+|---|---|---|---|---|---|
+| ru 390x844 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 390x844 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| ru 390x844 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 390x844 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 390x844 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 390x844 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 143×39; #menuBtn 52×31 |
+| ru 390x844 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) |
+| ru 390x844 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 390x844 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 390x844 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| ru 390x844 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 390x844 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| ru 390x844 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 375x667 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 375x667 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| ru 375x667 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 375x667 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 375x667 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 77px |
+| ru 375x667 | M-HIT | match | IMPROVED | 9 controls ok | 6/9: #end 143×39; #menuBtn 52×31; #hand .hc[0] 64×90 off-screen not hit |
+| ru 375x667 | M-TEXT | match | IMPROVED | no text < 13 px | 23 nodes < 13 px, min 9px, deficit 45.5 (9px×3 9.5px×4 11px×4 12px×11 12.5px×1) |
+| ru 375x667 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 375x667 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 375x667 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| ru 375x667 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 375x667 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 5/15: #playerDeck off-screen; #hand .hc[0] off-screen; #hand .hc[1] off-screen |
+| ru 375x667 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 360x740 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 360x740 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| ru 360x740 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 360x740 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 360x740 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 360x740 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 124×36; #menuBtn 52×31 |
+| ru 360x740 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 57.5 (9px×3 9.5px×4 11px×11 12px×9 12.5px×1) |
+| ru 360x740 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 360x740 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 360x740 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| ru 360x740 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 360x740 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| ru 360x740 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 320x568 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 320x568 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| ru 320x568 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 320x568 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 320x568 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 221px |
+| ru 320x568 | M-HIT | match | IMPROVED | 9 controls ok | 6/9: #end 118×52 off-screen not hit; #menuBtn 52×31; #hand .hc[0] 64×90 off-screen not hit |
+| ru 320x568 | M-TEXT | match | IMPROVED | no text < 13 px | 13 nodes < 13 px, min 9px, deficit 24.5 (9px×3 11px×3 12px×6 12.5px×1) |
+| ru 320x568 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 320x568 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 320x568 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| ru 320x568 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 320x568 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 7/15: #end off-screen; #energy off-screen; #playerDeck off-screen |
+| ru 320x568 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 430x932 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 430x932 | M-LIBHEAD | library | PASS | header y=22..83, close hit true | header y=33..69, close hit true |
+| ru 430x932 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 430x932 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 430x932 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 430x932 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 143×39; #menuBtn 52×31 |
+| ru 430x932 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) |
+| ru 430x932 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 430x932 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 430x932 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| ru 430x932 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 430x932 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| ru 430x932 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 844x390 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 844x390 | M-LIBHEAD | library | IMPROVED | header y=17..78, close hit true | header y=-213..-177, close hit false |
+| ru 844x390 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 844x390 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 844x390 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 844x390 | M-HIT | match | IMPROVED | 9 controls ok | 5/9: #menuBtn 59×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| ru 844x390 | M-TEXT | match | IMPROVED | no text < 13 px | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) |
+| ru 844x390 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 844x390 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 844x390 | M-REQUIRED | library | IMPROVED | 3 items present, visible, on screen, not covered | 3/3: .lhead off-screen; #libx off-screen; #ovbox .lc[0] off-screen |
+| ru 844x390 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 844x390 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 4/15: #hand .hc[0] off-screen; #hand .hc[1] off-screen; #hand .hc[2] off-screen |
+| ru 844x390 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 667x375 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| ru 667x375 | M-LIBHEAD | library | IMPROVED | header y=17..78, close hit true | header y=-220..-184, close hit false |
+| ru 667x375 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| ru 667x375 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| ru 667x375 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| ru 667x375 | M-HIT | match | IMPROVED | 9 controls ok | 5/9: #menuBtn 59×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| ru 667x375 | M-TEXT | match | IMPROVED | no text < 13 px | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) |
+| ru 667x375 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| ru 667x375 | M-CLIP | splash | PASS | no clipped text | identical |
+| ru 667x375 | M-REQUIRED | library | IMPROVED | 3 items present, visible, on screen, not covered | 3/3: .lhead off-screen; #libx off-screen; #ovbox .lc[0] off-screen |
+| ru 667x375 | M-CLIP | library | PASS | no clipped text | identical |
+| ru 667x375 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 4/15: #hand .hc[0] off-screen; #hand .hc[1] off-screen; #hand .hc[2] off-screen |
+| ru 667x375 | M-CLIP | match | PASS | no clipped text | identical |
+| en 390x844 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 390x844 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| en 390x844 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 390x844 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 390x844 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 390x844 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 93×39; #menuBtn 49×31 |
+| en 390x844 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) |
+| en 390x844 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 390x844 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 390x844 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| en 390x844 | M-CLIP | library | PASS | no clipped text | identical |
+| en 390x844 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| en 390x844 | M-CLIP | match | PASS | no clipped text | identical |
+| en 375x667 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 375x667 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| en 375x667 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 375x667 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 375x667 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 63px |
+| en 375x667 | M-HIT | match | IMPROVED | 9 controls ok | 6/9: #end 93×39; #menuBtn 49×31; #hand .hc[0] 64×90 off-screen |
+| en 375x667 | M-TEXT | match | IMPROVED | no text < 13 px | 23 nodes < 13 px, min 9px, deficit 45.5 (9px×3 9.5px×4 11px×4 12px×11 12.5px×1) |
+| en 375x667 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 375x667 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 375x667 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| en 375x667 | M-CLIP | library | PASS | no clipped text | identical |
+| en 375x667 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 5/15: #playerDeck off-screen; #hand .hc[0] off-screen; #hand .hc[1] off-screen |
+| en 375x667 | M-CLIP | match | PASS | no clipped text | identical |
+| en 360x740 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 360x740 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| en 360x740 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 360x740 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 360x740 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 360x740 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 76×36; #menuBtn 49×31 |
+| en 360x740 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 57.5 (9px×3 9.5px×4 11px×11 12px×9 12.5px×1) |
+| en 360x740 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 360x740 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 360x740 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| en 360x740 | M-CLIP | library | PASS | no clipped text | identical |
+| en 360x740 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| en 360x740 | M-CLIP | match | PASS | no clipped text | identical |
+| en 320x568 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 320x568 | M-LIBHEAD | library | PASS | header y=17..78, close hit true | header y=33..69, close hit true |
+| en 320x568 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 320x568 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 320x568 | M-NOSCROLL | match | IMPROVED | taller by 0px | taller by 186px |
+| en 320x568 | M-HIT | match | IMPROVED | 9 controls ok | 6/9: #end 76×36 off-screen not hit; #menuBtn 49×31; #hand .hc[0] 64×90 off-screen not hit |
+| en 320x568 | M-TEXT | match | IMPROVED | no text < 13 px | 13 nodes < 13 px, min 9px, deficit 24.5 (9px×3 11px×3 12px×6 12.5px×1) |
+| en 320x568 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 320x568 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 320x568 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| en 320x568 | M-CLIP | library | PASS | no clipped text | identical |
+| en 320x568 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 7/15: #end off-screen; #energy off-screen; #playerDeck off-screen |
+| en 320x568 | M-CLIP | match | PASS | no clipped text | identical |
+| en 430x932 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 430x932 | M-LIBHEAD | library | PASS | header y=23..84, close hit true | header y=33..69, close hit true |
+| en 430x932 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 430x932 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 430x932 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 430x932 | M-HIT | match | IMPROVED | 9 controls ok | 2/9: #end 93×39; #menuBtn 49×31 |
+| en 430x932 | M-TEXT | match | IMPROVED | no text < 13 px | 28 nodes < 13 px, min 9px, deficit 54.5 (9px×3 9.5px×4 11px×8 12px×12 12.5px×1) |
+| en 430x932 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 430x932 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 430x932 | M-REQUIRED | library | PASS | 3 items present, visible, on screen, not covered | identical |
+| en 430x932 | M-CLIP | library | PASS | no clipped text | identical |
+| en 430x932 | M-REQUIRED | match | PASS | 15 items present, visible, on screen, not covered | identical |
+| en 430x932 | M-CLIP | match | PASS | no clipped text | identical |
+| en 844x390 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 844x390 | M-LIBHEAD | library | IMPROVED | header y=17..78, close hit true | header y=-195..-159, close hit false |
+| en 844x390 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 844x390 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 844x390 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 844x390 | M-HIT | match | IMPROVED | 9 controls ok | 5/9: #menuBtn 56×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| en 844x390 | M-TEXT | match | IMPROVED | no text < 13 px | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) |
+| en 844x390 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 844x390 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 844x390 | M-REQUIRED | library | IMPROVED | 3 items present, visible, on screen, not covered | 3/3: .lhead off-screen; #libx off-screen; #ovbox .lc[0] off-screen |
+| en 844x390 | M-CLIP | library | PASS | no clipped text | identical |
+| en 844x390 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 4/15: #hand .hc[0] off-screen; #hand .hc[1] off-screen; #hand .hc[2] off-screen |
+| en 844x390 | M-CLIP | match | PASS | no clipped text | identical |
+| en 667x375 | M-OVERFLOW | splash | PASS | widen 0px, 0 past the edge | identical |
+| en 667x375 | M-LIBHEAD | library | IMPROVED | header y=17..78, close hit true | header y=-202..-166, close hit false |
+| en 667x375 | M-OVERFLOW | library | PASS | widen 0px, 0 past the edge | identical |
+| en 667x375 | M-OVERFLOW | match | PASS | widen 0px, 0 past the edge | identical |
+| en 667x375 | M-NOSCROLL | match | PASS | taller by 0px | identical |
+| en 667x375 | M-HIT | match | IMPROVED | 9 controls ok | 5/9: #menuBtn 56×26; #hand .hc[0] 50×68 off-screen; #hand .hc[1] 50×68 off-screen |
+| en 667x375 | M-TEXT | match | IMPROVED | no text < 13 px | 21 nodes < 13 px, min 9px, deficit 49 (9px×4 10px×2 11px×12 12px×3) |
+| en 667x375 | M-REQUIRED | splash | PASS | 2 items present, visible, on screen, not covered | identical |
+| en 667x375 | M-CLIP | splash | PASS | no clipped text | identical |
+| en 667x375 | M-REQUIRED | library | IMPROVED | 3 items present, visible, on screen, not covered | 3/3: .lhead off-screen; #libx off-screen; #ovbox .lc[0] off-screen |
+| en 667x375 | M-CLIP | library | PASS | no clipped text | identical |
+| en 667x375 | M-REQUIRED | match | IMPROVED | 15 items present, visible, on screen, not covered | 4/15: #hand .hc[0] off-screen; #hand .hc[1] off-screen; #hand .hc[2] off-screen |
+| en 667x375 | M-CLIP | match | PASS | no clipped text | identical |
+| ru 390x844 | M-CAPTION | P03 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V01 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V02 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V03 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V04 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V06 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | V07 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H01 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H02 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H03 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H04 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H08 | HISTORICAL | rule ≠ pixels |  |
+| ru 390x844 | M-CAPTION | H07 | HISTORICAL | rule ≠ pixels |  |
+| all | M-SAFEAREA | — | NOT RUN | env(safe-area-inset-*) cannot be emulated in headless Chrome (physical iPhone: PO) | |
+caption pixel oracle (8c5e0da9731441cb08154d862788b5deb897caba:tools/matrix.cjs, SHA-256 verified): 11/24 agree; mismatch set identical to the evidence of 8c5e0da
+PASS 134; IMPROVED 48; HISTORICAL 13; WORSE 0; NEW 0; NOT RUN 1; identical to UI_HIST 124/182; report /home/claude/logs95v6/full/p1-out/ui-matrix.json
+COMPLETE: no new or worse defect against UI_HIST; 13 historical defect(s) listed above, none counted as PASS
