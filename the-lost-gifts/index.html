@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lost Gifts</title>
+<meta name="claude:search" content="The Lost Gifts, a playable prototype of a cooperative puzzle platformer in a steampunk fantasy style. One player switches between three heroes, the Engineer, the Astromancer and the Keeper, combines their abilities and brings all three to the airship across three levels. Works with touch controls and a keyboard, in Russian and English.">
+<meta name="theme-color" content="#1a1024">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main id="game">
+  <canvas id="cv" aria-label="The Lost Gifts"></canvas>
+  <header id="hud" hidden>
+    <button id="bMenu" class="ib"></button>
+    <div id="party"></div>
+    <div id="count"></div>
+    <button id="bSnd" class="ib"></button>
+    <button id="bAgain" class="ib"></button>
+  </header>
+  <p id="hint" hidden></p>
+  <div id="pad" hidden>
+    <div class="move"><button id="pL"></button><button id="pR"></button></div>
+    <div class="acts"><button id="p2"></button><button id="p1"></button><button id="pJ"></button></div>
+  </div>
+</main>
+<section id="menu">
+  <div class="sheet">
+    <div class="heads"><img src="assets/head-a.webp?v=1" alt=""><img src="assets/head-e.webp?v=1" alt=""><img src="assets/head-k.webp?v=1" alt=""></div>
+    <h1>The Lost Gifts</h1>
+    <p id="lead"></p>
+    <div id="levels"></div>
+    <div id="who"></div>
+    <p id="keys"></p>
+    <button id="lang"></button>
+  </div>
+</section>
+<section id="done" hidden><div class="sheet small"><h2 id="dT"></h2><p id="dS"></p><button id="dN" class="go"></button><button id="dR" class="alt"></button><button id="dM" class="alt"></button></div></section>
+<script src="engine.js?v=1"></script>
+<script src="levels.js?v=1"></script>
+<script src="main.js?v=1"></script>
+</body>
+</html>
