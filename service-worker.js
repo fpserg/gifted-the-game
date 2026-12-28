@@ -1,8 +1,8 @@
-const CACHE_NAME = 'game-of-gifts-v19-ui-a10';
+const CACHE_NAME = 'game-of-gifts-v20-ui-a11';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=ui-a-10',
+  './styles.css?v=ui-a-11',
   './assets/fonts/russo-one/RussoOne-Regular.ttf?v=ui-a-1',
   './game.js?v=ui-a-5',
   './manifest.json',
