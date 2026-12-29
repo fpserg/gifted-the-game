@@ -200,11 +200,7 @@ GIFTED_LOCALES.en = {
   'pick.lib': 'All cards',
   'pick.home': 'Main menu',
   'pick.rule': 'Win most locations. On a tie, total Power decides.',
-  // Settings and the static page
-  'settings.title': '⚙️ Settings',
-  'settings.lang': 'Language',
-  'settings.back': 'Back',
-  'settings.btnAria': 'Settings and language',
+  // The static page
   'static.menu': 'Menu',
   'static.cards': 'Cards',
   'static.helpAria': 'Tutorial',

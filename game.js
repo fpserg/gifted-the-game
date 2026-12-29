@@ -1223,7 +1223,7 @@ function installGestures(){
  });
  window.addEventListener('pointercancel',clear);window.addEventListener('blur',clear);
 }
-/* ================= НАСТРОЙКИ: ЯЗЫК ================= */
+/* ================= ЯЗЫК ================= */
 // index.html is written in Russian; in another language its static texts follow. In Russian nothing is touched.
 function applyStaticTexts(){
  if(!HAS_DOM||typeof document.querySelector!=='function')return;
@@ -1232,23 +1232,17 @@ function applyStaticTexts(){
  set('#menuBtn',tx('static.menu','Меню'));set('#libBtn',tx('static.cards','Карты'));
  const help=q('#helpBtn');if(help)help.setAttribute('aria-label',tx('static.helpAria','Обучение'));
  if(!G)set('#end',tx('end.turn','Завершить ход'));
- const lb=q('#langBtn');if(lb){lb.setAttribute('aria-label',tx('settings.btnAria','Настройки и язык'));set('#langBtn .lang-code',LANG.toUpperCase());}
+ const lb=q('#langBtn'),next=nextLang();if(lb){lb.setAttribute('aria-label',next.toUpperCase()+' · '+langLabel(next));set('#langBtn .lang-code',next.toUpperCase());}
 }
-// A minimal settings screen with the language choice, reachable before the match (splash and hero choice).
-let settingsFrom='splash';
-function openSettings(){settingsFrom=$('ovbox').classList.contains('hero-box')?'pick':'splash';renderSettings();}
-function renderSettings(){
- resultViewVersion++;
- const langs=['ru',...Object.keys(LOCALES).filter(c=>c!=='ru'&&langSupported(c))];
- const label=c=>c==='ru'?'Русский':String(LOCALES[c].label||c);
- const name=tx('settings.lang','Язык');
- openOv(`<div class="settings"><h2>${tx('settings.title','⚙️ Настройки')}</h2><p class="settings-label">${name}${name==='Language'?'':' · Language'}</p>
- <div class="lang-options" role="group" aria-label="${name}">${langs.map(c=>`<button class="btn lang-option${c===LANG?' on':''}" type="button" data-lang="${c}" lang="${c}" aria-pressed="${c===LANG}">${escapeHtml(label(c))}</button>`).join('')}</div>
- <button class="btn sec" id="settingsBack" type="button">${tx('settings.back','Назад')}</button></div>`);
- document.querySelectorAll('.lang-option').forEach(b=>b.onclick=()=>{if(setLang(b.dataset.lang,true)){applyStaticTexts();renderSettings();}});
- $('settingsBack').onclick=()=>{if(settingsFrom==='pick')heroPick();else splashScreen();};
+// One tap on #langBtn (main menu and hero choice) switches to the language named on the button and saves it.
+function langLabel(code){return code==='ru'?'Русский':String(LOCALES[code].label||code);}
+function nextLang(){const all=['ru',...Object.keys(LOCALES).filter(c=>c!=='ru'&&langSupported(c))];return all[(all.indexOf(LANG)+1)%all.length];}
+function toggleLang(){
+ const onPick=$('ovbox').classList.contains('hero-box');
+ if(!setLang(nextLang(),true))return;
+ applyStaticTexts();if(onPick)heroPick();else splashScreen();
 }
-if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))openSettings();});
+if(HAS_DOM&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{const t=e.target;if(t&&typeof t.closest==='function'&&t.closest('#langBtn'))toggleLang();});
 if(HAS_DOM&&LOCALE)applyStaticTexts();
 if(HAS_DOM){installGestures();splashScreen();}
 
