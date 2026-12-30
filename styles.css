@@ -371,9 +371,12 @@ h2,.btn,.tab,.x,#end,#energy,#turn,.who b,.hero-copy b,.hero-copy em,.loc .ln,.s
 .tab.on{background:var(--gold);color:#33190a;font-weight:400}
 .row,.pick-actions{gap:12px}
 /* Panels: carved frame over the poster. */
-#ov{background:linear-gradient(#0b0a24cc,#0b0a2433 30%,#0a0f16ee 85%),url(assets/locations/loc_observatory.webp) center/cover;align-items:flex-start}
-#ov[data-result="p"]{background-image:linear-gradient(#0b0a2466,#0b0a2433 30%,#0a0f16dd 92%),url(assets/locations/loc_treasury.webp)}
-#ov[data-result="e"]{background-image:linear-gradient(#0b0a2499,#0b0a2455 30%,#0a0f16ee 92%),url(assets/locations/loc_waste.webp)}
+#ov{background:linear-gradient(#0b0a24cc,#0b0a2433 30%,#0a0f16ee 85%),url(assets/bg/hall.webp) center top/cover;align-items:flex-start}
+/* PO 31.12: own vertical backgrounds; heroes sit in the upper third, the result panel sits low. */
+#ov[data-result]{background-image:linear-gradient(#0000 55%,#0a0f1688),url(assets/bg/draw.webp);background-position:top center}
+#ov[data-result="p"]{background-image:linear-gradient(#0000 55%,#0a0f1688),url(assets/bg/victory.webp)}
+#ov[data-result="e"]{background-image:linear-gradient(#0000 55%,#0a0f1688),url(assets/bg/defeat.webp)}
+@media(orientation:portrait){#ov[data-result] .box{margin:auto 0 0}}
 .box:not(.splash-box){margin:auto 0;padding:0;background:none;border:30px solid transparent;border-image:url(assets/lg/ui/frame.webp) 72 fill/34px stretch;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 24px #000)}
 .box p,.box ul{color:#f1dfbd}.box .muted,.hero-box .pick-rule,.lc .mu{color:#d9c39b}
 .res div,.lc{background:#24160dcc;box-shadow:inset 0 0 0 1.5px var(--brass);color:#f1dfbd}.lc .tx{color:#f1dfbd}
