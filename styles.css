@@ -481,3 +481,7 @@ h2,.btn,.tab,.x,#end,#energy,#turn,.who b,.hero-copy b,.hero-copy em,.loc .ln,.s
 .hc.dim{opacity:1;filter:grayscale(1) brightness(.65)}
 /* iOS installed app: dvh is short by the status bar (black-translucent), vh covers the whole screen. */
 @media(display-mode:standalone) and (max-width:600px) and (orientation:portrait){html,body{min-height:100vh}#app,.first-battle #app{height:100vh}}
+/* GD 30.12: the language button sits below the title logo; the hand has a calm backing over the carved frame. */
+@media(orientation:portrait) and (max-width:600px){#ov.splash-overlay #langBtn{top:max(calc(env(safe-area-inset-top) + 6px),calc(max(23.5vw,15.7vh) + 4px))}
+ #app #hand{background:#100904e0;border-radius:12px;box-shadow:inset 0 0 0 1px #b58a4a66}
+ #app #playerDeck .table-deck{filter:drop-shadow(0 0 6px #000)}}

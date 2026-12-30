@@ -12,8 +12,8 @@ const shell = label => '<!doctype html><div id="app"></div><script src="tutorial
 const cacheName = source.match(/const CACHE_NAME = '([^']+)'/)?.[1];
 // #77 L1a moved the cache name from v10 to v11 (locales/en.js, new script versions); #77 L1b to v12 (new
 // approved medallion art and label styles).
-// #105 moved it to v16 (new UI style assets, styles and script versions).
-assert.equal(cacheName, 'game-of-gifts-v16-lg');
+// #105 moved it to v17 (new UI style assets, styles and script versions).
+assert.equal(cacheName, 'game-of-gifts-v17-lg');
 
 class Response {
   constructor(body = '', { status = 200, contentType = 'text/html' } = {}) {
