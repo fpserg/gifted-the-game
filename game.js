@@ -1025,6 +1025,7 @@ function showMatchResult({w,lanes,res},finishedSession,resultVersion){
   openOv(`<h2>${t}</h2><p>${tx('result.locs',`Локации: ты ${w.p} — враг ${w.e}`,{p:w.p,e:w.e})}${w.p===w.e?tx('result.tiebreak',' (решила общая сила)'):''}</p>
   <div class="res">${lanes.map(x=>`<div>${x.L.icon} ${locName(x.L)}<b style="color:${x.w==='p'?'var(--good)':x.w==='e'?'var(--bad)':'var(--mut)'}">${x.p} : ${x.e}</b></div>`).join('')}</div>
   <div class="row"><button class="btn" id="again">${tx('result.again','Ещё партию')}</button><button class="btn sec" id="pick">${tx('result.pick','Сменить героя')}</button><button class="btn sec" id="resultHome">${tx('result.home','Главное меню')}</button></div>`);
+  if($('ov').dataset)$('ov').dataset.result=res;
   document.getElementById('again').onclick=()=>{closeOv();newGame(G.fac.p);};
   document.getElementById('pick').onclick=()=>heroPick();
   document.getElementById('resultHome').onclick=()=>{leaveMatch();tutorialActive=false;splashScreen();};
@@ -1105,7 +1106,7 @@ if(HAS_DOM){
  $('hand').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.hc')){e.preventDefault();e.target.closest('.hc').click();}});
  $('libBtn').onclick=()=>library(G?G.fac.p:'eng','game');
 }
-function openOv(h){$('ov').classList.remove('splash-overlay');$('ovbox').classList.remove('hero-box','splash-box');$('ovbox').innerHTML=h;$('ov').classList.remove('hide');}
+function openOv(h){if($('ov').dataset)delete $('ov').dataset.result;$('ov').classList.remove('splash-overlay');$('ovbox').classList.remove('hero-box','splash-box');$('ovbox').innerHTML=h;$('ov').classList.remove('hide');}
 function closeOv(){$('ov').classList.add('hide');}
 let libFrom='game';
 function library(tab,from){if(from)libFrom=from;
