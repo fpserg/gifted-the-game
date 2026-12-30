@@ -7,9 +7,9 @@
 //  3. Rules: the numbers of every card and location text are the same in Russian and English, and each of them
 //     is in the rules that implement the card (its functions, its Astromancer choice step, or a listed source).
 //  4. Language choice: saved manual choice > supported device language > English; no device language (Node, test
-//     stubs) and no resource -> Russian; detection never writes to storage; the settings screen switches the
+//     stubs) and no resource -> Russian; detection never writes to storage; one tap on the language button switches the
 //     language, saves it, and the saved choice wins on the next start.
-//  5. English screens: splash, settings, hero choice, library, matches of every hero to the result (the human
+//  5. English screens: splash, hero choice, library, matches of every hero to the result (the human
 //     seat played by the AI, Astromancer choices answered on screen), hints, menu dialog, the whole lesson:
 //     no Cyrillic outside the language names, no unfilled {parameter}; message coverage is reported.
 //  6. Resource independence: on a Russian device every screen of the SAME code is identical with and without the
@@ -176,17 +176,14 @@ for(const [o,want,what] of cases){const storage=o.storage?{...o.storage}:{};cons
  ok(c.dom.listeners.some(([t])=>t==='click'),'language button handler (delegated)');
  const click=c.dom.listeners.find(([t])=>t==='click')[1];
  click({target:{closest:s=>s==='#langBtn'?{}:null}});
- const html=c.dom.getElementById('ovbox').innerHTML;ok(/class="settings"/.test(html)&&langOptions(html).join()==='ru,en','settings screen lists the languages');
- ok(/Настройки/.test(html)&&/English/.test(html)&&/Русский/.test(html),'settings in Russian, language names in their own language');
- const pressLang=(cc,code)=>{const b=cc.dom.document._langButtons.find(x=>x._code===code);ok(b&&typeof b.onclick==='function','language option '+code);b.onclick();};
- pressLang(c,'en');
- ok(c.run('LANG')==='en'&&c.storage['gifted-lang']==='en','manual choice switches and saves the language');
+ // #105 (PO 29.12.2026): one tap switches to the language named on the button; there is no settings screen.
+ const tap=cc=>cc.dom.listeners.find(([t])=>t==='click')[1]({target:{closest:s=>s==='#langBtn'?{}:null}});
+ ok(c.run('LANG')==='en'&&c.storage['gifted-lang']==='en','one tap switches and saves the language');
  ok(c.dom.document.documentElement.lang==='en'&&c.dom.getElementById('menuBtn').textContent==='Menu'&&c.dom.getElementById('libBtn').textContent==='Cards'&&c.dom.getElementById('helpBtn')._attr['aria-label']==='Tutorial'&&c.dom.getElementById('end').textContent==='End turn','static page texts follow the language');
- ok(/Settings/.test(c.dom.getElementById('ovbox').innerHTML)&&!CYR.test(c.dom.getElementById('ovbox').innerHTML.replace('Русский','')),'settings re-rendered in English');
- c.run("$('settingsBack').onclick()");ok(c.dom.getElementById('ov')._cls.has('splash-overlay'),'back to the main menu');
+ ok(c.dom.getElementById('langBtn')._attr['aria-label']==='RU · Русский','the button names the other language');
+ ok(c.dom.getElementById('ov')._cls.has('splash-overlay'),'stays on the main menu');
  const again=context({navigator:{language:'ru-RU'},storage:c.storage,selectors:true});ok(again.run('LANG')==='en','the saved choice wins on the next start');
- again.run("heroPick()");again.dom.listeners.find(([t])=>t==='click')[1]({target:{closest:s=>s==='#langBtn'?{}:null}});
- pressLang(again,'ru');again.run("$('settingsBack').onclick()");
+ again.run("heroPick()");tap(again);
  ok(again.storage['gifted-lang']==='ru'&&/Выбери своего героя/.test(again.dom.getElementById('ovbox').innerHTML)&&again.dom.getElementById('menuBtn').textContent==='Меню','switch back to Russian from the hero choice');}
 ok(/#ov\.splash-overlay #langBtn,#ovbox\.hero-box~#langBtn\{display:inline-flex\}/.test(read('styles.css')),'language button shown on the main menu and the hero choice only');
 {const html=read('index.html');ok(/<script src="locales\/en\.js\?v=[\w-]+" defer><\/script>\s*<script src="tutorial\.js/.test(html),'English resource loads before the game');
@@ -199,7 +196,6 @@ const cyrillicOn=(c,where)=>{for(const line of visible(c)){const s=line.replace(
 async function screens(c,{collect,hero,lesson=true}){
  const step=tag=>collect(tag);
  c.run('FAST=true');c.flush();step('splash');
- c.run('openSettings()');step('settings');c.run('splashScreen()');
  c.run(`pickedHero=${JSON.stringify(hero)};heroPick()`);step('pick');
  for(const tab of ['loc','eng','ast','kee']){c.run(`library(${JSON.stringify(tab)},'pick')`);step('lib-'+tab);}
  c.run('heroPick();startMatch(true);render()');c.flush();step('match');
@@ -261,7 +257,7 @@ async function screens(c,{collect,hero,lesson=true}){
  for(const [i,hero] of ['eng','ast','kee'].entries()){
   const snaps=[];
   for(const withEn of [true,false]){const c=context({seed:8100+i,navigator:{language:'ru-RU',languages:['ru-RU']},withEn});const out=[];
-   await screens(c,{hero,collect:tag=>tag==='settings'||out.push(tag+'|'+JSON.stringify([c.run('JSON.stringify(G)'),c.dom.snapshot(),c.storage,c.rng()]))});snaps.push(out);}
+   await screens(c,{hero,collect:tag=>out.push(tag+'|'+JSON.stringify([c.run('JSON.stringify(G)'),c.dom.snapshot(),c.storage,c.rng()]))});snaps.push(out);}
   ok(snaps[0].length>20&&JSON.stringify(snaps[0])===JSON.stringify(snaps[1]),`${hero}: Russian screens identical with and without the English resource`);
  }
  // 7. Invariance: the same seeded matches in Russian and English (no DOM, as in the simulations).

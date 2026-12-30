@@ -29,13 +29,11 @@ const BASE_SHA256={'game.js':'37958570929f8b5ab6f6123a7bc273a26c0104a3327bb98144
 const FILES=Object.keys(BASE_SHA256);
 const CYR=/[А-Яа-яЁё]/;
 // New or additionally copied Russian segments of L1a, per file: segment -> extra count, with the reason.
+// #105 (PO 29.12.2026): the settings screen is replaced by a one-tap language button, so its L1a additions
+// («Настройки и язык», «⚙️ Настройки», «Язык», «Назад») are no longer allowed. None of them is in the historical base.
 const ALLOWED_NEW={
  'game.js':[
-  ['Настройки и язык',1,'settings: aria of the language button, set by applyStaticTexts (also in index.html)'],
-  ['⚙️ Настройки',1,'settings screen title'],
-  ['Язык',1,'settings screen: language group'],
-  ['Назад',1,'settings screen: back button'],
-  ['Русский',1,'settings screen: name of the source language in itself'],
+  ['Русский',1,'language button: name of the source language in itself'],
   ['Меню',1,'applyStaticTexts: Russian text of #menuBtn when switching back to Russian (same as index.html)'],
   ['Карты',1,'applyStaticTexts: #libBtn (same as index.html)'],
   ['Обучение',1,'applyStaticTexts: aria of #helpBtn (same as index.html)'],
@@ -53,9 +51,7 @@ const ALLOWED_NEW={
  'tutorial.js':[
   ['Кузня увеличит её силу на 1 при раскрытии.',1,'tut.place: the hint is also passed as the {hint} parameter for other languages'],
  ],
- 'index.html':[
-  ['Настройки и язык',1,'aria of the new language button #langBtn'],
- ],
+ 'index.html':[],
  'manifest.json':[],
 };
 
@@ -291,7 +287,7 @@ const CONTROLS=[
  ['tutorial copy of a hint changed','tutorial.js',"`Помести карту в «${G.locs[r[1]].name}». ${G.turn===1?'Кузня увеличит её силу на 1 при раскрытии.':''}`","`Помести карту в «${G.locs[r[1]].name}». ${G.turn===1?'Кузня увеличит силу на 1 при раскрытии.':''}`",['«Кузня увеличит её силу на 1 при раскрытии.» expected 2×, found 1×','step «lesson select 1»']],
  ['static page text changed','index.html','>Меню</button>','>Меню игры</button>',['layer 1: index.html: historical Russian text «Меню»']],
  ['manifest description changed','manifest.json','Карточная игра Game of Gifts','Карточная игра «Game of Gifts»',['layer 1: manifest.json']],
- ['unexpected new Russian text','game.js',"tx('settings.back','Назад')","tx('settings.back','Вернуться')",['new Russian text «Вернуться»','«Назад» expected']],
+ ['unexpected new Russian text','game.js',"tx('static.cards','Карты')","tx('static.cards','Колода карт')",['new Russian text «Колода карт»','«Карты» expected']],
 ];
 async function controls(root,base){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ru-preservation-'));const rows=[];
