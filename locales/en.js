@@ -36,7 +36,7 @@ GIFTED_LOCALES.en = {
   a7: { name: 'Galaxy', text: 'Class card. On reveal: choose a revealed location. Its rule is off for the rest of the battle.' },
   a8: { name: 'Starfall', text: 'Tempo card. On Reveal: +2 Power if you are losing this location.' },
   a9: { name: 'Wheel of Fortune', text: 'Class card. On Reveal: +2 Power to one of your revealed cards in each other location.' },
-  a10: { name: 'Astromancer', text: 'Class card. On Reveal: you may move one revealed opposing card from this location to another open location where your opponent can currently play.' },
+  a10: { name: 'Astromancer', text: 'Class card. On Reveal: you may move one revealed opposing card from this location to another open location where your opponent can currently play, except an active Crooked Arena.' },
   a11: { name: 'Nebula', text: 'Tempo card. No effect.' },
   a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location.' },
   k1: { name: 'Pickpocket', text: 'On Reveal: −1 Power to a random enemy card here.' },

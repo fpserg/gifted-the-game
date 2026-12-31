@@ -92,7 +92,7 @@ const CARDS=[
 {id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. При раскрытии: выбери открытую локацию. Её правило отключается до конца битвы.'},
 {id:'a8',f:'ast',name:'Звездопад',cost:4,power:6,icon:'🌠',text:'Темповая карта. При раскрытии: +2 силы, если ты проигрываешь эту локацию.',onReveal:c=>{if(laneTotal(c.lane,c.owner)<laneTotal(c.lane,other(c.owner)))buff(c,2);}},
 {id:'a9',f:'ast',name:'Колесо судьбы',cost:5,power:5,icon:'🎡',text:'Классовая карта. При раскрытии: +2 силы одной своей раскрытой карте в каждой другой локации.'},
-{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: можешь переместить одну раскрытую карту соперника из этой локации в другую открытую локацию, куда он сейчас может выкладывать карты.',},
+{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: можешь переместить одну раскрытую карту соперника из этой локации в другую открытую локацию, куда он сейчас может выкладывать карты, кроме действующей Кривой арены.',},
 {id:'a11',f:'ast',name:'Туманность',cost:6,power:10,icon:'🌫️',text:'Темповая карта. Без эффекта.'},
 {id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию.'},
 // ---- Хранитель ----
@@ -455,7 +455,7 @@ const tacticianPolicy=(()=>{let tacticianMove=null;return function tacticianPoli
   case 'a10':{
    if(req.kind==='card'){let best=null,bv=0;
     const sign=k=>lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;
-    d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].foeCanPlay)continue;
+    d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].foeCanPlay||(lanes[l].location==='arena'&&!lanes[l].ruleDisabled))continue;
      const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?-x.power:x.power);return s+sign(k)*(tSig(m/2)-tSig(m0/2));},0);
      if(g>bv){bv=g;best=i;tacticianMove={uid:x.uid,lane:l};}}});
     if(best===null)tacticianMove=null;return pick(best);}
@@ -837,10 +837,12 @@ function* astroSteps(c){
   }
  }
  if(id==='a10'){
-  const sources=cardsIn(c.lane,foe).filter(t=>openMoveLanes(foe,t.lane).length);
+  // The Crooked Arena is not a destination while its rule is active.
+  const dests=t=>openMoveLanes(foe,t.lane).filter(l=>G.locs[l].id!=='arena'||locationRuleDisabled(l));
+  const sources=cardsIn(c.lane,foe).filter(t=>dests(t).length);
   // The legacy AI has no way to decline, so it is only offered moves that improve its position.
   const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;
-  const worth=t=>openMoveLanes(foe,t.lane).filter(l=>!auto||pullGain(t,l,o)>0);
+  const worth=t=>dests(t).filter(l=>!auto||pullGain(t,l,o)>0);
   const offered=sources.filter(t=>worth(t).length);
   if(offered.length){
    const source=yield {kind:'card',effect:id,title:'Астромантка: выбери карту соперника для перемещения',options:offered,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o)))};

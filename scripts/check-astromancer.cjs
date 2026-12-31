@@ -20,4 +20,7 @@ run(`T(['forge','library','well'],6);me=put('e','a10',0);x=put('p','a11',0);put(
 assert.equal(run('pullGain(x,2,"e")>0'),true);assert.equal(run('x.lane'),0,'pullGain restores the board');
 // Well of Luck is a plain 50% even with a10 on the board
 run(`T();put('p','a10',0)`);const n=run('let k=0;for(let i=0;i<200;i++)k+=luck("p");k');assert(n>60&&n<140,'luck '+n);
+// an active Crooked Arena is never a destination; once Galaxy switches its rule off it is one
+run(`T(['forge','arena','well'],5);me=put('p','a10',0);foe=put('e','a11',0)`);assert.equal(run('JSON.stringify(pull("p",me)[1].options)'),'[2]');
+run(`T(['forge','arena','well'],5);me=put('p','a10',0);foe=put('e','a11',0);G.locDisabledUntil[1]=RULE_OFF`);assert.equal(run('JSON.stringify(pull("p",me)[1].options)'),'[1,2]');
 console.log('PASS: Astromancer pull');
