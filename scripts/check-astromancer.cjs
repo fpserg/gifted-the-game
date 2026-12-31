@@ -1,7 +1,7 @@
 // #109: a10 moves one revealed opposing card out of its location; no hidden luck guarantee.
 const A=require('./attest-lib.cjs'),assert=require('assert');
 const c=A.makeContext(A.buildSource()),run=s=>c.run(s);
-run(`FAST=true;var T=(locs=['forge','waste','arena'],turn=5)=>{newGame('ast');G.turn=turn;G.board=[[],[],[]];G.locs=locs.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];G.locDisabledUntil=[0,0,0];G.blockedUntil={p:[0,0,0],e:[0,0,0]};};
+run(`FAST=true;var T=(locs=['forge','waste','library'],turn=5)=>{newGame('ast');G.turn=turn;G.board=[[],[],[]];G.locs=locs.map(id=>LOCS.find(x=>x.id===id));G.locRev=[true,true,true];G.locDisabledUntil=[0,0,0];G.blockedUntil={p:[0,0,0],e:[0,0,0]};};
  var put=(o,id,l)=>{const x=inst(CARDS.find(d=>d.id===id),o);x.revealed=true;x.lane=l;G.board[l].push(x);return x;};
  var pull=(o,self,lane)=>{const it=astroSteps(self);let r=it.next();const seen=[];while(!r.done){const q=r.value;seen.push(q);r=it.next(q.kind==='card'?q.options[0]:lane===undefined?q.options[0]:lane);}return seen;};`);
 // moves only an opposing card from its own location, keeps bonuses, can be declined
