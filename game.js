@@ -89,7 +89,7 @@ const CARDS=[
 {id:'a4',f:'ast',name:'Комета',cost:2,power:3,icon:'☄️',text:'Темповая карта. При раскрытии: +2 силы, если у тебя есть карта в другой локации.',onReveal:c=>{if(allRev(c.owner).some(t=>t!==c&&t.lane!==c.lane))buff(c,2);}},
 {id:'a5',f:'ast',name:'Лунная сова',cost:3,power:2,icon:'🦉',text:'Классовая карта. Если это не финальный ход, выбери открытую локацию: соперник не сможет выкладывать туда карты на следующем ходу.'},
 {id:'a6',f:'ast',name:'Астролябия',cost:3,power:3,icon:'🧭',text:'Темповая карта. В конце каждого хода: +1 силы себе.',endTurn:c=>buff(c,1)},
-{id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. Если это не финальный ход, выбери локацию: её правило не действует на следующем ходу.'},
+{id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. При раскрытии: выбери открытую локацию. Её правило отключается до конца битвы.'},
 {id:'a8',f:'ast',name:'Звездопад',cost:4,power:6,icon:'🌠',text:'Темповая карта. При раскрытии: +2 силы, если ты проигрываешь эту локацию.',onReveal:c=>{if(laneTotal(c.lane,c.owner)<laneTotal(c.lane,other(c.owner)))buff(c,2);}},
 {id:'a9',f:'ast',name:'Колесо судьбы',cost:5,power:5,icon:'🎡',text:'Классовая карта. При раскрытии: +2 силы одной своей раскрытой карте в каждой другой локации.'},
 {id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: выбери одну из трёх верхних карт своей колоды. Затем посмотри руку соперника, сбрось выбранную карту; соперник добирает случайную.',},
@@ -165,7 +165,9 @@ function allRev(o){const r=[];G.board.forEach(l=>l.forEach(c=>{if(c.revealed&&(!
 function hasLuckHero(o){return allRev(o).some(c=>c.def.id==='a10');}
 function luck(o){return hasLuckHero(o)||rand()<.5;}
 function loc(l){return G.locRev[l]?G.locs[l]:null;}
-function locationRuleDisabled(l,turn=G.turn){return G.locDisabledUntil[l]===turn;}
+// locDisabledUntil: last turn on which the rule is off; Galaxy sets RULE_OFF (for the rest of the battle).
+const RULE_OFF=99;
+function locationRuleDisabled(l,turn=G.turn){return G.locDisabledUntil[l]>=turn;}
 function power(c){
  if(!c.revealed)return c.def.power+c.buff;
  let p=c.def.power+c.buff;
@@ -334,7 +336,7 @@ function tacticianState(obs){
   spent:{[o]:T-obs.energy,[f]:0},discount:{[o]:obs.me.discount,[f]:obs.foe.discount},
   surcharge:{[o]:obs.me.surcharge,[f]:obs.foe.surcharge},surchargeTurn:{[o]:obs.me.surcharge?T:0,[f]:obs.foe.surcharge?T:0},
   blockedUntil:{[o]:obs.lanes.map(l=>l.canPlay?(l.blockedNextTurn.me?T+1:0):T),[f]:obs.lanes.map(l=>l.foeCanPlay?(l.blockedNextTurn.foe?T+1:0):T)},
-  locDisabledUntil:obs.lanes.map(l=>l.ruleDisabled?T:0),trap:obs.lanes.map(l=>({[o]:l.trap.me,[f]:l.trap.foe}))};
+  locDisabledUntil:obs.lanes.map(l=>l.ruleDisabled?RULE_OFF:0),trap:obs.lanes.map(l=>({[o]:l.trap.me,[f]:l.trap.foe}))};
  for(const l of obs.lanes){
   for(const c of l.revealed)st.board[l.lane].push(card(c.id,c.owner==='me'?o:f,{uid:c.uid,lane:l.lane,buff:c.buff,revealed:true}));
   for(const c of l.myPending)st.board[l.lane].push(card(c.id,o,{uid:c.uid,lane:l.lane,buff:buffOf(c),pending:true}));
@@ -449,7 +451,7 @@ const tacticianPolicy=(()=>{let tacticianMove=null;return function tacticianPoli
  switch(req.effect){
   case 'a5':return pick(argmax(x=>-Math.abs(margin(x.lane))));
   case 'a7':return pick(argmax(x=>{const L=lanes[x.lane],id=L.location,mine=L.revealed.filter(c=>c.owner==='me').length,theirs=L.revealed.length-mine;
-   return id==='arena'?(L.total.me>L.total.foe?3:-1):id==='waste'?(mine>theirs?1:0):id==='tower'?(mine>=2?1:0):id==='fog'?(obs.turn===4?1:0):id==='observatory'?(theirs>mine?.5:0):0;}));
+   return id==='arena'?3*Math.sign(L.total.me-L.total.foe):id==='waste'?Math.sign(mine-theirs):id==='tower'?(obs.turn<6&&mine>=2?1:0):id==='fog'?(obs.turn>=4&&obs.turn<6?1:0):id==='observatory'?(theirs>mine?.5:0):0;}));
   case 'a9':return pick(argmax(x=>-Math.abs(margin(x.lane)+1)));
   case 'a10':return req.title.includes('соперника')?pick(argmax(x=>x.cost+x.power*.5)):pick(argmax(x=>x.power-x.cost*.3+(x.cost<=obs.turn+1?2:0)));
   case 'a12':{
@@ -783,7 +785,14 @@ function chooseAstroLane(title,lanes,owner,scoreFn,optional=false,effect=null){
 function astroLaneScore(l,owner,mode){
  const foe=other(owner),diff=laneTotal(l,owner)-laneTotal(l,foe),L=loc(l);
  if(mode==='block')return cardsIn(l,foe).length*2+(Math.abs(diff)<=6?4:0)+laneTotal(l,foe)*.05;
- if(mode==='suppress'){const w={arena:8,tower:7,fog:6,well:5,forge:4,observatory:4,treasury:3,library:2,waste:2};return (w[L.id]||0)+(Math.abs(diff)<=8?2:0);}
+ if(mode==='suppress'){
+  // Result of this location now and with the rule off, plus a small value for the turns still to come.
+  const side=()=>{const w=laneWinner(l);return w===owner?1:w===foe?-1:0;},margin=()=>laneTotal(l,owner)-laneTotal(l,foe);
+  const before=side(),m=margin(),was=G.locDisabledUntil[l];
+  G.locDisabledUntil[l]=RULE_OFF;const after=side(),delta=margin()-m;G.locDisabledUntil[l]=was;
+  const later=G.turn<6?({arena:0,tower:2,fog:2,well:1,forge:1,observatory:1,treasury:1,library:0,waste:1}[L.id]||0):0;
+  return (after-before)*20+delta+later;
+ }
  return -Math.abs(diff)+(laneWinner(l)===owner?1:0);
 }
 function openMoveLanes(owner,from){return [0,1,2].filter(l=>G.locRev[l]&&l!==from&&canPlay(owner,l));}
@@ -796,10 +805,10 @@ function* astroSteps(c){
   const target=yield {kind:'lane',effect:id,title:'Лунная сова: выбери локацию для блока',options:lanes,owner:o,score:l=>astroLaneScore(l,o,'block')};
   if(target!==null){G.blockedUntil[foe][target]=G.turn+1;say(tx('log.blocked',`⛔ Соперник не сможет играть в ${loc(target).name} на следующем ходу`,{loc:locName(loc(target))}));}
  }
- if(id==='a7'&&G.turn<6){
-  const lanes=[0,1,2].filter(l=>G.locRev[l]);
+ if(id==='a7'){
+  const lanes=[0,1,2].filter(l=>G.locRev[l]&&!locationRuleDisabled(l));
   const target=yield {kind:'lane',effect:id,title:'Галактика: выбери правило для отключения',options:lanes,owner:o,score:l=>astroLaneScore(l,o,'suppress')};
-  if(target!==null){G.locDisabledUntil[target]=G.turn+1;say(tx('log.suppressed',`⏸ Правило локации «${loc(target).name}» отключено на следующем ходу`,{loc:locName(loc(target))}));}
+  if(target!==null){G.locDisabledUntil[target]=RULE_OFF;say(tx('log.suppressed',`⏸ Правило локации «${loc(target).name}» отключено до конца битвы`,{loc:locName(loc(target))}));}
  }
  if(id==='a9'){
   for(const lane of [0,1,2].filter(l=>l!==c.lane)){
@@ -1060,7 +1069,7 @@ function render(){
   const L=loc(l),wp=laneWinner(l),blocked=G.blockedUntil.p[l]===G.turn,foeBlocked=G.blockedUntil.e[l]===G.turn,suppressed=L&&locationRuleDisabled(l);
   const astroLaneTarget=astroChoice&&astroChoice.kind==='lane'&&astroChoice.lanes.includes(l);
   const can=sel&&G.phase==='plan'&&canPlay('p',l)&&effCost('p',sel)<=G.turn-G.spent.p;
-  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';
+  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено до конца битвы.'):'';
   b+=`<div class="lane${can?' can':''}${blocked?' locked':''}${astroLaneTarget?' astro-lane-target':''}" data-l="${l}">${slots(l,'e')}
    <div class="loc${L?'':' hidden'}${blocked?' blocked':''}${suppressed?' suppressed':''}" data-l="${l}" style="${L?`background:linear-gradient(#160f0950,#160f09bb),url(${IMG[LOCIMG[L.id]]}) center/cover`:''}"><div class="sc${wp==='e'?' win':''}">${laneTotal(l,'e')}</div>
    <div class="ln">${L?locName(L):tx('lane.unknown','Неизведанная земля')}</div><div class="lt">${L?locText(L)+(status?'<br>'+status:''):tx('lane.opensOn','Откроется на ходу '+(l+1),{turn:l+1})}</div>

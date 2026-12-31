@@ -37,6 +37,9 @@ jobs:
           node scripts/check-first-battle.cjs
           node scripts/check-ui.cjs
           node scripts/check-menu-remediation.cjs
+      # #107: rule checks of changed cards; historical checks below run through history-view.cjs.
+      - name: Check approved card rule changes
+        run: node scripts/check-galaxy.cjs
       - name: Run PWA cache regressions
         run: node scripts/check-pwa-navigation-cache.cjs
       # GIFTED-004B-CI (#44). The Novice reference is the fixed commit 2923eaf (AI_BASELINE.baseCommit
@@ -45,11 +48,11 @@ jobs:
       - name: Fetch fixed AI baseline commit (novice-1)
         run: git fetch --no-tags --depth=1 origin 2923eafca24d8b23ec0b3de71306ca555919b782
       - name: Run AI architecture and Novice baseline checks
-        run: node scripts/check-ai-architecture.cjs 2923eafca24d8b23ec0b3de71306ca555919b782
+        run: node scripts/history-view.cjs node scripts/check-ai-architecture.cjs 2923eafca24d8b23ec0b3de71306ca555919b782
       - name: Run Tactician checks
         run: node scripts/check-tactician.cjs
       - name: Run AI mutation checks
-        run: node scripts/check-ai-mutations.cjs
+        run: node scripts/history-view.cjs node scripts/check-ai-mutations.cjs
       - name: Run balance simulator check
         run: node scripts/check-simulate-balance.cjs
 
@@ -77,18 +80,18 @@ jobs:
           git fetch --no-tags --depth=1 origin 81e3413110d6fe7ba5def69cf3ea8c97e549d89f
           git fetch --no-tags --depth=1 origin 7934730eef32777f11c5a6008b7ab80338d0ad3b
       - name: B0-S dual run on the current code (B0 v1 hashes reproduced, port = dual)
-        run: node scripts/behaviour-semantic.cjs --dual
+        run: node scripts/history-view.cjs node scripts/behaviour-semantic.cjs --dual
       - name: B0-S fast components against the approved B0-S (DIAGNOSTIC ONLY, exit 3 expected; not the gate)
         run: |
           set +e
-          node scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json --only=novice,rules-S,tutorial-S,ui-S,progress
+          node scripts/history-view.cjs node scripts/behaviour-semantic.cjs --check=docs/ui-2.0/semantic-baseline.json --only=novice,rules-S,tutorial-S,ui-S,progress
           status=$?
           set -e
           if [ "$status" -ne 3 ]; then echo "expected exit 3 (all fast components identical, DIAGNOSTIC ONLY), got $status"; exit 1; fi
       - name: B0-S gate integrity
-        run: node scripts/check-semantic-gate-integrity.cjs
+        run: node scripts/history-view.cjs node scripts/check-semantic-gate-integrity.cjs
       - name: B0-S negative controls
-        run: node scripts/check-semantic-controls.cjs
+        run: node scripts/history-view.cjs node scripts/check-semantic-controls.cjs
       - name: UI-C level 1
         run: node scripts/check-ui-contract.cjs
       - name: Assertion ledger and its controls
