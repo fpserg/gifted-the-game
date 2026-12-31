@@ -94,7 +94,7 @@ const CARDS=[
 {id:'a9',f:'ast',name:'Колесо судьбы',cost:5,power:5,icon:'🎡',text:'Классовая карта. При раскрытии: +2 силы одной своей раскрытой карте в каждой другой локации.'},
 {id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: можешь переместить одну раскрытую карту соперника из этой локации в другую открытую локацию, куда он сейчас может выкладывать карты, кроме действующей Кривой арены.',},
 {id:'a11',f:'ast',name:'Туманность',cost:6,power:10,icon:'🌫️',text:'Темповая карта. Без эффекта.'},
-{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию.'},
+{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию, куда ты сейчас можешь выкладывать карты. Перемещённая карта получает +4 силы.'},
 // ---- Хранитель ----
 {id:'k1',f:'kee',name:'Карманник',cost:1,power:2,icon:'🤏',tag:'foe',text:'При раскрытии: −1 силы случайной вражеской карте здесь.',onReveal:c=>{const t=rndOf(foes(c));if(t)buff(t,-1);}},
 {id:'k2',f:'kee',name:'Тень',cost:1,power:1,icon:'👤',tag:'foe',text:'В конце хода: +1 силы, если здесь у врага больше карт, чем у тебя.',endTurn:c=>{if(foes(c).length>cardsIn(c.lane,c.owner).length)buff(c,1);}},
@@ -464,7 +464,7 @@ const tacticianPolicy=(()=>{let tacticianMove=null;return function tacticianPoli
   case 'a12':{
    if(req.kind==='card'){let best=null,bv=0;
     d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].canPlay)continue;
-     const g=[0,1,2].reduce((s,k)=>{const m=margin(k)+(k===l?x.power:k===x.lane?-x.power:0),m0=margin(k);return s+tSig(m/2)-tSig(m0/2);},0);
+     const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?x.power+4:-x.power),sign=lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;return s+sign*(tSig(m/2)-tSig(m0/2));},0);
      if(g>bv){bv=g;best=i;tacticianMove={uid:x.uid,lane:l};}}});
     if(best===null)tacticianMove=null;return pick(best);}
    const i=tacticianMove?d.findIndex(x=>x.lane===tacticianMove.lane):-1;tacticianMove=null;return pick(i<0?null:i);
@@ -804,10 +804,10 @@ function astroLaneScore(l,owner,mode){
 }
 function openMoveLanes(owner,from){return [0,1,2].filter(l=>G.locRev[l]&&l!==from&&canPlay(owner,l));}
 // How much moving card t to location l helps owner: locations won first, then total power margin.
-function pullGain(t,l,owner){
+function pullGain(t,l,owner,bonus=0){
  const foe=other(owner),value=()=>[0,1,2].reduce((s,k)=>{const w=laneWinner(k);return s+(w===owner?100:w===foe?-100:0)+laneTotal(k,owner)-laneTotal(k,foe);},0);
  const from=t.lane,i=G.board[from].indexOf(t),before=value();
- G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;const after=value();
+ G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;t.buff+=bonus;const after=value();t.buff-=bonus;
  G.board[l].pop();G.board[from].splice(i,0,t);t.lane=from;
  return after-before;
 }
@@ -853,17 +853,15 @@ function* astroSteps(c){
   }
  }
  if(id==='a12'){
-  const sources=allRev(o).filter(t=>t!==c&&openMoveLanes(o,t.lane).length);
+  // Blast wave: the moved card gets +4. The legacy AI cannot decline, so it is only offered useful moves.
+  const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;
+  const worth=t=>openMoveLanes(o,t.lane).filter(l=>!auto||pullGain(t,l,o,4)>0);
+  const sources=allRev(o).filter(t=>t!==c&&worth(t).length);
   if(sources.length){
-   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>{
-    const lanes=openMoveLanes(o,t.lane);
-    const best=lanes.reduce((score,l)=>Math.max(score,astroLaneScore(l,o,'move')),0);
-    return power(t)+best*.15;
-   }};
+   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o,4)))};
    if(source){
-    const lanes=openMoveLanes(o,source.lane);
-    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:lanes,owner:o,optional:true,score:l=>astroLaneScore(l,o,'move')};
-    if(target!==null)moveCard(source,target);
+    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:worth(source),owner:o,optional:true,score:l=>pullGain(source,l,o,4)};
+    if(target!==null){moveCard(source,target);source.buff+=4;}
    }
   }
  }

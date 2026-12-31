@@ -42,6 +42,7 @@ jobs:
         run: |
           node scripts/check-galaxy.cjs
           node scripts/check-astromancer.cjs
+          node scripts/check-supernova.cjs
       - name: Run PWA cache regressions
         run: node scripts/check-pwa-navigation-cache.cjs
       # GIFTED-004B-CI (#44). The Novice reference is the fixed commit 2923eaf (AI_BASELINE.baseCommit

@@ -110,5 +110,43 @@
     "   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['list-card',['Астромантка: выбери карту','Астромантка: выбери карту соперника для сброса']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])\n"
    ]
   ]
+ },
+ "#111 a12 Supernova blast wave (PO 01.01.2027)": {
+  "game.js": [
+   [
+    "{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию, куда ты сейчас можешь выкладывать карты. Перемещённая карта получает +4 силы.'},\n",
+    "{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию.'},\n"
+   ],
+   [
+    "     const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?x.power+4:-x.power),sign=lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;return s+sign*(tSig(m/2)-tSig(m0/2));},0);\n",
+    "     const g=[0,1,2].reduce((s,k)=>{const m=margin(k)+(k===l?x.power:k===x.lane?-x.power:0),m0=margin(k);return s+tSig(m/2)-tSig(m0/2);},0);\n"
+   ],
+   [
+    "function pullGain(t,l,owner,bonus=0){\n",
+    "function pullGain(t,l,owner){\n"
+   ],
+   [
+    " G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;t.buff+=bonus;const after=value();t.buff-=bonus;\n",
+    " G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;const after=value();\n"
+   ],
+   [
+    "  // Blast wave: the moved card gets +4. The legacy AI cannot decline, so it is only offered useful moves.\n  const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;\n  const worth=t=>openMoveLanes(o,t.lane).filter(l=>!auto||pullGain(t,l,o,4)>0);\n  const sources=allRev(o).filter(t=>t!==c&&worth(t).length);\n",
+    "  const sources=allRev(o).filter(t=>t!==c&&openMoveLanes(o,t.lane).length);\n"
+   ],
+   [
+    "   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o,4)))};\n",
+    "   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>{\n    const lanes=openMoveLanes(o,t.lane);\n    const best=lanes.reduce((score,l)=>Math.max(score,astroLaneScore(l,o,'move')),0);\n    return power(t)+best*.15;\n   }};\n"
+   ],
+   [
+    "    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:worth(source),owner:o,optional:true,score:l=>pullGain(source,l,o,4)};\n    if(target!==null){moveCard(source,target);source.buff+=4;}\n",
+    "    const lanes=openMoveLanes(o,source.lane);\n    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:lanes,owner:o,optional:true,score:l=>astroLaneScore(l,o,'move')};\n    if(target!==null)moveCard(source,target);\n"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location where you can currently play. The moved card gets +4 Power.' },\n",
+    "  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location.' },\n"
+   ]
+  ]
  }
 }

@@ -38,7 +38,7 @@ GIFTED_LOCALES.en = {
   a9: { name: 'Wheel of Fortune', text: 'Class card. On Reveal: +2 Power to one of your revealed cards in each other location.' },
   a10: { name: 'Astromancer', text: 'Class card. On Reveal: you may move one revealed opposing card from this location to another open location where your opponent can currently play, except an active Crooked Arena.' },
   a11: { name: 'Nebula', text: 'Tempo card. No effect.' },
-  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location.' },
+  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location where you can currently play. The moved card gets +4 Power.' },
   k1: { name: 'Pickpocket', text: 'On Reveal: −1 Power to a random enemy card here.' },
   k2: { name: 'Shadow', text: 'End of turn: +1 Power if the enemy has more cards here than you.' },
   k3: { name: 'Spy', text: 'On Reveal: add to your hand a copy of a random card from the enemy’s hand.' },
