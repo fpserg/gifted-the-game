@@ -85,6 +85,30 @@
     "  'choice.a10.card': 'Astromancer: choose an opponent’s card to move',\n  'choice.a10.lane': 'Astromancer: choose its new location',\n",
     "  'choice.a10.pick': 'Astromancer: choose a card',\n  'choice.a10.discard': 'Astromancer: choose an opponent’s card to discard',\n"
    ]
+  ],
+  "scripts/check-tactician.cjs": [
+   [
+    " // Astromancer pulls the large opposing card away; optional choice declined when moving would not help).\n",
+    " // Astromancer discards the strongest card; optional choice declined when moving would not help).\n"
+   ],
+   [
+    "  // #109: a10 moves the opposing card out of its lane; it declines when no move helps.\n  assert.equal(await t.run(\"(async()=>{const c=await chooseAstroCard('a10',G.board[2].filter(c=>c.owner==='p'),'e',()=>0,true,'a10');return c&&c.def.id})()\"),'e12');\n  assert.equal(await t.run(\"chooseAstroLane('a10 lane',[0,1],'e',()=>0,true,'a10')\"),1,'the card goes to the lane that stays lost either way');\n",
+    "  t.run(\"G.hand.p=[inst(CARDS.find(x=>x.id==='e1'),'p'),inst(CARDS.find(x=>x.id==='e11'),'p'),inst(CARDS.find(x=>x.id==='e3'),'p')]\");\n  assert.equal(await t.run(\"(async()=>{const c=await chooseAstroCard('Астромантка: выбери карту соперника для сброса',G.hand.p,'e',()=>0,false,'a10');return c.def.id})()\"),'e11');\n"
+   ]
+  ],
+  "scripts/check-localization.cjs": [
+   [
+    "const RULE_SOURCES={k6:/const tr=G\\.trap\\[c\\.lane\\];[^\\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'one card: a single optional yield of 1 source',fog:'turn<=4',\n",
+    "const RULE_SOURCES={k6:/const tr=G\\.trap\\[c\\.lane\\];[^\\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'const n=3',fog:'turn<=4',\n"
+   ],
+   [
+    "   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);const am=mk('a10','p',2),am2=mk('e1','e',2);\n   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a10',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}\n",
+    "   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);\n   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}\n"
+   ],
+   [
+    "   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['board-card',['Астромантка: выбери карту соперника для перемещения']],['lane',['Астромантка: выбери новую локацию для карты']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])\n",
+    "   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['list-card',['Астромантка: выбери карту','Астромантка: выбери карту соперника для сброса']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])\n"
+   ]
   ]
  }
 }
