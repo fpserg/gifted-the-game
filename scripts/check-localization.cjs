@@ -143,7 +143,7 @@ const numbersOf=t=>[...t.matchAll(/\d+|\b(one|two|three)\b|(?<![А-Яа-яЁё])
 const astroStep=id=>{const i=GAME.indexOf(`if(id==='${id}'`);if(i<0)return '';const j=GAME.indexOf('\n if(id===',i+5);return GAME.slice(i,j<0?GAME.indexOf('\n}',i):j);};
 const LUCK=/function luck\(o\)\{[^}]*\}/.exec(GAME)[0];
 // Numbers that are not literals of the card's own functions, with their source in the rules.
-const RULE_SOURCES={k6:/const tr=G\.trap\[c\.lane\];[^\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'const n=3',fog:'turn<=4',
+const RULE_SOURCES={k6:/const tr=G\.trap\[c\.lane\];[^\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'one card: a single optional yield of 1 source',fog:'turn<=4',
  a9:'one card per other location: a single yield of 1 target per lane',a12:'one card: a single optional yield of 1 source'};
 for(const [group,list] of [['cards',RU_DATA.cards],['locs',RU_DATA.locs]])for(const d of list){
  const ru=numbersOf(d.text),en=numbersOf(EN[group][d.id].text);
@@ -237,15 +237,15 @@ async function screens(c,{collect,hero,lesson=true}){
    const a=mk('a1','p',0),b=mk('k12','e',0);moveCard(a,1);destroy(b);
    G.trap[1].e=true;const t=mk('e1','p',1);t.revealed=false;revealCard(t);
    G.hand.e.push(inst(CARDS[0],'e'));const sp=mk('k3','p',2);sp.revealed=false;revealCard(sp);
-   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);
-   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}
+   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);const am=mk('a10','p',2),am2=mk('e1','e',2);
+   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a10',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}
    say(initiative()==='p'?'':'');revealOrder('p');`);
   c.run("say(tx('log.first.p','Твои карты раскрываются первыми'));say(tx('log.first.e','Карты врага раскрываются первыми'));");
   for(const l of JSON.parse(c.run('JSON.stringify(__log)')))ok(!CYR.test(l),'English log line: '+l);
   c.run("G.blockedUntil.p[0]=G.turn;G.blockedUntil.e[1]=G.turn;G.locDisabledUntil[2]=G.turn;G.surcharge.p=1;G.surchargeTurn.p=G.turn;render()");cyrillicOn(c,'lane states');
   c.run("G.locs[1]=null;G.locRev[1]=false;G.hand.p=[];render()");cyrillicOn(c,'unknown lane, empty hand');
   c.run(`const card=inst(CARDS.find(d=>d.id==='e1'),'p');card.lane=0;card.revealed=true;G.board[0].push(card);
-   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['list-card',['Астромантка: выбери карту','Астромантка: выбери карту соперника для сброса']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])
+   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['board-card',['Астромантка: выбери карту соперника для перемещения']],['lane',['Астромантка: выбери новую локацию для карты']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])
     for(const title of titles){astroChoice={kind:k,title,cards:[card],lanes:[0],optional:true,resolve(){}};render();__s.push(document.getElementById('info').innerHTML);}
    astroChoice=null;`);
   c.run(`tutorialActive=true;G.hand.p=[inst(CARDS[0],'p')];for(const [ph,st,sel] of [['over',0,0],['reveal',0,0],['plan',4,0],['plan',2,0],['plan',3,0],['plan',0,1],['plan',0,0]]){G.phase=ph;tutorialStep=st;G.sel=sel?G.hand.p[0].uid:null;renderCoach();__s.push(document.getElementById('coach').innerHTML);}
