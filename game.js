@@ -92,7 +92,7 @@ const CARDS=[
 {id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. При раскрытии: выбери открытую локацию. Её правило отключается до конца битвы.'},
 {id:'a8',f:'ast',name:'Звездопад',cost:4,power:6,icon:'🌠',text:'Темповая карта. При раскрытии: +2 силы, если ты проигрываешь эту локацию.',onReveal:c=>{if(laneTotal(c.lane,c.owner)<laneTotal(c.lane,other(c.owner)))buff(c,2);}},
 {id:'a9',f:'ast',name:'Колесо судьбы',cost:5,power:5,icon:'🎡',text:'Классовая карта. При раскрытии: +2 силы одной своей раскрытой карте в каждой другой локации.'},
-{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: выбери одну из трёх верхних карт своей колоды. Затем посмотри руку соперника, сбрось выбранную карту; соперник добирает случайную.',},
+{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: можешь переместить одну раскрытую карту соперника из этой локации в другую открытую локацию, куда он сейчас может выкладывать карты.',},
 {id:'a11',f:'ast',name:'Туманность',cost:6,power:10,icon:'🌫️',text:'Темповая карта. Без эффекта.'},
 {id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию.'},
 // ---- Хранитель ----
@@ -162,8 +162,7 @@ function newGame(pf,scenario=null){
 function draw(o){if(!G.deck[o].length||G.hand[o].length>=7)return;G.hand[o].push(G.deck[o].pop());}
 function cardsIn(l,o){return G.board[l].filter(c=>c.owner===o&&c.revealed);}
 function allRev(o){const r=[];G.board.forEach(l=>l.forEach(c=>{if(c.revealed&&(!o||c.owner===o))r.push(c);}));return r;}
-function hasLuckHero(o){return allRev(o).some(c=>c.def.id==='a10');}
-function luck(o){return hasLuckHero(o)||rand()<.5;}
+function luck(o){return rand()<.5;}
 function loc(l){return G.locRev[l]?G.locs[l]:null;}
 // locDisabledUntil: last turn on which the rule is off; Galaxy sets RULE_OFF (for the rest of the battle).
 const RULE_OFF=99;
@@ -453,7 +452,15 @@ const tacticianPolicy=(()=>{let tacticianMove=null;return function tacticianPoli
   case 'a7':return pick(argmax(x=>{const L=lanes[x.lane],id=L.location,mine=L.revealed.filter(c=>c.owner==='me').length,theirs=L.revealed.length-mine;
    return id==='arena'?3*Math.sign(L.total.me-L.total.foe):id==='waste'?Math.sign(mine-theirs):id==='tower'?(obs.turn<6&&mine>=2?1:0):id==='fog'?(obs.turn>=4&&obs.turn<6?1:0):id==='observatory'?(theirs>mine?.5:0):0;}));
   case 'a9':return pick(argmax(x=>-Math.abs(margin(x.lane)+1)));
-  case 'a10':return req.title.includes('соперника')?pick(argmax(x=>x.cost+x.power*.5)):pick(argmax(x=>x.power-x.cost*.3+(x.cost<=obs.turn+1?2:0)));
+  case 'a10':{
+   if(req.kind==='card'){let best=null,bv=0;
+    const sign=k=>lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;
+    d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].foeCanPlay)continue;
+     const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?-x.power:x.power);return s+sign(k)*(tSig(m/2)-tSig(m0/2));},0);
+     if(g>bv){bv=g;best=i;tacticianMove={uid:x.uid,lane:l};}}});
+    if(best===null)tacticianMove=null;return pick(best);}
+   const i=tacticianMove?d.findIndex(x=>x.lane===tacticianMove.lane):-1;tacticianMove=null;return pick(i<0?null:i);
+  }
   case 'a12':{
    if(req.kind==='card'){let best=null,bv=0;
     d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].canPlay)continue;
@@ -796,6 +803,14 @@ function astroLaneScore(l,owner,mode){
  return -Math.abs(diff)+(laneWinner(l)===owner?1:0);
 }
 function openMoveLanes(owner,from){return [0,1,2].filter(l=>G.locRev[l]&&l!==from&&canPlay(owner,l));}
+// How much moving card t to location l helps owner: locations won first, then total power margin.
+function pullGain(t,l,owner){
+ const foe=other(owner),value=()=>[0,1,2].reduce((s,k)=>{const w=laneWinner(k);return s+(w===owner?100:w===foe?-100:0)+laneTotal(k,owner)-laneTotal(k,foe);},0);
+ const from=t.lane,i=G.board[from].indexOf(t),before=value();
+ G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;const after=value();
+ G.board[l].pop();G.board[from].splice(i,0,t);t.lane=from;
+ return after-before;
+}
 // GIFTED-004B (#42): Astromancer effects are one generator of choice requests, so the same rules run
 // in the real match (resolveAstroCard waits for the UI/AI choice) and synchronously in the AI sandbox.
 function* astroSteps(c){
@@ -822,11 +837,17 @@ function* astroSteps(c){
   }
  }
  if(id==='a10'){
-  const n=3,opts=G.deck[o].slice(-n);
-  if(opts.length){const choice=yield {kind:'card',effect:id,title:'Астромантка: выбери карту',options:opts,owner:o};takeTopOptions(o,n,()=>choice);}
-  if(G.hand[foe].length){
-   const target=yield {kind:'card',effect:id,title:'Астромантка: выбери карту соперника для сброса',options:G.hand[foe],owner:o,score:x=>x.def.cost+power(x)*.5};
-   if(target){G.hand[foe].splice(G.hand[foe].indexOf(target),1);G.discard[foe].push(target);draw(foe);}
+  const sources=cardsIn(c.lane,foe).filter(t=>openMoveLanes(foe,t.lane).length);
+  // The legacy AI has no way to decline, so it is only offered moves that improve its position.
+  const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;
+  const worth=t=>openMoveLanes(foe,t.lane).filter(l=>!auto||pullGain(t,l,o)>0);
+  const offered=sources.filter(t=>worth(t).length);
+  if(offered.length){
+   const source=yield {kind:'card',effect:id,title:'Астромантка: выбери карту соперника для перемещения',options:offered,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o)))};
+   if(source){
+    const target=yield {kind:'lane',effect:id,title:'Астромантка: выбери новую локацию для карты',options:worth(source),owner:o,optional:true,score:l=>pullGain(source,l,o)};
+    if(target!==null)moveCard(source,target);
+   }
   }
  }
  if(id==='a12'){
@@ -983,7 +1004,7 @@ function libraryText(d){const re=LOCALE&&LOCALE.tagPrefix?new RegExp(LOCALE.tagP
 // Titles of the Astromancer choices: the engine keeps its Russian titles (the AI reads them), the screen
 // shows the current language. Keyed by the card effect; Wheel of Fortune names the location of its options.
 const CHOICE_TITLES={'Лунная сова: выбери локацию для блока':'choice.a5','Галактика: выбери правило для отключения':'choice.a7',
- 'Астромантка: выбери карту':'choice.a10.pick','Астромантка: выбери карту соперника для сброса':'choice.a10.discard',
+ 'Астромантка: выбери карту соперника для перемещения':'choice.a10.card','Астромантка: выбери новую локацию для карты':'choice.a10.lane',
  'Сверхновая: выбери свою карту для перемещения':'choice.a12.card','Сверхновая: выбери новую локацию':'choice.a12.lane'};
 function choiceTitle(c){
  if(!LOCALE)return c.title;

@@ -39,7 +39,9 @@ jobs:
           node scripts/check-menu-remediation.cjs
       # #107: rule checks of changed cards; historical checks below run through history-view.cjs.
       - name: Check approved card rule changes
-        run: node scripts/check-galaxy.cjs
+        run: |
+          node scripts/check-galaxy.cjs
+          node scripts/check-astromancer.cjs
       - name: Run PWA cache regressions
         run: node scripts/check-pwa-navigation-cache.cjs
       # GIFTED-004B-CI (#44). The Novice reference is the fixed commit 2923eaf (AI_BASELINE.baseCommit
