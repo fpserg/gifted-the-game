@@ -1,0 +1,52 @@
+{
+ "#107 a7 Galaxy, variant B (PO 30-31.12.2026)": {
+  "game.js": [
+   [
+    "{id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. При раскрытии: выбери открытую локацию. Её правило отключается до конца битвы.'},\n",
+    "{id:'a7',f:'ast',name:'Галактика',cost:4,power:5,icon:'🌌',text:'Классовая карта. Если это не финальный ход, выбери локацию: её правило не действует на следующем ходу.'},\n"
+   ],
+   [
+    "// locDisabledUntil: last turn on which the rule is off; Galaxy sets RULE_OFF (for the rest of the battle).\nconst RULE_OFF=99;\nfunction locationRuleDisabled(l,turn=G.turn){return G.locDisabledUntil[l]>=turn;}\n",
+    "function locationRuleDisabled(l,turn=G.turn){return G.locDisabledUntil[l]===turn;}\n"
+   ],
+   [
+    "  locDisabledUntil:obs.lanes.map(l=>l.ruleDisabled?RULE_OFF:0),trap:obs.lanes.map(l=>({[o]:l.trap.me,[f]:l.trap.foe}))};\n",
+    "  locDisabledUntil:obs.lanes.map(l=>l.ruleDisabled?T:0),trap:obs.lanes.map(l=>({[o]:l.trap.me,[f]:l.trap.foe}))};\n"
+   ],
+   [
+    "   return id==='arena'?3*Math.sign(L.total.me-L.total.foe):id==='waste'?Math.sign(mine-theirs):id==='tower'?(obs.turn<6&&mine>=2?1:0):id==='fog'?(obs.turn>=4&&obs.turn<6?1:0):id==='observatory'?(theirs>mine?.5:0):0;}));\n",
+    "   return id==='arena'?(L.total.me>L.total.foe?3:-1):id==='waste'?(mine>theirs?1:0):id==='tower'?(mine>=2?1:0):id==='fog'?(obs.turn===4?1:0):id==='observatory'?(theirs>mine?.5:0):0;}));\n"
+   ],
+   [
+    " if(mode==='suppress'){\n  // Result of this location now and with the rule off, plus a small value for the turns still to come.\n  const side=()=>{const w=laneWinner(l);return w===owner?1:w===foe?-1:0;},margin=()=>laneTotal(l,owner)-laneTotal(l,foe);\n  const before=side(),m=margin(),was=G.locDisabledUntil[l];\n  G.locDisabledUntil[l]=RULE_OFF;const after=side(),delta=margin()-m;G.locDisabledUntil[l]=was;\n  const later=G.turn<6?({arena:0,tower:2,fog:2,well:1,forge:1,observatory:1,treasury:1,library:0,waste:1}[L.id]||0):0;\n  return (after-before)*20+delta+later;\n }\n",
+    " if(mode==='suppress'){const w={arena:8,tower:7,fog:6,well:5,forge:4,observatory:4,treasury:3,library:2,waste:2};return (w[L.id]||0)+(Math.abs(diff)<=8?2:0);}\n"
+   ],
+   [
+    " if(id==='a7'){\n  const lanes=[0,1,2].filter(l=>G.locRev[l]&&!locationRuleDisabled(l));\n",
+    " if(id==='a7'&&G.turn<6){\n  const lanes=[0,1,2].filter(l=>G.locRev[l]);\n"
+   ],
+   [
+    "  if(target!==null){G.locDisabledUntil[target]=RULE_OFF;say(tx('log.suppressed',`⏸ Правило локации «${loc(target).name}» отключено до конца битвы`,{loc:locName(loc(target))}));}\n",
+    "  if(target!==null){G.locDisabledUntil[target]=G.turn+1;say(tx('log.suppressed',`⏸ Правило локации «${loc(target).name}» отключено на следующем ходу`,{loc:locName(loc(target))}));}\n"
+   ],
+   [
+    "  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено до конца битвы.'):'';\n",
+    "  const status=blocked?tx('lane.blocked.p','⛔ Ты не можешь играть здесь в этом ходу.'):foeBlocked?tx('lane.blocked.e','⛔ Соперник не может играть здесь в этом ходу.'):suppressed?tx('lane.suppressed','⏸ Правило отключено на этот ход.'):'';\n"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  a7: { name: 'Galaxy', text: 'Class card. On reveal: choose a revealed location. Its rule is off for the rest of the battle.' },\n",
+    "  a7: { name: 'Galaxy', text: 'Class card. If this is not the final turn, choose a location: its rule doesn’t apply next turn.' },\n"
+   ],
+   [
+    "  'log.suppressed': '⏸ The rule of “{loc}” is off for the rest of the battle',\n",
+    "  'log.suppressed': '⏸ The rule of “{loc}” is disabled next turn',\n"
+   ],
+   [
+    "  'lane.suppressed': '⏸ The rule is off for the rest of the battle.',\n",
+    "  'lane.suppressed': '⏸ The rule is disabled this turn.',\n"
+   ]
+  ]
+ }
+}
