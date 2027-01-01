@@ -1,0 +1,33 @@
+Инженер–Астро | all | N=1008 W=438 L=553 D=17 | W/(W+L) 44.2% [41.2–47.2] | W+0.5D 44.3% [41.4–47.2]
+Инженер–Астро | A on p | N=504 W=210 L=284 D=10 | W/(W+L) 42.5% [38.1–47.1] | W+0.5D 42.7% [38.4–47.1]
+Инженер–Астро | A on e | N=504 W=228 L=269 D=7 | W/(W+L) 45.9% [41.4–50.1] | W+0.5D 45.9% [41.6–50.1]
+   scores Инженер wins 438 {'1:0': '12 (2.7%)', '1:1': '88 (20.1%)', '2:0': '31 (7.1%)', '2:1': '306 (69.9%)', '3:0': '1 (0.2%)'} of all 1008
+   scores Астро wins 553 {'1:0': '9 (1.6%)', '1:1': '83 (15.0%)', '2:0': '31 (5.6%)', '2:1': '421 (76.1%)', '3:0': '9 (1.6%)'} of all 1008
+   draws 17 tiebreak wins 171
+Инженер–Хранитель | all | N=1008 W=345 L=637 D=26 | W/(W+L) 35.1% [32.3–38.1] | W+0.5D 35.5% [32.7–38.4]
+Инженер–Хранитель | A on p | N=504 W=163 L=325 D=16 | W/(W+L) 33.4% [29.4–37.6] | W+0.5D 33.9% [30.0–38.0]
+Инженер–Хранитель | A on e | N=504 W=182 L=312 D=10 | W/(W+L) 36.8% [32.7–41.2] | W+0.5D 37.1% [33.0–41.4]
+   scores Инженер wins 345 {'1:0': '8 (2.3%)', '1:1': '88 (25.5%)', '2:0': '17 (4.9%)', '2:1': '227 (65.8%)', '3:0': '5 (1.4%)'} of all 1008
+   scores Хранитель wins 637 {'1:0': '24 (3.8%)', '1:1': '135 (21.2%)', '2:0': '67 (10.5%)', '2:1': '371 (58.2%)', '3:0': '40 (6.3%)'} of all 1008
+   draws 26 tiebreak wins 223
+Астро–Хранитель | all | N=1008 W=484 L=502 D=22 | W/(W+L) 49.1% [46.0–52.3] | W+0.5D 49.1% [46.1–52.2]
+Астро–Хранитель | A on p | N=504 W=239 L=253 D=12 | W/(W+L) 48.6% [44.0–53.2] | W+0.5D 48.6% [44.1–53.2]
+Астро–Хранитель | A on e | N=504 W=245 L=249 D=10 | W/(W+L) 49.6% [45.2–54.0] | W+0.5D 49.6% [45.2–54.0]
+   scores Астро wins 484 {'1:0': '6 (1.2%)', '1:1': '54 (11.2%)', '2:0': '19 (3.9%)', '2:1': '395 (81.6%)', '3:0': '10 (2.1%)'} of all 1008
+   scores Хранитель wins 502 {'1:0': '18 (3.6%)', '1:1': '124 (24.7%)', '2:0': '34 (6.8%)', '2:1': '323 (64.3%)', '3:0': '3 (0.6%)'} of all 1008
+   draws 22 tiebreak wins 178
+seat p W/L/D 1442 1517 65
+fallbacks [total,own,foe] [0, 0, 0]
+Keeper games 2016
+k1 held 1574 affordable-games 1574 affordable-turns 2565 played 1465 rate/held 93% avg-turn 3.25 pts-played 58.1% pts-held-unplayed 63.8% (n=109)
+k2 held 1597 affordable-games 1597 affordable-turns 2404 played 1371 rate/held 86% avg-turn 2.86 pts-played 56.3% pts-held-unplayed 65.3% (n=226)
+k3 held 1623 affordable-games 1623 affordable-turns 2644 played 1163 rate/held 72% avg-turn 2.99 pts-played 58.0% pts-held-unplayed 55.2% (n=460)
+k4 held 1608 affordable-games 1608 affordable-turns 2753 played 1288 rate/held 80% avg-turn 3.34 pts-played 58.6% pts-held-unplayed 60.6% (n=320)
+k5 held 1587 affordable-games 1587 affordable-turns 2418 played 1157 rate/held 73% avg-turn 3.70 pts-played 59.3% pts-held-unplayed 58.7% (n=430)
+k6 held 1598 affordable-games 1598 affordable-turns 3205 played 786 rate/held 49% avg-turn 3.70 pts-played 55.9% pts-held-unplayed 56.3% (n=812)
+k7 held 1600 affordable-games 1600 affordable-turns 2810 played 975 rate/held 61% avg-turn 4.61 pts-played 59.1% pts-held-unplayed 55.0% (n=625)
+k8 held 1607 affordable-games 1607 affordable-turns 2327 played 1347 rate/held 84% avg-turn 4.65 pts-played 61.3% pts-held-unplayed 47.7% (n=260)
+k9 held 1603 affordable-games 1603 affordable-turns 2629 played 512 rate/held 32% avg-turn 5.32 pts-played 59.6% pts-held-unplayed 56.9% (n=1091)
+k10 held 1612 affordable-games 1612 affordable-turns 2500 played 933 rate/held 58% avg-turn 5.42 pts-played 54.8% pts-held-unplayed 62.4% (n=679)
+k11 held 1622 affordable-games 1552 affordable-turns 1553 played 652 rate/held 40% avg-turn 6.00 pts-played 61.6% pts-held-unplayed 55.3% (n=970)
+k12 held 1592 affordable-games 1516 affordable-turns 1518 played 153 rate/held 10% avg-turn 6.00 pts-played 67.0% pts-held-unplayed 55.5% (n=1439)
