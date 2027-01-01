@@ -1,0 +1,5 @@
+main eng-ast n=1008 W/(W+L)=45.0 [42.0; 47.9] draws=14 fallbacks=0
+main eng-kee n=1008 W/(W+L)=34.9 [31.9; 37.9] draws=28 fallbacks=0
+main ast-kee n=1008 W/(W+L)=49.7 [46.7; 52.7] draws=22 fallbacks=0
+test eng-ast n=1008 W/(W+L)=55.7 [52.7; 58.8] draws=14 fallbacks=0
+test eng-kee n=1008 W/(W+L)=45.3 [42.3; 48.2] draws=27 fallbacks=0
