@@ -13,7 +13,7 @@ const cacheName = source.match(/const CACHE_NAME = '([^']+)'/)?.[1];
 // #77 L1a moved the cache name from v10 to v11 (locales/en.js, new script versions); #77 L1b to v12 (new
 // approved medallion art and label styles).
 // #105 moved it to v18 (new UI style assets, styles and script versions).
-assert.equal(cacheName, 'game-of-gifts-v22-lg');
+assert.equal(cacheName, 'game-of-gifts-v23-lg');
 
 class Response {
   constructor(body = '', { status = 200, contentType = 'text/html' } = {}) {

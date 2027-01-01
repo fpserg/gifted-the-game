@@ -104,7 +104,7 @@ const CARDS=[
 {id:'k6',f:'kee',name:'Капкан',cost:3,power:2,icon:'🪤',text:'При раскрытии: следующая вражеская карта, сыгранная здесь, получит −3.',onReveal:c=>{G.trap[c.lane][c.owner]=true;}},
 {id:'k7',f:'kee',name:'Палач',cost:4,power:3,icon:'🪓',tag:'foe',text:'При раскрытии: уничтожь самую слабую вражескую карту здесь.',onReveal:c=>{const t=minBy(foes(c));if(t)destroy(t);}},
 {id:'k8',f:'kee',name:'Похититель',cost:4,power:3,icon:'🦹',tag:'foe',text:'При раскрытии: забери 3 силы у самой сильной вражеской карты здесь.',onReveal:c=>{const t=maxBy(foes(c));if(t){buff(t,-3);buff(c,3);}}},
-{id:'k9',f:'kee',name:'Тюремщик',cost:5,power:5,icon:'⛓️',tag:'foe',text:'При раскрытии: вражеские карты здесь теряют все бонусы.',onReveal:c=>foes(c).forEach(t=>{if(t.buff>0)buff(t,-t.buff);})},
+{id:'k9',f:'kee',name:'Тюремщик',cost:5,power:5,icon:'⛓️',tag:'foe',text:'При раскрытии: вражеские карты здесь теряют накопленные прибавки силы, в том числе от локаций. Постоянные эффекты действуют дальше.',onReveal:c=>foes(c).forEach(t=>{if(t.buff>0)buff(t,-t.buff);})},
 {id:'k10',f:'kee',name:'Хранитель',cost:5,power:3,icon:'🗝️',hero:1,text:'Герой. Постоянно: все вражеские карты −1.',ongoing:(s,t)=>t.owner!==s.owner?-1:0},
 {id:'k11',f:'kee',name:'Чёрный рынок',cost:6,power:5,icon:'⚖️',tag:'foe',text:'При раскрытии: уничтожь самую сильную вражескую карту здесь.',onReveal:c=>{const t=maxBy(foes(c));if(t)destroy(t);}},
 {id:'k12',f:'kee',name:'Страж бездны',cost:6,power:9,icon:'👁️',text:'Без эффекта.'}
