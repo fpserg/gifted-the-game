@@ -48,5 +48,105 @@
     "  'lane.suppressed': '⏸ The rule is disabled this turn.',\n"
    ]
   ]
+ },
+ "#109 a10 Astromancer pull + hidden luck removed (PO 31.12.2026)": {
+  "game.js": [
+   [
+    "{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: можешь переместить одну раскрытую карту соперника из этой локации в другую открытую локацию, куда он сейчас может выкладывать карты, кроме действующей Кривой арены.',},\n",
+    "{id:'a10',f:'ast',name:'Астромантка',cost:5,power:4,icon:'🧙‍♀️',hero:1,text:'Классовая карта. При раскрытии: выбери одну из трёх верхних карт своей колоды. Затем посмотри руку соперника, сбрось выбранную карту; соперник добирает случайную.',},\n"
+   ],
+   [
+    "function luck(o){return rand()<.5;}\n",
+    "function hasLuckHero(o){return allRev(o).some(c=>c.def.id==='a10');}\nfunction luck(o){return hasLuckHero(o)||rand()<.5;}\n"
+   ],
+   [
+    "  case 'a10':{\n   if(req.kind==='card'){let best=null,bv=0;\n    const sign=k=>lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;\n    d.forEach((x,i)=>{for(const l of [0,1,2]){if(l===x.lane||!lanes[l].location||!lanes[l].foeCanPlay||(lanes[l].location==='arena'&&!lanes[l].ruleDisabled))continue;\n     const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?-x.power:x.power);return s+sign(k)*(tSig(m/2)-tSig(m0/2));},0);\n     if(g>bv){bv=g;best=i;tacticianMove={uid:x.uid,lane:l};}}});\n    if(best===null)tacticianMove=null;return pick(best);}\n   const i=tacticianMove?d.findIndex(x=>x.lane===tacticianMove.lane):-1;tacticianMove=null;return pick(i<0?null:i);\n  }\n",
+    "  case 'a10':return req.title.includes('соперника')?pick(argmax(x=>x.cost+x.power*.5)):pick(argmax(x=>x.power-x.cost*.3+(x.cost<=obs.turn+1?2:0)));\n"
+   ],
+   [
+    "// How much moving card t to location l helps owner: locations won first, then total power margin.\nfunction pullGain(t,l,owner){\n const foe=other(owner),value=()=>[0,1,2].reduce((s,k)=>{const w=laneWinner(k);return s+(w===owner?100:w===foe?-100:0)+laneTotal(k,owner)-laneTotal(k,foe);},0);\n const from=t.lane,i=G.board[from].indexOf(t),before=value();\n G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;const after=value();\n G.board[l].pop();G.board[from].splice(i,0,t);t.lane=from;\n return after-before;\n}\n",
+    ""
+   ],
+   [
+    "  // The Crooked Arena is not a destination while its rule is active.\n  const dests=t=>openMoveLanes(foe,t.lane).filter(l=>G.locs[l].id!=='arena'||locationRuleDisabled(l));\n  const sources=cardsIn(c.lane,foe).filter(t=>dests(t).length);\n  // The legacy AI has no way to decline, so it is only offered moves that improve its position.\n  const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;\n  const worth=t=>dests(t).filter(l=>!auto||pullGain(t,l,o)>0);\n  const offered=sources.filter(t=>worth(t).length);\n  if(offered.length){\n   const source=yield {kind:'card',effect:id,title:'Астромантка: выбери карту соперника для перемещения',options:offered,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o)))};\n   if(source){\n    const target=yield {kind:'lane',effect:id,title:'Астромантка: выбери новую локацию для карты',options:worth(source),owner:o,optional:true,score:l=>pullGain(source,l,o)};\n    if(target!==null)moveCard(source,target);\n   }\n",
+    "  const n=3,opts=G.deck[o].slice(-n);\n  if(opts.length){const choice=yield {kind:'card',effect:id,title:'Астромантка: выбери карту',options:opts,owner:o};takeTopOptions(o,n,()=>choice);}\n  if(G.hand[foe].length){\n   const target=yield {kind:'card',effect:id,title:'Астромантка: выбери карту соперника для сброса',options:G.hand[foe],owner:o,score:x=>x.def.cost+power(x)*.5};\n   if(target){G.hand[foe].splice(G.hand[foe].indexOf(target),1);G.discard[foe].push(target);draw(foe);}\n"
+   ],
+   [
+    " 'Астромантка: выбери карту соперника для перемещения':'choice.a10.card','Астромантка: выбери новую локацию для карты':'choice.a10.lane',\n",
+    " 'Астромантка: выбери карту':'choice.a10.pick','Астромантка: выбери карту соперника для сброса':'choice.a10.discard',\n"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  a10: { name: 'Astromancer', text: 'Class card. On Reveal: you may move one revealed opposing card from this location to another open location where your opponent can currently play, except an active Crooked Arena.' },\n",
+    "  a10: { name: 'Astromancer', text: 'Class card. On Reveal: choose one of the top three cards of your deck. Then look at your opponent’s hand and discard the card you choose; your opponent draws a random card.' },\n"
+   ],
+   [
+    "  'choice.a10.card': 'Astromancer: choose an opponent’s card to move',\n  'choice.a10.lane': 'Astromancer: choose its new location',\n",
+    "  'choice.a10.pick': 'Astromancer: choose a card',\n  'choice.a10.discard': 'Astromancer: choose an opponent’s card to discard',\n"
+   ]
+  ],
+  "scripts/check-tactician.cjs": [
+   [
+    " // Astromancer pulls the large opposing card away; optional choice declined when moving would not help).\n",
+    " // Astromancer discards the strongest card; optional choice declined when moving would not help).\n"
+   ],
+   [
+    "  // #109: a10 moves the opposing card out of its lane; it declines when no move helps.\n  assert.equal(await t.run(\"(async()=>{const c=await chooseAstroCard('a10',G.board[2].filter(c=>c.owner==='p'),'e',()=>0,true,'a10');return c&&c.def.id})()\"),'e12');\n  assert.equal(await t.run(\"chooseAstroLane('a10 lane',[0,1],'e',()=>0,true,'a10')\"),1,'the card goes to the lane that stays lost either way');\n",
+    "  t.run(\"G.hand.p=[inst(CARDS.find(x=>x.id==='e1'),'p'),inst(CARDS.find(x=>x.id==='e11'),'p'),inst(CARDS.find(x=>x.id==='e3'),'p')]\");\n  assert.equal(await t.run(\"(async()=>{const c=await chooseAstroCard('Астромантка: выбери карту соперника для сброса',G.hand.p,'e',()=>0,false,'a10');return c.def.id})()\"),'e11');\n"
+   ]
+  ],
+  "scripts/check-localization.cjs": [
+   [
+    "const RULE_SOURCES={k6:/const tr=G\\.trap\\[c\\.lane\\];[^\\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'one card: a single optional yield of 1 source',fog:'turn<=4',\n",
+    "const RULE_SOURCES={k6:/const tr=G\\.trap\\[c\\.lane\\];[^\\n]*/.exec(GAME)[0],a2:'G.discount[c.owner]=1',a3:'G.surcharge[f]=1',well:LUCK.replace('.5','50'),observatory:'cost<=2 (the lowest card cost is 1): c.def.cost<=2?2:0',a10:'const n=3',fog:'turn<=4',\n"
+   ],
+   [
+    "   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);const am=mk('a10','p',2),am2=mk('e1','e',2);\n   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a10',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}\n",
+    "   const gd=mk('a3','e',2);gd.revealed=false;revealCard(gd);mk('e2','p',0);\n   for(const [id,l] of [['a5',0],['a7',0],['a9',2],['a12',2]]){const g=astroSteps({def:{id},owner:'p',lane:l});let r=g.next();while(!r.done)r=g.next(r.value.options[0]);}\n"
+   ],
+   [
+    "   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['board-card',['Астромантка: выбери карту соперника для перемещения']],['lane',['Астромантка: выбери новую локацию для карты']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])\n",
+    "   for(const [k,titles] of [['lane',['Лунная сова: выбери локацию для блока','Галактика: выбери правило для отключения','Сверхновая: выбери новую локацию']],['list-card',['Астромантка: выбери карту','Астромантка: выбери карту соперника для сброса']],['board-card',['Сверхновая: выбери свою карту для перемещения','Колесо судьбы: выбери карту в локации «'+G.locs[0].name+'»']]])\n"
+   ]
+  ]
+ },
+ "#111 a12 Supernova blast wave (PO 01.01.2027)": {
+  "game.js": [
+   [
+    "{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию, куда ты сейчас можешь выкладывать карты. Перемещённая карта получает +4 силы.'},\n",
+    "{id:'a12',f:'ast',name:'Сверхновая',cost:6,power:4,icon:'💥',text:'Классовая карта. При раскрытии: можешь переместить одну свою другую раскрытую карту в другую открытую локацию.'},\n"
+   ],
+   [
+    "     const g=[x.lane,l].reduce((s,k)=>{const m0=margin(k),m=m0+(k===l?x.power+4:-x.power),sign=lanes[k].location==='arena'&&!lanes[k].ruleDisabled?-1:1;return s+sign*(tSig(m/2)-tSig(m0/2));},0);\n",
+    "     const g=[0,1,2].reduce((s,k)=>{const m=margin(k)+(k===l?x.power:k===x.lane?-x.power:0),m0=margin(k);return s+tSig(m/2)-tSig(m0/2);},0);\n"
+   ],
+   [
+    "function pullGain(t,l,owner,bonus=0){\n",
+    "function pullGain(t,l,owner){\n"
+   ],
+   [
+    " G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;t.buff+=bonus;const after=value();t.buff-=bonus;\n",
+    " G.board[from].splice(i,1);G.board[l].push(t);t.lane=l;const after=value();\n"
+   ],
+   [
+    "  // Blast wave: the moved card gets +4. The legacy AI cannot decline, so it is only offered useful moves.\n  const auto=(o!=='p'||!matchView.chooseCard)&&aiStrategy(o).legacy;\n  const worth=t=>openMoveLanes(o,t.lane).filter(l=>!auto||pullGain(t,l,o,4)>0);\n  const sources=allRev(o).filter(t=>t!==c&&worth(t).length);\n",
+    "  const sources=allRev(o).filter(t=>t!==c&&openMoveLanes(o,t.lane).length);\n"
+   ],
+   [
+    "   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>Math.max(...worth(t).map(l=>pullGain(t,l,o,4)))};\n",
+    "   const source=yield {kind:'card',effect:id,title:'Сверхновая: выбери свою карту для перемещения',options:sources,owner:o,optional:true,score:t=>{\n    const lanes=openMoveLanes(o,t.lane);\n    const best=lanes.reduce((score,l)=>Math.max(score,astroLaneScore(l,o,'move')),0);\n    return power(t)+best*.15;\n   }};\n"
+   ],
+   [
+    "    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:worth(source),owner:o,optional:true,score:l=>pullGain(source,l,o,4)};\n    if(target!==null){moveCard(source,target);source.buff+=4;}\n",
+    "    const lanes=openMoveLanes(o,source.lane);\n    const target=yield {kind:'lane',effect:id,title:'Сверхновая: выбери новую локацию',options:lanes,owner:o,optional:true,score:l=>astroLaneScore(l,o,'move')};\n    if(target!==null)moveCard(source,target);\n"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location where you can currently play. The moved card gets +4 Power.' },\n",
+    "  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location.' },\n"
+   ]
+  ]
  }
 }

@@ -74,7 +74,7 @@ const pendingIds=(t,o,ids)=>plan(t,o).map(l=>l.filter(id=>ids.includes(id)));
   const p=plan(t,'e');assert(p[0].length+p[1].length>=1,'the opponent may still act: narrow leads must be reinforced');assert.equal(p[2].length,0);
   results.push('opponent still to act');}
  // 1g. Target choice through the shared interface (Owl blocks the contested lane; Supernova flips a lane;
- // Astromancer discards the strongest card; optional choice declined when moving would not help).
+ // Astromancer pulls the large opposing card away; optional choice declined when moving would not help).
  {const t=boot();position(t,{side:'e',turn:4,hand:[],lanes:[{loc:'well',me:[['a11',0],['e1',0]],foe:[['e1',0]]},{loc:'forge',foe:[['e1',-1]]},{loc:'waste',me:[],foe:[['e12',20]]}]});
   // margins +10, -2, -20: Owl blocks lane 1; Supernova moves the 3-power card from lane 0 (still won) to win lane 1.
   t.run("setAiStrategy('e','tactician')");
@@ -82,8 +82,9 @@ const pendingIds=(t,o,ids)=>plan(t,o).map(l=>l.filter(id=>ids.includes(id)));
   const src=t.run("G.board[0].find(c=>c.owner==='e'&&c.def.id==='e1').uid");
   assert.equal(await t.run("(async()=>{const c=await chooseAstroCard('Supernova',G.board.flat().filter(c=>c.owner==='e'),'e',()=>0,true,'a12');return c&&c.uid})()"),src,'Supernova must move the surplus card');
   assert.equal(await t.run("chooseAstroLane('Supernova lane',[1,2],'e',()=>0,true,'a12')"),1,'and move it to the contested lane');
-  t.run("G.hand.p=[inst(CARDS.find(x=>x.id==='e1'),'p'),inst(CARDS.find(x=>x.id==='e11'),'p'),inst(CARDS.find(x=>x.id==='e3'),'p')]");
-  assert.equal(await t.run("(async()=>{const c=await chooseAstroCard('Астромантка: выбери карту соперника для сброса',G.hand.p,'e',()=>0,false,'a10');return c.def.id})()"),'e11');
+  // #109: a10 moves the opposing card out of its lane; it declines when no move helps.
+  assert.equal(await t.run("(async()=>{const c=await chooseAstroCard('a10',G.board[2].filter(c=>c.owner==='p'),'e',()=>0,true,'a10');return c&&c.def.id})()"),'e12');
+  assert.equal(await t.run("chooseAstroLane('a10 lane',[0,1],'e',()=>0,true,'a10')"),1,'the card goes to the lane that stays lost either way');
   results.push('target choice');}
  // 1h. Initiative: one branch when totals differ, both branches on a tie (counted in the sandbox).
  {for(const [foeBuff,branches] of [[1,1],[0,2]]){const t=boot();
