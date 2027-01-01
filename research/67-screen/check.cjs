@@ -31,5 +31,7 @@ if(v.startsWith('packR')){
  for(const s of ['p','e'])assert.equal(run(`JSON.stringify(tacticianState(observe('${s}')).lost)`),JSON.stringify({p:[1,0,0],e:[0,0,1]}));
  assert.equal(run(`JSON.stringify(tacticianClone(tacticianState(observe('p'))).lost.p)`),'[1,0,0]');
  assert.equal(run(`(()=>{const st=tacticianState(observe('p'));return runAiSandbox(st,1,()=>{const x=inst(CARDS.find(d=>d.id==='e12'),'p');x.lane=0;G.board[0].push(x);revealCard(x);return x.buff;});})()`),3);
+ // nested world (Strategist models the opponent's answer from inside a world): the counter must survive
+ assert.equal(run(`runAiSandbox(tacticianState(observe('e')),1,()=>JSON.stringify(tacticianState(observe('p')).lost))`),JSON.stringify({p:[1,0,0],e:[0,0,1]}));
 }
 console.log('PASS',v);process.exit(0);

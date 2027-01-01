@@ -27,7 +27,10 @@ const FIND='const locs=scenario?scenario.locations.map(id=>LOCS.find(l=>l.id===i
 const REPLACE='const locs=__locs?__locs.map(id=>LOCS.find(l=>l.id===id)):scenario?scenario.locations.map(id=>LOCS.find(l=>l.id===id)):shuffle([...LOCS]).slice(0,3);';
 let base=L.buildSource();
 const patches=[{find:FIND,replace:REPLACE},...VARIANTS[variant]];
-if(variant.startsWith('packR'))patches.push({find:"function tacticianState(obs){",replace:"function tacticianState(obs){const st=__tacticianState(obs),l={p:[0,0,0],e:[0,0,0]},o=obs.side;for(const [w,k] of [['me',o],['foe',other(o)]])for(const x of obs[w].destroyed)l[k][x.lane]++;st.lost=l;return st;}\nfunction __tacticianState(obs){"});
+if(variant.startsWith('packR'))patches.push(
+ // The counter travels inside the observation itself, so nested AI worlds (modelled opponent answers) keep it.
+ {find:"side:o,turn:G.turn,phase:G.phase,",replace:"side:o,turn:G.turn,phase:G.phase,lost:G.lost||null,"},
+ {find:"function tacticianState(obs){",replace:"function tacticianState(obs){const st=__tacticianState(obs);st.lost=obs.lost?{p:[...obs.lost.p],e:[...obs.lost.e]}:undefined;return st;}\nfunction __tacticianState(obs){"});
 for(const p of patches){if(base.split(p.find).length!==2)throw Error('patch not found exactly once: '+p.find.slice(0,60));base=base.replace(p.find,()=>p.replace);}
 const c=L.makeContext('var __locs=null,__m12=[];\n'+base);
 module.exports={c,VARIANTS};
