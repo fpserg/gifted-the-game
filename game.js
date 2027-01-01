@@ -71,7 +71,7 @@ const foes=c=>cardsIn(c.lane,other(c.owner));
 const CARDS=[
 // ---- Инженер ----
 {id:'e1',f:'eng',name:'Подарочный ящик',cost:1,power:3,icon:'🎁',text:'Без эффекта.'},
-{id:'e2',f:'eng',name:'Заводной жук',cost:1,power:1,icon:'🐞',tag:'ally',text:'При раскрытии: +1 силы случайной другой твоей карте здесь.',onReveal:c=>{const t=rndOf(others(c));if(t)buff(t,1);}},
+{id:'e2',f:'eng',name:'Заводной жук',cost:1,power:2,icon:'🐞',art:1,text:'Артефакт.'},
 {id:'e3',f:'eng',name:'Песочные часы',cost:2,power:1,icon:'⏳',art:1,text:'Артефакт. В конце каждого хода: +1 силы себе.',endTurn:c=>buff(c,1)},
 {id:'e4',f:'eng',name:'Механик',cost:2,power:2,icon:'🔧',tag:'ally',text:'При раскрытии: +1 силы всем твоим другим картам здесь.',onReveal:c=>others(c).forEach(t=>buff(t,1))},
 {id:'e5',f:'eng',name:'Золотая утка',cost:3,power:3,icon:'🦆',art:1,text:'Артефакт. Постоянно: твои другие артефакты +1.',ongoing:(s,t)=>t!==s&&t.owner===s.owner&&t.def.art?1:0},
@@ -81,7 +81,7 @@ const CARDS=[
 {id:'e9',f:'eng',name:'Огненная роза',cost:5,power:8,icon:'🌹',art:1,text:'Артефакт.'},
 {id:'e10',f:'eng',name:'Инженер',cost:5,power:4,icon:'👩‍🔧',hero:1,text:'Герой. Постоянно: все твои артефакты +2.',ongoing:(s,t)=>t.owner===s.owner&&t.def.art?2:0},
 {id:'e11',f:'eng',name:'Дерево-остров',cost:6,power:9,icon:'🌳',art:1,text:'Артефакт.'},
-{id:'e12',f:'eng',name:'Великая машина',cost:6,power:5,icon:'🏭',tag:'ally',text:'При раскрытии: +2 силы за каждую твою другую карту здесь.',onReveal:c=>buff(c,2*others(c).length)},
+{id:'e12',f:'eng',name:'Великая машина',cost:6,power:5,icon:'🏭',tag:'ally',text:'При раскрытии: +3 силы за каждую твою другую карту здесь и за каждую твою уничтоженную здесь, не больше +9.',onReveal:c=>buff(c,Math.min(9,3*(others(c).length+(G.lost?G.lost[c.owner][c.lane]:0))))},
 // ---- Астромантка: адаптация, манипуляция + темп ----
 {id:'a1',f:'ast',name:'Звёздная пыль',cost:1,power:2,icon:'✨',text:'Классовая карта. При раскрытии: возьми карту.',onReveal:c=>draw(c.owner)},
 {id:'a2',f:'ast',name:'Чёрный кот',cost:1,power:2,icon:'🐈‍⬛',text:'Темповая карта. При раскрытии: следующая сыгранная тобой карта стоит на 1 меньше.',onReveal:c=>{G.discount[c.owner]=1;}},
@@ -181,7 +181,7 @@ function buff(c,n){if(!n||!c)return;c.buff+=n;c.flash={t:(n>0?'+':'')+n,up:n>0,a
 // destroyed. Keyed by the match state object, so every new match starts empty (GIFTED-004C).
 const AI_PUBLIC_HISTORY=new WeakMap();
 function publicHistory(){let h=AI_PUBLIC_HISTORY.get(G);if(!h){h={destroyed:{p:[],e:[]}};AI_PUBLIC_HISTORY.set(G,h);}return h;}
-function destroy(c){if(c.revealed&&c.lane>=0)publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id});const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(tx('log.destroyed',`💥 «${c.def.name}» уничтожена`,{card:cardName(c.def)}));}
+function destroy(c){if(c.revealed&&c.lane>=0){publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id,lane:c.lane});(G.lost||(G.lost={p:[0,0,0],e:[0,0,0]}))[c.owner][c.lane]++;}const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(tx('log.destroyed',`💥 «${c.def.name}» уничтожена`,{card:cardName(c.def)}));}
 const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
 let logLines=[];
 function say(t){logLines.push(t);if(logLines.length>2)logLines.shift();}
@@ -244,7 +244,7 @@ function aiPlan(o){const s=aiStrategy(o);if(s.legacy)return s.plan(o);return s.p
 function observe(o){
  const foe=other(o),pub=c=>({uid:c.uid,owner:c.owner===o?'me':'foe',id:c.def.id,power:power(c),buff:c.buff});
  return JSON.parse(JSON.stringify({
-  side:o,turn:G.turn,phase:G.phase,mode:gameMode,energy:G.turn-G.spent[o],
+  side:o,turn:G.turn,phase:G.phase,lost:G.lost||null,mode:gameMode,energy:G.turn-G.spent[o],
   me:{hand:G.hand[o].map(c=>({uid:c.uid,id:c.def.id,cost:effCost(o,c),baseCost:c.def.cost,power:c.def.power+c.buff})),
    deckCount:G.deck[o].length,discount:G.discount[o],surcharge:surchargeOf(o),faction:G.fac[o],discard:G.discard[o].map(c=>c.def.id),destroyed:publicHistory().destroyed[o].map(x=>({...x}))},
   foe:{handCount:G.hand[foe].length,deckCount:G.deck[foe].length,discount:G.discount[foe],surcharge:surchargeOf(foe),faction:G.fac[foe],discard:G.discard[foe].map(c=>c.def.id),destroyed:publicHistory().destroyed[foe].map(x=>({...x}))},
@@ -320,7 +320,8 @@ const TACTICIAN={id:'tactician',version:'tactician-1',maxPlans:2000,samples:2};
 const AI_UNKNOWN_CARD=Object.freeze({id:'?',f:'?',name:'?',cost:99,power:0,icon:'?',text:''});
 const AI_UNKNOWN_LOC=Object.freeze({id:'?',name:'?',icon:'?',text:''});
 const tacticianStats={plans:0,truncated:0,calls:0};
-function tacticianState(obs){
+function tacticianState(obs){const st=tacticianBaseState(obs);st.lost=obs.lost?{p:[...obs.lost.p],e:[...obs.lost.e]}:undefined;return st;}
+function tacticianBaseState(obs){
  const o=obs.side,f=other(o),T=obs.turn;let fake=-1;
  const card=(id,owner,x={})=>({uid:x.uid??fake--,def:id==='?'?AI_UNKNOWN_CARD:CARDS.find(d=>d.id===id),owner,lane:x.lane??-1,buff:x.buff||0,
   revealed:!!x.revealed,pending:!!x.pending,paid:0,usedDisc:false,usedSurcharge:false,flash:null});
@@ -347,7 +348,7 @@ function tacticianClone(st){
  return {...st,board:st.board.map(l=>l.map(cc)),hand:side(st.hand),deck:side(st.deck),discard:{p:[],e:[]},
   locs:[...st.locs],locRev:[...st.locRev],spent:{...st.spent},discount:{...st.discount},surcharge:{...st.surcharge},
   surchargeTurn:{...st.surchargeTurn},blockedUntil:{p:[...st.blockedUntil.p],e:[...st.blockedUntil.e]},
-  locDisabledUntil:[...st.locDisabledUntil],trap:st.trap.map(t=>({...t}))};
+  locDisabledUntil:[...st.locDisabledUntil],trap:st.trap.map(t=>({...t})),lost:st.lost?{p:[...st.lost.p],e:[...st.lost.e]}:undefined};
 }
 const tSig=x=>1/(1+Math.exp(-x));
 // If the opponent has no face-down card yet but holds cards, it may still act this turn (the AI side
@@ -1182,7 +1183,10 @@ function renderCoach(){
  el.innerHTML=`<div><small>${tx('coach.label','ОБУЧЕНИЕ')}</small><b>${title}</b><p>${body}</p></div><button class="coach-close" aria-label="${tx('coach.closeAria','Завершить обучение')}">${G.phase==='over'?tx('coach.ok','Понятно'):tx('coach.skip','Пропустить')}</button>`;
  el.querySelector('button').onclick=finishTutorial;
 }
-function startMatch(training){gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}
+const AI_LEVELS=[['novice','Новичок'],['tactician','Тактик'],['strategist','Стратег']];
+let aiLevel='novice';try{const v=localStorage.getItem('gifted-test-ai');if(AI_LEVELS.some(l=>l[0]===v))aiLevel=v;}catch{}
+function setAiLevel(id){aiLevel=id;try{localStorage.setItem('gifted-test-ai',id);}catch{}}
+function startMatch(training){setAiStrategy('e',aiLevel);gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}
 function splashScreen(){
  resultViewVersion++;
  const splash=`<section class="splash splash-poster" aria-label="${tx('splash.aria','Постер Game of Gifts')}">
@@ -1206,11 +1210,13 @@ function splashScreen(){
 }
 function heroPick(){
  resultViewVersion++;
- openOv(`<div class="pick-heading"><small>GAME OF GIFTS</small><h2>${tx('pick.title','Выбери своего героя')}</h2><p>${tx('pick.sub','Три стиля игры. Шесть ходов. Одна победа.')}</p></div>
+ openOv(`<div class="pick-heading"><small>GAME OF GIFTS · TEST</small><h2>${tx('pick.title','Выбери своего героя')}</h2><p>${tx('pick.sub','Три стиля игры. Шесть ходов. Одна победа.')}</p></div>
  <div class="heroes">${Object.entries(FACTIONS).map(([k,F])=>`<button class="hero hero-card" data-f="${k}" aria-pressed="${k===pickedHero}" style="--hero-color:${F.color}"><img src="${IMG[AV[k]]}" alt=""><div class="hero-copy"><small>${k==='eng'?tx('pick.style.eng','СОЗИДАНИЕ'):k==='ast'?tx('pick.style.ast','ЗВЁЗДНАЯ МАГИЯ'):tx('pick.style.kee','ТЕНЕВОЙ КОНТРОЛЬ')}</small><b>${facName(k)}</b><span>${facDesc(k)}</span><em>${k===pickedHero?tx('pick.selected','Выбран'):tx('pick.choose','Выбрать')}</em></div></button>`).join('')}</div>
+ <div class="ai-levels" role="group"><span>${tx('pick.ai','Сложность ИИ')}</span>${AI_LEVELS.map(([id,n])=>`<button type="button" class="ai-level" data-ai="${id}" aria-pressed="${id===aiLevel}">${tx('ai.'+id,n)}</button>`).join('')}</div>
  <div class="pick-actions"><button class="btn" id="startMatch">${tx('pick.start',`В бой · ${FACTIONS[pickedHero].name}`,{hero:facName(pickedHero)})}</button><button class="btn sec" id="pickLib">${tx('pick.lib','Все карты')}</button><button class="btn sec" id="pickHome">${tx('pick.home','Главное меню')}</button></div><p class="pick-rule">${tx('pick.rule','Выиграй большинство локаций. При равенстве решает общая сила.')}</p>`);
  $('ovbox').classList.add('hero-box');
  document.querySelectorAll('.hero').forEach(b=>b.onclick=()=>{pickedHero=b.dataset.f;heroPick();});
+ document.querySelectorAll('.ai-level').forEach(b=>b.onclick=()=>{setAiLevel(b.dataset.ai);heroPick();});
  $('startMatch').onclick=()=>startMatch(false);
  $('pickLib').onclick=()=>library(pickedHero,'pick');
  $('pickHome').onclick=()=>{G=null;splashScreen();};
