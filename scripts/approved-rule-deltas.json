@@ -148,5 +148,19 @@
     "  a12: { name: 'Supernova', text: 'Class card. On Reveal: you may move one of your other revealed cards to another open location.' },\n"
    ]
   ]
+ },
+ "k9 description matches the rule (PO 01.01.2027)": {
+  "game.js": [
+   [
+    "{id:'k9',f:'kee',name:'Тюремщик',cost:5,power:5,icon:'⛓️',tag:'foe',text:'При раскрытии: вражеские карты здесь теряют накопленные бонусы. Эффекты аур и локаций остаются.'",
+    "{id:'k9',f:'kee',name:'Тюремщик',cost:5,power:5,icon:'⛓️',tag:'foe',text:'При раскрытии: вражеские карты здесь теряют все бонусы.'"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  k9: { name: 'Jailer', text: 'On Reveal: enemy cards here lose their accumulated bonuses. Aura and location effects stay.' },",
+    "  k9: { name: 'Jailer', text: 'On Reveal: enemy cards here lose all bonuses.' },"
+   ]
+  ]
  }
 }

@@ -47,7 +47,7 @@ GIFTED_LOCALES.en = {
   k6: { name: 'Trap', text: 'On Reveal: the next enemy card played here gets −3.' },
   k7: { name: 'Executioner', text: 'On Reveal: destroy the weakest enemy card here.' },
   k8: { name: 'Thief', text: 'On Reveal: take 3 Power from the strongest enemy card here.' },
-  k9: { name: 'Jailer', text: 'On Reveal: enemy cards here lose all bonuses.' },
+  k9: { name: 'Jailer', text: 'On Reveal: enemy cards here lose their accumulated bonuses. Aura and location effects stay.' },
   k10: { name: 'Keeper', text: 'Hero. Ongoing: all enemy cards −1.' },
   k11: { name: 'Black Market', text: 'On Reveal: destroy the strongest enemy card here.' },
   k12: { name: 'Abyss Warden', text: 'No effect.' }
