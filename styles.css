@@ -517,3 +517,6 @@ h2,.btn,.tab,.x,#end,#energy,#turn,.who b,.hero-copy b,.hero-copy em,.loc .ln,.s
  body:not(.first-battle) #app>#info{height:58px}
  body:not(.first-battle) #app:has(.astro-inline-options)>#info{height:192px;margin-bottom:-134px}
 }
+/* Result screen: Main menu sits in the middle; the panel goes a little lower over the home indicator zone. */
+#ovbox .row:has(>#again)>#resultHome{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+@media(orientation:portrait){#ov[data-result]{padding-bottom:calc(env(safe-area-inset-bottom) + 6px)}}
