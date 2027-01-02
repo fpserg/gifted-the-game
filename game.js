@@ -1189,8 +1189,9 @@ function renderCoach(){
  el.innerHTML=`<div><small>${tx('coach.label','ОБУЧЕНИЕ')}</small><b>${title}</b><p>${body}</p></div><button class="coach-close" aria-label="${tx('coach.closeAria','Завершить обучение')}">${G.phase==='over'?tx('coach.ok','Понятно'):tx('coach.skip','Пропустить')}</button>`;
  el.querySelector('button').onclick=finishTutorial;
 }
-const AI_LEVELS=[['novice','Новичок'],['tactician','Тактик'],['strategist','Стратег']];
-let aiLevel='novice';try{const v=localStorage.getItem('gifted-difficulty');if(AI_LEVELS.some(l=>l[0]===v))aiLevel=v;}catch{}
+const AI_LEVELS=['novice','tactician','strategist'];
+function aiLevelName(id){return id==='tactician'?tx('ai.tactician','Тактик'):id==='strategist'?tx('ai.strategist','Стратег'):tx('ai.novice','Новичок');}
+let aiLevel='novice';try{const v=localStorage.getItem('gifted-difficulty');if(AI_LEVELS.includes(v))aiLevel=v;}catch{}
 function setAiLevel(id){aiLevel=id;try{localStorage.setItem('gifted-difficulty',id);}catch{}}
 function startMatch(training){setAiStrategy('e',aiLevel);gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}
 function splashScreen(){
@@ -1218,7 +1219,7 @@ function heroPick(){
  resultViewVersion++;
  openOv(`<div class="pick-heading"><small>GAME OF GIFTS</small><h2>${tx('pick.title','Выбери своего героя')}</h2><p>${tx('pick.sub','Три стиля игры. Шесть ходов. Одна победа.')}</p></div>
  <div class="heroes">${Object.entries(FACTIONS).map(([k,F])=>`<button class="hero hero-card" data-f="${k}" aria-pressed="${k===pickedHero}" style="--hero-color:${F.color}"><img src="${IMG[AV[k]]}" alt=""><div class="hero-copy"><small>${k==='eng'?tx('pick.style.eng','СОЗИДАНИЕ'):k==='ast'?tx('pick.style.ast','ЗВЁЗДНАЯ МАГИЯ'):tx('pick.style.kee','ТЕНЕВОЙ КОНТРОЛЬ')}</small><b>${facName(k)}</b><span>${facDesc(k)}</span><em>${k===pickedHero?tx('pick.selected','Выбран'):tx('pick.choose','Выбрать')}</em></div></button>`).join('')}</div>
- <div class="ai-levels" role="group"><span>${tx('pick.ai','Сложность')}</span>${AI_LEVELS.map(([id,n])=>`<button type="button" class="ai-level" data-ai="${id}" aria-pressed="${id===aiLevel}">${tx('ai.'+id,n)}</button>`).join('')}</div>
+ <div class="ai-levels" role="group"><span>${tx('pick.ai','Сложность')}</span>${AI_LEVELS.map(id=>`<button type="button" class="ai-level" data-ai="${id}" aria-pressed="${id===aiLevel}">${aiLevelName(id)}</button>`).join('')}</div>
  <div class="pick-actions"><button class="btn" id="startMatch">${tx('pick.start',`В бой · ${FACTIONS[pickedHero].name}`,{hero:facName(pickedHero)})}</button><button class="btn sec" id="pickLib">${tx('pick.lib','Все карты')}</button><button class="btn sec" id="pickHome">${tx('pick.home','Главное меню')}</button></div><p class="pick-rule">${tx('pick.rule','Выиграй большинство локаций. При равенстве решает общая сила.')}</p>`);
  $('ovbox').classList.add('hero-box');
  document.querySelectorAll('.hero').forEach(b=>b.onclick=()=>{pickedHero=b.dataset.f;heroPick();});
