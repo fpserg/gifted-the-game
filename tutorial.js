@@ -42,7 +42,7 @@ const Tutorial = {
   openOv(`<div class="lesson-intro"><img src="assets/cards/e10.webp" alt="${tx('tut.avatarAlt','Инженер')}"><h2>${tx('tut.intro.title','Первая битва')}</h2><p>${tx('tut.intro.body','Привет! Добро пожаловать в Game of Gifts! Я покажу тебе, как управлять картами, использовать волшебные артефакты и побеждать соперников. Готов?')}</p><button class="btn" id="lessonStart">${tx('tut.intro.start','Начать обучение')}</button><button class="btn sec" id="lessonMenu">${tx('tut.intro.menu','Выйти в меню')}</button></div>`);
   $('lessonStart').onclick=()=>this.start();$('lessonMenu').onclick=()=>this.menu();
  },
- start(){gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',{...tutorialScenario,hooks:TUTORIAL_HOOKS});},
+ start(){setAiStrategy('e','novice');gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',{...tutorialScenario,hooks:TUTORIAL_HOOKS});},
  round(){return tutorialScenario.rounds[G.turn-1];},
  beforePlace(o,c,l){
   if(o!=='p')return true;
