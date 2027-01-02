@@ -515,5 +515,5 @@ h2,.btn,.tab,.x,#end,#energy,#turn,.who b,.hero-copy b,.hero-copy em,.loc .ln,.s
 }
 @media(max-width:600px) and (max-height:780px) and (orientation:portrait){
  body:not(.first-battle) #app>#info{height:58px}
- body:not(.first-battle) #app:has(.astro-inline-options)>#info{height:220px;margin-bottom:-162px}
+ body:not(.first-battle) #app:has(.astro-inline-options)>#info{height:192px;margin-bottom:-134px}
 }
