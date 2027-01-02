@@ -162,5 +162,113 @@
     "  k9: { name: 'Jailer', text: 'On Reveal: enemy cards here lose all bonuses.' },"
    ]
   ]
+ },
+ "#67 Engineer e2/e12, difficulty levels, match review (PO 02.01.2027)": {
+  "game.js": [
+   [
+    "{id:'e2',f:'eng',name:'Заводной жук',cost:1,power:2,icon:'🐞',art:1,text:'Артефакт.'},\n",
+    "{id:'e2',f:'eng',name:'Заводной жук',cost:1,power:1,icon:'🐞',tag:'ally',text:'При раскрытии: +1 силы случайной другой твоей карте здесь.',onReveal:c=>{const t=rndOf(others(c));if(t)buff(t,1);}},\n"
+   ],
+   [
+    "{id:'e12',f:'eng',name:'Великая машина',cost:6,power:5,icon:'🏭',tag:'ally',text:'При раскрытии: +3 силы за каждую твою другую карту здесь и за каждую твою уничтоженную здесь, не больше +9.',onReveal:c=>buff(c,Math.min(9,3*(others(c).length+(G.lost?G.lost[c.owner][c.lane]:0))))},\n",
+    "{id:'e12',f:'eng',name:'Великая машина',cost:6,power:5,icon:'🏭',tag:'ally',text:'При раскрытии: +2 силы за каждую твою другую карту здесь.',onReveal:c=>buff(c,2*others(c).length)},\n"
+   ],
+   [
+    " logLines=[];matchLog=[];\n",
+    ""
+   ],
+   [
+    "function destroy(c){if(c.revealed&&c.lane>=0){publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id,lane:c.lane});(G.lost||(G.lost={p:[0,0,0],e:[0,0,0]}))[c.owner][c.lane]++;}const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(tx('log.destroyed',`💥 «${c.def.name}» уничтожена`,{card:cardName(c.def)}));}\n",
+    "function destroy(c){if(c.revealed&&c.lane>=0)publicHistory().destroyed[c.owner].push({uid:c.uid,id:c.def.id});const a=G.board[c.lane];const i=a.indexOf(c);if(i>=0)a.splice(i,1);c.lane=-1;say(tx('log.destroyed',`💥 «${c.def.name}» уничтожена`,{card:cardName(c.def)}));}\n"
+   ],
+   [
+    "let logLines=[],matchLog=[];\nfunction say(t){matchLog.push([G?G.turn:0,t]);logLines.push(t);if(logLines.length>2)logLines.shift();}\n",
+    "let logLines=[];\nfunction say(t){logLines.push(t);if(logLines.length>2)logLines.shift();}\n"
+   ],
+   [
+    "  side:o,turn:G.turn,phase:G.phase,lost:G.lost||null,mode:gameMode,energy:G.turn-G.spent[o],\n",
+    "  side:o,turn:G.turn,phase:G.phase,mode:gameMode,energy:G.turn-G.spent[o],\n"
+   ],
+   [
+    "function tacticianState(obs){const st=tacticianBaseState(obs);st.lost=obs.lost?{p:[...obs.lost.p],e:[...obs.lost.e]}:undefined;return st;}\nfunction tacticianBaseState(obs){\n",
+    "function tacticianState(obs){\n"
+   ],
+   [
+    "  locDisabledUntil:[...st.locDisabledUntil],trap:st.trap.map(t=>({...t})),lost:st.lost?{p:[...st.lost.p],e:[...st.lost.e]}:undefined};\n",
+    "  locDisabledUntil:[...st.locDisabledUntil],trap:st.trap.map(t=>({...t}))};\n"
+   ],
+   [
+    " const saved={G,UID,logLines,matchLog,rng};\n G=state;logLines=[];matchLog=[];rng=seededRng(seed);\n try{return fn();}finally{G=saved.G;UID=saved.UID;logLines=saved.logLines;matchLog=saved.matchLog;rng=saved.rng;}\n",
+    " const saved={G,UID,logLines,rng};\n G=state;logLines=[];rng=seededRng(seed);\n try{return fn();}finally{G=saved.G;UID=saved.UID;logLines=saved.logLines;rng=saved.rng;}\n"
+   ],
+   [
+    " const open=()=>{\n",
+    " setTimeout(()=>{\n"
+   ],
+   [
+    "  <div class=\"row\"><button class=\"btn\" id=\"again\">${tx('result.again','Ещё партию')}</button><button class=\"btn sec\" id=\"review\">${tx('result.review','Посмотреть партию')}</button><button class=\"btn sec\" id=\"pick\">${tx('result.pick','Сменить героя')}</button><button class=\"btn sec\" id=\"resultHome\">${tx('result.home','Главное меню')}</button></div>`);\n",
+    "  <div class=\"row\"><button class=\"btn\" id=\"again\">${tx('result.again','Ещё партию')}</button><button class=\"btn sec\" id=\"pick\">${tx('result.pick','Сменить героя')}</button><button class=\"btn sec\" id=\"resultHome\">${tx('result.home','Главное меню')}</button></div>`);\n"
+   ],
+   [
+    "  document.getElementById('review').onclick=()=>{G.review=open;G.info=null;closeOv();render();};\n",
+    ""
+   ],
+   [
+    " };\n setTimeout(open,2500);\n",
+    " },700);\n"
+   ],
+   [
+    "function matchLogHtml(){let h='',turn=0;for(const [t,text] of matchLog){if(t!==turn){turn=t;h+='<b class=\"log-turn\">'+tx('turn',`Ход ${t}/6`,{turn:t})+'</b>';}h+='<div>'+escapeHtml(text)+'</div>';}return h;}\n",
+    ""
+   ],
+   [
+    " const review=G.phase==='over'&&!!G.review;$('app').classList.toggle('review',review);\n $('log').textContent=review?'':logLines.join(' · ');\n",
+    " $('log').textContent=logLines.join(' · ');\n"
+   ],
+   [
+    " $('end').disabled=G.phase!=='plan'&&!review;\n $('end').textContent=review?tx('end.results','К итогам'):G.phase==='plan'?(G.turn===6?tx('end.final','Финальный ход'):tx('end.turn','Завершить ход')):tx('end.reveal','Раскрытие…');\n",
+    " $('end').disabled=G.phase!=='plan';\n $('end').textContent=G.phase==='plan'?(G.turn===6?tx('end.final','Финальный ход'):tx('end.turn','Завершить ход')):tx('end.reveal','Раскрытие…');\n"
+   ],
+   [
+    " if(review)$('info').innerHTML=(ic?ic+'<hr>':'')+matchLogHtml();\n",
+    ""
+   ],
+   [
+    " $('end').onclick=()=>{if(G&&G.phase==='over'&&G.review){G.review();return;}tutorialEvent('end');G.info=null;endTurn();};\n",
+    " $('end').onclick=()=>{tutorialEvent('end');G.info=null;endTurn();};\n"
+   ],
+   [
+    "const AI_LEVELS=['novice','tactician','strategist'];\nfunction aiLevelName(id){return id==='tactician'?tx('ai.tactician','Тактик'):id==='strategist'?tx('ai.strategist','Стратег'):tx('ai.novice','Новичок');}\nlet aiLevel='novice';try{const v=localStorage.getItem('gifted-difficulty');if(AI_LEVELS.includes(v))aiLevel=v;}catch{}\nfunction setAiLevel(id){aiLevel=id;try{localStorage.setItem('gifted-difficulty',id);}catch{}}\nfunction startMatch(training){setAiStrategy('e',aiLevel);gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}\n",
+    "function startMatch(training){gameMode='normal';if(HAS_DOM)document.body.classList.remove('first-battle');closeOv();logLines=[];tutorialActive=training;tutorialStep=0;newGame(pickedHero);}\n"
+   ],
+   [
+    " <div class=\"ai-levels\" role=\"group\"><span>${tx('pick.ai','Сложность')}</span>${AI_LEVELS.map(id=>`<button type=\"button\" class=\"ai-level\" data-ai=\"${id}\" aria-pressed=\"${id===aiLevel}\">${aiLevelName(id)}</button>`).join('')}</div>\n",
+    ""
+   ],
+   [
+    " document.querySelectorAll('.ai-level').forEach(b=>b.onclick=()=>{setAiLevel(b.dataset.ai);heroPick();});\n",
+    ""
+   ]
+  ],
+  "tutorial.js": [
+   [
+    " start(){setAiStrategy('e','novice');gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',{...tutorialScenario,hooks:TUTORIAL_HOOKS});},\n",
+    " start(){gameMode='tutorial';tutorialState={step:'card',undone:false,error:'',history:[]};tutorialActive=false;logLines=[];if(HAS_DOM){closeOv();document.body.classList.add('first-battle');}newGame('eng',{...tutorialScenario,hooks:TUTORIAL_HOOKS});},\n"
+   ]
+  ],
+  "locales/en.js": [
+   [
+    "  e2: { name: 'Clockwork Beetle', text: 'Artifact.' },\n",
+    "  e2: { name: 'Clockwork Beetle', text: 'On Reveal: +1 Power to another random card of yours here.' },\n"
+   ],
+   [
+    "  e12: { name: 'Great Machine', text: 'On Reveal: +3 Power for each other card of yours here and each of yours destroyed here, up to +9.' },\n",
+    "  e12: { name: 'Great Machine', text: 'On Reveal: +2 Power for each other card of yours here.' },\n"
+   ],
+   [
+    "  'pick.ai': 'Difficulty',\n    'result.review': 'View match',\n    'end.results': 'Results',\n  'ai.novice': 'Novice',\n  'ai.tactician': 'Tactician',\n  'ai.strategist': 'Strategist',\n",
+    ""
+   ]
+  ]
  }
 }

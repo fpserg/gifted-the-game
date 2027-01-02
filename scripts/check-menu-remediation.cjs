@@ -81,7 +81,7 @@ const run=code=>vm.runInContext(code,context);
  assert(el('ov').classes.has('splash-overlay'));
 
  run("newGame('eng');FAST=true;finish()");
- const delayed=timers.at(-1);assert.equal(delayed.ms,700);
+ const delayed=timers.at(-1);assert.equal(delayed.ms,2500);
  run("newGame('ast')");const afterNew=el('ovbox').innerHTML;
  delayed.fn();assert.equal(el('ovbox').innerHTML,afterNew,'stale game result must not appear');
  run('finish()');const delayedHome=timers.at(-1);
